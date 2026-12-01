@@ -34,17 +34,17 @@ names:
 
 ## 3. Thống kê bộ dữ liệu (Dataset)
 
-Bộ dữ liệu hiện tại gồm các ảnh thô định dạng `.heic` (tổng dung lượng ~694 MB), chụp hạt sen nguyên vỏ trên nền sáng phẳng và đã được phân thư mục sơ bộ theo lớp:
+Bộ dữ liệu đã được chuyển đổi từ ảnh gốc `.heic` sang định dạng chuẩn `.jpg` (độ phân giải `4032×3024`, tổng dung lượng ~1.3 GB), chụp hạt sen nguyên vỏ trên nền sáng phẳng và phân thư mục sơ bộ theo lớp:
 
 | Thư mục / Vị trí | Nhãn tương ứng | Quy ước tên file | Số lượng file | Ghi chú hiện trạng |
 | :--- | :--- | :--- | :---: | :--- |
-| `dataset/immature/` | Sen lụa (`immature`) | `immature_0001.heic` – `immature_0211.heic` | 211 | Đã chuẩn hóa tên file |
-| `dataset/mature/` | Sen già (`mature`) | `mature_0001.heic` – `mature_0336.heic` | 336 | Có 99 cặp ảnh trùng mã băm MD5 (237 ảnh duy nhất), chưa xóa |
-| `dataset/overripe/` | Sen đen (`overripe`) | `overripe_0001.heic` – `overripe_0122.heic` | 122 | Đã chuẩn hóa tên file |
-| `dataset/IMG_4131..4134.HEIC` | *Chưa phân loại* | `IMG_4131.HEIC` – `IMG_4134.HEIC` | 4 | Ảnh lẻ ở thư mục gốc chờ kiểm tra & phân lớp |
-| **Tổng cộng** | | | **673** | **574 ảnh duy nhất theo MD5** |
+| `dataset/immature/` | Sen lụa (`immature`) | `immature_0001.jpg` – `immature_0211.jpg` | 211 | Đã chuẩn hóa tên & định dạng `.jpg` |
+| `dataset/mature/` | Sen già (`mature`) | `mature_0001.jpg` – `mature_0336.jpg` | 336 | Có 99 cặp ảnh trùng nội dung (237 ảnh duy nhất), chưa xóa |
+| `dataset/overripe/` | Sen đen (`overripe`) | `overripe_0001.jpg` – `overripe_0122.jpg` | 122 | Đã chuẩn hóa tên & định dạng `.jpg` |
+| `dataset/IMG_4131..4134.jpg` | *Chưa phân loại* | `IMG_4131.jpg` – `IMG_4134.jpg` | 4 | Ảnh lẻ ở thư mục gốc chờ kiểm tra & phân lớp |
+| **Tổng cộng** | | | **673** | **574 ảnh duy nhất** |
 
-> **Lưu ý về Git:** Để tránh đẩy ~700 MB dữ liệu nhị phân vào lịch sử Git, `.gitignore` được cấu hình bỏ qua toàn bộ file ảnh trong `dataset/` nhưng vẫn giữ nguyên cấu trúc thư mục thông qua các file `.gitkeep`.
+> **Lưu ý về Git:** Để tránh đẩy ~1.3 GB dữ liệu ảnh nhị phân vào lịch sử Git, `.gitignore` được cấu hình bỏ qua toàn bộ file ảnh trong `dataset/` nhưng vẫn giữ nguyên cấu trúc thư mục thông qua các file `.gitkeep`.
 
 ---
 
@@ -53,13 +53,13 @@ Bộ dữ liệu hiện tại gồm các ảnh thô định dạng `.heic` (tổ
 ```text
 lotus/
 ├── dataset/
-│   ├── immature/        # Ảnh lớp sen lụa (immature_0001.heic .. immature_0211.heic)
+│   ├── immature/        # Ảnh lớp sen lụa (immature_0001.jpg .. immature_0211.jpg)
 │   │   └── .gitkeep
-│   ├── mature/          # Ảnh lớp sen già (mature_0001.heic .. mature_0336.heic)
+│   ├── mature/          # Ảnh lớp sen già (mature_0001.jpg .. mature_0336.jpg)
 │   │   └── .gitkeep
-│   ├── overripe/        # Ảnh lớp sen đen (overripe_0001.heic .. overripe_0122.heic)
+│   ├── overripe/        # Ảnh lớp sen đen (overripe_0001.jpg .. overripe_0122.jpg)
 │   │   └── .gitkeep
-│   └── IMG_413*.HEIC    # 4 ảnh lẻ chưa phân loại
+│   └── IMG_413*.jpg     # 4 ảnh lẻ chưa phân loại
 ├── .gitignore           # Cấu hình loại trừ ảnh dataset, cache Python & trọng số mô hình
 ├── requirements.txt     # Danh sách các thư viện Python phụ thuộc
 └── README.md            # Tài liệu mô tả dự án
@@ -71,7 +71,6 @@ lotus/
 
 1. **Làm sạch & tiền xử lý dữ liệu:**
    - Rà soát, phân loại 4 ảnh lẻ ở gốc `dataset/` và loại bỏ 99 bản sao trùng lặp trong `dataset/mature/` trước khi chia tập train/val/test (tránh rò rỉ dữ liệu *data leakage*).
-   - Chuyển đổi định dạng ảnh từ `.heic` sang `.jpg` để tương thích trực tiếp với các công cụ gán nhãn và thư viện thị giác máy tính (OpenCV, PyTorch, Ultralytics).
 2. **Gán nhãn đối tượng (Object Annotation):**
    - Khoanh vùng Bounding Box từng hạt sen trong ảnh (sử dụng Roboflow / CVAT / Label Studio) theo 3 nhãn `immature`, `mature`, `overripe` (lưu ý các ảnh có nhiều hạt thuộc nhiều độ chín khác nhau trong cùng một khung hình).
 3. **Huấn luyện & Đánh giá mô hình:**
