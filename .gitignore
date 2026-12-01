@@ -1,0 +1,83 @@
+# ==========================================
+# Dataset Media & Archives (keep folder structure via .gitkeep)
+# ==========================================
+dataset/**/*.heic
+dataset/**/*.HEIC
+dataset/**/*.jpg
+dataset/**/*.JPG
+dataset/**/*.jpeg
+dataset/**/*.JPEG
+dataset/**/*.png
+dataset/**/*.PNG
+dataset/**/*.webp
+dataset/**/*.bmp
+dataset/**/*.tif
+dataset/**/*.tiff
+dataset/**/*.mp4
+dataset/**/*.mov
+dataset/**/*.avi
+dataset/**/*.cache
+dataset/**/*.zip
+dataset/**/*.tar
+dataset/**/*.tar.gz
+dataset/**/*.rar
+!dataset/**/.gitkeep
+
+# ==========================================
+# Object Detection / Deep Learning Artifacts
+# ==========================================
+runs/
+weights/
+checkpoints/
+outputs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.tflite
+*.pb
+*.h5
+*.ckpt
+*.safetensors
+
+# ==========================================
+# Python & Jupyter
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ==========================================
+# Environment & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# macOS / Windows / Linux & IDEs
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
