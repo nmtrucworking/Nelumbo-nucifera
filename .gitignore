@@ -1,27 +1,6 @@
 # ==========================================
 # Dataset Media & Archives (keep folder structure via .gitkeep)
 # ==========================================
-dataset/**/*.heic
-dataset/**/*.HEIC
-dataset/**/*.jpg
-dataset/**/*.JPG
-dataset/**/*.jpeg
-dataset/**/*.JPEG
-dataset/**/*.png
-dataset/**/*.PNG
-dataset/**/*.webp
-dataset/**/*.bmp
-dataset/**/*.tif
-dataset/**/*.tiff
-dataset/**/*.mp4
-dataset/**/*.mov
-dataset/**/*.avi
-dataset/**/*.cache
-dataset/**/*.zip
-dataset/**/*.tar
-dataset/**/*.tar.gz
-dataset/**/*.rar
-!dataset/**/.gitkeep
 
 # ==========================================
 # Object Detection / Deep Learning Artifacts
