@@ -94,3 +94,15 @@ Nhãn lấy từ `annotation_work/reviewed/`, chỉ dùng ba thư mục lớp; c
 Mở `lotus_yolo_predict_test.ipynb` bằng kernel `.venv`, kiểm tra `WEIGHTS`, `TEST_DIR`, `CONFIDENCE`, rồi chạy các cell theo thứ tự. Notebook tải mô hình một lần và chạy toàn bộ ảnh; mặc định hiển thị 12 ảnh mẫu. Kết quả đầy đủ được lưu riêng mỗi lượt trong `runs/predict/lotus_test_<timestamp>/`: ảnh có bbox, nhãn kèm confidence, `detections.csv`, `image_summary.csv`, `errors.json`, cấu hình và bản sao trọng số đã dùng. Khi train còn chạy, kết quả dùng best checkpoint tại thời điểm tải, chưa phải đánh giá cuối cùng.
 
 Notebook training hiện mặc định dùng `yolo_dataset_multiseed_v2`: giữ tập chia cũ và bổ sung 4 ảnh nhiều hạt đã duyệt đang có trong `dataset/test` (3 train, 1 validation). Tổng 366 train / 105 validation / 52 test; tên thư mục nguồn không quyết định vai trò trong split. Hai bản ghi trỏ tới ảnh đã chuyển sang `dataset/temp` chưa được đưa vào v2. Đặt `RUN_TRAIN=True` để chạy lượt `yolo11n_lotus_multiseed_v2` khi lượt baseline cũ hoàn tất.
+
+## 8. Đầu ra YOLO trực tiếp và chẩn đoán lỗi
+
+`lotus_yolo_test_single.ipynb` và `lotus_yolo_predict_test.ipynb` chạy một lần trên toàn ảnh, dùng NMS tiêu chuẩn theo lớp của Ultralytics. Không có chia ô, ghép bbox hoặc lọc biên tự viết. Bảng, ảnh và file nhãn đều lấy từ cùng `result.boxes`; phần vẽ chỉ trực quan hóa đầu ra. Notebook test đơn tự tìm ground truth đã duyệt đúng SHA256 hoặc nhận `ground_truth_file` YOLO .txt. Kết quả phân biệt lỗi định vị, nhầm label, dự đoán dư và bỏ sót tại IoU chỉ định; không gọi phép đo một ảnh này là mAP.
+
+Notebook training có cấu hình thí nghiệm `color_preserving_v3` (imgsz 960, batch 4, giảm biến đổi màu) và cấu hình so sánh `baseline_v2`. Mỗi lượt lưu riêng, không ghi đè v2. Cấu hình v3 chưa có kết quả huấn luyện để khẳng định tốt hơn. Giữ bộ chia cố định; dùng validation chọn cấu hình, test dùng cho đánh giá cuối cùng.
+
+## 9. Chạy training trên Google Colab với dữ liệu từ repo
+
+Trong cell đầu của `lotus_yolo_training.ipynb`, đặt `DATA_SOURCE = "repo"`, kiểm tra `REPO_URL` và `REPO_REF = "main"`, chọn runtime GPU rồi chạy từ đầu. Notebook clone vào `/content/lotus`, cài thư viện còn thiếu, đọc ảnh `dataset/` và nhãn `annotation_work/reviewed/` từ repo rồi tạo lại YOLO dataset. Không cần đưa `yolo_dataset*` vào Git: danh sách thành viên các tập v2 đã nhúng trong notebook, kiểm tra SHA256 và giữ split cố định. `data.yaml` được tạo theo đường dẫn Colab thay cho đường dẫn Mac.
+
+Cần commit/push ảnh và annotation mới nhất trước khi clone. Repo private có thể cấu hình `GITHUB_TOKEN_SECRET` là tên Colab Secret chứa token chỉ có quyền đọc; không nhập token vào notebook. Checkout có sẵn được tái sử dụng, không tự pull hoặc ghi đè; chọn `REPO_DIR` mới nếu muốn clone phiên bản mới. Dùng `DATA_SOURCE = "local"` trên máy cá nhân. Lưu trọng số và báo cáo khỏi `/content` trước khi runtime bị xóa.
