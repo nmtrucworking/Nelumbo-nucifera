@@ -1,0 +1,29 @@
+# ==========================================
+# Object Detection & Deep Learning
+# ==========================================
+ultralytics
+torch
+torchvision
+
+# ==========================================
+# Image Processing & Dataset Quality
+# ==========================================
+numpy
+opencv-python
+Pillow
+ImageHash
+
+# ==========================================
+# Dataset Preparation & Model Evaluation
+# ==========================================
+PyYAML
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+
+# ==========================================
+# Interactive Experimentation
+# ==========================================
+ipykernel
