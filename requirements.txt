@@ -27,3 +27,5 @@ tqdm
 # Interactive Experimentation
 # ==========================================
 ipykernel
+ipywidgets
+anywidget

@@ -76,3 +76,21 @@ lotus/
 3. **Huấn luyện & Đánh giá mô hình:**
    - Chia dữ liệu theo tỷ lệ chuẩn (ví dụ `70% train / 20% val / 10% test`).
    - Huấn luyện các kiến trúc Object Detection (như họ YOLO) và đánh giá qua các chỉ số `Precision`, `Recall`, `mAP@0.5` và `mAP@0.5:0.95`.
+
+## 6. Huấn luyện YOLO từ nhãn đã duyệt
+
+Mở **`lotus_yolo_training.ipynb`** tại repo root và chọn kernel `.venv`. Notebook chứa toàn bộ code độc lập; không cần chạy file `.py`.
+
+1. Chạy các cell cấu hình, chuẩn bị dữ liệu và kiểm tra bbox. Bộ chia sẵn được tái sử dụng; đổi `DATA_DIR` nếu cần tạo phiên bản mới sau khi cập nhật nhãn.
+2. Đặt `RUN_TRAIN=True` rồi chạy cell huấn luyện YOLO11n pretrained (50 epochs, ảnh 640 px, batch 8, tự chọn CUDA/MPS/CPU). Mặc định tắt để tránh chạy trùng lượt train hiện tại.
+3. Xem loss và validation mAP theo epoch.
+4. Sau khi chốt mô hình, bật `RUN_TEST=True` để đánh giá Precision, Recall, mAP@0.5 và mAP@0.5:0.95 trên test.
+5. Bật `RUN_PREDICT=True`, chọn `PREDICT_SOURCE` để xem bbox/label trên ảnh mới.
+
+Nhãn lấy từ `annotation_work/reviewed/`, chỉ dùng ba thư mục lớp; chia gần 70/20/10 và chống ảnh trùng SHA256. Nếu có ảnh cùng hạt hoặc phiên chụp, cung cấp CSV `path,group` qua `GROUPS_CSV` trước khi tạo tập mới. Nếu thiếu nhóm, chưa thể xác minh độc lập giữa các phiên chụp. Test được giữ riêng để đánh giá cuối cùng.
+
+## 7. Dự đoán ảnh trong `dataset/test`
+
+Mở `lotus_yolo_predict_test.ipynb` bằng kernel `.venv`, kiểm tra `WEIGHTS`, `TEST_DIR`, `CONFIDENCE`, rồi chạy các cell theo thứ tự. Notebook tải mô hình một lần và chạy toàn bộ ảnh; mặc định hiển thị 12 ảnh mẫu. Kết quả đầy đủ được lưu riêng mỗi lượt trong `runs/predict/lotus_test_<timestamp>/`: ảnh có bbox, nhãn kèm confidence, `detections.csv`, `image_summary.csv`, `errors.json`, cấu hình và bản sao trọng số đã dùng. Khi train còn chạy, kết quả dùng best checkpoint tại thời điểm tải, chưa phải đánh giá cuối cùng.
+
+Notebook training hiện mặc định dùng `yolo_dataset_multiseed_v2`: giữ tập chia cũ và bổ sung 4 ảnh nhiều hạt đã duyệt đang có trong `dataset/test` (3 train, 1 validation). Tổng 366 train / 105 validation / 52 test; tên thư mục nguồn không quyết định vai trò trong split. Hai bản ghi trỏ tới ảnh đã chuyển sang `dataset/temp` chưa được đưa vào v2. Đặt `RUN_TRAIN=True` để chạy lượt `yolo11n_lotus_multiseed_v2` khi lượt baseline cũ hoàn tất.
