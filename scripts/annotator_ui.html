@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotus BBox Annotator</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --c0: #22c55e;
+    --c1: #f59e0b;
+    --c2: #60a5fa;
+    --cu: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  button, select, input {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+  }
+  button { cursor: pointer; transition: background .12s, border-color .12s; }
+  button:hover:not(:disabled) { background: #334155; border-color: #475569; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: #0284c7; border-color: #0369a1; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #0369a1; }
+  button.success { background: #16a34a; border-color: #15803d; font-weight: 600; }
+  button.success:hover:not(:disabled) { background: #15803d; }
+  button.warn { background: #b45309; border-color: #92400e; }
+  button.warn:hover:not(:disabled) { background: #92400e; }
+  button.danger { background: #b91c1c; border-color: #991b1b; }
+  button.danger:hover:not(:disabled) { background: #991b1b; }
+  button.active-tab { background: #0284c7; border-color: #38bdf8; font-weight: 600; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand { font-weight: 700; font-size: 15px; color: #38bdf8; margin-right: 4px; }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .pill b { color: var(--text); }
+  .spacer { flex: 1; }
+  #toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 99;
+    background: #0f172a;
+    border: 1px solid #38bdf8;
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    max-width: 440px;
+    display: none;
+  }
+
+  /* Batch View */
+  #batchView { padding: 12px 14px 28px; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .toolbar label { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+  #grid {
+    display: grid;
+    gap: 10px;
+    align-items: start;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .12s;
+  }
+  .card.selected { border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e; }
+  .card-head {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .card-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-meta { color: var(--muted); font-size: 11px; padding: 3px 8px; min-height: 20px; }
+  .card-meta.warn-text { color: #fbbf24; }
+  .thumb-wrap {
+    position: relative;
+    background: #020617;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .thumb-inner {
+    position: relative;
+    max-width: 100%;
+    max-height: 100%;
+    display: inline-flex;
+  }
+  .thumb-inner img {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .thumb-inner svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .card.gallery .thumb-wrap {
+    aspect-ratio: auto;
+    min-height: 220px;
+    padding: 6px;
+  }
+  .card.gallery .thumb-inner img {
+    max-height: 480px;
+  }
+  .cls-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    align-items: center;
+  }
+  .cls-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1px 7px;
+    color: var(--text);
+  }
+  .cls-badge .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Lightbox modal for saved bbox preview */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(2, 6, 23, 0.92);
+    backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+  }
+  .lb-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .lb-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: hidden;
+  }
+  .lb-stage {
+    position: relative;
+    display: inline-flex;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .lb-stage img {
+    display: block;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 86px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #334155;
+  }
+  .lb-stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .card-foot {
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .card-foot label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
+
+  /* Editor View */
+  #editorView {
+    display: none;
+    height: calc(100vh - 52px);
+    overflow: hidden;
+  }
+  .editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    height: 100%;
+  }
+  @media (max-width: 1020px) {
+    .editor-layout { grid-template-columns: 1fr; overflow: auto; }
+  }
+  .canvas-pane {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+    overflow: hidden;
+    background: #0b1120;
+  }
+  .editor-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .class-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    font-weight: 600;
+  }
+  .class-btn .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .class-btn.active { border-color: #fff; background: #334155; }
+  .stage-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .canvas-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    max-height: 100%;
+  }
+  .canvas-col-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .ruler-frame {
+    position: relative;
+    padding: 24px 0 0 44px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .ruler-corner {
+    position: absolute; left: 0; top: 0; width: 44px; height: 24px;
+    text-align: center; color: #94a3b8; font: 11px/24px monospace;
+  }
+  .ruler-top { position: absolute; left: 44px; top: 0; height: 24px; width: calc(100% - 44px); }
+  .ruler-left { position: absolute; left: 0; top: 24px; width: 44px; height: calc(100% - 24px); }
+  .draw-canvas {
+    display: block;
+    cursor: crosshair;
+    touch-action: none;
+    background: #020617;
+  }
+  #readout {
+    margin-top: 6px;
+    font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #cbd5e1;
+    min-height: 18px;
+  }
+
+  .side-pane {
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .side-section {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .box-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .box-row.selected { border-color: #38bdf8; background: #132238; }
+  .box-row-top { display: flex; align-items: center; gap: 6px; }
+  .box-idx {
+    font-weight: 700; font-size: 12px; min-width: 22px; text-align: center;
+    padding: 2px 5px; border-radius: 4px; color: #020617;
+  }
+  .box-coords {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .coord-field { display: flex; flex-direction: column; font-size: 10px; color: var(--muted); }
+  .coord-field input { padding: 3px 5px; font-size: 12px; width: 100%; }
+  .shortcuts {
+    font-size: 11px;
+    color: var(--muted);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 8px;
+  }
+  kbd {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 0 4px;
+    font: 11px ui-monospace, monospace;
+    color: #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">Lotus Annotator</span>
+  <select id="folderSelect" title="Chọn thư mục ảnh"></select>
+  <input id="folderCustom" type="text" placeholder="Hoặc nhập đường dẫn..." style="width:170px">
+  <button id="btnLoadFolder">Mở</button>
+  <span class="pill" id="progressPill">Đã duyệt: <b>0/0</b></span>
+  <span class="pill" id="classCountsPill"></span>
+  <span class="spacer"></span>
+  <button id="btnExport" title="Xuất snapshot nhãn YOLO vào yolo_annotated/">Xuất YOLO</button>
+</header>
+
+<!-- BATCH GRID VIEW -->
+<div id="batchView">
+  <div class="toolbar">
+    <button id="btnModePending" class="active-tab">Chưa duyệt</button>
+    <button id="btnModeReviewed">Đã duyệt</button>
+    <button id="btnModeGallery" title="Xem thư viện ảnh đã lưu kèm bbox và tên lớp rõ ràng">Xem bbox đã lưu</button>
+    <label>Label:
+      <select id="labelFilter">
+        <option value="all">Tất cả</option>
+        <option value="0">immature (0)</option>
+        <option value="1">mature (1)</option>
+        <option value="2">overripe (2)</option>
+        <option value="-1">Chưa có lớp</option>
+      </select>
+    </label>
+    <label>Tìm:
+      <input id="searchInput" type="text" placeholder="tên file..." style="width:130px">
+    </label>
+    <label>Ảnh/lô:
+      <select id="limitSelect">
+        <option value="16">16</option>
+        <option value="32" selected>32</option>
+        <option value="64">64</option>
+      </select>
+    </label>
+    <label>Cột:
+      <select id="colsSelect">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4" selected>4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+    </label>
+    <label style="cursor:pointer;">
+      <input type="checkbox" id="chkCardLabels"> Hiện tên lớp
+    </label>
+    <span class="spacer"></span>
+    <button id="btnPrevBatch">← Lô trước</button>
+    <span id="pageInfo" style="color:var(--muted);font-size:12px;">0–0 / 0</span>
+    <button id="btnNextBatch">Lô sau →</button>
+    <button id="btnSelectValid">Chọn ảnh hợp lệ</button>
+    <button id="btnSaveBatch" class="success">Lưu ảnh đã chọn</button>
+  </div>
+  <div id="grid"></div>
+</div>
+
+<!-- EDITOR VIEW -->
+<div id="editorView">
+  <div class="editor-layout">
+    <div class="canvas-pane">
+      <div class="editor-topbar">
+        <button id="btnBack">← Lưới (Esc)</button>
+        <button id="btnPrevImg" title="Ảnh trước (← / A)">← Ảnh trước</button>
+        <button id="btnNextImg" title="Ảnh sau (→ / D)">Ảnh sau →</button>
+        <span id="editorTitle" style="font-weight:600;"></span>
+        <span class="spacer"></span>
+        <button class="class-btn" data-cid="0"><span class="dot" style="background:var(--c0)"></span>1: immature</button>
+        <button class="class-btn" data-cid="1"><span class="dot" style="background:var(--c1)"></span>2: mature</button>
+        <button class="class-btn" data-cid="2"><span class="dot" style="background:var(--c2)"></span>3: overripe</button>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="chkSplit" checked> 2 cột (V)
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="chkGrid"> Lưới (G)
+        </label>
+      </div>
+      <div class="stage-wrap" id="stageWrap">
+        <div class="canvas-col" id="cleanCol">
+          <div class="canvas-col-title">Ảnh gốc — kéo để vẽ bbox mới (không bị che)</div>
+          <div class="ruler-frame">
+            <span class="ruler-corner">px</span>
+            <canvas id="rulerTopClean" class="ruler-top"></canvas>
+            <canvas id="rulerLeftClean" class="ruler-left"></canvas>
+            <canvas id="canvasClean" class="draw-canvas"></canvas>
+          </div>
+        </div>
+        <div class="canvas-col" id="labelCol">
+          <div class="canvas-col-title">Ảnh hiển thị label — vẽ / chọn / chỉnh bbox</div>
+          <div class="ruler-frame" id="rulerFrame">
+            <span class="ruler-corner">px</span>
+            <canvas id="rulerTop" class="ruler-top"></canvas>
+            <canvas id="rulerLeft" class="ruler-left"></canvas>
+            <canvas id="canvas" class="draw-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+      <div id="readout">Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.</div>
+    </div>
+
+    <div class="side-pane">
+      <div class="side-section" style="display:flex;flex-direction:column;gap:8px;">
+        <div id="editorStatus" style="font-size:12px;color:var(--muted);"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnSaveNext" class="success" style="flex:1;">Lưu &amp; ảnh tiếp (S)</button>
+          <button id="btnSaveBack" class="primary">Lưu &amp; lưới</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="btnUndo" title="Cmd/Ctrl+Z">Hoàn tác</button>
+          <button id="btnRepropose">Đề xuất lại</button>
+          <button id="btnClearBoxes" class="warn">Xóa hết</button>
+          <button id="btnUnapprove" class="danger" style="display:none;">Bỏ duyệt</button>
+        </div>
+      </div>
+
+      <div class="side-list" id="boxList"></div>
+
+      <div class="side-section">
+        <div class="shortcuts">
+          <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Chọn / đổi lớp</span>
+          <span><kbd>S</kbd> Lưu &amp; ảnh tiếp</span>
+          <span><kbd>←</kbd> <kbd>→</kbd> Chuyển ảnh</span>
+          <span><kbd>Del</kbd> Xóa bbox chọn</span>
+          <span><kbd>⌘Z</kbd> Hoàn tác</span>
+          <span><kbd>G</kbd> Bật/tắt lưới</span>
+          <span><kbd>V</kbd> Bật/tắt 2 cột</span>
+          <span>Ảnh trái: vẽ mới</span>
+          <span>Ảnh phải: vẽ / chỉnh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox">
+  <div class="lb-bar">
+    <button id="lbClose">✕ Đóng (Esc)</button>
+    <button id="lbPrev">← Trước</button>
+    <button id="lbNext">Sau →</button>
+    <span id="lbTitle" style="font-weight:600;"></span>
+    <span id="lbBadges" class="cls-badges"></span>
+    <span class="spacer"></span>
+    <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
+      <input type="checkbox" id="lbShowBoxes" checked> Hiện bbox (L)
+    </label>
+    <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
+      <input type="checkbox" id="lbShowLabels" checked> Hiện tên lớp
+    </label>
+    <button id="lbEdit" class="primary">Mở chỉnh sửa (E)</button>
+  </div>
+  <div class="lb-body" id="lbBody">
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" alt="">
+      <svg id="lbSvg"></svg>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const NAMES = { 0: 'immature', 1: 'mature', 2: 'overripe' };
+const COLORS = { 0: '#22c55e', 1: '#f59e0b', 2: '#60a5fa', '-1': '#ef4444' };
+
+const app = {
+  mode: 'pending',
+  galleryMode: false,
+  label: 'all',
+  offset: 0,
+  limit: 32,
+  cols: 4,
+  search: '',
+  items: [],
+  allRels: [],
+  selectedBatch: new Set(),
+  summary: null,
+  // Lightbox state
+  lightboxItem: null,
+  // Editor state
+  inEditor: false,
+  currentItem: null,
+  boxes: [],
+  history: [],
+  selectedBox: -1,
+  activeClass: 0,
+  imgObj: new Image(),
+  imgLoaded: false,
+  // Pointer interaction
+  dragMode: null, // 'draw' | 'move' | 'resize'
+  resizeCorner: null,
+  dragStart: null,
+  origBox: null,
+  draftBox: null,
+  hover: null,
+  lastBox: null,
+};
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg, isErr = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.borderColor = isErr ? '#ef4444' : '#38bdf8';
+  t.style.display = 'block';
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...opts,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function updateHeader(summary) {
+  app.summary = summary;
+  $('progressPill').innerHTML = `Đã duyệt: <b>${summary.done_count}/${summary.total_files}</b>`;
+  const bc = summary.box_counts || {};
+  const parts = ['immature', 'mature', 'overripe']
+    .filter(k => bc[k])
+    .map(k => `${k}: <b>${bc[k]}</b>`);
+  $('classCountsPill').innerHTML = parts.length ? parts.join(' · ') : 'Chưa có bbox';
+
+  const sel = $('folderSelect');
+  sel.innerHTML = '';
+  for (const f of summary.folders || []) {
+    const opt = document.createElement('option');
+    opt.value = f;
+    opt.textContent = f;
+    if (f === summary.folder) opt.selected = true;
+    sel.appendChild(opt);
+  }
+  $('folderCustom').value = summary.folder || '';
+}
+
+async function loadBatch(msg = '') {
+  app.selectedBatch.clear();
+  const params = new URLSearchParams({
+    mode: app.mode,
+    label: app.label,
+    offset: String(app.offset),
+    limit: String(app.limit),
+    q: app.search,
+  });
+  const data = await api(`/api/items?${params}`);
+  app.items = data.items;
+  app.allRels = data.all_rels;
+  app.offset = data.offset;
+
+  $('progressPill').innerHTML = `Đã duyệt: <b>${data.done_count}/${data.total_files}</b>`;
+  const start = data.items.length ? data.offset + 1 : 0;
+  const end = data.offset + data.items.length;
+  $('pageInfo').textContent = `${start}–${end} / ${data.total_filtered}`;
+  $('btnPrevBatch').disabled = data.offset <= 0;
+  $('btnNextBatch').disabled = end >= data.total_filtered;
+  $('btnSaveBatch').disabled = app.mode !== 'pending';
+  $('btnSelectValid').disabled = app.mode !== 'pending' || !data.items.some(it => it.valid);
+
+  renderGrid();
+  if (msg) showToast(msg);
+}
+
+function classBadgesHtml(boxes) {
+  const counts = { 0: 0, 1: 0, 2: 0 };
+  for (const b of boxes) {
+    if (b[0] in counts) counts[b[0]]++;
+  }
+  return [0, 1, 2]
+    .filter(cid => counts[cid] > 0)
+    .map(cid => `<span class="cls-badge"><span class="dot" style="background:${COLORS[cid]}"></span>${NAMES[cid]}: <b>${counts[cid]}</b></span>`)
+    .join('');
+}
+
+function populateBoxSvg(svg, item, showLabels = false, showBoxes = true) {
+  svg.setAttribute('viewBox', `0 0 ${item.width} ${item.height}`);
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.innerHTML = '';
+  if (!showBoxes) return;
+
+  const maxDim = Math.max(item.width, item.height);
+  const strokeW = Math.max(2, Math.round(maxDim / 180));
+  const fontSize = Math.max(14, Math.round(maxDim / 52));
+  const padX = Math.round(fontSize * 0.35);
+  const pillH = Math.round(fontSize * 1.35);
+
+  item.boxes.forEach((b, i) => {
+    const [cid, x1, y1, x2, y2] = b;
+    const color = COLORS[cid] || COLORS['-1'];
+
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', x1); rect.setAttribute('y', y1);
+    rect.setAttribute('width', x2 - x1); rect.setAttribute('height', y2 - y1);
+    rect.setAttribute('fill', 'none');
+    rect.setAttribute('stroke', color);
+    rect.setAttribute('stroke-width', strokeW);
+    svg.appendChild(rect);
+
+    if (showLabels) {
+      const label = `${i + 1}: ${NAMES[cid] || '?'}`;
+      const pillW = Math.round(label.length * fontSize * 0.62 + padX * 2);
+      const pillY = Math.max(0, y1 - pillH);
+
+      const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      bg.setAttribute('x', x1);
+      bg.setAttribute('y', pillY);
+      bg.setAttribute('width', pillW);
+      bg.setAttribute('height', pillH);
+      bg.setAttribute('fill', color);
+      svg.appendChild(bg);
+
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', x1 + padX);
+      txt.setAttribute('y', pillY + Math.round(pillH * 0.76));
+      txt.setAttribute('fill', '#020617');
+      txt.setAttribute('font-size', String(fontSize));
+      txt.setAttribute('font-weight', '700');
+      txt.setAttribute('font-family', 'sans-serif');
+      txt.textContent = label;
+      svg.appendChild(txt);
+    }
+  });
+}
+
+function renderGrid() {
+  const grid = $('grid');
+  grid.style.gridTemplateColumns = `repeat(${app.cols}, minmax(0, 1fr))`;
+  grid.innerHTML = '';
+
+  if (!app.items.length) {
+    grid.innerHTML = '<div style="color:var(--muted);padding:20px;">Không còn ảnh nào ở chế độ và bộ lọc hiện tại.</div>';
+    return;
+  }
+
+  const showLabels = $('chkCardLabels').checked || app.galleryMode;
+  const imgMaxSide = app.galleryMode ? 760 : 360;
+  const imgQuality = app.galleryMode ? 86 : 80;
+
+  for (const item of app.items) {
+    const card = document.createElement('div');
+    card.className = 'card' + (app.galleryMode ? ' gallery' : '');
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    head.innerHTML = `<span class="card-title" title="${item.rel}">${item.rel}</span>
+      <span style="color:var(--muted);white-space:nowrap;">${item.boxes.length} bbox</span>`;
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta' + (item.flags.length ? ' warn-text' : '');
+    if (item.reviewed) {
+      meta.innerHTML = `<div class="cls-badges">${classBadgesHtml(item.boxes) || 'Đã duyệt'}</div>`;
+    } else {
+      meta.textContent = item.flags.length ? item.flags.join(', ') : 'Kiểm tra hình và lớp';
+    }
+
+    const thumbWrap = document.createElement('div');
+    thumbWrap.className = 'thumb-wrap';
+    thumbWrap.onclick = () => (app.galleryMode ? openLightbox(item.rel) : openEditor(item.rel));
+
+    const inner = document.createElement('div');
+    inner.className = 'thumb-inner';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = `/api/image?rel=${encodeURIComponent(item.rel)}&max_side=${imgMaxSide}&q=${imgQuality}`;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    populateBoxSvg(svg, item, showLabels, true);
+    inner.append(img, svg);
+    thumbWrap.appendChild(inner);
+
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+    if (app.galleryMode) {
+      const zoomBtn = document.createElement('button');
+      zoomBtn.textContent = 'Phóng to';
+      zoomBtn.onclick = () => openLightbox(item.rel);
+      const editBtn = document.createElement('button');
+      editBtn.textContent = 'Sửa';
+      editBtn.className = 'primary';
+      editBtn.onclick = () => openEditor(item.rel);
+      foot.append(zoomBtn, editBtn);
+    } else {
+      const chkLabel = document.createElement('label');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.disabled = !item.valid || app.mode !== 'pending';
+      chk.onchange = () => {
+        if (chk.checked) app.selectedBatch.add(item.rel);
+        else app.selectedBatch.delete(item.rel);
+        card.classList.toggle('selected', chk.checked);
+      };
+      chkLabel.append(chk, 'Đúng bbox + lớp');
+
+      const btns = document.createElement('div');
+      btns.style.display = 'flex';
+      btns.style.gap = '4px';
+      if (item.reviewed) {
+        const zoomBtn = document.createElement('button');
+        zoomBtn.textContent = 'Xem lớn';
+        zoomBtn.onclick = () => openLightbox(item.rel);
+        btns.appendChild(zoomBtn);
+      }
+      const editBtn = document.createElement('button');
+      editBtn.textContent = 'Sửa';
+      editBtn.onclick = () => openEditor(item.rel);
+      btns.appendChild(editBtn);
+
+      foot.append(chkLabel, btns);
+      card._chk = chk;
+    }
+
+    card.append(head, meta, thumbWrap, foot);
+    card._item = item;
+    grid.appendChild(card);
+  }
+}
+
+/* ==================== LIGHTBOX VIEWER ==================== */
+async function openLightbox(rel) {
+  try {
+    let item = app.items.find(it => it.rel === rel);
+    if (!item) item = await api(`/api/item?rel=${encodeURIComponent(rel)}`);
+    app.lightboxItem = item;
+    const idx = app.allRels.indexOf(rel);
+    $('lbTitle').textContent = `${rel} (${idx >= 0 ? idx + 1 : '?'}/${app.allRels.length}) · ${item.boxes.length} bbox`;
+    $('lbBadges').innerHTML = classBadgesHtml(item.boxes);
+    $('lbPrev').disabled = idx <= 0;
+    $('lbNext').disabled = idx < 0 || idx >= app.allRels.length - 1;
+    $('lbImg').src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=1600&q=90`;
+    renderLightboxSvg();
+    $('lightbox').style.display = 'flex';
+
+    // Preload ảnh kế tiếp
+    if (idx >= 0 && idx + 1 < app.allRels.length) {
+      const pre = new Image();
+      pre.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=1600&q=90`;
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function renderLightboxSvg() {
+  if (!app.lightboxItem) return;
+  populateBoxSvg($('lbSvg'), app.lightboxItem, $('lbShowLabels').checked, $('lbShowBoxes').checked);
+}
+
+function closeLightbox() {
+  app.lightboxItem = null;
+  $('lightbox').style.display = 'none';
+}
+
+function stepLightbox(delta) {
+  if (!app.lightboxItem) return;
+  const idx = app.allRels.indexOf(app.lightboxItem.rel);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < app.allRels.length) {
+    openLightbox(app.allRels[nextIdx]);
+  }
+}
+
+/* ==================== EDITOR ==================== */
+function setActiveClass(cid) {
+  app.activeClass = cid;
+  document.querySelectorAll('.class-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.cid) === cid);
+  });
+}
+
+function pushHistory() {
+  app.history.push(app.boxes.map(b => [...b]));
+  if (app.history.length > 50) app.history.shift();
+  $('btnUndo').disabled = !app.history.length;
+}
+
+function undo() {
+  if (!app.history.length) return;
+  app.boxes = app.history.pop();
+  if (app.selectedBox >= app.boxes.length) app.selectedBox = -1;
+  $('btnUndo').disabled = !app.history.length;
+  renderBoxList();
+  drawCanvas();
+}
+
+function boxesValid(boxes, w, h) {
+  return boxes.length > 0 && boxes.every(([cid, x1, y1, x2, y2]) =>
+    cid in NAMES && x1 >= 0 && y1 >= 0 && x1 < x2 && x2 <= w && y1 < y2 && y2 <= h
+  );
+}
+
+async function openEditor(rel) {
+  try {
+    const item = await api(`/api/item?rel=${encodeURIComponent(rel)}`);
+    app.inEditor = true;
+    app.currentItem = item;
+    app.boxes = item.boxes.map(b => [...b]);
+    app.history = [];
+    app.selectedBox = app.boxes.length ? 0 : -1;
+    app.draftBox = null;
+    app.lastBox = null;
+    app.imgLoaded = false;
+
+    if (item.folder_class >= 0) setActiveClass(item.folder_class);
+    else if (app.boxes.length && app.boxes[0][0] >= 0) setActiveClass(app.boxes[0][0]);
+    else setActiveClass(app.activeClass >= 0 ? app.activeClass : 0);
+
+    $('batchView').style.display = 'none';
+    $('editorView').style.display = 'block';
+    $('btnUndo').disabled = true;
+    $('btnUnapprove').style.display = item.reviewed ? 'inline-block' : 'none';
+
+    const idx = app.allRels.indexOf(rel);
+    $('editorTitle').textContent = `${rel} (${idx >= 0 ? idx + 1 : '?'}/${app.allRels.length})`;
+    $('btnPrevImg').disabled = idx <= 0;
+    $('btnNextImg').disabled = idx < 0 || idx >= app.allRels.length - 1;
+
+    app.imgObj = new Image();
+    app.imgObj.onload = () => {
+      app.imgLoaded = true;
+      fitCanvas();
+      drawCanvas();
+    };
+    app.imgObj.src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=1600&q=88`;
+
+    // Preload ảnh kế tiếp để chuyển cực nhanh
+    if (idx >= 0 && idx + 1 < app.allRels.length) {
+      const nextImg = new Image();
+      nextImg.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=1600&q=88`;
+    }
+
+    fitCanvas();
+    renderBoxList();
+    drawCanvas();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function closeEditor(reload = false) {
+  app.inEditor = false;
+  $('editorView').style.display = 'none';
+  $('batchView').style.display = 'block';
+  if (reload) loadBatch();
+}
+
+function fitCanvas() {
+  if (!app.currentItem) return;
+  const split = $('chkSplit').checked;
+  $('cleanCol').style.display = split ? 'flex' : 'none';
+  const wrap = $('stageWrap');
+  const maxW = Math.max(160, split ? (wrap.clientWidth - 12) / 2 - 48 : wrap.clientWidth - 48);
+  const maxH = Math.max(160, wrap.clientHeight - 48);
+  const w = app.currentItem.width;
+  const h = app.currentItem.height;
+  const scale = Math.min(maxW / w, maxH / h);
+  const cssW = Math.max(1, Math.floor(w * scale));
+  const cssH = Math.max(1, Math.floor(h * scale));
+  const dpr = window.devicePixelRatio || 1;
+  for (const id of ['canvasClean', 'canvas']) {
+    const c = $(id);
+    c.style.width = `${cssW}px`;
+    c.style.height = `${cssH}px`;
+    c.width = Math.round(cssW * dpr);
+    c.height = Math.round(cssH * dpr);
+  }
+}
+
+function renderBoxList() {
+  const item = app.currentItem;
+  if (!item) return;
+  const valid = boxesValid(app.boxes, item.width, item.height);
+  $('editorStatus').innerHTML = `${item.width} × ${item.height} px · <b>${app.boxes.length} bbox</b> · ` +
+    (valid ? '<span style="color:#4ade80;">Hợp lệ</span>' : '<span style="color:#fbbf24;">Cần bbox hợp lệ và chọn lớp</span>');
+  $('btnSaveNext').disabled = !valid;
+  $('btnSaveBack').disabled = !valid;
+
+  const list = $('boxList');
+  list.innerHTML = '';
+  app.boxes.forEach((box, idx) => {
+    const [cid, x1, y1, x2, y2] = box;
+    const row = document.createElement('div');
+    row.className = 'box-row' + (idx === app.selectedBox ? ' selected' : '');
+    row.onclick = (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') return;
+      app.selectedBox = idx;
+      renderBoxList();
+      drawCanvas();
+    };
+
+    const top = document.createElement('div');
+    top.className = 'box-row-top';
+    const badge = document.createElement('span');
+    badge.className = 'box-idx';
+    badge.style.background = COLORS[cid] || COLORS['-1'];
+    badge.textContent = String(idx + 1);
+
+    const sel = document.createElement('select');
+    sel.style.flex = '1';
+    sel.innerHTML = `<option value="-1">Chọn lớp</option>
+      <option value="0">immature (0)</option>
+      <option value="1">mature (1)</option>
+      <option value="2">overripe (2)</option>`;
+    sel.value = String(cid);
+    sel.onchange = () => {
+      pushHistory();
+      app.boxes[idx][0] = Number(sel.value);
+      app.selectedBox = idx;
+      renderBoxList();
+      drawCanvas();
+    };
+
+    const del = document.createElement('button');
+    del.textContent = 'Xóa';
+    del.style.padding = '3px 8px';
+    del.onclick = () => {
+      pushHistory();
+      app.boxes.splice(idx, 1);
+      if (app.selectedBox === idx) app.selectedBox = -1;
+      else if (app.selectedBox > idx) app.selectedBox--;
+      renderBoxList();
+      drawCanvas();
+    };
+    top.append(badge, sel, del);
+
+    const coords = document.createElement('div');
+    coords.className = 'box-coords';
+    const keys = [['x1', 1, item.width], ['y1', 2, item.height], ['x2', 3, item.width], ['y2', 4, item.height]];
+    for (const [k, fi, maxVal] of keys) {
+      const wrap = document.createElement('div');
+      wrap.className = 'coord-field';
+      wrap.textContent = k;
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.min = '0';
+      inp.max = String(maxVal);
+      inp.value = String(box[fi]);
+      inp.onchange = () => {
+        pushHistory();
+        app.boxes[idx][fi] = Math.max(0, Math.min(maxVal, Math.round(Number(inp.value) || 0)));
+        renderBoxList();
+        drawCanvas();
+      };
+      wrap.appendChild(inp);
+      coords.appendChild(wrap);
+    }
+
+    row.append(top, coords);
+    list.appendChild(row);
+  });
+}
+
+/* ==================== CANVAS RENDERING & RULERS ==================== */
+function tickStep(length, pixels) {
+  const target = length / Math.max(1, Math.floor(pixels / 70));
+  const base = 10 ** Math.floor(Math.log10(Math.max(1, target)));
+  return ([1, 2, 5, 10].find(v => v * base >= target) || 10) * base;
+}
+
+function drawRuler(el, length, horizontal, coord) {
+  const rect = el.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(1, Math.round(rect.width * dpr));
+  const h = Math.max(1, Math.round(rect.height * dpr));
+  if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
+  const ctx = el.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.font = '10px ui-monospace, monospace';
+  ctx.textBaseline = 'middle';
+
+  const pixels = horizontal ? rect.width : rect.height;
+  const step = tickStep(length, pixels);
+  ctx.strokeStyle = '#64748b';
+  ctx.fillStyle = '#cbd5e1';
+  for (let v = 0; v <= length; v += step) {
+    const p = (v / length) * pixels;
+    ctx.beginPath();
+    if (horizontal) {
+      ctx.moveTo(p, 18); ctx.lineTo(p, 24);
+      const half = ctx.measureText(String(v)).width / 2;
+      ctx.textAlign = 'center';
+      ctx.fillText(String(v), Math.max(half + 2, Math.min(rect.width - half - 2, p)), 9);
+    } else {
+      ctx.moveTo(38, p); ctx.lineTo(44, p);
+      ctx.textAlign = 'right';
+      ctx.fillText(String(v), 34, Math.max(7, Math.min(rect.height - 7, p)));
+    }
+    ctx.stroke();
+  }
+  if (coord !== null) {
+    const p = (coord / length) * pixels;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (horizontal) { ctx.moveTo(p, 0); ctx.lineTo(p, rect.height); }
+    else { ctx.moveTo(0, p); ctx.lineTo(rect.width, p); }
+    ctx.stroke();
+  }
+}
+
+function renderSingleCanvas(canvas, rulerTop, rulerLeft, showBoxes) {
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const cw = canvas.width / dpr;
+  const ch = canvas.height / dpr;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  const sx = cw / W;
+  const sy = ch / H;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+
+  if (app.imgLoaded) {
+    ctx.drawImage(app.imgObj, 0, 0, cw, ch);
+  }
+
+  // Optional grid
+  if ($('chkGrid').checked) {
+    const xStep = tickStep(W, cw), yStep = tickStep(H, ch);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = xStep; x < W; x += xStep) { ctx.moveTo(x * sx, 0); ctx.lineTo(x * sx, ch); }
+    for (let y = yStep; y < H; y += yStep) { ctx.moveTo(0, y * sy); ctx.lineTo(cw, y * sy); }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw boxes (trên ảnh gốc chỉ hiển thị khung nháp đang kéo vẽ)
+  const listToDraw = showBoxes
+    ? [...app.boxes, ...(app.draftBox ? [app.draftBox] : [])]
+    : (app.draftBox ? [app.draftBox] : []);
+
+  listToDraw.forEach((b, i) => {
+    const [cid, x1, y1, x2, y2] = b;
+    const isSel = showBoxes && i === app.selectedBox;
+    const color = COLORS[cid] || COLORS['-1'];
+    const rx = x1 * sx, ry = y1 * sy, rw = (x2 - x1) * sx, rh = (y2 - y1) * sy;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = isSel ? 3 : 2;
+    if (isSel) {
+      ctx.fillStyle = color + '22';
+      ctx.fillRect(rx, ry, rw, rh);
+    }
+    ctx.strokeRect(rx, ry, rw, rh);
+
+    // Label pill
+    const labelIdx = showBoxes ? i + 1 : app.boxes.length + 1;
+    const text = `${labelIdx}: ${NAMES[cid] || '?'}`;
+    ctx.font = 'bold 12px sans-serif';
+    const tw = ctx.measureText(text).width + 8;
+    const ty = Math.max(0, ry - 18);
+    ctx.fillStyle = color;
+    ctx.fillRect(rx, ty, tw, 17);
+    ctx.fillStyle = '#020617';
+    ctx.fillText(text, rx + 4, ty + 12);
+
+    // Resize handles for selected box
+    if (isSel) {
+      const handles = [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]];
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#020617';
+      ctx.lineWidth = 1.5;
+      for (const [hx, hy] of handles) {
+        ctx.fillRect(hx - 4.5, hy - 4.5, 9, 9);
+        ctx.strokeRect(hx - 4.5, hy - 4.5, 9, 9);
+      }
+    }
+    ctx.restore();
+  });
+
+  // Crosshair đồng bộ trên cả 2 ảnh
+  if (app.hover) {
+    const hx = app.hover[0] * sx;
+    const hy = app.hover[1] * sy;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(hx, 0); ctx.lineTo(hx, ch);
+    ctx.moveTo(0, hy); ctx.lineTo(cw, hy);
+    ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+  }
+
+  drawRuler(rulerTop, W, true, app.hover ? app.hover[0] : null);
+  drawRuler(rulerLeft, H, false, app.hover ? app.hover[1] : null);
+}
+
+function drawCanvas() {
+  if (!app.currentItem) return;
+  if ($('chkSplit').checked) {
+    renderSingleCanvas($('canvasClean'), $('rulerTopClean'), $('rulerLeftClean'), false);
+  }
+  renderSingleCanvas($('canvas'), $('rulerTop'), $('rulerLeft'), true);
+
+  // Readout
+  const active = app.draftBox || (app.selectedBox >= 0 ? app.boxes[app.selectedBox] : app.lastBox);
+  const parts = app.hover ? [`x=${app.hover[0]} px`, `y=${app.hover[1]} px`] : [];
+  if (active) {
+    const [, x1, y1, x2, y2] = active;
+    parts.push(`bbox: (${x1}, ${y1}) → (${x2}, ${y2})`, `W=${x2 - x1} px`, `H=${y2 - y1} px`);
+  }
+  $('readout').textContent = parts.join(' | ') || 'Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.';
+}
+
+/* ==================== CANVAS POINTER INTERACTION ==================== */
+function eventPoint(ev, el) {
+  const rect = el.getBoundingClientRect();
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  return [
+    Math.round(Math.max(0, Math.min(W, (ev.clientX - rect.left) * W / rect.width))),
+    Math.round(Math.max(0, Math.min(H, (ev.clientY - rect.top) * H / rect.height))),
+  ];
+}
+
+function hitTest(px, py, el) {
+  const rect = el.getBoundingClientRect();
+  const tolX = 10 * app.currentItem.width / rect.width;
+  const tolY = 10 * app.currentItem.height / rect.height;
+
+  // Check selected box handles first
+  if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+    const [, x1, y1, x2, y2] = app.boxes[app.selectedBox];
+    const corners = [
+      ['tl', x1, y1], ['tr', x2, y1], ['bl', x1, y2], ['br', x2, y2],
+    ];
+    for (const [name, cx, cy] of corners) {
+      if (Math.abs(px - cx) <= tolX && Math.abs(py - cy) <= tolY) {
+        return { type: 'resize', index: app.selectedBox, corner: name };
+      }
+    }
+  }
+  // Check box interior (top-most first)
+  for (let i = app.boxes.length - 1; i >= 0; i--) {
+    const [, x1, y1, x2, y2] = app.boxes[i];
+    if (px >= x1 && px <= x2 && py >= y1 && py <= y2) {
+      return { type: 'move', index: i };
+    }
+  }
+  return null;
+}
+
+function attachCanvasEvents(el, isClean) {
+  el.onpointerdown = (ev) => {
+    if (ev.button !== 0 || !app.currentItem) return;
+    ev.preventDefault();
+    el.setPointerCapture(ev.pointerId);
+    const pt = eventPoint(ev, el);
+    app.hover = pt;
+
+    // Bên ảnh gốc: luôn vẽ mới để không bị dính bbox chồng lên nhau
+    const hit = (isClean || ev.shiftKey) ? null : hitTest(pt[0], pt[1], el);
+    if (hit && hit.type === 'resize') {
+      pushHistory();
+      app.dragMode = 'resize';
+      app.resizeCorner = hit.corner;
+      app.dragStart = pt;
+      app.origBox = [...app.boxes[hit.index]];
+    } else if (hit && hit.type === 'move') {
+      app.selectedBox = hit.index;
+      pushHistory();
+      app.dragMode = 'move';
+      app.dragStart = pt;
+      app.origBox = [...app.boxes[hit.index]];
+      renderBoxList();
+    } else {
+      app.dragMode = 'draw';
+      app.dragStart = pt;
+      app.draftBox = [app.activeClass, pt[0], pt[1], pt[0], pt[1]];
+    }
+    drawCanvas();
+  };
+
+  el.onpointermove = (ev) => {
+    if (!app.currentItem) return;
+    const pt = eventPoint(ev, el);
+    app.hover = pt;
+    const W = app.currentItem.width;
+    const H = app.currentItem.height;
+
+    if (app.dragMode === 'draw' && app.dragStart) {
+      app.draftBox = [
+        app.activeClass,
+        Math.min(app.dragStart[0], pt[0]),
+        Math.min(app.dragStart[1], pt[1]),
+        Math.max(app.dragStart[0], pt[0]),
+        Math.max(app.dragStart[1], pt[1]),
+      ];
+    } else if (app.dragMode === 'move' && app.selectedBox >= 0 && app.origBox) {
+      const dx = pt[0] - app.dragStart[0];
+      const dy = pt[1] - app.dragStart[1];
+      const bw = app.origBox[3] - app.origBox[1];
+      const bh = app.origBox[4] - app.origBox[2];
+      const nx1 = Math.max(0, Math.min(W - bw, app.origBox[1] + dx));
+      const ny1 = Math.max(0, Math.min(H - bh, app.origBox[2] + dy));
+      app.boxes[app.selectedBox] = [app.origBox[0], nx1, ny1, nx1 + bw, ny1 + bh];
+    } else if (app.dragMode === 'resize' && app.selectedBox >= 0 && app.origBox) {
+      let [cid, x1, y1, x2, y2] = app.origBox;
+      if (app.resizeCorner.includes('l')) x1 = pt[0];
+      if (app.resizeCorner.includes('r')) x2 = pt[0];
+      if (app.resizeCorner.includes('t')) y1 = pt[1];
+      if (app.resizeCorner.includes('b')) y2 = pt[1];
+      app.boxes[app.selectedBox] = [
+        cid,
+        Math.max(0, Math.min(x1, x2)),
+        Math.max(0, Math.min(y1, y2)),
+        Math.min(W, Math.max(x1, x2)),
+        Math.min(H, Math.max(y1, y2)),
+      ];
+    } else if (isClean) {
+      el.style.cursor = 'crosshair';
+    } else {
+      const hit = hitTest(pt[0], pt[1], el);
+      if (hit && hit.type === 'resize') el.style.cursor = 'nwse-resize';
+      else if (hit && hit.type === 'move') el.style.cursor = 'move';
+      else el.style.cursor = 'crosshair';
+    }
+    drawCanvas();
+  };
+
+  el.onpointerup = (ev) => {
+    if (!app.dragMode) return;
+    if (el.hasPointerCapture(ev.pointerId)) el.releasePointerCapture(ev.pointerId);
+
+    if (app.dragMode === 'draw' && app.draftBox) {
+      const b = app.draftBox;
+      if (b[3] - b[1] >= 4 && b[4] - b[2] >= 4) {
+        pushHistory();
+        app.boxes.push(b);
+        app.selectedBox = app.boxes.length - 1;
+        app.lastBox = b;
+      }
+      app.draftBox = null;
+    } else if (app.dragMode === 'move' || app.dragMode === 'resize') {
+      const b = app.boxes[app.selectedBox];
+      if (b && (b[3] <= b[1] || b[4] <= b[2])) {
+        app.boxes.splice(app.selectedBox, 1);
+        app.selectedBox = -1;
+      }
+    }
+    app.dragMode = null;
+    app.dragStart = null;
+    app.origBox = null;
+    renderBoxList();
+    drawCanvas();
+  };
+
+  el.onpointerleave = () => {
+    if (!app.dragMode) { app.hover = null; drawCanvas(); }
+  };
+}
+
+attachCanvasEvents($('canvasClean'), true);
+attachCanvasEvents($('canvas'), false);
+
+/* ==================== ACTIONS & SHORTCUTS ==================== */
+async function saveCurrent(goNext = true) {
+  const item = app.currentItem;
+  if (!item) return;
+  if (!boxesValid(app.boxes, item.width, item.height)) {
+    showToast('Cần bbox hợp lệ và chọn lớp cho từng bbox.', true);
+    return;
+  }
+  try {
+    const idx = app.allRels.indexOf(item.rel);
+    const nextRel = idx >= 0 && idx + 1 < app.allRels.length ? app.allRels[idx + 1] : null;
+    const res = await api('/api/approve', {
+      method: 'POST',
+      body: JSON.stringify({ rel: item.rel, boxes: app.boxes, sig: item.sig }),
+    });
+    updateHeader(res.summary);
+    showToast(`Đã lưu ${item.rel} (${app.boxes.length} bbox)`);
+
+    if (goNext) {
+      if (app.mode === 'pending' && idx >= 0) {
+        app.allRels.splice(idx, 1);
+        const targetRel = app.allRels[idx] || app.allRels[idx - 1] || null;
+        if (targetRel) { openEditor(targetRel); return; }
+      } else if (nextRel) {
+        openEditor(nextRel); return;
+      }
+    }
+    closeEditor(true);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function stepEditor(delta) {
+  if (!app.currentItem) return;
+  const idx = app.allRels.indexOf(app.currentItem.rel);
+  const nextIdx = idx + delta;
+  if (nextIdx >= 0 && nextIdx < app.allRels.length) {
+    openEditor(app.allRels[nextIdx]);
+  }
+}
+
+document.addEventListener('keydown', (ev) => {
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+  if (app.lightboxItem) {
+    const lk = ev.key.toLowerCase();
+    if (ev.key === 'Escape') { closeLightbox(); return; }
+    if (ev.key === 'ArrowLeft' || lk === 'a') { ev.preventDefault(); stepLightbox(-1); return; }
+    if (ev.key === 'ArrowRight' || lk === 'd') { ev.preventDefault(); stepLightbox(1); return; }
+    if (lk === 'l') { $('lbShowBoxes').checked = !$('lbShowBoxes').checked; renderLightboxSvg(); return; }
+    if (lk === 'e') { const r = app.lightboxItem.rel; closeLightbox(); openEditor(r); return; }
+    return;
+  }
+
+  if (!app.inEditor) return;
+
+  if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'z') {
+    ev.preventDefault(); undo(); return;
+  }
+  if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 's') {
+    ev.preventDefault(); saveCurrent(true); return;
+  }
+  const k = ev.key.toLowerCase();
+  if (k === '1' || k === '2' || k === '3') {
+    const cid = Number(k) - 1;
+    setActiveClass(cid);
+    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+      pushHistory();
+      app.boxes[app.selectedBox][0] = cid;
+      renderBoxList();
+      drawCanvas();
+    }
+    return;
+  }
+  if (k === 's') { ev.preventDefault(); saveCurrent(true); return; }
+  if (k === 'g') { $('chkGrid').checked = !$('chkGrid').checked; drawCanvas(); return; }
+  if (k === 'v') { $('chkSplit').checked = !$('chkSplit').checked; fitCanvas(); drawCanvas(); return; }
+  if (ev.key === 'ArrowLeft' || k === 'a') { ev.preventDefault(); stepEditor(-1); return; }
+  if (ev.key === 'ArrowRight' || k === 'd') { ev.preventDefault(); stepEditor(1); return; }
+  if (ev.key === 'Delete' || ev.key === 'Backspace') {
+    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+      ev.preventDefault();
+      pushHistory();
+      app.boxes.splice(app.selectedBox, 1);
+      app.selectedBox = Math.min(app.selectedBox, app.boxes.length - 1);
+      renderBoxList();
+      drawCanvas();
+    }
+    return;
+  }
+  if (ev.key === 'Escape') {
+    if (app.selectedBox >= 0) { app.selectedBox = -1; renderBoxList(); drawCanvas(); }
+    else closeEditor(true);
+  }
+});
+
+window.addEventListener('resize', () => { if (app.inEditor) { fitCanvas(); drawCanvas(); } });
+
+/* ==================== WIRE CONTROLS ==================== */
+$('btnLoadFolder').onclick = async () => {
+  const folder = $('folderCustom').value.trim() || $('folderSelect').value;
+  try {
+    const sum = await api('/api/folder', { method: 'POST', body: JSON.stringify({ folder }) });
+    updateHeader(sum);
+    app.offset = 0;
+    if (app.inEditor) closeEditor(false);
+    await loadBatch(`Đã mở ${sum.folder} (${sum.total_files} ảnh)`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+$('folderSelect').onchange = () => {
+  $('folderCustom').value = $('folderSelect').value;
+  $('btnLoadFolder').click();
+};
+$('btnExport').onclick = async () => {
+  try {
+    $('btnExport').disabled = true;
+    const res = await api('/api/export', { method: 'POST', body: '{}' });
+    showToast(`Đã xuất ${res.exported}/${res.total_files} ảnh (${res.objects} bbox) → ${res.output_dir}`);
+  } catch (err) {
+    showToast(err.message, true);
+  } finally {
+    $('btnExport').disabled = false;
+  }
+};
+
+function setBatchTab(tab) {
+  $('btnModePending').classList.toggle('active-tab', tab === 'pending');
+  $('btnModeReviewed').classList.toggle('active-tab', tab === 'reviewed');
+  $('btnModeGallery').classList.toggle('active-tab', tab === 'gallery');
+}
+
+$('btnModePending').onclick = () => {
+  app.mode = 'pending'; app.galleryMode = false; app.offset = 0;
+  setBatchTab('pending');
+  loadBatch();
+};
+$('btnModeReviewed').onclick = () => {
+  app.mode = 'reviewed'; app.galleryMode = false; app.offset = 0;
+  setBatchTab('reviewed');
+  loadBatch();
+};
+$('btnModeGallery').onclick = () => {
+  app.mode = 'reviewed'; app.galleryMode = true; app.offset = 0;
+  if (app.cols > 3) { app.cols = 2; $('colsSelect').value = '2'; }
+  $('chkCardLabels').checked = true;
+  setBatchTab('gallery');
+  loadBatch();
+};
+$('chkCardLabels').onchange = renderGrid;
+
+// Lightbox controls
+$('lbClose').onclick = closeLightbox;
+$('lbPrev').onclick = () => stepLightbox(-1);
+$('lbNext').onclick = () => stepLightbox(1);
+$('lbShowBoxes').onchange = renderLightboxSvg;
+$('lbShowLabels').onchange = renderLightboxSvg;
+$('lbEdit').onclick = () => {
+  if (!app.lightboxItem) return;
+  const rel = app.lightboxItem.rel;
+  closeLightbox();
+  openEditor(rel);
+};
+$('lbBody').onclick = (ev) => {
+  if (ev.target === $('lbBody')) closeLightbox();
+};
+$('labelFilter').onchange = () => { app.label = $('labelFilter').value; app.offset = 0; loadBatch(); };
+$('limitSelect').onchange = () => { app.limit = Number($('limitSelect').value); app.offset = 0; loadBatch(); };
+$('colsSelect').onchange = () => { app.cols = Number($('colsSelect').value); renderGrid(); };
+let searchTimer = null;
+$('searchInput').oninput = () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { app.search = $('searchInput').value; app.offset = 0; loadBatch(); }, 220);
+};
+$('btnPrevBatch').onclick = () => { app.offset = Math.max(0, app.offset - app.limit); loadBatch(); };
+$('btnNextBatch').onclick = () => { app.offset += app.limit; loadBatch(); };
+$('btnSelectValid').onclick = () => {
+  document.querySelectorAll('#grid .card').forEach(card => {
+    if (card._chk && !card._chk.disabled) {
+      card._chk.checked = true;
+      app.selectedBatch.add(card._item.rel);
+      card.classList.add('selected');
+    }
+  });
+};
+$('btnSaveBatch').onclick = async () => {
+  const payload = app.items
+    .filter(it => app.selectedBatch.has(it.rel))
+    .map(it => ({ rel: it.rel, boxes: it.boxes, sig: it.sig }));
+  if (!payload.length) { showToast('Chưa chọn ảnh nào.', true); return; }
+  try {
+    const res = await api('/api/approve_batch', {
+      method: 'POST',
+      body: JSON.stringify({ items: payload }),
+    });
+    updateHeader(res.summary);
+    const errTxt = res.errors.length ? ` | Lỗi: ${res.errors.join('; ')}` : '';
+    await loadBatch(`Đã lưu ${res.saved} ảnh.${errTxt}`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+// Editor buttons
+document.querySelectorAll('.class-btn').forEach(btn => {
+  btn.onclick = () => {
+    const cid = Number(btn.dataset.cid);
+    setActiveClass(cid);
+    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+      pushHistory();
+      app.boxes[app.selectedBox][0] = cid;
+      renderBoxList();
+      drawCanvas();
+    }
+  };
+});
+$('chkGrid').onchange = drawCanvas;
+$('chkSplit').onchange = () => { fitCanvas(); drawCanvas(); };
+$('btnBack').onclick = () => closeEditor(true);
+$('btnPrevImg').onclick = () => stepEditor(-1);
+$('btnNextImg').onclick = () => stepEditor(1);
+$('btnSaveNext').onclick = () => saveCurrent(true);
+$('btnSaveBack').onclick = () => saveCurrent(false);
+$('btnUndo').onclick = undo;
+$('btnClearBoxes').onclick = () => {
+  if (!app.boxes.length) return;
+  pushHistory();
+  app.boxes = [];
+  app.selectedBox = -1;
+  renderBoxList();
+  drawCanvas();
+};
+$('btnRepropose').onclick = async () => {
+  if (!app.currentItem) return;
+  try {
+    const prop = await api(`/api/propose?rel=${encodeURIComponent(app.currentItem.rel)}`);
+    pushHistory();
+    app.boxes = prop.boxes.map(b => [...b]);
+    app.selectedBox = app.boxes.length ? 0 : -1;
+    renderBoxList();
+    drawCanvas();
+    showToast(`Đề xuất lại: ${app.boxes.length} bbox`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+$('btnUnapprove').onclick = async () => {
+  if (!app.currentItem) return;
+  try {
+    const res = await api('/api/unapprove', {
+      method: 'POST',
+      body: JSON.stringify({ rel: app.currentItem.rel }),
+    });
+    updateHeader(res.summary);
+    showToast(`Đã bỏ duyệt ${app.currentItem.rel}`);
+    closeEditor(true);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
+
+// Init
+(async function init() {
+  try {
+    const sum = await api('/api/summary');
+    updateHeader(sum);
+    await loadBatch();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+})();
+</script>
+</body>
+</html>

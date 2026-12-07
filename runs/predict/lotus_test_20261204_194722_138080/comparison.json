@@ -1,0 +1,30 @@
+[
+  {
+    "image": "IMG_4131.jpg",
+    "tiles": false,
+    "predicted_boxes": 0,
+    "seconds": 1.36,
+    "output": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/predict/lotus_test_20261204_194722_138080/comparison_IMG_4131_full.jpg"
+  },
+  {
+    "image": "IMG_4131.jpg",
+    "tiles": true,
+    "predicted_boxes": 66,
+    "seconds": 1.49,
+    "output": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/predict/lotus_test_20261204_194722_138080/comparison_IMG_4131_tiles.jpg"
+  },
+  {
+    "image": "immature_0001.jpg",
+    "tiles": false,
+    "predicted_boxes": 0,
+    "seconds": 0.31,
+    "output": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/predict/lotus_test_20261204_194722_138080/comparison_immature_0001_full.jpg"
+  },
+  {
+    "image": "immature_0001.jpg",
+    "tiles": true,
+    "predicted_boxes": 1,
+    "seconds": 0.57,
+    "output": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/predict/lotus_test_20261204_194722_138080/comparison_immature_0001_tiles.jpg"
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "evaluation_fingerprint": "7478245800679944f07d1fd438f1600f403fa2918964a6d6049d451eeb88d710",
+  "data_dir": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/dataset/test-01",
+  "total_images": 50,
+  "labeled_images": 0,
+  "weights": {
+    "YOLO11n": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolo11n_lotus_multiseed_v2/weights/best.pt",
+    "YOLOv8n": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolov8n_lotus_instance_color_v4/weights/best.pt"
+  },
+  "weights_sha256": {
+    "YOLO11n": "5fc7a8c5dd238d14d090d2b8ebc6c26d63a1874da9e094bf9a22a44756061e62",
+    "YOLOv8n": "b8f11e1b930ee68fafe67f47c5f1f7b0efd2e5305c1d6ab0c7b44cff03fa0a4e"
+  },
+  "contracts": {
+    "YOLO11n": null,
+    "YOLOv8n": {
+      "profile": "instance_color_v4",
+      "initial_weights": "yolov8n.pt",
+      "dataset_fingerprint": "7db684b0991675c8e93d6870074263f584b2f5622120aea949d40a7dd3d2c140",
+      "names": [
+        "immature",
+        "mature",
+        "overripe"
+      ],
+      "ultralytics": "8.4.226",
+      "torch": "2.15.0",
+      "seed": 42,
+      "imgsz": 960,
+      "batch": 4,
+      "epochs": 100,
+      "patience": 30,
+      "augmentation": {
+        "hsv_h": 0.0,
+        "hsv_s": 0.1,
+        "hsv_v": 0.15,
+        "bgr": 0.0,
+        "degrees": 10.0,
+        "translate": 0.05,
+        "scale": 0.2,
+        "fliplr": 0.5,
+        "flipud": 0.5,
+        "mosaic": 0.3,
+        "close_mosaic": 20,
+        "mixup": 0.0,
+        "cutmix": 0.0,
+        "copy_paste": 0.0,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "lrf": 0.01,
+        "cos_lr": true,
+        "weight_decay": 0.0005,
+        "cls": 0.75,
+        "box": 7.5,
+        "dfl": 1.5
+      },
+      "completed": true,
+      "epochs_completed": 61
+    }
+  },
+  "controlled_comparison": false,
+  "comparison_note": "Thiếu hồ sơ train của checkpoint cũ; chỉ so sánh checkpoint, không kết luận về kiến trúc.",
+  "imgsz": 960,
+  "batch": 4,
+  "conf": 0.25,
+  "nms_iou": 0.45,
+  "match_iou": 0.5,
+  "map_conf": 0.001,
+  "map_nms_iou": 0.7,
+  "max_det": 1000,
+  "agnostic_nms": false,
+  "augment": false,
+  "device": "mps",
+  "ultralytics": "8.4.226",
+  "torch": "2.15.0"
+}

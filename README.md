@@ -1,130 +1,128 @@
-# Nhận dạng và Phân loại Độ chín Hạt sen (*Nelumbo nucifera*)
+# Phát hiện và phân loại hạt sen — Nelumbo nucifera
 
-Dự án phục vụ đề tài học phần **Nhận dạng đối tượng (Object Detection)**, tập trung xây dựng bộ dữ liệu và mô hình phát hiện, định vị và phân loại độ chín sinh lý của hạt sen nguyên vỏ (*Nelumbo nucifera* Gaertn.) qua ảnh chụp.
+Đề tài Object Detection: phát hiện vị trí **từng hạt sen**, phân loại ngoại quan và đếm hạt theo ba lớp trong ảnh một hoặc nhiều hạt.
 
----
+| Class ID | Nhãn | Ý nghĩa |
+|---|---|---|
+| 0 | `immature` | Hạt tươi |
+| 1 | `mature` | Hạt già |
+| 2 | `overripe` | Hạt đen |
 
-## 1. Giới thiệu bài toán
+Đây là hệ nhãn ngoại quan đã được gán lại. Dự án chưa có dữ liệu DAP hay phép đo sinh lý đủ để xác nhận độ chín sinh học của từng hạt.
 
-Trong thu hoạch và chế biến nông sản, độ chín của hạt sen quyết định trực tiếp đến chất lượng cảm quan, thành phần dinh dưỡng và mục đích thương mại (ăn tươi, chế biến thực phẩm hay bảo quản khô/dược liệu). Dự án giải quyết bài toán **Object Detection**: xác định vị trí từng hạt sen trong khung hình (một ảnh có thể chứa một hoặc nhiều hạt) và phân loại chúng vào **3 giai đoạn độ chín khoa học** dựa trên sự biến đổi hình thái và màu sắc vỏ quả ngoài (*pericarp*).
+## Dữ liệu và cách chia
 
----
+Xem [README dataset](dataset/README.md) để biết đầy đủ cấu trúc, thống kê, nhãn và các ảnh cần duyệt lại.
 
-## 2. Hệ thống phân lớp khoa học (Class Taxonomy)
+- `dataset/immature`, `dataset/mature`, `dataset/overripe`: 519 ảnh nguồn có JSON; chia train/validation 80/20, seed 42.
+- `dataset/test`: 102 ảnh có ground truth, trong đó 74 ảnh nhiều hạt; giữ riêng, không lấy vào train/validation.
+- `dataset/mp4`: 9 video chỉ dùng kiểm tra dự đoán định tính.
+- `dataset/temp`: 21 ảnh tạm, gồm ảnh chưa gán nhãn và ảnh trùng có annotation bất đồng; không đưa vào huấn luyện/đánh giá.
 
-Quá trình phát triển và chín của hạt sen sau thụ phấn (*Days After Pollination — DAP*) được chia thành 3 nhãn lớp chuẩn hóa phục vụ gán nhãn và huấn luyện mô hình:
+Nhãn chính là JSON cùng tên cạnh ảnh. Giữ thứ tự class ID 0/1/2; lớp từng bbox được đọc từ JSON, không suy từ thư mục. Pipeline chia dữ liệu dùng chung tại [scripts/lotus_dataset.py](scripts/lotus_dataset.py), thay cho split v2 hard-code trong notebook. Không tự sửa annotation để khớp tên thư mục.
 
-| Class ID | Nhãn khoa học (Class Label) | Giai đoạn sinh lý (*Botanical Stage*) | Tên gọi thực tế | Đặc điểm nhận dạng ngoại quan & sinh lý |
-| :---: | :--- | :--- | :--- | :--- |
-| `0` | **`immature`** | *Green-ripe / Immature Stage* (~12–15 DAP) | **Sen lụa** | Hạt sen tươi; vỏ quả ngoài (*pericarp*) màu xanh lục sáng, mềm; hàm lượng ẩm và đường hòa tan cao. |
-| `1` | **`mature`** | *Physiological Maturity / Transitional Stage* (~18–24 DAP) | **Sen già** | Hạt đạt độ chín sinh lý; vỏ quả chuyển màu từ xanh sẫm sang nâu sậm / chớm đen; tích lũy tinh bột đạt cực đại, độ ẩm giảm. |
-| `2` | **`overripe`** | *Post-maturity / Desiccated Lignified Stage* (>25 DAP) | **Sen đen** | Hạt chín khô hoàn toàn (già hẳn); mất nước sinh lý, vỏ quả hóa gỗ (*lignified*) cứng và chuyển sang màu đen tuyền hoàn toàn. |
+## Cài đặt và chuẩn bị
 
-Ví dụ cấu hình nhãn cho chuẩn Ultralytics YOLO (`data.yaml`):
-
-```yaml
-nc: 3
-names:
-  0: immature   # Sen lụa (chín xanh, tươi)
-  1: mature     # Sen già (chín sinh lý, vỏ chuyển sậm/đen)
-  2: overripe   # Sen đen (chín khô hóa gỗ, đen hoàn toàn)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python scripts/lotus_preprocess.py --source dataset --processed dataset_processed/2048 --output yolo_dataset_v3_crop2048
 ```
 
----
+Bản export hiện tại chuẩn hóa ảnh 2048 × 2048 bằng crop an toàn/letterbox, chuẩn hóa EXIF, kiểm tra nội dung ảnh/annotation và các file ngoài manifest. Bản `yolo_dataset_v3` cũ giữ độ phân giải nguồn chỉ dùng làm lịch sử. Nếu annotation hoặc ảnh thay đổi, pipeline từ chối tái sử dụng export cũ: chọn `DATA_DIR` mới trong cả hai notebook. Dataset export v2 và checkpoint cũ được giữ nguyên để tra cứu, không dùng mặc định với nhãn mới.
 
-## 3. Thống kê bộ dữ liệu (Dataset)
+Nếu có mã hạt/lô/phiên chụp, cung cấp CSV `path,group` qua `--groups` hoặc `GROUPS_CSV`; xem quy tắc trong README dataset. Khi không có thông tin nhóm, chỉ chống trùng pixel được xác nhận; chưa chứng minh độc lập giữa các hạt/phiên chụp và chưa loại trừ ảnh gần trùng.
 
-Bộ dữ liệu đã được chuyển đổi từ ảnh gốc `.heic` sang định dạng chuẩn `.jpg` (độ phân giải `4032×3024`, tổng dung lượng ~1.3 GB), chụp hạt sen nguyên vỏ trên nền sáng phẳng và phân thư mục sơ bộ theo lớp:
+## Tiền xử lý ưu tiên giữ đối tượng
 
-| Thư mục / Vị trí | Nhãn tương ứng | Quy ước tên file | Số lượng file | Ghi chú hiện trạng |
-| :--- | :--- | :--- | :---: | :--- |
-| `dataset/immature/` | Sen lụa (`immature`) | `immature_0001.jpg` – `immature_0211.jpg` | 211 | Đã chuẩn hóa tên & định dạng `.jpg` |
-| `dataset/mature/` | Sen già (`mature`) | `mature_0001.jpg` – `mature_0336.jpg` | 336 | Có 99 cặp ảnh trùng nội dung (237 ảnh duy nhất), chưa xóa |
-| `dataset/overripe/` | Sen đen (`overripe`) | `overripe_0001.jpg` – `overripe_0122.jpg` | 122 | Đã chuẩn hóa tên & định dạng `.jpg` |
-| `dataset/IMG_4131..4134.jpg` | *Chưa phân loại* | `IMG_4131.jpg` – `IMG_4134.jpg` | 4 | Ảnh lẻ ở thư mục gốc chờ kiểm tra & phân lớp |
-| **Tổng cộng** | | | **673** | **574 ảnh duy nhất** |
+Ảnh gốc trong `dataset/` được giữ nguyên. Script [lotus_preprocess.py](scripts/lotus_preprocess.py) tạo nguồn đã xử lý ở `dataset_processed/2048/` và dữ liệu huấn luyện ở `yolo_dataset_v3_crop2048/`.
 
-> **Lưu ý về Git:** Để tránh đẩy ~1.3 GB dữ liệu ảnh nhị phân vào lịch sử Git, `.gitignore` được cấu hình bỏ qua toàn bộ file ảnh trong `dataset/` nhưng vẫn giữ nguyên cấu trúc thư mục thông qua các file `.gitkeep`.
+- Ảnh train: ưu tiên crop **hình vuông lớn nhất nằm trong ảnh**, dịch vùng crop để giữ **toàn bộ bbox** và lề bằng 2% cạnh ngắn. Nếu không thể giữ đủ vùng bảo vệ, dùng letterbox toàn khung. Không tight-crop từng hạt hoặc tách một ảnh thành các split khác nhau.
+- Validation/test: luôn letterbox, quyết định biến đổi không dùng vị trí đối tượng trong ground truth. Điều này giúp tránh làm kết quả đánh giá tốt lên nhờ biết trước vị trí hạt.
+- Ảnh chưa gán nhãn, ảnh âm tính và dữ liệu `temp`: letterbox, không đoán vùng crop rồi cắt mất đối tượng chưa biết. Video không được sửa.
+- Sau crop/letterbox, resize giữ tỷ lệ bằng Lanczos và pad màu RGB `(114,114,114)` thành 2048 × 2048. Cập nhật tọa độ, kích thước, SHA256 và metadata của JSON. Không lọc bbox nhỏ, không thay class ID hoặc số đối tượng.
+- Giữ nguyên thành viên train/validation/test theo split v3. Không trộn bản gốc và bản đã xử lý vào các split khác nhau. `preprocessing_manifest.json` lưu biến đổi thuận/nghịch, hash nguồn/đầu ra, split và số bbox nhỏ để kiểm tra.
+- Crop dựa vào annotation chỉ bảo đảm giữ các **đối tượng đã gán bbox**. Nếu nguồn bỏ sót nhãn, không thể bảo đảm đối tượng chưa gán nhãn nằm trong crop; cần duyệt mẫu. Upscale ảnh không tạo thêm chi tiết thật hoặc đối tượng mới.
 
----
+Notebook train hiện dùng 2048 px, batch 1 và run có hậu tố `_crop2048`. Đây là cấu hình tốn bộ nhớ hơn trước; nếu phần cứng không đủ, tạo snapshot độ phân giải nhỏ hơn bằng `--size` cùng đường dẫn output mới, cập nhật các notebook và chọn cấu hình theo validation. Chưa tự chạy training trên bản xử lý.
 
-## 4. Cấu trúc thư mục dự án
+Notebook test ảnh và so sánh mặc định dùng `dataset_processed/2048/test`. Ảnh gốc mới đưa vào inference phải dùng letterbox toàn khung; không dùng bbox để crop trước khi đo chất lượng dự đoán.
+
+## Train, validation và đánh giá
+
+1. Kiểm tra nhãn bằng `lotus_dataset_stats.ipynb` và công cụ annotation.
+2. Chạy `lotus_yolo_training.ipynb` cho YOLO11n hoặc `lotus_yolov8_training.ipynb` cho YOLOv8n. Cả hai dùng `yolo_dataset_v3_crop2048`, nhãn ngoại quan và cấu hình `appearance_v3` giống nhau: ảnh 2048 px, batch 1, tối đa 100 epochs, patience 30. Mặc định không tự train; bật `RUN_TRAIN=True`.
+3. Dùng validation chọn checkpoint và cấu hình. Notebook không mở ảnh test để xem mẫu trước khi train. Mỗi run lưu `experiment.json` với fingerprint dataset, cấu hình, phiên bản thư viện và commit.
+4. Sau khi chốt mô hình, bật `FINAL_MODEL_SELECTED=True`, `RUN_TEST=True`. Đánh giá test bằng checkpoint hoàn tất, đúng fingerprint dataset. Báo cáo Precision, Recall, mAP@50, mAP@50:95, từng lớp và confusion matrix.
+5. `lotus_yolo_compare.ipynb` dùng các checkpoint v3 được chọn trên cùng tập test có nhãn. Mặc định `RUN_COMPARISON=False`; bật sau khi chốt bằng validation. Bảng chẩn đoán có lỗi từng đối tượng và sai số đếm; thiếu hồ sơ hoặc khác điều kiện train thì không kết luận kiến trúc nào tốt hơn.
+
+Train/validation hiện vẫn chủ yếu ảnh một hạt; test có nhiều hạt nên kết quả có thể giảm do khác phân phối. Cần bổ sung ảnh nhiều hạt từ nguồn riêng cho train/validation. Tập test hiện tại đã có ảnh được xem/dự đoán trong thí nghiệm cũ; cần công khai giới hạn này, không gọi là test hoàn toàn chưa từng được sử dụng.
+
+## Mô hình ưu tiên độ chính xác
+
+Bổ sung hai ứng viên ngoài baseline YOLO11n/YOLOv8n:
+
+| Model | Notebook | Pretrained | Ảnh | Batch | Epochs tối đa | Patience |
+|---|---|---|---:|---:|---:|---:|
+| YOLO26x | [lotus_yolo26_training.ipynb](lotus_yolo26_training.ipynb) | `yolo26x.pt` | 2048 | 1 | 200 | 50 |
+| RT-DETR-X | [lotus_rtdetr_training.ipynb](lotus_rtdetr_training.ipynb) | `rtdetr-x.pt` | 2048 | 1 | 200 | 50 |
+
+YOLO26x là biến thể Extra Large của YOLO26; RT-DETR-X bổ sung kiến trúc Transformer để đối chiếu. Cả hai hỗ trợ train/validation/predict trong Ultralytics đã kiểm tra (`8.4.226`). Nguồn: [YOLO26](https://docs.ultralytics.com/models/yolo26/), [RT-DETR](https://docs.ultralytics.com/models/rtdetr/). Chưa có kết quả trên hạt sen để khẳng định ứng viên nào tốt hơn.
+
+- Giữ cùng `yolo_dataset_v3` và seed 42. Không di chuyển ảnh test sang train để hỗ trợ mô hình lớn.
+- Chọn `best.pt` theo **mAP@50:95 trên validation** (fitness của phiên bản đã cố định), kiểm tra thêm Recall từng lớp, confusion matrix và lỗi đếm. Chỉ dùng test sau khi chốt model/cấu hình.
+- YOLO26x: AdamW, learning rate 0.001, mosaic 0.3; RT-DETR-X: AdamW, learning rate 0.0001, mosaic tắt, loss/matching riêng của Transformer. Không áp dụng loss `cls/box/dfl` của YOLO cho RT-DETR.
+- AMP mặc định tắt cho hai ứng viên để ưu tiên ổn định số học. Cấu hình 2048 px, batch 1 cần nhiều tài nguyên; khuyến nghị GPU CUDA/Colab. Nếu hết bộ nhớ, giảm batch trước; mọi thay đổi độ phân giải hoặc cấu hình phải được chọn trên validation và ghi vào hồ sơ run.
+- Hai notebook mặc định tắt `RUN_TRAIN`, `RUN_TEST`, `RUN_PREDICT`; trọng số pretrained chỉ được tải khi bắt đầu train. Bật `RUN_TRAIN=True` để fine-tune, sau đó chốt bằng validation trước khi bật `FINAL_MODEL_SELECTED` và `RUN_TEST`.
+- YOLO26x dùng nhánh one-to-many kèm NMS theo lớp cho cấu hình ưu tiên độ chính xác; RT-DETR dùng decoder native NMS-free. Tham số IoU NMS áp dụng cho YOLO11/YOLOv8/YOLO26, không có tác dụng với RT-DETR. `max_det=1000` không tăng số query của RT-DETR hoặc giới hạn nội tại của kiến trúc.
+
+Checkpoint sau huấn luyện:
 
 ```text
-lotus/
-├── dataset/
-│   ├── immature/        # Ảnh lớp sen lụa (immature_0001.jpg .. immature_0211.jpg)
-│   │   └── .gitkeep
-│   ├── mature/          # Ảnh lớp sen già (mature_0001.jpg .. mature_0336.jpg)
-│   │   └── .gitkeep
-│   ├── overripe/        # Ảnh lớp sen đen (overripe_0001.jpg .. overripe_0122.jpg)
-│   │   └── .gitkeep
-│   └── IMG_413*.jpg     # 4 ảnh lẻ chưa phân loại
-├── .gitignore           # Cấu hình loại trừ ảnh dataset, cache Python & trọng số mô hình
-├── requirements.txt     # Danh sách các thư viện Python phụ thuộc
-└── README.md            # Tài liệu mô tả dự án
+runs/detect/yolo26x_lotus_accuracy_v3_crop2048/weights/best.pt
+runs/detect/rtdetr_x_lotus_accuracy_v3_crop2048/weights/best.pt
 ```
 
----
+Notebook `lotus_yolo_compare.ipynb` hỗ trợ cả bốn mô hình; chọn từ `SELECTED_MODELS` (ít nhất hai) và điều chỉnh `WEIGHTS` nếu run có hậu tố. Chỉ chạy khi tất cả checkpoint đã chọn có sẵn. Bảng/ảnh so sánh tự tăng theo số model. Registry và loader chung ở [scripts/lotus_models.py](scripts/lotus_models.py) chọn đúng `YOLO` hoặc `RTDETR`, kể cả snapshot đổi tên thành `weights_used.pt`.
 
-## 5. Lộ trình triển khai tiếp theo
+Đây là quá trình tìm cấu hình có chất lượng tốt cho đề tài: các mô hình mới dùng số epochs và siêu tham số khác baseline. Không quy chênh lệch kết quả hoàn toàn cho kiến trúc; muốn nghiên cứu công bằng phải kiểm soát ngân sách và lặp nhiều seed. Model lớn không khắc phục được thiếu dữ liệu nhiều hạt hoặc nhãn chưa chắc chắn.
 
-1. **Làm sạch & tiền xử lý dữ liệu:**
-   - Rà soát, phân loại 4 ảnh lẻ ở gốc `dataset/` và loại bỏ 99 bản sao trùng lặp trong `dataset/mature/` trước khi chia tập train/val/test (tránh rò rỉ dữ liệu *data leakage*).
-2. **Gán nhãn đối tượng (Object Annotation):**
-   - Khoanh vùng Bounding Box từng hạt sen trong ảnh (sử dụng Roboflow / CVAT / Label Studio) theo 3 nhãn `immature`, `mature`, `overripe` (lưu ý các ảnh có nhiều hạt thuộc nhiều độ chín khác nhau trong cùng một khung hình).
-3. **Huấn luyện & Đánh giá mô hình:**
-   - Chia dữ liệu theo tỷ lệ chuẩn (ví dụ `70% train / 20% val / 10% test`).
-   - Huấn luyện các kiến trúc Object Detection (như họ YOLO) và đánh giá qua các chỉ số `Precision`, `Recall`, `mAP@0.5` và `mAP@0.5:0.95`.
+## Dự đoán ảnh và video
 
-## 6. Huấn luyện YOLO từ nhãn đã duyệt
+- `lotus_yolo_test_single.ipynb`: chọn `test_file`, checkpoint; xem bbox và đối chiếu JSON cùng tên nếu hợp lệ.
+- `lotus_yolo_predict_test.ipynb`: chạy cả thư mục ảnh; lưu ảnh bbox, nhãn, thống kê và bản sao checkpoint trong `runs/predict`.
+- `lotus_yolo_video_test.ipynb`: chọn checkpoint v3, bật `RUN_VIDEO=True`; xử lý streaming video trong `dataset/mp4`, lưu kết quả tại `runs/video`. Số box theo frame không phải số hạt duy nhất trong video hay độ chính xác.
 
-Mở **`lotus_yolo_training.ipynb`** tại repo root và chọn kernel `.venv`. Notebook chứa toàn bộ code độc lập; không cần chạy file `.py`.
+Checkpoint mặc định sau train:
 
-1. Chạy các cell cấu hình, chuẩn bị dữ liệu và kiểm tra bbox. Bộ chia sẵn được tái sử dụng; đổi `DATA_DIR` nếu cần tạo phiên bản mới sau khi cập nhật nhãn.
-2. Đặt `RUN_TRAIN=True` rồi chạy cell huấn luyện YOLO11n pretrained. Cấu hình mặc định `instance_color_v4` dùng tối đa 100 epochs, ảnh 960 px, batch 4, tự chọn CUDA/MPS/CPU. Các cờ train/test/predict mặc định tắt.
-3. Xem loss và validation mAP theo epoch.
-4. Sau khi chốt mô hình, bật `RUN_TEST=True` để đánh giá Precision, Recall, mAP@0.5 và mAP@0.5:0.95 trên test.
-5. Bật `RUN_PREDICT=True`, chọn `PREDICT_SOURCE` để xem bbox/label trên ảnh mới.
+```text
+runs/detect/yolo11n_lotus_appearance_v3_crop2048/weights/best.pt
+runs/detect/yolov8n_lotus_appearance_v3_crop2048/weights/best.pt
+```
 
-Nhãn lấy từ các file JSON cùng tên cạnh ảnh trong `dataset/`, chỉ dùng ba thư mục lớp; chia gần 70/20/10 và chống ảnh trùng SHA256. Nếu có ảnh cùng hạt hoặc phiên chụp, cung cấp CSV `path,group` qua `GROUPS_CSV` trước khi tạo tập mới. Nếu thiếu nhóm, chưa thể xác minh độc lập giữa các phiên chụp. Test được giữ riêng để đánh giá cuối cùng.
+Nếu run có hậu tố, cập nhật `WEIGHTS`/`RUN_DIR` tương ứng. Các notebook ảnh yêu cầu checkpoint thật đã train; không tự thay bằng model pretrained COCO. Đầu ra dùng trực tiếp `result.boxes` và hậu xử lý native của kiến trúc; không tự đổi nhãn bằng màu hay gộp/tách bbox sau dự đoán.
 
-## 7. Dự đoán ảnh trong `dataset/test`
+## Gán nhãn cục bộ
 
-Mở `lotus_yolo_predict_test.ipynb` bằng kernel `.venv`, kiểm tra `WEIGHTS`, `TEST_DIR`, `CONFIDENCE`, rồi chạy các cell theo thứ tự. Notebook tải mô hình một lần và chạy toàn bộ ảnh; mặc định hiển thị 12 ảnh mẫu. Kết quả đầy đủ được lưu riêng mỗi lượt trong `runs/predict/lotus_test_<timestamp>/`: ảnh có bbox, nhãn kèm confidence, `detections.csv`, `image_summary.csv`, `errors.json`, cấu hình và bản sao trọng số đã dùng. Khi train còn chạy, kết quả dùng best checkpoint tại thời điểm tải, chưa phải đánh giá cuối cùng.
+```bash
+.venv/bin/python scripts/lotus_annotator.py --folder dataset/test
+# Hoặc nhấp đúp launcher macOS:
+./annotate.command
+```
 
-Notebook training hiện mặc định dùng `yolo_dataset_multiseed_v2`: giữ tập chia cũ và bổ sung 4 ảnh nhiều hạt đã duyệt đang có trong `dataset/test` (3 train, 1 validation). Tổng 366 train / 105 validation / 52 test; tên thư mục nguồn không quyết định vai trò trong split. Hai bản ghi trỏ tới ảnh đã chuyển sang `dataset/temp` chưa được đưa vào v2. Đặt `RUN_TRAIN=True` để chạy lượt `yolo11n_lotus_multiseed_v2` khi lượt baseline cũ hoàn tất.
+Giao diện mở tại `http://127.0.0.1:8765`. Nhãn lưu cạnh ảnh. Phím `1/2/3` chọn lớp, `S` hoặc `⌘S` lưu, `←/→` chuyển ảnh, `⌘Z` hoàn tác, `Delete` xóa bbox, `G` bật/tắt lưới. Có thể dùng `lotus_bbox_annotation.ipynb` với cùng định dạng JSON.
 
-## 8. Đầu ra YOLO trực tiếp và chẩn đoán lỗi
+Đối với 3 cặp nhãn bất đồng, mở `dataset/temp/duplicate_review`, duyệt lại toàn bộ bbox rồi đưa một bản chuẩn của mỗi cặp về test. Ba ảnh trong `dataset/temp/test_pending` cần gán nhãn trước khi dùng. Lịch sử di chuyển nằm trong `dataset/reorganization.json`.
 
-`lotus_yolo_test_single.ipynb` và `lotus_yolo_predict_test.ipynb` chạy một lần trên toàn ảnh, dùng NMS tiêu chuẩn theo lớp của Ultralytics. Không có chia ô, ghép bbox hoặc lọc biên tự viết. Bảng, ảnh và file nhãn đều lấy từ cùng `result.boxes`; phần vẽ chỉ trực quan hóa đầu ra. Notebook test đơn tự tìm ground truth đã duyệt đúng SHA256 hoặc nhận `ground_truth_file` YOLO .txt. Kết quả phân biệt lỗi định vị, nhầm label, dự đoán dư và bỏ sót tại IoU chỉ định; không gọi phép đo một ảnh này là mAP.
+## Google Colab
 
-Notebook training có cấu hình thí nghiệm `color_preserving_v3` (imgsz 960, batch 4, giảm biến đổi màu) và cấu hình so sánh `baseline_v2`. Mỗi lượt lưu riêng, không ghi đè v2. Không suy ra v3 tốt hơn chỉ từ thay đổi cấu hình; cần đối chiếu kết quả trên cùng dữ liệu. Giữ bộ chia cố định; dùng validation chọn cấu hình, test dùng cho đánh giá cuối cùng.
+Hai notebook train hỗ trợ `DATA_SOURCE='repo'`: chọn GPU, kiểm tra `REPO_URL`, `REPO_REF` rồi chạy từ đầu. Cần đẩy ảnh, annotation và `scripts/lotus_dataset.py` mới lên repo trước khi clone. Repo private dùng tên Colab Secret qua `GITHUB_TOKEN_SECRET`; không ghi token vào notebook. Checkout có sẵn không tự pull/ghi đè. Commit thực tế được ghi vào hồ sơ thí nghiệm; nên chọn phiên bản repo cố định cho các lượt so sánh. Lưu checkpoint và artifact khỏi `/content` trước khi runtime bị xóa.
 
-## 9. Chạy training trên Google Colab với dữ liệu từ repo
+## Kiểm tra pipeline
 
-Trong cell đầu của `lotus_yolo_training.ipynb`, đặt `DATA_SOURCE = "repo"`, kiểm tra `REPO_URL` và `REPO_REF = "main"`, chọn runtime GPU rồi chạy từ đầu. Notebook clone vào `/content/lotus`, cài thư viện còn thiếu, đọc ảnh `dataset/` và nhãn các file JSON cùng tên cạnh ảnh trong `dataset/` từ repo rồi tạo lại YOLO dataset. Không cần đưa `yolo_dataset*` vào Git: danh sách thành viên các tập v2 đã nhúng trong notebook, kiểm tra SHA256 và giữ split cố định. `data.yaml` được tạo theo đường dẫn Colab thay cho đường dẫn Mac.
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
 
-Cần commit/push ảnh và annotation mới nhất trước khi clone. Repo private có thể cấu hình `GITHUB_TOKEN_SECRET` là tên Colab Secret chứa token chỉ có quyền đọc; không nhập token vào notebook. Checkout có sẵn được tái sử dụng, không tự pull hoặc ghi đè; chọn `REPO_DIR` mới nếu muốn clone phiên bản mới. Dùng `DATA_SOURCE = "local"` trên máy cá nhân. Lưu trọng số và báo cáo khỏi `/content` trước khi runtime bị xóa.
-
-
-## 10. Tinh chỉnh và so sánh YOLO11 với YOLOv8
-
-Mục tiêu là giảm nhầm `immature → mature`, dự đoán dư và bỏ sót hạt bằng dữ liệu và huấn luyện. Giữ đầu ra YOLO trực tiếp với NMS chuẩn theo lớp; không sửa nhãn theo màu, chia ô hoặc gộp/tách bbox sau dự đoán.
-
-- `lotus_yolo_training.ipynb`: fine-tune YOLO11n với `TRAIN_PROFILE='instance_color_v4'`.
-- `lotus_yolov8_training.ipynb`: fine-tune YOLOv8n từ `yolov8n.pt`, cùng split và cấu hình với YOLO11n. Hai notebook độc lập, hỗ trợ local/Colab; lần đầu tải trọng số pretrained cần mạng.
-- `lotus_yolo_compare.ipynb`: mặc định chạy toàn bộ ảnh trong `dataset/test-01` với YOLO11 v2 và YOLOv8 v4 hiện có, cùng kích thước ảnh và ngưỡng dự đoán. Lưu ảnh bbox, số lượng theo lớp, bbox chồng lặp và từng dự đoán. Tự đọc nhãn đã duyệt khớp SHA256 từ `annotation_work/reviewed`; chỉ ảnh có ground truth hợp lệ mới được tính mAP, precision/recall, confusion matrix và lỗi từng hạt. Khác cấu hình train thì chỉ so sánh checkpoint, không kết luận về kiến trúc.
-
-V4 là thí nghiệm mới: 960 px, batch 4, tối đa 100 epochs, patience 30, giảm biến đổi màu và mosaic, AdamW và tăng nhẹ loss classification. Chưa có kết quả để khẳng định tốt hơn v2/v3. Bật `RUN_TRAIN=True` trong từng notebook rồi chạy từ đầu; mỗi lượt lưu riêng dưới `runs/detect`. `experiment.json` lưu cấu hình, trạng thái hoàn tất và dấu vân tay ảnh/nhãn. Nếu thư mục run được thêm hậu tố, sửa `WEIGHTS` trong notebook so sánh và checkpoint trong notebook test đơn.
-
-Chạy notebook so sánh sau khi chọn hai `best.pt`. Thiếu checkpoint thì notebook báo chờ, không thay bằng model COCO chưa fine-tune. Kết quả lưu trong `runs/compare/test01_<timestamp>/`: ảnh bbox, nhãn dự đoán, thống kê từng lớp/ảnh, metadata và bản sao checkpoint. mAP, chỉ số từng lớp, lỗi từng đối tượng và confusion matrix chỉ được xuất khi có ground truth hợp lệ. NMS đánh giá mAP dùng conf 0.001 / IoU 0.7; chẩn đoán mặc định dùng conf 0.25 / IoU NMS 0.45 / IoU ghép ground truth 0.5.
-
-Bộ chia v2 hiện có 361/366 ảnh train một hạt, 104/105 ảnh validation một hạt và toàn bộ 52 ảnh test một hạt. Cần bổ sung và duyệt bbox riêng cho từng hạt trong ảnh nhiều lớp, hạt sát nhau, che khuất và điều kiện ánh sáng khác nhau; ưu tiên mẫu immature dễ nhầm mature. Chia theo hạt/phiên chụp, giữ một tập nhiều hạt độc lập cho đánh giá cuối. Điểm mAP cao trên ảnh một hạt chưa chứng minh khả năng tách nhiều hạt; chỉ tăng epochs hoặc đổi kiến trúc không giải quyết được nhãn thiếu/sai hay thiếu dữ liệu đại diện.
-
-
-## 11. Vị trí nhãn gán thủ công
-
-Nhãn JSON được lưu ngay cạnh ảnh, cùng tên gốc: `dataset/test-01/test_001.jpg` đi với `dataset/test-01/test_001.json`. Đổi biến `folder` trong notebook annotation để chọn kho ảnh; thao tác lưu không còn dùng `WORK` hay `annotation_work/reviewed/`. Chỉ chọn một ảnh cho mỗi tên gốc trong cùng thư mục để tránh hai định dạng ảnh dùng chung file JSON.
-
-Notebook training đọc JSON cạnh ảnh và giữ nguyên định danh split cũ khi ảnh đã đổi tên. Notebook test đơn và compare cũng tìm JSON cạnh ảnh, kiểm tra SHA256 trước khi dùng làm ground truth. Nhãn YOLO `.txt` phục vụ training vẫn được tạo trong dataset xuất riêng; dữ liệu đã xuất và checkpoint hiện có không bị di chuyển.
+Các kiểm tra bao phủ cách ly test, thay đổi nhãn nguồn, dữ liệu dư trong export, group trùng qua test, điều kiện ảnh âm tính và API suy luận native của YOLO26x/RT-DETR-X với trọng số ngẫu nhiên. Kiểm tra API không đo độ chính xác mô hình. Khả năng tái lập còn phụ thuộc môi trường thư viện/phần cứng; cần lưu môi trường và artifact cùng mỗi thí nghiệm.

@@ -5,7 +5,6 @@
 # ==========================================
 # Object Detection / Deep Learning Artifacts
 # ==========================================
-runs/
 weights/
 checkpoints/
 outputs/
@@ -62,8 +61,9 @@ Thumbs.db
 *.swp
 *.swo
 
-# Prepared YOLO splits (rebuild from reviewed annotations)
-yolo_dataset/
-lotus-yolo-*/
+# Generated v3 exports and video predictions (source images/JSON remain versioned)
+yolo_dataset_v3*/
+runs/video/
 
-yolo_dataset_*/
+# Derived object-safe preprocessing snapshots
+dataset_processed/

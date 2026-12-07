@@ -1,0 +1,16 @@
+{
+  "source_weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolo11n_lotus_baseline-2/weights/best.pt",
+  "weights_sha256": "ab062a08f805a52b8a7299fcd4ddcce9405fc677a087470332f7d2edc7df5f82",
+  "source_images": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/dataset/test",
+  "images": 54,
+  "conf": 0.25,
+  "iou": 0.7,
+  "imgsz": 640,
+  "device": "mps",
+  "classes": {
+    "0": "immature",
+    "1": "mature",
+    "2": "overripe"
+  },
+  "created_at": "2026-12-04T19:43:58.052980"
+}

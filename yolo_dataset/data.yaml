@@ -1,0 +1,8 @@
+path: /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/yolo_dataset
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: immature
+  1: mature
+  2: overripe

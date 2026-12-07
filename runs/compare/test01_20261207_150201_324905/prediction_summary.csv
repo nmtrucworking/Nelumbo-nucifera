@@ -1,0 +1,3 @@
+model,images,predicted_objects,immature,mature,overripe,same_class_overlap_pairs,cross_class_overlap_pairs
+YOLO11n,50,827,148,470,209,0,125
+YOLOv8n,50,614,12,433,169,0,44

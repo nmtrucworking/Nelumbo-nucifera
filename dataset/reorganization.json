@@ -1,0 +1,77 @@
+[
+  {
+    "source": "test/test_014.jpg",
+    "destination": "temp/test_pending/test_014.jpg",
+    "reason": "missing annotation; excluded from training and evaluation"
+  },
+  {
+    "source": "test/test_020.jpg",
+    "destination": "temp/test_pending/test_020.jpg",
+    "reason": "missing annotation; excluded from training and evaluation"
+  },
+  {
+    "source": "test/test_021.jpg",
+    "destination": "temp/test_pending/test_021.jpg",
+    "reason": "missing annotation; excluded from training and evaluation"
+  },
+  {
+    "source": "test/test_043.jpg",
+    "destination": "temp/duplicate_review/test_043.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_043.json",
+    "destination": "temp/duplicate_review/test_043.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_048.jpg",
+    "destination": "temp/duplicate_review/test_048.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_048.json",
+    "destination": "temp/duplicate_review/test_048.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_044.jpg",
+    "destination": "temp/duplicate_review/test_044.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_044.json",
+    "destination": "temp/duplicate_review/test_044.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_047.jpg",
+    "destination": "temp/duplicate_review/test_047.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_047.json",
+    "destination": "temp/duplicate_review/test_047.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_045.jpg",
+    "destination": "temp/duplicate_review/test_045.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_045.json",
+    "destination": "temp/duplicate_review/test_045.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_046.jpg",
+    "destination": "temp/duplicate_review/test_046.jpg",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  },
+  {
+    "source": "test/test_046.json",
+    "destination": "temp/duplicate_review/test_046.json",
+    "reason": "identical image content with conflicting annotations; review both sidecars before returning one canonical image to test"
+  }
+]

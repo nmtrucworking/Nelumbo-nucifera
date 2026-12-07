@@ -1,0 +1,12 @@
+{
+  "test_file": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/dataset/test/test-01.png",
+  "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolo11n_lotus_multiseed_v2/weights/best.pt",
+  "weights_sha256": "5fc7a8c5dd238d14d090d2b8ebc6c26d63a1874da9e094bf9a22a44756061e62",
+  "conf": 0.25,
+  "iou": 0.45,
+  "imgsz": 640,
+  "use_tiles": true,
+  "tile_size": 1280,
+  "tile_overlap": 0.25,
+  "detections": 30
+}
