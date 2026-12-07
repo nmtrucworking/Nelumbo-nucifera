@@ -82,7 +82,7 @@ lotus/
 Mở **`lotus_yolo_training.ipynb`** tại repo root và chọn kernel `.venv`. Notebook chứa toàn bộ code độc lập; không cần chạy file `.py`.
 
 1. Chạy các cell cấu hình, chuẩn bị dữ liệu và kiểm tra bbox. Bộ chia sẵn được tái sử dụng; đổi `DATA_DIR` nếu cần tạo phiên bản mới sau khi cập nhật nhãn.
-2. Đặt `RUN_TRAIN=True` rồi chạy cell huấn luyện YOLO11n pretrained (50 epochs, ảnh 640 px, batch 8, tự chọn CUDA/MPS/CPU). Mặc định tắt để tránh chạy trùng lượt train hiện tại.
+2. Đặt `RUN_TRAIN=True` rồi chạy cell huấn luyện YOLO11n pretrained. Cấu hình mặc định `instance_color_v4` dùng tối đa 100 epochs, ảnh 960 px, batch 4, tự chọn CUDA/MPS/CPU. Các cờ train/test/predict mặc định tắt.
 3. Xem loss và validation mAP theo epoch.
 4. Sau khi chốt mô hình, bật `RUN_TEST=True` để đánh giá Precision, Recall, mAP@0.5 và mAP@0.5:0.95 trên test.
 5. Bật `RUN_PREDICT=True`, chọn `PREDICT_SOURCE` để xem bbox/label trên ảnh mới.
@@ -99,10 +99,25 @@ Notebook training hiện mặc định dùng `yolo_dataset_multiseed_v2`: giữ 
 
 `lotus_yolo_test_single.ipynb` và `lotus_yolo_predict_test.ipynb` chạy một lần trên toàn ảnh, dùng NMS tiêu chuẩn theo lớp của Ultralytics. Không có chia ô, ghép bbox hoặc lọc biên tự viết. Bảng, ảnh và file nhãn đều lấy từ cùng `result.boxes`; phần vẽ chỉ trực quan hóa đầu ra. Notebook test đơn tự tìm ground truth đã duyệt đúng SHA256 hoặc nhận `ground_truth_file` YOLO .txt. Kết quả phân biệt lỗi định vị, nhầm label, dự đoán dư và bỏ sót tại IoU chỉ định; không gọi phép đo một ảnh này là mAP.
 
-Notebook training có cấu hình thí nghiệm `color_preserving_v3` (imgsz 960, batch 4, giảm biến đổi màu) và cấu hình so sánh `baseline_v2`. Mỗi lượt lưu riêng, không ghi đè v2. Cấu hình v3 chưa có kết quả huấn luyện để khẳng định tốt hơn. Giữ bộ chia cố định; dùng validation chọn cấu hình, test dùng cho đánh giá cuối cùng.
+Notebook training có cấu hình thí nghiệm `color_preserving_v3` (imgsz 960, batch 4, giảm biến đổi màu) và cấu hình so sánh `baseline_v2`. Mỗi lượt lưu riêng, không ghi đè v2. Không suy ra v3 tốt hơn chỉ từ thay đổi cấu hình; cần đối chiếu kết quả trên cùng dữ liệu. Giữ bộ chia cố định; dùng validation chọn cấu hình, test dùng cho đánh giá cuối cùng.
 
 ## 9. Chạy training trên Google Colab với dữ liệu từ repo
 
 Trong cell đầu của `lotus_yolo_training.ipynb`, đặt `DATA_SOURCE = "repo"`, kiểm tra `REPO_URL` và `REPO_REF = "main"`, chọn runtime GPU rồi chạy từ đầu. Notebook clone vào `/content/lotus`, cài thư viện còn thiếu, đọc ảnh `dataset/` và nhãn `annotation_work/reviewed/` từ repo rồi tạo lại YOLO dataset. Không cần đưa `yolo_dataset*` vào Git: danh sách thành viên các tập v2 đã nhúng trong notebook, kiểm tra SHA256 và giữ split cố định. `data.yaml` được tạo theo đường dẫn Colab thay cho đường dẫn Mac.
 
 Cần commit/push ảnh và annotation mới nhất trước khi clone. Repo private có thể cấu hình `GITHUB_TOKEN_SECRET` là tên Colab Secret chứa token chỉ có quyền đọc; không nhập token vào notebook. Checkout có sẵn được tái sử dụng, không tự pull hoặc ghi đè; chọn `REPO_DIR` mới nếu muốn clone phiên bản mới. Dùng `DATA_SOURCE = "local"` trên máy cá nhân. Lưu trọng số và báo cáo khỏi `/content` trước khi runtime bị xóa.
+
+
+## 10. Tinh chỉnh và so sánh YOLO11 với YOLOv8
+
+Mục tiêu là giảm nhầm `immature → mature`, dự đoán dư và bỏ sót hạt bằng dữ liệu và huấn luyện. Giữ đầu ra YOLO trực tiếp với NMS chuẩn theo lớp; không sửa nhãn theo màu, chia ô hoặc gộp/tách bbox sau dự đoán.
+
+- `lotus_yolo_training.ipynb`: fine-tune YOLO11n với `TRAIN_PROFILE='instance_color_v4'`.
+- `lotus_yolov8_training.ipynb`: fine-tune YOLOv8n từ `yolov8n.pt`, cùng split và cấu hình với YOLO11n. Hai notebook độc lập, hỗ trợ local/Colab; lần đầu tải trọng số pretrained cần mạng.
+- `lotus_yolo_compare.ipynb`: kiểm tra checkpoint, bộ chia và cấu hình; so sánh mAP, precision/recall từng lớp, confusion matrix, lỗi từng hạt và ảnh dự đoán đặt cạnh ground truth. Mặc định dùng validation; chỉ chọn `SPLIT='test'` với `FINAL_EVALUATION=True` sau khi chốt cấu hình.
+
+V4 là thí nghiệm mới: 960 px, batch 4, tối đa 100 epochs, patience 30, giảm biến đổi màu và mosaic, AdamW và tăng nhẹ loss classification. Chưa có kết quả để khẳng định tốt hơn v2/v3. Bật `RUN_TRAIN=True` trong từng notebook rồi chạy từ đầu; mỗi lượt lưu riêng dưới `runs/detect`. `experiment.json` lưu cấu hình, trạng thái hoàn tất và dấu vân tay ảnh/nhãn. Nếu thư mục run được thêm hậu tố, sửa `WEIGHTS` trong notebook so sánh và checkpoint trong notebook test đơn.
+
+Sau khi có cả hai `best.pt`, chạy notebook so sánh. Thiếu checkpoint thì notebook báo chờ, không thay bằng model COCO chưa fine-tune. Kết quả lưu trong `runs/compare/<timestamp>/`: mAP, chỉ số từng lớp, lỗi từng đối tượng/ảnh, tổng hợp ảnh một/nhiều hạt, confusion matrix, metadata và bản sao checkpoint. NMS đánh giá mAP dùng conf 0.001 / IoU 0.7; chẩn đoán mặc định dùng conf 0.25 / IoU NMS 0.45 / IoU ghép ground truth 0.5.
+
+Bộ chia v2 hiện có 361/366 ảnh train một hạt, 104/105 ảnh validation một hạt và toàn bộ 52 ảnh test một hạt. Cần bổ sung và duyệt bbox riêng cho từng hạt trong ảnh nhiều lớp, hạt sát nhau, che khuất và điều kiện ánh sáng khác nhau; ưu tiên mẫu immature dễ nhầm mature. Chia theo hạt/phiên chụp, giữ một tập nhiều hạt độc lập cho đánh giá cuối. Điểm mAP cao trên ảnh một hạt chưa chứng minh khả năng tách nhiều hạt; chỉ tăng epochs hoặc đổi kiến trúc không giải quyết được nhãn thiếu/sai hay thiếu dữ liệu đại diện.
