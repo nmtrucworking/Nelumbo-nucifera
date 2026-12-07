@@ -1,0 +1,37 @@
+{
+  "policy": "dense_cut_paste_split_isolated_v1",
+  "source_fingerprint": "4781d161e406f57d8b11fbfa5f68990b5e85e241629248c023fd1bc9f23add5d",
+  "train_synth_count": 500,
+  "val_synth_count": 60,
+  "size": 2048,
+  "seed": 42,
+  "names": [
+    "immature",
+    "mature",
+    "overripe"
+  ],
+  "counts": {
+    "train_real": 415,
+    "train_synth": 500,
+    "train_total": 915,
+    "val_real": 104,
+    "val_dense": 60,
+    "val_combined": 164,
+    "test": 102
+  },
+  "cutouts_extracted": {
+    "train": 412,
+    "val": 104
+  },
+  "class_counts_train_synth": {
+    "0": 2156,
+    "1": 2310,
+    "2": 1794
+  },
+  "class_counts_val_dense": {
+    "1": 362,
+    "2": 249,
+    "0": 340
+  },
+  "synthesis_fingerprint": "6f6b006d0d37647ec2d7af3cdfc0c718535bedf69b8b92825cee09a1a8ba8110"
+}
