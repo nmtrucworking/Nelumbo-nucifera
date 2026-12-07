@@ -63,7 +63,5 @@ Thumbs.db
 
 # Generated v3 exports and video predictions (source images/JSON remain versioned)
 yolo_dataset_v3*/
-runs/video/
-
 # Derived object-safe preprocessing snapshots
 dataset_processed/

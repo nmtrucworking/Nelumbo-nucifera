@@ -110,7 +110,7 @@ Tập test này là tập giữ riêng về kỹ thuật; một phần ảnh có
 
 ## 6. YOLO26x và RT-DETR-X
 
-Hai notebook `lotus_yolo26_training.ipynb` và `lotus_rtdetr_training.ipynb` dùng cùng Dataset v3, không tạo split riêng theo kiến trúc. Mặc định 2048 px, batch 1, tối đa 200 epochs, patience 50; lựa chọn model theo mAP@50:95 validation, kiểm tra Recall từng lớp. Xem cấu hình và yêu cầu tài nguyên tại [README dự án](../README.md#mô-hình-ưu-tiên-độ-chính-xác).
+Hai notebook `lotus_yolo26_training.ipynb` và `lotus_rtdetr_training.ipynb` dùng cùng Dataset v3, không tạo split riêng theo kiến trúc. Mặc định 2048 px, batch 1, tối đa 50 epochs, patience 15; lựa chọn model theo mAP@50:95 validation, kiểm tra Recall từng lớp. Xem cấu hình và yêu cầu tài nguyên tại [README dự án](../README.md#mô-hình-ưu-tiên-độ-chính-xác).
 
 Checkpoint mới lưu riêng ở `yolo26x_lotus_accuracy_v3_crop2048` và `rtdetr_x_lotus_accuracy_v3_crop2048` trong `runs/detect`. Notebook so sánh hỗ trợ hai baseline và hai model mới. Notebook test ảnh/video nhận được checkpoint RT-DETR bằng loader native; không ép qua YOLO predictor, không thêm NMS vào RT-DETR; YOLO26x dùng nhánh one-to-many với NMS của thư viện.
 

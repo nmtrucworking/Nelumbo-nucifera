@@ -52,7 +52,7 @@ Notebook test ảnh và so sánh mặc định dùng `dataset_processed/2048/tes
 ## Train, validation và đánh giá
 
 1. Kiểm tra nhãn bằng `lotus_dataset_stats.ipynb` và công cụ annotation.
-2. Chạy `lotus_yolo_training.ipynb` cho YOLO11n hoặc `lotus_yolov8_training.ipynb` cho YOLOv8n. Cả hai dùng `yolo_dataset_v3_crop2048`, nhãn ngoại quan và cấu hình `appearance_v3` giống nhau: ảnh 2048 px, batch 1, tối đa 100 epochs, patience 30. Mặc định không tự train; bật `RUN_TRAIN=True`.
+2. Chạy `lotus_yolo_training.ipynb` cho YOLO11n hoặc `lotus_yolov8_training.ipynb` cho YOLOv8n. Cả hai dùng `yolo_dataset_v3_crop2048`, nhãn ngoại quan và cấu hình `appearance_v3` giống nhau: ảnh 2048 px, batch 1, tối đa 50 epochs, patience 15. Mặc định không tự train; bật `RUN_TRAIN=True`.
 3. Dùng validation chọn checkpoint và cấu hình. Notebook không mở ảnh test để xem mẫu trước khi train. Mỗi run lưu `experiment.json` với fingerprint dataset, cấu hình, phiên bản thư viện và commit.
 4. Sau khi chốt mô hình, bật `FINAL_MODEL_SELECTED=True`, `RUN_TEST=True`. Đánh giá test bằng checkpoint hoàn tất, đúng fingerprint dataset. Báo cáo Precision, Recall, mAP@50, mAP@50:95, từng lớp và confusion matrix.
 5. `lotus_yolo_compare.ipynb` dùng các checkpoint v3 được chọn trên cùng tập test có nhãn. Mặc định `RUN_COMPARISON=False`; bật sau khi chốt bằng validation. Bảng chẩn đoán có lỗi từng đối tượng và sai số đếm; thiếu hồ sơ hoặc khác điều kiện train thì không kết luận kiến trúc nào tốt hơn.
@@ -65,8 +65,8 @@ Bổ sung hai ứng viên ngoài baseline YOLO11n/YOLOv8n:
 
 | Model | Notebook | Pretrained | Ảnh | Batch | Epochs tối đa | Patience |
 |---|---|---|---:|---:|---:|---:|
-| YOLO26x | [lotus_yolo26_training.ipynb](lotus_yolo26_training.ipynb) | `yolo26x.pt` | 2048 | 1 | 200 | 50 |
-| RT-DETR-X | [lotus_rtdetr_training.ipynb](lotus_rtdetr_training.ipynb) | `rtdetr-x.pt` | 2048 | 1 | 200 | 50 |
+| YOLO26x | [lotus_yolo26_training.ipynb](lotus_yolo26_training.ipynb) | `yolo26x.pt` | 2048 | 1 | 50 | 15 |
+| RT-DETR-X | [lotus_rtdetr_training.ipynb](lotus_rtdetr_training.ipynb) | `rtdetr-x.pt` | 2048 | 1 | 50 | 15 |
 
 YOLO26x là biến thể Extra Large của YOLO26; RT-DETR-X bổ sung kiến trúc Transformer để đối chiếu. Cả hai hỗ trợ train/validation/predict trong Ultralytics đã kiểm tra (`8.4.226`). Nguồn: [YOLO26](https://docs.ultralytics.com/models/yolo26/), [RT-DETR](https://docs.ultralytics.com/models/rtdetr/). Chưa có kết quả trên hạt sen để khẳng định ứng viên nào tốt hơn.
 
