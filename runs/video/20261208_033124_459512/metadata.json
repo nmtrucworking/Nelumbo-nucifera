@@ -1,0 +1,18 @@
+{
+  "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolo26x_lotus_accuracy_v3_crop2048-6/weights/best.pt",
+  "weights_sha256": "aba66bdaddf539cace6ed59fa1bee21684b3188c968ce8224d946e4b26765abc",
+  "imgsz": 1280,
+  "confidence": 0.25,
+  "nms_iou": 0.45,
+  "device": "mps",
+  "videos": [
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/dataset/mp4/test-01_01.mp4",
+      "sha256": "177cd1dca2e953259e2200695061e1a1a546f8744bb1369b79368630cfba20d4"
+    }
+  ],
+  "model_family": "yolo",
+  "architecture": "yolo26x",
+  "postprocess": "class-aware NMS",
+  "nms_iou_effective": true
+}

@@ -44,6 +44,8 @@ class DenseSynthesisTests(unittest.TestCase):
 
         self.assertEqual(manifest['counts']['train_real'], 12)
         self.assertEqual(manifest['counts']['train_synth'], 8)
+        self.assertGreaterEqual(manifest['counts']['train_hard_negative_only'], 1)
+        self.assertGreater(sum(manifest['distractors_train_synth'].values()), 0)
         self.assertEqual(manifest['counts']['val_real'], 3)
         self.assertEqual(manifest['counts']['val_dense'], 4)
         self.assertEqual(manifest['counts']['val_combined'], 7)
