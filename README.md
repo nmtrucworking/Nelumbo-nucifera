@@ -87,7 +87,7 @@ Mở **`lotus_yolo_training.ipynb`** tại repo root và chọn kernel `.venv`. 
 4. Sau khi chốt mô hình, bật `RUN_TEST=True` để đánh giá Precision, Recall, mAP@0.5 và mAP@0.5:0.95 trên test.
 5. Bật `RUN_PREDICT=True`, chọn `PREDICT_SOURCE` để xem bbox/label trên ảnh mới.
 
-Nhãn lấy từ `annotation_work/reviewed/`, chỉ dùng ba thư mục lớp; chia gần 70/20/10 và chống ảnh trùng SHA256. Nếu có ảnh cùng hạt hoặc phiên chụp, cung cấp CSV `path,group` qua `GROUPS_CSV` trước khi tạo tập mới. Nếu thiếu nhóm, chưa thể xác minh độc lập giữa các phiên chụp. Test được giữ riêng để đánh giá cuối cùng.
+Nhãn lấy từ các file JSON cùng tên cạnh ảnh trong `dataset/`, chỉ dùng ba thư mục lớp; chia gần 70/20/10 và chống ảnh trùng SHA256. Nếu có ảnh cùng hạt hoặc phiên chụp, cung cấp CSV `path,group` qua `GROUPS_CSV` trước khi tạo tập mới. Nếu thiếu nhóm, chưa thể xác minh độc lập giữa các phiên chụp. Test được giữ riêng để đánh giá cuối cùng.
 
 ## 7. Dự đoán ảnh trong `dataset/test`
 
@@ -103,7 +103,7 @@ Notebook training có cấu hình thí nghiệm `color_preserving_v3` (imgsz 960
 
 ## 9. Chạy training trên Google Colab với dữ liệu từ repo
 
-Trong cell đầu của `lotus_yolo_training.ipynb`, đặt `DATA_SOURCE = "repo"`, kiểm tra `REPO_URL` và `REPO_REF = "main"`, chọn runtime GPU rồi chạy từ đầu. Notebook clone vào `/content/lotus`, cài thư viện còn thiếu, đọc ảnh `dataset/` và nhãn `annotation_work/reviewed/` từ repo rồi tạo lại YOLO dataset. Không cần đưa `yolo_dataset*` vào Git: danh sách thành viên các tập v2 đã nhúng trong notebook, kiểm tra SHA256 và giữ split cố định. `data.yaml` được tạo theo đường dẫn Colab thay cho đường dẫn Mac.
+Trong cell đầu của `lotus_yolo_training.ipynb`, đặt `DATA_SOURCE = "repo"`, kiểm tra `REPO_URL` và `REPO_REF = "main"`, chọn runtime GPU rồi chạy từ đầu. Notebook clone vào `/content/lotus`, cài thư viện còn thiếu, đọc ảnh `dataset/` và nhãn các file JSON cùng tên cạnh ảnh trong `dataset/` từ repo rồi tạo lại YOLO dataset. Không cần đưa `yolo_dataset*` vào Git: danh sách thành viên các tập v2 đã nhúng trong notebook, kiểm tra SHA256 và giữ split cố định. `data.yaml` được tạo theo đường dẫn Colab thay cho đường dẫn Mac.
 
 Cần commit/push ảnh và annotation mới nhất trước khi clone. Repo private có thể cấu hình `GITHUB_TOKEN_SECRET` là tên Colab Secret chứa token chỉ có quyền đọc; không nhập token vào notebook. Checkout có sẵn được tái sử dụng, không tự pull hoặc ghi đè; chọn `REPO_DIR` mới nếu muốn clone phiên bản mới. Dùng `DATA_SOURCE = "local"` trên máy cá nhân. Lưu trọng số và báo cáo khỏi `/content` trước khi runtime bị xóa.
 
@@ -114,10 +114,17 @@ Mục tiêu là giảm nhầm `immature → mature`, dự đoán dư và bỏ s�
 
 - `lotus_yolo_training.ipynb`: fine-tune YOLO11n với `TRAIN_PROFILE='instance_color_v4'`.
 - `lotus_yolov8_training.ipynb`: fine-tune YOLOv8n từ `yolov8n.pt`, cùng split và cấu hình với YOLO11n. Hai notebook độc lập, hỗ trợ local/Colab; lần đầu tải trọng số pretrained cần mạng.
-- `lotus_yolo_compare.ipynb`: kiểm tra checkpoint, bộ chia và cấu hình; so sánh mAP, precision/recall từng lớp, confusion matrix, lỗi từng hạt và ảnh dự đoán đặt cạnh ground truth. Mặc định dùng validation; chỉ chọn `SPLIT='test'` với `FINAL_EVALUATION=True` sau khi chốt cấu hình.
+- `lotus_yolo_compare.ipynb`: mặc định chạy toàn bộ ảnh trong `dataset/test-01` với YOLO11 v2 và YOLOv8 v4 hiện có, cùng kích thước ảnh và ngưỡng dự đoán. Lưu ảnh bbox, số lượng theo lớp, bbox chồng lặp và từng dự đoán. Tự đọc nhãn đã duyệt khớp SHA256 từ `annotation_work/reviewed`; chỉ ảnh có ground truth hợp lệ mới được tính mAP, precision/recall, confusion matrix và lỗi từng hạt. Khác cấu hình train thì chỉ so sánh checkpoint, không kết luận về kiến trúc.
 
 V4 là thí nghiệm mới: 960 px, batch 4, tối đa 100 epochs, patience 30, giảm biến đổi màu và mosaic, AdamW và tăng nhẹ loss classification. Chưa có kết quả để khẳng định tốt hơn v2/v3. Bật `RUN_TRAIN=True` trong từng notebook rồi chạy từ đầu; mỗi lượt lưu riêng dưới `runs/detect`. `experiment.json` lưu cấu hình, trạng thái hoàn tất và dấu vân tay ảnh/nhãn. Nếu thư mục run được thêm hậu tố, sửa `WEIGHTS` trong notebook so sánh và checkpoint trong notebook test đơn.
 
-Sau khi có cả hai `best.pt`, chạy notebook so sánh. Thiếu checkpoint thì notebook báo chờ, không thay bằng model COCO chưa fine-tune. Kết quả lưu trong `runs/compare/<timestamp>/`: mAP, chỉ số từng lớp, lỗi từng đối tượng/ảnh, tổng hợp ảnh một/nhiều hạt, confusion matrix, metadata và bản sao checkpoint. NMS đánh giá mAP dùng conf 0.001 / IoU 0.7; chẩn đoán mặc định dùng conf 0.25 / IoU NMS 0.45 / IoU ghép ground truth 0.5.
+Chạy notebook so sánh sau khi chọn hai `best.pt`. Thiếu checkpoint thì notebook báo chờ, không thay bằng model COCO chưa fine-tune. Kết quả lưu trong `runs/compare/test01_<timestamp>/`: ảnh bbox, nhãn dự đoán, thống kê từng lớp/ảnh, metadata và bản sao checkpoint. mAP, chỉ số từng lớp, lỗi từng đối tượng và confusion matrix chỉ được xuất khi có ground truth hợp lệ. NMS đánh giá mAP dùng conf 0.001 / IoU 0.7; chẩn đoán mặc định dùng conf 0.25 / IoU NMS 0.45 / IoU ghép ground truth 0.5.
 
 Bộ chia v2 hiện có 361/366 ảnh train một hạt, 104/105 ảnh validation một hạt và toàn bộ 52 ảnh test một hạt. Cần bổ sung và duyệt bbox riêng cho từng hạt trong ảnh nhiều lớp, hạt sát nhau, che khuất và điều kiện ánh sáng khác nhau; ưu tiên mẫu immature dễ nhầm mature. Chia theo hạt/phiên chụp, giữ một tập nhiều hạt độc lập cho đánh giá cuối. Điểm mAP cao trên ảnh một hạt chưa chứng minh khả năng tách nhiều hạt; chỉ tăng epochs hoặc đổi kiến trúc không giải quyết được nhãn thiếu/sai hay thiếu dữ liệu đại diện.
+
+
+## 11. Vị trí nhãn gán thủ công
+
+Nhãn JSON được lưu ngay cạnh ảnh, cùng tên gốc: `dataset/test-01/test_001.jpg` đi với `dataset/test-01/test_001.json`. Đổi biến `folder` trong notebook annotation để chọn kho ảnh; thao tác lưu không còn dùng `WORK` hay `annotation_work/reviewed/`. Chỉ chọn một ảnh cho mỗi tên gốc trong cùng thư mục để tránh hai định dạng ảnh dùng chung file JSON.
+
+Notebook training đọc JSON cạnh ảnh và giữ nguyên định danh split cũ khi ảnh đã đổi tên. Notebook test đơn và compare cũng tìm JSON cạnh ảnh, kiểm tra SHA256 trước khi dùng làm ground truth. Nhãn YOLO `.txt` phục vụ training vẫn được tạo trong dataset xuất riêng; dữ liệu đã xuất và checkpoint hiện có không bị di chuyển.
