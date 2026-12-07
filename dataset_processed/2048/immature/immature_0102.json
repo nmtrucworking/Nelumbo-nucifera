@@ -1,0 +1,47 @@
+{
+  "path": "immature/immature_0102.jpg",
+  "size": 1007552,
+  "mtime_ns": 1796647515898749028,
+  "sha256": "b659ee53a144c8e69a06ce4b74d875f48a1cc7b324717106fb468496d67f20dd",
+  "width": 2048,
+  "height": 2048,
+  "boxes": [
+    [
+      0,
+      768.6772486772486,
+      853.3333333333333,
+      1296.2539682539682,
+      1245.4603174603174
+    ]
+  ],
+  "preprocessing": {
+    "source_sha256": "af3e0ad34432a284c77f93df6b29adabf367029fdd0110ed63a68cd588dd3a1e",
+    "source_annotation_sha256": "e67771cb2de5800e4b0eb7ff3f4302709bd78b2a5313db5c0389f9d06d27d4c5",
+    "source_path": "immature/immature_0102.jpg",
+    "mode": "crop",
+    "reason": "all_boxes_and_margin_preserved",
+    "input_size": [
+      3024,
+      4032
+    ],
+    "output_size": [
+      2048,
+      2048
+    ],
+    "crop": [
+      0,
+      504,
+      3024,
+      3528
+    ],
+    "resized_size": [
+      2048,
+      2048
+    ],
+    "scale_x": 0.6772486772486772,
+    "scale_y": 0.6772486772486772,
+    "pad_left": 0,
+    "pad_top": 0,
+    "margin_fraction": 0.02
+  }
+}

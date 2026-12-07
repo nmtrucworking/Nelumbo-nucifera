@@ -12,9 +12,9 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 try:
-    from .lotus_dataset import EXTENSIONS, digest, make_manifest, prepare_dataset, signature, summary
+    from .lotus_dataset import EXTENSIONS, digest, make_manifest, prepare_dataset, signature, summary, audit_dataset, dataset_config
 except ImportError:
-    from lotus_dataset import EXTENSIONS, digest, make_manifest, prepare_dataset, signature, summary
+    from lotus_dataset import EXTENSIONS, digest, make_manifest, prepare_dataset, signature, summary, audit_dataset, dataset_config
 
 POLICY = 'safe_square_train_crop_else_letterbox_v1'
 
@@ -122,10 +122,22 @@ def preprocess_dataset(source, output, size=2048, seed=42, groups=None, margin_f
     source,output = Path(source).resolve(),Path(output).resolve()
     if output == source or output.is_relative_to(source):
         raise ValueError('Processed output must be outside the source dataset')
+    groups_sha256 = digest(groups) if groups is not None else None
+    if output.exists():
+        existing = audit_preprocessed(output)
+        settings = dict(policy=POLICY, size=size, seed=seed, margin_fraction=margin_fraction,
+                        groups_sha256=groups_sha256)
+        # A published snapshot can be verified by hashes without decoding the original images.
+        if 'groups_sha256' in existing:
+            if any(existing.get(key) != value for key,value in settings.items()):
+                raise ValueError('Preprocessing settings changed: choose a NEW processed output directory')
+            if existing['inventory_fingerprint'] != signature(source_inventory(source)):
+                raise ValueError('Source images/annotations changed: choose a NEW processed output directory')
+            return existing
     original = make_manifest(source,seed=seed,groups=groups)
     split_map = {r['source']:split for split,rows in original['splits'].items() for r in rows}
     inventory = source_inventory(source)
-    contract = dict(policy=POLICY, size=size, seed=seed, margin_fraction=margin_fraction,
+    contract = dict(policy=POLICY, size=size, seed=seed, margin_fraction=margin_fraction, groups_sha256=groups_sha256,
                     raw_fingerprint=original['source_fingerprint'], inventory_fingerprint=signature(inventory),
                     split_membership={s:[r['source'] for r in rows] for s,rows in original['splits'].items()})
     if output.exists():
@@ -189,7 +201,26 @@ def preprocess_dataset(source, output, size=2048, seed=42, groups=None, margin_f
 
 def prepare_preprocessed_dataset(output, source, processed, size=2048, seed=42, groups=None):
     preprocessing = preprocess_dataset(source,processed,size=size,seed=seed,groups=groups)
-    manifest = prepare_dataset(output,source=processed,seed=seed,groups=groups)
+    output, processed = Path(output).resolve(), Path(processed).resolve()
+    if output.exists():
+        manifest, _ = audit_dataset(output)
+        records = {r['source']:r for r in preprocessing['images']}
+        if manifest['seed'] != seed or manifest['val_fraction'] != 0.2:
+            raise ValueError('Cached dataset has different split settings')
+        for split,rows in manifest['splits'].items():
+            for row in rows:
+                record = records.get(row['source'])
+                if (record is None or record['split'] != split
+                        or row['sha256'] != record['output_sha256']
+                        or row['annotation_sha256'] != record['output_annotation_sha256']
+                        or row['classes'] != record['classes']):
+                    raise ValueError('Cached YOLO export does not match processed source; choose a NEW output')
+        # data.yaml from Git must point to the current Colab/Kaggle/local checkout.
+        import yaml
+        (output/'data.yaml').write_text(yaml.safe_dump(dataset_config(output),sort_keys=False))
+        print('Dùng dataset đã xử lý và chia sẵn; đã kiểm tra hash, nhãn và split (không resize lại).')
+    else:
+        manifest = prepare_dataset(output,source=processed,seed=seed,groups=groups)
     actual = {s:[r['source'] for r in rows] for s,rows in manifest['splits'].items()}
     if actual != preprocessing['split_membership']:
         raise ValueError('Preprocessing changed split membership; do not train on this export')

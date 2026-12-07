@@ -144,3 +144,11 @@ Kết quả xử lý ngày 07/12/2026:
 | Tổng ảnh đã xử lý | 642 | 415 | 227 | 1.529 |
 
 Tập sử dụng cho mô hình giữ đủ **1.481 bbox**; 48 bbox của 6 ảnh trong temp vẫn bị loại khỏi train/validation/test. Không thay đổi class ID hay số lượng đối tượng trên từng ảnh. Có 3 bbox còn nhỏ hơn 16 px ở `test_034.jpg`, `test_038.jpg`, `test_042.jpg`; giữ nguyên để kiểm tra thủ công, không xóa hay tự sửa nhãn. Kiểm tra biến đổi ngược tọa độ trên toàn bộ bbox cho sai số lớn nhất dưới 1e-8 pixel.
+
+## Dùng dữ liệu đã xử lý từ GitHub trên Colab/Kaggle
+
+Repo cung cấp sẵn `dataset_processed/2048/` (nguồn xử lý và JSON, khoảng 660 MB) và `yolo_dataset_v3_crop2048/` (415 train / 104 validation / 102 test, khoảng 635 MB trên đĩa). Đây là dữ liệu dùng chung cho YOLO11, YOLOv8, YOLO26 và RT-DETR; không tạo lại một bộ riêng cho từng model. Cache quét `*.cache` và trọng số model không được đưa vào repo.
+
+Sau khi clone bản repo mới, chạy cell “Tiền xử lý và giữ nguyên split” như bình thường: helper kiểm tra hash ảnh/nhãn gốc, ảnh xử lý và export, xác nhận split rồi sửa `data.yaml` theo đường dẫn runtime. Không decode toàn bộ ảnh gốc để chia lại và không crop/resize lại. Kiểm tra trên máy local mất khoảng 2 giây; thời gian clone và tốc độ đĩa trên Colab/Kaggle có thể khác. Nếu cache thiếu, helper tạo phần còn thiếu; nếu dữ liệu đã thay đổi, helper báo lỗi thay vì dùng nhãn cũ.
+
+Notebook YOLO26 đã được cập nhật từ các commit Colab mới nhất trước khi bổ sung cache. Checkout Colab cũ không tự pull để tránh ghi đè công việc đang làm; hãy dùng checkout mới/đổi `REPO_DIR` khi cần lấy phiên bản này.

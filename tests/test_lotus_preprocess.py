@@ -2,6 +2,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from PIL import Image
@@ -62,7 +63,16 @@ class CropGeometryTests(unittest.TestCase):
             self.assertTrue(all(r['transform']['mode']=='letterbox' for r in audit['images'] if r['split'] in {'val','test'}))
             self.assertTrue(all(r['objects']==1 for r in audit['images']))
             self.assertTrue(all(digest(p)==sha for p,sha in original_hashes.items()))
-            self.assertEqual(manifest,prepare_preprocessed_dataset(output,source,processed,size=128))
+            with patch('scripts.lotus_preprocess.make_manifest', side_effect=AssertionError('must not split/decode again')), \
+                 patch('scripts.lotus_preprocess.prepare_dataset', side_effect=AssertionError('must not export again')):
+                self.assertEqual(manifest,prepare_preprocessed_dataset(output,source,processed,size=128))
+            # A changed raw annotation must still invalidate the quick cache path.
+            source_label=source/'immature/0.json'
+            old_label=source_label.read_text()
+            source_label.write_text(old_label+' ')
+            with self.assertRaisesRegex(ValueError,'Source images/annotations changed'):
+                prepare_preprocessed_dataset(output,source,processed,size=128)
+            source_label.write_text(old_label)
             extra=processed/'immature/extra.json';extra.write_text('{}')
             with self.assertRaisesRegex(ValueError,'Unmanifested'):
                 audit_preprocessed(processed)

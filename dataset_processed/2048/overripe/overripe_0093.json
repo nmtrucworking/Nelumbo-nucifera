@@ -1,0 +1,47 @@
+{
+  "path": "overripe/overripe_0093.jpg",
+  "size": 1214486,
+  "mtime_ns": 1796647562649229594,
+  "sha256": "1c67eed9dc66c818003b5b75346bf1889b360a0018b75cee6f1f524b012e21bf",
+  "width": 2048,
+  "height": 2048,
+  "boxes": [
+    [
+      2,
+      944.084656084656,
+      872.9735449735449,
+      1208.21164021164,
+      1241.3968253968253
+    ]
+  ],
+  "preprocessing": {
+    "source_sha256": "cf8e0abb243163e0d180e4e5ecef7ed73f27acb347bcf1fff700429374b7b49d",
+    "source_annotation_sha256": "47d3f262c2b776c0163300bd8455bd1fd6a92f882b1bbe7da6afc46894341379",
+    "source_path": "overripe/overripe_0093.jpg",
+    "mode": "crop",
+    "reason": "all_boxes_and_margin_preserved",
+    "input_size": [
+      3024,
+      4032
+    ],
+    "output_size": [
+      2048,
+      2048
+    ],
+    "crop": [
+      0,
+      504,
+      3024,
+      3528
+    ],
+    "resized_size": [
+      2048,
+      2048
+    ],
+    "scale_x": 0.6772486772486772,
+    "scale_y": 0.6772486772486772,
+    "pad_left": 0,
+    "pad_top": 0,
+    "margin_fraction": 0.02
+  }
+}

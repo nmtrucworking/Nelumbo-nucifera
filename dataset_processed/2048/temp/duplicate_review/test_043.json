@@ -1,0 +1,89 @@
+{
+  "path": "temp/duplicate_review/test_043.jpg",
+  "size": 788653,
+  "mtime_ns": 1796647566072281091,
+  "sha256": "589d1972480dfa5856129c6acb5da80b8231f7b9456c1188e22c5ade90cfa812",
+  "width": 2048,
+  "height": 2048,
+  "boxes": [
+    [
+      0,
+      828.0,
+      772.8000000000001,
+      1046.4,
+      1046.4
+    ],
+    [
+      0,
+      968.0,
+      1007.2,
+      1261.6,
+      1216.8
+    ],
+    [
+      0,
+      1040.0,
+      779.2,
+      1298.4,
+      1020.0
+    ],
+    [
+      0,
+      904.0,
+      1253.6000000000001,
+      1179.2,
+      1517.6000000000001
+    ],
+    [
+      0,
+      493.6,
+      999.2,
+      780.8000000000001,
+      1236.8000000000002
+    ],
+    [
+      2,
+      548.8,
+      1250.4,
+      792.0,
+      1516.8000000000002
+    ],
+    [
+      2,
+      740.8,
+      1066.4,
+      967.2,
+      1331.2
+    ]
+  ],
+  "preprocessing": {
+    "source_sha256": "2819bc19134d62d87f3f771aea00dc744eda161cc529474b993bdef9ea14b7b2",
+    "source_annotation_sha256": "9739fe02158ecb8897ec69837aa4a494ab96706efee76fde780ca8d4f6e4ff7a",
+    "source_path": "temp/duplicate_review/test_043.jpg",
+    "mode": "letterbox",
+    "reason": "held_out_or_unlabeled",
+    "input_size": [
+      1920,
+      2560
+    ],
+    "output_size": [
+      2048,
+      2048
+    ],
+    "crop": [
+      0,
+      0,
+      1920,
+      2560
+    ],
+    "resized_size": [
+      1536,
+      2048
+    ],
+    "scale_x": 0.8,
+    "scale_y": 0.8,
+    "pad_left": 256,
+    "pad_top": 0,
+    "margin_fraction": 0.02
+  }
+}

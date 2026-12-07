@@ -126,3 +126,11 @@ Hai notebook train hỗ trợ `DATA_SOURCE='repo'`: chọn GPU, kiểm tra `REPO
 ```
 
 Các kiểm tra bao phủ cách ly test, thay đổi nhãn nguồn, dữ liệu dư trong export, group trùng qua test, điều kiện ảnh âm tính và API suy luận native của YOLO26x/RT-DETR-X với trọng số ngẫu nhiên. Kiểm tra API không đo độ chính xác mô hình. Khả năng tái lập còn phụ thuộc môi trường thư viện/phần cứng; cần lưu môi trường và artifact cùng mỗi thí nghiệm.
+
+## Dùng dữ liệu đã xử lý từ GitHub trên Colab/Kaggle
+
+Repo cung cấp sẵn `dataset_processed/2048/` (nguồn xử lý và JSON, khoảng 660 MB) và `yolo_dataset_v3_crop2048/` (415 train / 104 validation / 102 test, khoảng 635 MB trên đĩa). Đây là dữ liệu dùng chung cho YOLO11, YOLOv8, YOLO26 và RT-DETR; không tạo lại một bộ riêng cho từng model. Cache quét `*.cache` và trọng số model không được đưa vào repo.
+
+Sau khi clone bản repo mới, chạy cell “Tiền xử lý và giữ nguyên split” như bình thường: helper kiểm tra hash ảnh/nhãn gốc, ảnh xử lý và export, xác nhận split rồi sửa `data.yaml` theo đường dẫn runtime. Không decode toàn bộ ảnh gốc để chia lại và không crop/resize lại. Kiểm tra trên máy local mất khoảng 2 giây; thời gian clone và tốc độ đĩa trên Colab/Kaggle có thể khác. Nếu cache thiếu, helper tạo phần còn thiếu; nếu dữ liệu đã thay đổi, helper báo lỗi thay vì dùng nhãn cũ.
+
+Notebook YOLO26 đã được cập nhật từ các commit Colab mới nhất trước khi bổ sung cache. Checkout Colab cũ không tự pull để tránh ghi đè công việc đang làm; hãy dùng checkout mới/đổi `REPO_DIR` khi cần lấy phiên bản này.
