@@ -20,10 +20,25 @@ MODEL_SPECS = {
 }
 
 
+_LEGACY_SCALES = {(0.33, 0.25): 'n', (0.33, 0.5): 's', (0.67, 0.75): 'm', (1.0, 1.0): 'l', (1.0, 1.25): 'x'}
+
+
+def _legacy_architecture(model, config):
+    """Older checkpoints (e.g. early yolov8n.pt) omit yaml_file/scale; infer from blocks and multipliers."""
+    blocks = {type(m).__name__ for m in model.model.modules()}
+    if 'C2f' not in blocks or 'C3k2' in blocks:
+        return ''
+    key = (round(float(config.get('depth_multiple', 0)), 2), round(float(config.get('width_multiple', 0)), 2))
+    scale = _LEGACY_SCALES.get(key, '')
+    return 'yolov8' + scale if scale else ''
+
+
 def model_architecture(model):
     config = model.model.yaml
-    name = Path(config.get('yaml_file', '')).stem
-    scale = config.get('scale', '')
+    name = Path(config.get('yaml_file') or '').stem
+    scale = config.get('scale') or ''
+    if not name:
+        return _legacy_architecture(model, config)
     if name in {'yolo26', 'yolo11', 'yolov8'} and scale:
         name += scale
     return name
