@@ -253,6 +253,60 @@ def summary(manifest):
     return result
 
 
+def ensure_base_dataset(base_dir: Path, repo_slug: str = 'nmtrucworking/Nelumbo-nucifera',
+                        drive_tar: Path | str | None = None) -> dict:
+    """Ensure ``yolo_dataset_v3_crop2048`` exists via local disk, Google Drive ``.tar``, or 32-thread GitHub CDN."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    import subprocess
+    import urllib3
+
+    base_dir = Path(base_dir).resolve()
+    root = base_dir.parent
+    if (base_dir / 'manifest.json').is_file():
+        manifest, _ = audit_dataset(base_dir)
+        return manifest
+
+    if drive_tar and Path(drive_tar).is_file():
+        print(f'Extracting cached dataset archive: {drive_tar}', flush=True)
+        subprocess.run(['tar', '-xf', str(drive_tar), '-C', str(root)], check=True)
+        if (base_dir / 'manifest.json').is_file():
+            manifest, _ = audit_dataset(base_dir)
+            (base_dir / 'data.yaml').write_text(yaml.safe_dump(dataset_config(base_dir), sort_keys=False), encoding='utf-8')
+            return manifest
+
+    commit_sha = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+    http = urllib3.PoolManager(num_pools=4, maxsize=32, retries=urllib3.Retry(total=3, backoff_factor=0.3))
+    cdn = f'https://raw.githubusercontent.com/{repo_slug}/{commit_sha}/{base_dir.name}'
+
+    raw_manifest = http.request('GET', f'{cdn}/manifest.json', timeout=30.0).data
+    manifest_data = json.loads(raw_manifest.decode('utf-8'))
+    base_dir.mkdir(parents=True, exist_ok=True)
+    (base_dir / 'manifest.json').write_bytes(raw_manifest)
+    (base_dir / 'data.yaml').write_text(yaml.safe_dump(dataset_config(base_dir), sort_keys=False), encoding='utf-8')
+
+    tasks = []
+    for sp, rows in manifest_data['splits'].items():
+        (base_dir / 'images' / sp).mkdir(parents=True, exist_ok=True)
+        (base_dir / 'labels' / sp).mkdir(parents=True, exist_ok=True)
+        for rec in rows:
+            (base_dir / 'labels' / sp / f"{rec['id']}.txt").write_text(yolo_text(rec), encoding='utf-8')
+            tasks.append((f"{cdn}/images/{sp}/{rec['id']}.jpg", base_dir / 'images' / sp / f"{rec['id']}.jpg"))
+
+    def _dl(item):
+        url, dst = item
+        resp = http.request('GET', url, timeout=45.0)
+        if resp.status != 200:
+            raise RuntimeError(f'HTTP {resp.status}: {url}')
+        dst.write_bytes(resp.data)
+
+    print(f'Downloading {len(tasks)} images via 32 CDN streams...', flush=True)
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        for fut in as_completed([pool.submit(_dl, t) for t in tasks]):
+            fut.result()
+    manifest, _ = audit_dataset(base_dir)
+    return manifest
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path('dataset'))
