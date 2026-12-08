@@ -8,8 +8,10 @@ contact shadows WITHOUT bounding-box labels so detectors learn to reject non-lot
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
+import os
 import random
 import shutil
 import tempfile
@@ -27,6 +29,11 @@ except ImportError:
 
 SYNTHESIS_POLICY = 'dense_cut_paste_hardneg_wb_3d_v3'
 
+_ELLIPSE_3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+_ELLIPSE_5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+_ELLIPSE_9 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+_SYNTH_WORKERS = max(1, min(12, os.cpu_count() or 4))
+
 
 def _cutout_median_hsv(bgr: np.ndarray, alpha: np.ndarray) -> tuple[float, float, float]:
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
@@ -39,8 +46,11 @@ def _cutout_median_hsv(bgr: np.ndarray, alpha: np.ndarray) -> tuple[float, float
 
 
 def _extract_seed_cutout(image_bgr: np.ndarray, box: list[float], min_fg_ratio: float = 0.45,
-                         max_fg_ratio: float = 0.92, border_margin: int = 2) -> tuple[np.ndarray, np.ndarray] | None:
+                         max_fg_ratio: float = 0.92, border_margin: int = 2,
+                         rng_seed: int | None = None) -> tuple[np.ndarray, np.ndarray] | None:
     """Extract an individual seed BGR patch and soft alpha mask strictly from its ground-truth box."""
+    if rng_seed is not None:
+        cv2.setRNGSeed(rng_seed)
     h_img, w_img = image_bgr.shape[:2]
     cid_raw, x1, y1, x2, y2 = box
     cid = int(cid_raw)
@@ -95,21 +105,20 @@ def _extract_seed_cutout(image_bgr: np.ndarray, box: list[float], min_fg_ratio: 
     local_bgr = patch[iy1 - py1:iy2 - py1, ix1 - px1:ix2 - px1]
 
     binary = (local_fg >= 128).astype(np.uint8) * 255
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-    binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
-    binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+    binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, _ELLIPSE_5)
+    binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, _ELLIPSE_3)
 
     local_hsv = cv2.cvtColor(local_bgr, cv2.COLOR_BGR2HSV)
     if cid in (0, 1):
         # Strip dark on-axis camera-flash crescent shadow clinging to the outer rim of green/olive seeds.
-        inner = cv2.erode(binary, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=2)
+        inner = cv2.erode(binary, _ELLIPSE_9, iterations=2)
         rim = (binary > 0) & (inner == 0)
         flash_shadow = rim & (local_hsv[..., 2] < 42) & (local_hsv[..., 1] < 115)
         if flash_shadow.any():
             binary[flash_shadow] = 0
-            binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+            binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, _ELLIPSE_3)
 
-    binary = cv2.erode(binary, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=1)
+    binary = cv2.erode(binary, _ELLIPSE_3, iterations=1)
     alpha = cv2.GaussianBlur(binary.astype(np.float32) / 255.0, (5, 5), 1.0)
     alpha[binary == 0] *= 0.30
     alpha = np.clip(alpha, 0.0, 1.0)
@@ -138,38 +147,55 @@ def _extract_clean_background(image_bgr: np.ndarray, boxes: list[list[float]]) -
     # Re-ensure inside strict mask uses inpainted pixels only (zero seed pixels left behind).
     strict = small_mask > 0
     blended_small[strict] = smoothed_inpaint[strict]
-    return cv2.resize(blended_small, (w_img, h_img), interpolation=cv2.INTER_LINEAR)
+    return blended_small
 
 
 def _prepare_pool(base_dir: Path, split: str, max_backgrounds: int = 80) -> tuple[list[dict], list[np.ndarray]]:
-    """Collect seed cutouts and clean backgrounds strictly from a single split."""
+    """Collect seed cutouts and clean backgrounds strictly from a single split in parallel."""
     manifest = json.loads((base_dir / 'manifest.json').read_text())
-    cutouts: list[dict] = []
-    backgrounds: list[np.ndarray] = []
-    for idx, rec in enumerate(manifest['splits'][split]):
+    records = manifest['splits'][split]
+
+    def _extract_one(item: tuple[int, dict]) -> tuple[np.ndarray | None, list[dict]]:
+        idx, rec = item
         im_path = base_dir / 'images' / split / (rec['id'] + '.jpg')
         img = cv2.imread(str(im_path))
         if img is None:
-            continue
+            return None, []
+        bg = None
         if idx < max_backgrounds and not rec.get('source', '').startswith('test/'):
-            backgrounds.append(_extract_clean_background(img, rec['boxes']))
-        for box in rec['boxes']:
-            extracted = _extract_seed_cutout(img, box)
+            bg = _extract_clean_background(img, rec['boxes'])
+        local_cutouts: list[dict] = []
+        for box_idx, box in enumerate(rec['boxes']):
+            extracted = _extract_seed_cutout(img, box, rng_seed=100003 + idx * 257 + box_idx)
             if extracted is None:
                 continue
             patch_bgr, alpha = extracted
-            cutouts.append({
+            local_cutouts.append({
                 'class_id': int(box[0]),
                 'bgr': patch_bgr,
                 'alpha': alpha,
                 'med_hsv': _cutout_median_hsv(patch_bgr, alpha),
                 'source_id': rec['id'],
             })
+        return bg, local_cutouts
+
+    cutouts: list[dict] = []
+    backgrounds: list[np.ndarray] = []
+    prev_threads = cv2.getNumThreads()
+    cv2.setNumThreads(1)
+    try:
+        with ThreadPoolExecutor(max_workers=_SYNTH_WORKERS) as pool:
+            for bg, local_cutouts in pool.map(_extract_one, enumerate(records)):
+                if bg is not None:
+                    backgrounds.append(bg)
+                cutouts.extend(local_cutouts)
+    finally:
+        cv2.setNumThreads(prev_threads)
+
     if not cutouts:
         raise ValueError(f'No valid cutouts extracted from split {split}')
     if not backgrounds:
-        h, w = 2048, 2048
-        backgrounds.append(np.full((h, w, 3), 175, dtype=np.uint8))
+        backgrounds.append(np.full((512, 512, 3), 175, dtype=np.uint8))
     return cutouts, backgrounds
 
 
@@ -254,7 +280,10 @@ def _sample_scene_lighting(rng: random.Random) -> dict[str, float | str | tuple[
 
 def _clamp_blue_sentinel(bgr: np.ndarray) -> np.ndarray:
     """Keep B <= 190 whenever R < 65 so synthetic pixels never collide with unit-test blue leakage sentinel."""
-    bgr[:, :, 0] = np.minimum(bgr[:, :, 0], np.where(bgr[:, :, 2] < 65, 190, 255)).astype(np.uint8)
+    low_r = bgr[:, :, 2] < 65
+    if low_r.any():
+        b = bgr[:, :, 0]
+        b[low_r] = np.minimum(b[low_r], 190)
     return bgr
 
 
@@ -267,8 +296,8 @@ def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> 
 def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, float, float],
                            rng: random.Random, lighting: dict) -> np.ndarray:
     """Apply scene-coherent exposure, diffuse flash de-veiling, 3D directional dome shading, and Von Kries WB."""
-    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
-    h, w = hsv.shape[:2]
+    hsv_u8 = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    h, w = hsv_u8.shape[:2]
 
     # Small per-seed natural reflectance variance (±4%) around the shared scene illuminant preserves relative contrast.
     v_gain = float(lighting['seed_v_gain']) * rng.uniform(0.96, 1.04)
@@ -293,38 +322,38 @@ def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, floa
         v_gain = min(v_gain, 1.36)
         v_lift = rng.uniform(2.0, 12.0) if lighting['lighting_regime'] != 'studio_neutral' else rng.uniform(0.0, 4.0)
 
+    # Fast 256-entry LUT avoids expensive per-pixel powf exponentiation across hundreds of candidates.
+    s_lut = np.clip(np.arange(256, dtype=np.float32) * s_gain, 0.0, 255.0).astype(np.uint8)
+    v_lut = (((np.arange(256, dtype=np.float32) / 255.0) ** gamma) * (255.0 * v_gain) + v_lift).astype(np.float32)
+
+    out_hsv = hsv_u8.copy()
+    out_hsv[..., 1] = cv2.LUT(hsv_u8[..., 1], s_lut)
+
     # Smooth 3D ellipsoidal dome shading aligned with the scene's directional light vector.
     dome_k = float(lighting['dome_shade'])
+    v_base = v_lut[hsv_u8[..., 2]]
     if dome_k > 0.01 and h >= 8 and w >= 8:
-        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-        nx = (xx - (w - 1) / 2.0) / max(1.0, 0.5 * w)
-        ny = (yy - (h - 1) / 2.0) / max(1.0, 0.5 * h)
+        nx = np.linspace(-(w - 1) / max(1.0, float(w)), (w - 1) / max(1.0, float(w)), w, dtype=np.float32)[None, :]
+        ny = np.linspace(-(h - 1) / max(1.0, float(h)), (h - 1) / max(1.0, float(h)), h, dtype=np.float32)[:, None]
         lx, ly = float(lighting['light_x']), float(lighting['light_y'])
         directional = nx * lx + ny * ly
-        curvature = 1.0 - 0.75 * np.clip(nx ** 2 + ny ** 2, 0.0, 1.3)
+        curvature = 1.0 - 0.75 * np.clip(nx * nx + ny * ny, 0.0, 1.3)
         shade_field = 1.0 + dome_k * (0.72 * directional + 0.28 * curvature)
+        out_hsv[..., 2] = np.clip(v_base * shade_field, 0.0, 255.0).astype(np.uint8)
     else:
-        shade_field = 1.0
+        out_hsv[..., 2] = np.clip(v_base, 0.0, 255.0).astype(np.uint8)
 
-    norm_v = np.clip(hsv[..., 2] / 255.0, 0.0, 1.0) ** gamma
-    hsv[..., 1] = np.clip(hsv[..., 1] * s_gain, 0.0, 255.0)
-    hsv[..., 2] = np.clip((norm_v * 255.0 * v_gain + v_lift) * shade_field, 0.0, 255.0)
-
-    shaded_bgr = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    shaded_bgr = cv2.cvtColor(out_hsv, cv2.COLOR_HSV2BGR)
     return _apply_von_kries_wb(shaded_bgr, lighting['wb_bgr'])
 
 
-def _rotate_and_scale_cutout(cutout: dict, scale: float, angle_deg: float,
-                             rng: random.Random, lighting: dict) -> tuple[np.ndarray, np.ndarray]:
-    """Scale, rotate first, then apply scene-coherent directional 3D photometry & WB in world orientation."""
-    bgr = cutout['bgr']
+def _transform_cutout_mask(cutout: dict, scale: float, angle_deg: float):
+    """Cheaply scale & rotate ONLY the alpha mask first so rejected overlap candidates pay zero BGR/HSV cost."""
     alpha = cutout['alpha']
-    med_hsv = cutout.get('med_hsv') or _cutout_median_hsv(bgr, alpha)
-    h, w = bgr.shape[:2]
+    h, w = alpha.shape[:2]
     nw = max(16, int(round(w * scale)))
     nh = max(16, int(round(h * scale)))
     interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
-    s_bgr = cv2.resize(bgr, (nw, nh), interpolation=interp)
     s_alpha = cv2.resize(alpha, (nw, nh), interpolation=interp)
 
     center = (nw / 2.0, nh / 2.0)
@@ -335,18 +364,35 @@ def _rotate_and_scale_cutout(cutout: dict, scale: float, angle_deg: float,
     rot_mat[0, 2] += (rw / 2.0) - center[0]
     rot_mat[1, 2] += (rh / 2.0) - center[1]
 
-    r_bgr = cv2.warpAffine(s_bgr, rot_mat, (rw, rh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
     r_alpha = cv2.warpAffine(s_alpha, rot_mat, (rw, rh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0.0)
     r_alpha = np.clip(r_alpha, 0.0, 1.0)
 
-    ys, xs = np.where(r_alpha > 0.15)
-    if len(xs) > 0 and len(ys) > 0:
-        x0, x1 = int(xs.min()), int(xs.max()) + 1
-        y0, y1 = int(ys.min()), int(ys.max()) + 1
-        r_bgr, r_alpha = r_bgr[y0:y1, x0:x1], r_alpha[y0:y1, x0:x1]
+    nz_mask = (r_alpha > 0.15).astype(np.uint8)
+    if cv2.countNonZero(nz_mask) > 0:
+        bx, by, bw, bh = cv2.boundingRect(nz_mask)
+        crop = (bx, by, bx + bw, by + bh)
+        r_alpha = r_alpha[by:by + bh, bx:bx + bw]
+    else:
+        crop = (0, 0, rw, rh)
+    return r_alpha, (nw, nh, interp, rot_mat, rw, rh, crop)
 
-    # Apply directional 3D dome shading & Von Kries WB AFTER rotation so light direction is consistent across all seeds!
-    r_bgr = _apply_seed_photometry(r_bgr, int(cutout['class_id']), med_hsv, rng, lighting)
+
+def _render_placed_cutout_bgr(cutout: dict, geom: tuple, rng: random.Random, lighting: dict) -> np.ndarray:
+    """Warp BGR and apply 3D directional photometry ONLY once a seed's placement is accepted."""
+    nw, nh, interp, rot_mat, rw, rh, (x0, y0, x1, y1) = geom
+    bgr = cutout['bgr']
+    med_hsv = cutout.get('med_hsv') or _cutout_median_hsv(bgr, cutout['alpha'])
+    s_bgr = cv2.resize(bgr, (nw, nh), interpolation=interp)
+    r_bgr = cv2.warpAffine(s_bgr, rot_mat, (rw, rh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    r_bgr = r_bgr[y0:y1, x0:x1]
+    return _apply_seed_photometry(r_bgr, int(cutout['class_id']), med_hsv, rng, lighting)
+
+
+def _rotate_and_scale_cutout(cutout: dict, scale: float, angle_deg: float,
+                             rng: random.Random, lighting: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Scale, rotate first, then apply scene-coherent directional 3D photometry & WB in world orientation."""
+    r_alpha, geom = _transform_cutout_mask(cutout, scale, angle_deg)
+    r_bgr = _render_placed_cutout_bgr(cutout, geom, rng, lighting)
     return r_bgr, r_alpha
 
 
@@ -648,20 +694,20 @@ def _make_canvas(backgrounds: list[np.ndarray], size: int, rng: random.Random,
                  lighting: dict) -> tuple[np.ndarray, tuple[int, int, int, int]]:
     """Build sorting-table background canvas sharing the scene's exposure and Von Kries white balance."""
     bg = rng.choice(backgrounds)
-    if bg.shape[0] != size or bg.shape[1] != size:
-        bg = cv2.resize(bg, (size, size), interpolation=cv2.INTER_LINEAR)
-    canvas = bg.copy()
+    small = bg.copy()
     if rng.random() < 0.5:
-        canvas = cv2.flip(canvas, 1)
+        small = cv2.flip(small, 1)
     if rng.random() < 0.5:
-        canvas = cv2.flip(canvas, 0)
+        small = cv2.flip(small, 0)
 
+    sh, sw = small.shape[:2]
     gain = float(lighting['paper_gain'])
     wb = np.asarray(lighting['wb_bgr'], dtype=np.float32)[None, None, :]
-    grad_x = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), size, dtype=np.float32)[None, :, None]
-    grad_y = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), size, dtype=np.float32)[:, None, None]
-    canvas = np.clip((canvas.astype(np.float32) * gain + grad_x + grad_y) * wb, 0, 255).astype(np.uint8)
-    canvas = _clamp_blue_sentinel(canvas)
+    grad_x = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), sw, dtype=np.float32)[None, :, None]
+    grad_y = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), sh, dtype=np.float32)[:, None, None]
+    small = np.clip((small.astype(np.float32) * gain + grad_x + grad_y) * wb, 0, 255).astype(np.uint8)
+    small = _clamp_blue_sentinel(small)
+    canvas = cv2.resize(small, (size, size), interpolation=cv2.INTER_LINEAR) if (sh != size or sw != size) else small
 
     # Subtle fine dust specks on sorting table so paper isn't artificially sterile.
     if rng.random() < 0.55:
@@ -693,10 +739,11 @@ def _apply_contact_crevice_ao(canvas: np.ndarray, roi_owner: np.ndarray, alpha: 
                               px: int, py: int, strength: float = 0.28) -> None:
     """Darken narrow 3D ambient-occlusion contact crevice where a new seed touches or overlaps neighbors."""
     ph, pw = alpha.shape[:2]
-    neighbor_mask = (roi_owner >= 0).astype(np.uint8) * 255
-    if not neighbor_mask.any():
+    has_neighbor = roi_owner >= 0
+    if not has_neighbor.any():
         return
-    dilated_neighbor = cv2.dilate(neighbor_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=1)
+    neighbor_mask = has_neighbor.astype(np.uint8) * 255
+    dilated_neighbor = cv2.dilate(neighbor_mask, _ELLIPSE_9, iterations=1)
     seed_rim = ((alpha > 0.12) & (alpha < 0.92)).astype(np.float32)
     contact = (dilated_neighbor > 0).astype(np.float32) * seed_rim
     if contact.max() <= 0.0:
@@ -717,10 +764,9 @@ def _degrade_sensor_resolution(canvas: np.ndarray, active_box: tuple[int, int, i
     sw = max(32, int(round(cw * downscale)))
     sh = max(32, int(round(ch * downscale)))
     low = cv2.resize(content, (sw, sh), interpolation=cv2.INTER_AREA)
-    restored = cv2.resize(low, (cw, ch), interpolation=cv2.INTER_CUBIC)
-    out = canvas.copy()
-    out[ay1:ay2, ax1:ax2] = _clamp_blue_sentinel(restored)
-    return out
+    restored = cv2.resize(low, (cw, ch), interpolation=cv2.INTER_LINEAR)
+    canvas[ay1:ay2, ax1:ax2] = _clamp_blue_sentinel(restored)
+    return canvas
 
 
 def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list[np.ndarray],
@@ -846,8 +892,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         cutout = rng.choice(cutouts_by_class[cid])
         scale = base_scale * rng.uniform(0.82, 1.15)
         angle = rng.uniform(0.0, 360.0)
-        patch_bgr, alpha = _rotate_and_scale_cutout(cutout, scale, angle, rng, lighting=lighting)
-        ph, pw = patch_bgr.shape[:2]
+        alpha, geom = _transform_cutout_mask(cutout, scale, angle)
+        ph, pw = alpha.shape[:2]
         if pw >= aw - 16 or ph >= ah - 16:
             continue
 
@@ -857,8 +903,14 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         if x_min >= x_max or y_min >= y_max:
             continue
 
+        fg_local = alpha > 0.5
+        fg_area = int(fg_local.sum())
+        if fg_area < 80:
+            continue
+
+        n_placed = len(placed_records)
         for _try in range(22):
-            if regime in ('cluster', 'pile') and placed_records and rng.random() < (0.94 if regime == 'pile' else 0.88):
+            if regime in ('cluster', 'pile') and n_placed and rng.random() < (0.94 if regime == 'pile' else 0.88):
                 anchor = rng.choice(placed_records)
                 acx, acy = anchor['cx'], anchor['cy']
                 ar = 0.5 * math.sqrt(anchor['w'] ** 2 + anchor['h'] ** 2) * 0.75
@@ -878,41 +930,39 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             if not (x_min <= px <= x_max and y_min <= py <= y_max):
                 continue
 
-            fg_local = alpha > 0.5
-            fg_area = int(fg_local.sum())
-            if fg_area < 80:
-                continue
-
             roi_owner = owner_map[py:py + ph, px:px + pw]
-            overlapped_ids, counts = np.unique(roi_owner[fg_local], return_counts=True)
-            too_occluded = False
-            for oid, cnt in zip(overlapped_ids, counts):
-                if oid < 0:
-                    continue
-                prev = placed_records[oid]
-                if (prev['visible_area'] - int(cnt)) / prev['orig_area'] < min_visible_ratio:
-                    too_occluded = True
-                    break
-            if too_occluded:
-                continue
+            if n_placed:
+                vals = roi_owner[fg_local]
+                pos = vals[vals >= 0]
+                if pos.size:
+                    cnts = np.bincount(pos, minlength=n_placed)
+                    overlapped = np.nonzero(cnts)[0]
+                    too_occluded = False
+                    for oid in overlapped:
+                        prev = placed_records[int(oid)]
+                        if (prev['visible_area'] - int(cnts[oid])) / prev['orig_area'] < min_visible_ratio:
+                            too_occluded = True
+                            break
+                    if too_occluded:
+                        continue
+                    for oid in overlapped:
+                        placed_records[int(oid)]['visible_area'] -= int(cnts[oid])
 
-            for oid, cnt in zip(overlapped_ids, counts):
-                if oid >= 0:
-                    placed_records[oid]['visible_area'] -= int(cnt)
-
+            patch_bgr = _render_placed_cutout_bgr(cutout, geom, rng, lighting=lighting)
             _composite_patch_with_shadow(canvas, patch_bgr, alpha, px, py, active_box,
                                          shadow_dx, shadow_dy, shadow_strength)
             _apply_contact_crevice_ao(canvas, roi_owner, alpha, px, py,
                                       strength=0.32 if regime == 'pile' else 0.22)
-            inst_id = len(placed_records)
-            roi_owner[fg_local] = inst_id
+            roi_owner[fg_local] = n_placed
             placed_records.append({
                 'class_id': cid, 'orig_area': fg_area, 'visible_area': fg_area,
+                'px': px, 'py': py,
                 'cx': px + pw / 2.0, 'cy': py + ph / 2.0, 'w': pw, 'h': ph,
             })
             break
 
     # 3. Place adjacent/foreground Hard-Negative distractors near clusters (never occluding >15% of any seed).
+    n_placed = len(placed_records)
     for _ in range(n_post_distractors):
         kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px, wb_bgr=wb_bgr)
         ph, pw = d_bgr.shape[:2]
@@ -923,7 +973,7 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             continue
         fg_d = d_alpha > 0.35
         for _try in range(14):
-            if placed_records and rng.random() < 0.80:
+            if n_placed and rng.random() < 0.80:
                 anchor = rng.choice(placed_records)
                 ar = 0.5 * math.sqrt(anchor['w'] ** 2 + anchor['h'] ** 2) * 0.8
                 nr = 0.5 * math.sqrt(pw ** 2 + ph ** 2) * 0.8
@@ -937,15 +987,19 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             if not (x_min <= px <= x_max and y_min <= py <= y_max):
                 continue
             roi_owner = owner_map[py:py + ph, px:px + pw]
-            overlapped_ids, counts = np.unique(roi_owner[fg_d], return_counts=True)
-            if any(
-                oid >= 0 and (placed_records[oid]['visible_area'] - int(cnt)) / placed_records[oid]['orig_area'] < 0.85
-                for oid, cnt in zip(overlapped_ids, counts)
-            ):
-                continue
-            for oid, cnt in zip(overlapped_ids, counts):
-                if oid >= 0:
-                    placed_records[oid]['visible_area'] -= int(cnt)
+            if n_placed:
+                vals = roi_owner[fg_d]
+                pos = vals[vals >= 0]
+                if pos.size:
+                    cnts = np.bincount(pos, minlength=n_placed)
+                    overlapped = np.nonzero(cnts)[0]
+                    if any(
+                        (placed_records[int(oid)]['visible_area'] - int(cnts[oid])) / placed_records[int(oid)]['orig_area'] < 0.85
+                        for oid in overlapped
+                    ):
+                        continue
+                    for oid in overlapped:
+                        placed_records[int(oid)]['visible_area'] -= int(cnts[oid])
             _composite_patch_with_shadow(canvas, d_bgr, d_alpha, px, py, active_box,
                                          shadow_dx, shadow_dy, shadow_strength)
             roi_owner[fg_d] = -2
@@ -956,13 +1010,14 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
 
     boxes: list[list[float]] = []
     for inst_id, rec in enumerate(placed_records):
-        ys, xs = np.where(owner_map == inst_id)
-        if len(xs) < 40 or len(ys) < 40:
+        px, py, pw, ph = rec['px'], rec['py'], rec['w'], rec['h']
+        inst_mask = (owner_map[py:py + ph, px:px + pw] == inst_id).astype(np.uint8)
+        if cv2.countNonZero(inst_mask) < 40:
             continue
-        x1, y1 = float(xs.min()), float(ys.min())
-        x2, y2 = float(xs.max() + 1), float(ys.max() + 1)
-        if x2 - x1 >= 8 and y2 - y1 >= 8:
-            boxes.append([rec['class_id'], x1, y1, x2, y2])
+        bx, by, bw, bh = cv2.boundingRect(inst_mask)
+        if bw >= 8 and bh >= 8:
+            x1, y1 = float(px + bx), float(py + by)
+            boxes.append([rec['class_id'], x1, y1, x1 + bw, y1 + bh])
     if return_lighting:
         return canvas, boxes, distractor_counts, str(lighting['lighting_regime'])
     return canvas, boxes, distractor_counts
@@ -984,14 +1039,15 @@ def _copy_split(base_dir: Path, stage: Path, src_split: str, dst_split: str, man
 
 def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgrounds: list[np.ndarray],
                        count: int, size: int, seed: int, scale_range: tuple[float, float]) -> tuple[list[dict], Counter, Counter]:
-    """Generate and write synthetic multi-seed + Hard-Negative images/labels for a single isolated split."""
+    """Generate and write synthetic multi-seed + Hard-Negative images/labels in parallel with deterministic per-scene seeds."""
     (stage / 'images' / split_name).mkdir(parents=True, exist_ok=True)
     (stage / 'labels' / split_name).mkdir(parents=True, exist_ok=True)
     by_class: dict[int, list[dict]] = {0: [], 1: [], 2: []}
     for c in cutouts:
         by_class[c['class_id']].append(c)
 
-    rng = random.Random(seed)
+    master_rng = random.Random(seed)
+    scene_seeds = [master_rng.getrandbits(64) for _ in range(count)]
     regimes = (
         (['pile'] * 26)
         + (['cluster'] * 22)
@@ -1000,17 +1056,14 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
         + (['hard_negative'] * 14)
         + (['negative'] * 2)
     )
-    records = []
-    total_distractors: Counter = Counter()
-    lighting_counts: Counter = Counter()
-    for i in range(count):
-        regime = 'pile' if i == 0 else ('hard_negative' if i == 1 and count >= 4 else regimes[i % len(regimes)])
+
+    def _build_one(idx: int) -> tuple[dict, Counter, str]:
+        regime = 'pile' if idx == 0 else ('hard_negative' if idx == 1 and count >= 4 else regimes[idx % len(regimes)])
+        scene_rng = random.Random(scene_seeds[idx])
         img_bgr, boxes, dist_cnt, light_regime = _synthesize_scene(
-            by_class, backgrounds, size, rng, regime, scale_range, return_lighting=True,
+            by_class, backgrounds, size, scene_rng, regime, scale_range, return_lighting=True,
         )
-        total_distractors.update(dist_cnt)
-        lighting_counts[light_regime] += 1
-        stem = f'synth_{split_name}_{i:04d}'
+        stem = f'synth_{split_name}_{idx:04d}'
         img_path = stage / 'images' / split_name / (stem + '.jpg')
         lbl_path = stage / 'labels' / split_name / (stem + '.txt')
         cv2.imwrite(str(img_path), img_bgr, [cv2.IMWRITE_JPEG_QUALITY, 95])
@@ -1021,9 +1074,23 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
             'distractors': dict(dist_cnt), 'sha256': digest(img_path),
         }
         lbl_path.write_text(yolo_text(record))
-        records.append(record)
-        if (i + 1) % 100 == 0 or (i + 1) == count:
-            print(f'Synthesized {split_name}: {i + 1}/{count}', flush=True)
+        return record, dist_cnt, light_regime
+
+    records: list[dict] = []
+    total_distractors: Counter = Counter()
+    lighting_counts: Counter = Counter()
+    prev_threads = cv2.getNumThreads()
+    cv2.setNumThreads(1)
+    try:
+        with ThreadPoolExecutor(max_workers=_SYNTH_WORKERS) as pool:
+            for done_idx, (record, dist_cnt, light_regime) in enumerate(pool.map(_build_one, range(count)), start=1):
+                records.append(record)
+                total_distractors.update(dist_cnt)
+                lighting_counts[light_regime] += 1
+                if done_idx % 100 == 0 or done_idx == count:
+                    print(f'Synthesized {split_name}: {done_idx}/{count}', flush=True)
+    finally:
+        cv2.setNumThreads(prev_threads)
     return records, total_distractors, lighting_counts
 
 
