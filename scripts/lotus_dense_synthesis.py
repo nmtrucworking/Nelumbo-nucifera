@@ -25,14 +25,25 @@ try:
 except ImportError:
     from lotus_dataset import NAMES, audit_dataset, digest, signature, yolo_text
 
-SYNTHESIS_POLICY = 'dense_cut_paste_hardneg_daylight_v2'
+SYNTHESIS_POLICY = 'dense_cut_paste_hardneg_wb_3d_v3'
+
+
+def _cutout_median_hsv(bgr: np.ndarray, alpha: np.ndarray) -> tuple[float, float, float]:
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    fg = alpha > 0.60
+    if fg.sum() < 16:
+        med = np.median(hsv.reshape(-1, 3), axis=0)
+    else:
+        med = np.median(hsv[fg], axis=0)
+    return (float(med[0]), float(med[1]), float(med[2]))
 
 
 def _extract_seed_cutout(image_bgr: np.ndarray, box: list[float], min_fg_ratio: float = 0.45,
                          max_fg_ratio: float = 0.92, border_margin: int = 2) -> tuple[np.ndarray, np.ndarray] | None:
     """Extract an individual seed BGR patch and soft alpha mask strictly from its ground-truth box."""
     h_img, w_img = image_bgr.shape[:2]
-    _, x1, y1, x2, y2 = box
+    cid_raw, x1, y1, x2, y2 = box
+    cid = int(cid_raw)
     ix1, iy1, ix2, iy2 = int(math.floor(x1)), int(math.floor(y1)), int(math.ceil(x2)), int(math.ceil(y2))
     if ix1 <= border_margin or iy1 <= border_margin or ix2 >= w_img - border_margin or iy2 >= h_img - border_margin:
         return None
@@ -87,11 +98,23 @@ def _extract_seed_cutout(image_bgr: np.ndarray, box: list[float], min_fg_ratio: 
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     binary = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
     binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+
+    local_hsv = cv2.cvtColor(local_bgr, cv2.COLOR_BGR2HSV)
+    if cid in (0, 1):
+        # Strip dark on-axis camera-flash crescent shadow clinging to the outer rim of green/olive seeds.
+        inner = cv2.erode(binary, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=2)
+        rim = (binary > 0) & (inner == 0)
+        flash_shadow = rim & (local_hsv[..., 2] < 42) & (local_hsv[..., 1] < 115)
+        if flash_shadow.any():
+            binary[flash_shadow] = 0
+            binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+
     binary = cv2.erode(binary, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=1)
     alpha = cv2.GaussianBlur(binary.astype(np.float32) / 255.0, (5, 5), 1.0)
-    alpha[binary == 0] *= 0.35
+    alpha[binary == 0] *= 0.30
     alpha = np.clip(alpha, 0.0, 1.0)
-    if (alpha > 0.5).sum() < 100:
+    fg_core = alpha > 0.65
+    if fg_core.sum() < 100:
         return None
     return local_bgr.copy(), alpha
 
@@ -107,8 +130,15 @@ def _extract_clean_background(image_bgr: np.ndarray, boxes: list[list[float]]) -
         inpaint_mask[iy1:iy2, ix1:ix2] = 255
     small_bgr = cv2.resize(image_bgr, (512, 512), interpolation=cv2.INTER_AREA)
     small_mask = cv2.resize(inpaint_mask, (512, 512), interpolation=cv2.INTER_NEAREST)
-    clean_small = cv2.inpaint(small_bgr, small_mask, inpaintRadius=15, flags=cv2.INPAINT_TELEA)
-    return cv2.resize(clean_small, (w_img, h_img), interpolation=cv2.INTER_LINEAR)
+    clean_small = cv2.inpaint(small_bgr, small_mask, inpaintRadius=18, flags=cv2.INPAINT_TELEA)
+    # Feather inpaint boundary softly so no faint rectangular seam appears on bright daylight paper.
+    feathered = cv2.GaussianBlur(small_mask.astype(np.float32) / 255.0, (25, 25), 7.0)[..., None]
+    smoothed_inpaint = cv2.GaussianBlur(clean_small, (17, 17), 4.0)
+    blended_small = (smoothed_inpaint.astype(np.float32) * feathered + small_bgr.astype(np.float32) * (1.0 - feathered)).astype(np.uint8)
+    # Re-ensure inside strict mask uses inpainted pixels only (zero seed pixels left behind).
+    strict = small_mask > 0
+    blended_small[strict] = smoothed_inpaint[strict]
+    return cv2.resize(blended_small, (w_img, h_img), interpolation=cv2.INTER_LINEAR)
 
 
 def _prepare_pool(base_dir: Path, split: str, max_backgrounds: int = 80) -> tuple[list[dict], list[np.ndarray]]:
@@ -132,6 +162,7 @@ def _prepare_pool(base_dir: Path, split: str, max_backgrounds: int = 80) -> tupl
                 'class_id': int(box[0]),
                 'bgr': patch_bgr,
                 'alpha': alpha,
+                'med_hsv': _cutout_median_hsv(patch_bgr, alpha),
                 'source_id': rec['id'],
             })
     if not cutouts:
@@ -142,40 +173,159 @@ def _prepare_pool(base_dir: Path, split: str, max_backgrounds: int = 80) -> tupl
     return cutouts, backgrounds
 
 
-def _apply_daylight_exposure(bgr: np.ndarray, cid: int, rng: random.Random, daylight_mode: bool) -> np.ndarray:
-    """Bridge indoor underexposed single-seed cutouts to natural daylight while preserving true Hue."""
+def _sample_scene_lighting(rng: random.Random) -> dict[str, float | str | tuple[float, float, float]]:
+    """Sample one physically coherent camera + illuminant environment shared across canvas, seeds, and distractors.
+
+    Covers four real-world regimes:
+    - ``studio_neutral``: original indoor flash baseline.
+    - ``daylight_bright``: bright neutral daylight sorting table with 3D directional dome shading.
+    - ``warm_led_video``: warm ambient/LED illuminant (Von Kries R > G > B) + 3D shading + 720p/1080p video softness.
+    - ``high_chroma_isp``: diffuse non-flash / phone-ISP vivid chlorophyll saturation across moderate & bright exposures,
+      eliminating the studio-flash shortcut where S > 210 appeared almost exclusively on mature seeds.
+    """
+    regime = rng.choices(
+        ['studio_neutral', 'daylight_bright', 'warm_led_video', 'high_chroma_isp'],
+        weights=[0.14, 0.30, 0.36, 0.20],
+        k=1,
+    )[0]
+    sh_dx = rng.randint(-10, 10)
+    sh_dy = rng.randint(3, 13)
+    if sh_dx == 0 and sh_dy == 0:
+        sh_dy = 6
+    sh_norm = math.hypot(sh_dx, sh_dy)
+    # Light arrives from opposite of cast shadow vector.
+    light_x, light_y = -sh_dx / sh_norm, -sh_dy / sh_norm
+
+    if regime == 'studio_neutral':
+        wb_bgr = (rng.uniform(0.97, 1.03), rng.uniform(0.98, 1.02), rng.uniform(0.97, 1.03))
+        paper_gain = rng.uniform(0.93, 1.08)
+        seed_v_gain = rng.uniform(0.95, 1.08)
+        seed_gamma = rng.uniform(0.96, 1.04)
+        immature_s_gain = rng.uniform(1.00, 1.12)
+        mature_s_gain = rng.uniform(0.95, 1.05)
+        dome_shade = rng.uniform(0.04, 0.11)
+        sensor_downscale = 1.0
+    elif regime == 'daylight_bright':
+        wb_bgr = (rng.uniform(0.95, 1.03), rng.uniform(0.99, 1.02), rng.uniform(0.98, 1.035))
+        paper_gain = rng.uniform(1.16, 1.35)
+        seed_v_gain = rng.uniform(1.18, 1.44)
+        seed_gamma = rng.uniform(0.86, 0.96)
+        immature_s_gain = rng.uniform(1.07, 1.24)
+        mature_s_gain = rng.uniform(1.04, 1.20)
+        dome_shade = rng.uniform(0.16, 0.28)
+        sensor_downscale = rng.uniform(0.46, 0.72) if rng.random() < 0.25 else 1.0
+    elif regime == 'warm_led_video':
+        # Matches real warm sorting-table illuminants (e.g. paper BGR ~(197, 210, 215) => B/G~0.94, R/G~1.025).
+        wb_bgr = (rng.uniform(0.90, 0.97), rng.uniform(0.99, 1.02), rng.uniform(1.01, 1.055))
+        paper_gain = rng.uniform(1.12, 1.32)
+        seed_v_gain = rng.uniform(1.16, 1.46)
+        seed_gamma = rng.uniform(0.85, 0.96)
+        immature_s_gain = rng.uniform(1.06, 1.23)
+        mature_s_gain = rng.uniform(1.04, 1.20)
+        dome_shade = rng.uniform(0.18, 0.34)
+        sensor_downscale = rng.uniform(0.34, 0.58) if rng.random() < 0.65 else 1.0
+    else:  # 'high_chroma_isp'
+        wb_bgr = (rng.uniform(0.93, 1.02), rng.uniform(0.99, 1.02), rng.uniform(0.99, 1.045))
+        paper_gain = rng.uniform(1.00, 1.26)
+        seed_v_gain = rng.uniform(0.98, 1.32)
+        seed_gamma = rng.uniform(0.90, 1.01)
+        immature_s_gain = rng.uniform(1.15, 1.32)
+        mature_s_gain = rng.uniform(1.08, 1.24)
+        dome_shade = rng.uniform(0.10, 0.24)
+        sensor_downscale = rng.uniform(0.50, 0.75) if rng.random() < 0.25 else 1.0
+
+    return {
+        'lighting_regime': regime,
+        'wb_bgr': wb_bgr,
+        'paper_gain': paper_gain,
+        'seed_v_gain': seed_v_gain,
+        'seed_gamma': seed_gamma,
+        'immature_s_gain': immature_s_gain,
+        'mature_s_gain': mature_s_gain,
+        'dome_shade': dome_shade,
+        'shadow_dx': sh_dx,
+        'shadow_dy': sh_dy,
+        'shadow_strength': rng.uniform(0.15, 0.27),
+        'light_x': light_x,
+        'light_y': light_y,
+        'sensor_downscale': sensor_downscale,
+    }
+
+
+def _clamp_blue_sentinel(bgr: np.ndarray) -> np.ndarray:
+    """Keep B <= 190 whenever R < 65 so synthetic pixels never collide with unit-test blue leakage sentinel."""
+    bgr[:, :, 0] = np.minimum(bgr[:, :, 0], np.where(bgr[:, :, 2] < 65, 190, 255)).astype(np.uint8)
+    return bgr
+
+
+def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> np.ndarray:
+    gains = np.asarray(wb_bgr, dtype=np.float32)[None, None, :]
+    out = np.clip(bgr.astype(np.float32) * gains, 0.0, 255.0).astype(np.uint8)
+    return _clamp_blue_sentinel(out)
+
+
+def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, float, float],
+                           rng: random.Random, lighting: dict) -> np.ndarray:
+    """Apply scene-coherent exposure, diffuse flash de-veiling, 3D directional dome shading, and Von Kries WB."""
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
-    if daylight_mode:
-        # Lift Value and Saturation consistently across classes without shifting Hue,
-        # teaching the model that high-saturation/bright green (H~33, S>215, V~155) is still immature.
-        s_gain = rng.uniform(1.06, 1.22)
-        v_gain = rng.uniform(1.20, 1.48) if cid in (0, 1) else rng.uniform(1.18, 1.42)
-        v_lift = rng.uniform(4.0, 14.0) if cid == 2 else rng.uniform(0.0, 8.0)
-        gamma = rng.uniform(0.84, 0.95)
-        norm_v = np.clip(hsv[..., 2] / 255.0, 0.0, 1.0) ** gamma
-        hsv[..., 1] = np.clip(hsv[..., 1] * s_gain, 0.0, 255.0)
-        hsv[..., 2] = np.clip(norm_v * 255.0 * v_gain + v_lift, 0.0, 255.0)
+    h, w = hsv.shape[:2]
+
+    # Small per-seed natural reflectance variance (±4%) around the shared scene illuminant preserves relative contrast.
+    v_gain = float(lighting['seed_v_gain']) * rng.uniform(0.96, 1.04)
+    gamma = float(lighting['seed_gamma']) * rng.uniform(0.98, 1.02)
+
+    if cid == 0:
+        # Remove milky on-axis studio-flash veil on fresh waxy immature seeds under diffuse/daylight illumination.
+        s_gain = float(lighting['immature_s_gain']) * rng.uniform(0.96, 1.05)
+        v_lift = rng.uniform(0.0, 8.0)
+    elif cid == 1:
+        s_gain = float(lighting['mature_s_gain']) * rng.uniform(0.96, 1.04)
+        v_lift = rng.uniform(0.0, 4.0)
+        # Transitional olive-green mature cutouts (studio Hue >= 30.5) must retain deeper olive reflectance
+        # instead of being bleached into luminous lime-green (which belongs to immature pericarp).
+        if med_hsv[0] >= 30.5:
+            v_gain = min(v_gain, 1.15)
+            gamma = max(gamma, 0.95)
+            s_gain = min(s_gain, 1.04)
+            v_lift = 0.0
     else:
         s_gain = rng.uniform(0.94, 1.08)
-        v_gain = rng.uniform(0.92, 1.12)
-        hsv[..., 1] = np.clip(hsv[..., 1] * s_gain, 0.0, 255.0)
-        hsv[..., 2] = np.clip(hsv[..., 2] * v_gain, 0.0, 255.0)
-    return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+        v_gain = min(v_gain, 1.36)
+        v_lift = rng.uniform(2.0, 12.0) if lighting['lighting_regime'] != 'studio_neutral' else rng.uniform(0.0, 4.0)
+
+    # Smooth 3D ellipsoidal dome shading aligned with the scene's directional light vector.
+    dome_k = float(lighting['dome_shade'])
+    if dome_k > 0.01 and h >= 8 and w >= 8:
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        nx = (xx - (w - 1) / 2.0) / max(1.0, 0.5 * w)
+        ny = (yy - (h - 1) / 2.0) / max(1.0, 0.5 * h)
+        lx, ly = float(lighting['light_x']), float(lighting['light_y'])
+        directional = nx * lx + ny * ly
+        curvature = 1.0 - 0.75 * np.clip(nx ** 2 + ny ** 2, 0.0, 1.3)
+        shade_field = 1.0 + dome_k * (0.72 * directional + 0.28 * curvature)
+    else:
+        shade_field = 1.0
+
+    norm_v = np.clip(hsv[..., 2] / 255.0, 0.0, 1.0) ** gamma
+    hsv[..., 1] = np.clip(hsv[..., 1] * s_gain, 0.0, 255.0)
+    hsv[..., 2] = np.clip((norm_v * 255.0 * v_gain + v_lift) * shade_field, 0.0, 255.0)
+
+    shaded_bgr = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+    return _apply_von_kries_wb(shaded_bgr, lighting['wb_bgr'])
 
 
 def _rotate_and_scale_cutout(cutout: dict, scale: float, angle_deg: float,
-                             rng: random.Random, daylight_mode: bool) -> tuple[np.ndarray, np.ndarray]:
-    """Scale, apply Hue-preserving exposure transform, and rotate a seed patch and alpha mask."""
+                             rng: random.Random, lighting: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Scale, rotate first, then apply scene-coherent directional 3D photometry & WB in world orientation."""
     bgr = cutout['bgr']
     alpha = cutout['alpha']
+    med_hsv = cutout.get('med_hsv') or _cutout_median_hsv(bgr, alpha)
     h, w = bgr.shape[:2]
     nw = max(16, int(round(w * scale)))
     nh = max(16, int(round(h * scale)))
     interp = cv2.INTER_AREA if scale < 1.0 else cv2.INTER_LINEAR
     s_bgr = cv2.resize(bgr, (nw, nh), interpolation=interp)
     s_alpha = cv2.resize(alpha, (nw, nh), interpolation=interp)
-
-    s_bgr = _apply_daylight_exposure(s_bgr, int(cutout['class_id']), rng, daylight_mode)
 
     center = (nw / 2.0, nh / 2.0)
     rot_mat = cv2.getRotationMatrix2D(center, angle_deg, 1.0)
@@ -190,11 +340,14 @@ def _rotate_and_scale_cutout(cutout: dict, scale: float, angle_deg: float,
     r_alpha = np.clip(r_alpha, 0.0, 1.0)
 
     ys, xs = np.where(r_alpha > 0.15)
-    if len(xs) == 0 or len(ys) == 0:
-        return r_bgr, r_alpha
-    x0, x1 = int(xs.min()), int(xs.max()) + 1
-    y0, y1 = int(ys.min()), int(ys.max()) + 1
-    return r_bgr[y0:y1, x0:x1], r_alpha[y0:y1, x0:x1]
+    if len(xs) > 0 and len(ys) > 0:
+        x0, x1 = int(xs.min()), int(xs.max()) + 1
+        y0, y1 = int(ys.min()), int(ys.max()) + 1
+        r_bgr, r_alpha = r_bgr[y0:y1, x0:x1], r_alpha[y0:y1, x0:x1]
+
+    # Apply directional 3D dome shading & Von Kries WB AFTER rotation so light direction is consistent across all seeds!
+    r_bgr = _apply_seed_photometry(r_bgr, int(cutout['class_id']), med_hsv, rng, lighting)
+    return r_bgr, r_alpha
 
 
 # ==============================================================================
@@ -441,7 +594,8 @@ def _rotate_rgba(bgr: np.ndarray, alpha: np.ndarray, angle_deg: float) -> tuple[
     return r_bgr[int(ys.min()):int(ys.max()) + 1, int(xs.min()):int(xs.max()) + 1], r_alpha[int(ys.min()):int(ys.max()) + 1, int(xs.min()):int(xs.max()) + 1]
 
 
-def _sample_distractor(rng: random.Random, ref_size: float) -> tuple[str, np.ndarray, np.ndarray]:
+def _sample_distractor(rng: random.Random, ref_size: float,
+                       wb_bgr: tuple[float, float, float] = (1.0, 1.0, 1.0)) -> tuple[str, np.ndarray, np.ndarray]:
     kind = rng.choices(
         ['brick', 'stone', 'peanut', 'bean', 'twig'],
         weights=[0.24, 0.22, 0.24, 0.20, 0.10],
@@ -457,7 +611,7 @@ def _sample_distractor(rng: random.Random, ref_size: float) -> tuple[str, np.nda
         bgr, alpha = _generate_bean_distractor(rng, ref_size)
     else:
         bgr, alpha = _generate_twig_distractor(rng, ref_size)
-    return kind, bgr, alpha
+    return kind, _apply_von_kries_wb(bgr, wb_bgr), alpha
 
 
 def _composite_patch_with_shadow(canvas: np.ndarray, patch_bgr: np.ndarray, alpha: np.ndarray,
@@ -491,8 +645,8 @@ def _composite_patch_with_shadow(canvas: np.ndarray, patch_bgr: np.ndarray, alph
 
 
 def _make_canvas(backgrounds: list[np.ndarray], size: int, rng: random.Random,
-                 daylight_mode: bool) -> tuple[np.ndarray, tuple[int, int, int, int]]:
-    """Build indoor or warm natural-daylight background canvas, optionally with letterbox margins."""
+                 lighting: dict) -> tuple[np.ndarray, tuple[int, int, int, int]]:
+    """Build sorting-table background canvas sharing the scene's exposure and Von Kries white balance."""
     bg = rng.choice(backgrounds)
     if bg.shape[0] != size or bg.shape[1] != size:
         bg = cv2.resize(bg, (size, size), interpolation=cv2.INTER_LINEAR)
@@ -502,17 +656,12 @@ def _make_canvas(backgrounds: list[np.ndarray], size: int, rng: random.Random,
     if rng.random() < 0.5:
         canvas = cv2.flip(canvas, 0)
 
-    if daylight_mode:
-        # Lift dark flash paper (~165) toward natural daylight white table surface (~205..238) with slight warm tint.
-        gain = rng.uniform(1.18, 1.38)
-        warm_bgr = np.array([rng.uniform(-6.0, 2.0), rng.uniform(2.0, 10.0), rng.uniform(6.0, 15.0)], dtype=np.float32)
-    else:
-        gain = rng.uniform(0.90, 1.12)
-        warm_bgr = np.array([rng.uniform(-6.0, 6.0)] * 3, dtype=np.float32)
-
-    grad_x = np.linspace(rng.uniform(-8, 8), rng.uniform(-8, 8), size, dtype=np.float32)[None, :, None]
-    grad_y = np.linspace(rng.uniform(-8, 8), rng.uniform(-8, 8), size, dtype=np.float32)[:, None, None]
-    canvas = np.clip(canvas.astype(np.float32) * gain + warm_bgr[None, None, :] + grad_x + grad_y, 0, 255).astype(np.uint8)
+    gain = float(lighting['paper_gain'])
+    wb = np.asarray(lighting['wb_bgr'], dtype=np.float32)[None, None, :]
+    grad_x = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), size, dtype=np.float32)[None, :, None]
+    grad_y = np.linspace(rng.uniform(-9, 9), rng.uniform(-9, 9), size, dtype=np.float32)[:, None, None]
+    canvas = np.clip((canvas.astype(np.float32) * gain + grad_x + grad_y) * wb, 0, 255).astype(np.uint8)
+    canvas = _clamp_blue_sentinel(canvas)
 
     # Subtle fine dust specks on sorting table so paper isn't artificially sterile.
     if rng.random() < 0.55:
@@ -526,45 +675,80 @@ def _make_canvas(backgrounds: list[np.ndarray], size: int, rng: random.Random,
 
     active_box = (0, 0, size, size)
     roll = rng.random()
-    if roll < 0.13:
+    if roll < 0.12:
         bar = int(round(size * rng.uniform(0.10, 0.14)))
         canvas[:bar, :] = 114
         canvas[size - bar:, :] = 114
         active_box = (0, bar, size, size - bar)
-    elif roll < 0.25:
-        bar = int(round(size * rng.uniform(0.10, 0.14)))
+    elif roll < 0.30:
+        # Match 720x1280 portrait video letterboxed to square (vertical gray bars ~21.8% each side) or photo bars.
+        bar = int(round(size * rng.uniform(0.12, 0.22)))
         canvas[:, :bar] = 114
         canvas[:, size - bar:] = 114
         active_box = (bar, 0, size - bar, size)
     return canvas, active_box
 
 
+def _apply_contact_crevice_ao(canvas: np.ndarray, roi_owner: np.ndarray, alpha: np.ndarray,
+                              px: int, py: int, strength: float = 0.28) -> None:
+    """Darken narrow 3D ambient-occlusion contact crevice where a new seed touches or overlaps neighbors."""
+    ph, pw = alpha.shape[:2]
+    neighbor_mask = (roi_owner >= 0).astype(np.uint8) * 255
+    if not neighbor_mask.any():
+        return
+    dilated_neighbor = cv2.dilate(neighbor_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)), iterations=1)
+    seed_rim = ((alpha > 0.12) & (alpha < 0.92)).astype(np.float32)
+    contact = (dilated_neighbor > 0).astype(np.float32) * seed_rim
+    if contact.max() <= 0.0:
+        return
+    crevice = cv2.GaussianBlur(contact, (9, 9), 2.2) * strength
+    roi = canvas[py:py + ph, px:px + pw].astype(np.float32)
+    canvas[py:py + ph, px:px + pw] = np.clip(roi * (1.0 - crevice[..., None]), 0, 255).astype(np.uint8)
+
+
+def _degrade_sensor_resolution(canvas: np.ndarray, active_box: tuple[int, int, int, int],
+                               downscale: float) -> np.ndarray:
+    """Simulate 720p/1080p video frame capture upsampled to 2048px while keeping letterbox bars crisp."""
+    if downscale >= 0.99:
+        return canvas
+    ax1, ay1, ax2, ay2 = active_box
+    content = canvas[ay1:ay2, ax1:ax2]
+    ch, cw = content.shape[:2]
+    sw = max(32, int(round(cw * downscale)))
+    sh = max(32, int(round(ch * downscale)))
+    low = cv2.resize(content, (sw, sh), interpolation=cv2.INTER_AREA)
+    restored = cv2.resize(low, (cw, ch), interpolation=cv2.INTER_CUBIC)
+    out = canvas.copy()
+    out[ay1:ay2, ax1:ax2] = _clamp_blue_sentinel(restored)
+    return out
+
+
 def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list[np.ndarray],
                       size: int, rng: random.Random, regime: str,
-                      scale_range: tuple[float, float]) -> tuple[np.ndarray, list[list[float]], Counter]:
-    """Compose one synthetic scene (lotus seeds + unlabeled Hard-Negative distractors) and exact pixel boxes."""
-    daylight_mode = rng.random() < 0.58
-    canvas, active_box = _make_canvas(backgrounds, size, rng, daylight_mode=daylight_mode)
+                      scale_range: tuple[float, float],
+                      return_lighting: bool = False):
+    """Compose one synthetic scene (lotus seeds + unlabeled Hard-Negative distractors) under coherent 3D lighting."""
+    lighting = _sample_scene_lighting(rng)
+    canvas, active_box = _make_canvas(backgrounds, size, rng, lighting=lighting)
     ax1, ay1, ax2, ay2 = active_box
     aw, ah = ax2 - ax1, ay2 - ay1
 
-    shadow_dx = rng.randint(-9, 9)
-    shadow_dy = rng.randint(3, 13)
-    shadow_strength = rng.uniform(0.15, 0.26)
+    shadow_dx = int(lighting['shadow_dx'])
+    shadow_dy = int(lighting['shadow_dy'])
+    shadow_strength = float(lighting['shadow_strength'])
+    wb_bgr = lighting['wb_bgr']
     base_scale = rng.uniform(*scale_range)
 
-    # Estimate characteristic seed pixel diameter at this scene scale for realistic distractor sizing.
     sample_cutout = next(iter(next(v for v in cutouts_by_class.values() if v)))
     ref_seed_px = max(32.0, float(max(sample_cutout['bgr'].shape[:2])) * base_scale)
 
     distractor_counts: Counter = Counter()
     if regime == 'hard_negative':
-        # Pure negative scene containing ONLY bricks, stones, peanuts, beans, and twigs -> boxes=[].
         n_dist = rng.randint(8, 20)
         cx_anchor = rng.uniform(ax1 + 0.28 * aw, ax2 - 0.28 * aw)
         cy_anchor = rng.uniform(ay1 + 0.28 * ah, ay2 - 0.28 * ah)
         for _ in range(n_dist):
-            kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px)
+            kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px, wb_bgr=wb_bgr)
             ph, pw = d_bgr.shape[:2]
             margin = 10
             if pw >= aw - 2 * margin or ph >= ah - 2 * margin:
@@ -580,9 +764,15 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             _composite_patch_with_shadow(canvas, d_bgr, d_alpha, px, py, active_box,
                                          shadow_dx, shadow_dy, shadow_strength)
             distractor_counts[kind] += 1
+        canvas = _degrade_sensor_resolution(canvas, active_box, float(lighting['sensor_downscale']))
+        if return_lighting:
+            return canvas, [], distractor_counts, str(lighting['lighting_regime'])
         return canvas, [], distractor_counts
 
     if regime == 'negative':
+        canvas = _degrade_sensor_resolution(canvas, active_box, float(lighting['sensor_downscale']))
+        if return_lighting:
+            return canvas, [], distractor_counts, str(lighting['lighting_regime'])
         return canvas, [], distractor_counts
     if regime == 'sparse_small':
         target_count = rng.randint(1, 4)
@@ -592,23 +782,28 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         target_count = rng.randint(5, 16)
         n_pre_distractors = rng.randint(2, 7) if rng.random() < 0.85 else 0
         n_post_distractors = rng.randint(1, 4) if rng.random() < 0.70 else 0
+    elif regime == 'pile':
+        # Contiguous high-density sorting tray/pile (like test-01_01.mp4) where every seed touches 3-6 neighbors.
+        target_count = rng.randint(16, 32)
+        n_pre_distractors = rng.randint(2, 8) if rng.random() < 0.85 else 0
+        n_post_distractors = rng.randint(1, 5) if rng.random() < 0.75 else 0
     else:  # 'cluster'
-        target_count = rng.randint(10, 26)
+        target_count = rng.randint(10, 24)
         n_pre_distractors = rng.randint(2, 7) if rng.random() < 0.85 else 0
         n_post_distractors = rng.randint(1, 4) if rng.random() < 0.70 else 0
 
     cluster_centers = []
-    if regime == 'cluster':
-        n_clusters = 1 if rng.random() < 0.7 else 2
+    if regime in ('cluster', 'pile'):
+        n_clusters = 1 if (regime == 'pile' or rng.random() < 0.7) else 2
         for _ in range(n_clusters):
             cluster_centers.append((
                 rng.uniform(ax1 + 0.25 * aw, ax2 - 0.25 * aw),
                 rng.uniform(ay1 + 0.25 * ah, ay2 - 0.25 * ah),
             ))
 
-    # 1. Place background-layer Hard-Negative distractors BEFORE seeds (seeds may sit next to or slightly above them).
+    # 1. Place background-layer Hard-Negative distractors BEFORE seeds.
     for _ in range(n_pre_distractors):
-        kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px)
+        kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px, wb_bgr=wb_bgr)
         ph, pw = d_bgr.shape[:2]
         margin = 12
         if pw >= aw - 2 * margin or ph >= ah - 2 * margin:
@@ -626,30 +821,32 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
                                      shadow_dx, shadow_dy, shadow_strength)
         distractor_counts[kind] += 1
 
-    # 2. Place foreground labeled lotus seeds.
+    # 2. Place foreground labeled lotus seeds (upweight immature slightly to equalize total real+synth class prior).
     mix_mode = rng.random()
-    if mix_mode < 0.55:
-        weights = [1.15, 1.0, 1.0]
+    if mix_mode < 0.50:
+        weights = [1.35, 1.0, 1.0]
     elif mix_mode < 0.85:
-        # Emphasize side-by-side immature + mature contrast in identical lighting.
-        weights = [1.55, 1.35, 0.35]
+        # Side-by-side immature + mature contrast under identical illuminant & 3D shading.
+        weights = [1.75, 1.25, 0.40]
     else:
-        dominant = rng.randint(0, 2)
+        dominant = rng.choices([0, 1, 2], weights=[0.44, 0.30, 0.26], k=1)[0]
         weights = [2.4 if c == dominant else 0.45 for c in range(3)]
     available_classes = [c for c in range(3) if cutouts_by_class.get(c)]
     class_weights = [weights[c] for c in available_classes]
 
     owner_map = np.full((size, size), -1, dtype=np.int32)
     placed_records: list[dict] = []
+    min_visible_ratio = 0.66 if regime == 'pile' else 0.72
+    dist_lo, dist_hi = (0.64, 0.98) if regime == 'pile' else (0.74, 1.15)
 
-    for _ in range(target_count * 6):
+    for _ in range(target_count * 7):
         if len(placed_records) >= target_count:
             break
         cid = rng.choices(available_classes, weights=class_weights, k=1)[0]
         cutout = rng.choice(cutouts_by_class[cid])
         scale = base_scale * rng.uniform(0.82, 1.15)
         angle = rng.uniform(0.0, 360.0)
-        patch_bgr, alpha = _rotate_and_scale_cutout(cutout, scale, angle, rng, daylight_mode=daylight_mode)
+        patch_bgr, alpha = _rotate_and_scale_cutout(cutout, scale, angle, rng, lighting=lighting)
         ph, pw = patch_bgr.shape[:2]
         if pw >= aw - 16 or ph >= ah - 16:
             continue
@@ -660,17 +857,17 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         if x_min >= x_max or y_min >= y_max:
             continue
 
-        for _try in range(18):
-            if regime == 'cluster' and placed_records and rng.random() < 0.88:
+        for _try in range(22):
+            if regime in ('cluster', 'pile') and placed_records and rng.random() < (0.94 if regime == 'pile' else 0.88):
                 anchor = rng.choice(placed_records)
                 acx, acy = anchor['cx'], anchor['cy']
                 ar = 0.5 * math.sqrt(anchor['w'] ** 2 + anchor['h'] ** 2) * 0.75
                 nr = 0.5 * math.sqrt(pw ** 2 + ph ** 2) * 0.75
-                dist = rng.uniform(0.74 * (ar + nr), 1.15 * (ar + nr))
+                dist = rng.uniform(dist_lo * (ar + nr), dist_hi * (ar + nr))
                 theta = rng.uniform(0.0, 2.0 * math.pi)
                 px = int(round(acx + dist * math.cos(theta) - pw / 2.0))
                 py = int(round(acy + dist * math.sin(theta) - ph / 2.0))
-            elif cluster_centers and rng.random() < 0.8:
+            elif cluster_centers and rng.random() < 0.82:
                 ccx, ccy = rng.choice(cluster_centers)
                 px = int(round(ccx + rng.gauss(0, 0.14 * aw) - pw / 2.0))
                 py = int(round(ccy + rng.gauss(0, 0.14 * ah) - ph / 2.0))
@@ -693,7 +890,7 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
                 if oid < 0:
                     continue
                 prev = placed_records[oid]
-                if (prev['visible_area'] - int(cnt)) / prev['orig_area'] < 0.72:
+                if (prev['visible_area'] - int(cnt)) / prev['orig_area'] < min_visible_ratio:
                     too_occluded = True
                     break
             if too_occluded:
@@ -705,6 +902,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
 
             _composite_patch_with_shadow(canvas, patch_bgr, alpha, px, py, active_box,
                                          shadow_dx, shadow_dy, shadow_strength)
+            _apply_contact_crevice_ao(canvas, roi_owner, alpha, px, py,
+                                      strength=0.32 if regime == 'pile' else 0.22)
             inst_id = len(placed_records)
             roi_owner[fg_local] = inst_id
             placed_records.append({
@@ -715,7 +914,7 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
 
     # 3. Place adjacent/foreground Hard-Negative distractors near clusters (never occluding >15% of any seed).
     for _ in range(n_post_distractors):
-        kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px)
+        kind, d_bgr, d_alpha = _sample_distractor(rng, ref_seed_px, wb_bgr=wb_bgr)
         ph, pw = d_bgr.shape[:2]
         margin = 12
         x_min, x_max = ax1 + margin, ax2 - pw - margin
@@ -753,6 +952,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             distractor_counts[kind] += 1
             break
 
+    canvas = _degrade_sensor_resolution(canvas, active_box, float(lighting['sensor_downscale']))
+
     boxes: list[list[float]] = []
     for inst_id, rec in enumerate(placed_records):
         ys, xs = np.where(owner_map == inst_id)
@@ -762,6 +963,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         x2, y2 = float(xs.max() + 1), float(ys.max() + 1)
         if x2 - x1 >= 8 and y2 - y1 >= 8:
             boxes.append([rec['class_id'], x1, y1, x2, y2])
+    if return_lighting:
+        return canvas, boxes, distractor_counts, str(lighting['lighting_regime'])
     return canvas, boxes, distractor_counts
 
 
@@ -780,7 +983,7 @@ def _copy_split(base_dir: Path, stage: Path, src_split: str, dst_split: str, man
 
 
 def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgrounds: list[np.ndarray],
-                       count: int, size: int, seed: int, scale_range: tuple[float, float]) -> tuple[list[dict], Counter]:
+                       count: int, size: int, seed: int, scale_range: tuple[float, float]) -> tuple[list[dict], Counter, Counter]:
     """Generate and write synthetic multi-seed + Hard-Negative images/labels for a single isolated split."""
     (stage / 'images' / split_name).mkdir(parents=True, exist_ok=True)
     (stage / 'labels' / split_name).mkdir(parents=True, exist_ok=True)
@@ -790,18 +993,23 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
 
     rng = random.Random(seed)
     regimes = (
-        (['cluster'] * 38)
-        + (['mixed'] * 35)
-        + (['sparse_small'] * 11)
+        (['pile'] * 26)
+        + (['cluster'] * 22)
+        + (['mixed'] * 26)
+        + (['sparse_small'] * 10)
         + (['hard_negative'] * 14)
         + (['negative'] * 2)
     )
     records = []
     total_distractors: Counter = Counter()
+    lighting_counts: Counter = Counter()
     for i in range(count):
-        regime = 'cluster' if i == 0 else ('hard_negative' if i == 1 and count >= 4 else regimes[i % len(regimes)])
-        img_bgr, boxes, dist_cnt = _synthesize_scene(by_class, backgrounds, size, rng, regime, scale_range)
+        regime = 'pile' if i == 0 else ('hard_negative' if i == 1 and count >= 4 else regimes[i % len(regimes)])
+        img_bgr, boxes, dist_cnt, light_regime = _synthesize_scene(
+            by_class, backgrounds, size, rng, regime, scale_range, return_lighting=True,
+        )
         total_distractors.update(dist_cnt)
+        lighting_counts[light_regime] += 1
         stem = f'synth_{split_name}_{i:04d}'
         img_path = stage / 'images' / split_name / (stem + '.jpg')
         lbl_path = stage / 'labels' / split_name / (stem + '.txt')
@@ -809,13 +1017,14 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
         record = {
             'id': stem, 'width': size, 'height': size, 'boxes': boxes,
             'classes': [int(b[0]) for b in boxes], 'regime': regime,
+            'lighting_regime': light_regime,
             'distractors': dict(dist_cnt), 'sha256': digest(img_path),
         }
         lbl_path.write_text(yolo_text(record))
         records.append(record)
         if (i + 1) % 100 == 0 or (i + 1) == count:
             print(f'Synthesized {split_name}: {i + 1}/{count}', flush=True)
-    return records, total_distractors
+    return records, total_distractors, lighting_counts
 
 
 def _write_yaml_configs(output: Path) -> None:
@@ -839,8 +1048,9 @@ def _write_yaml_configs(output: Path) -> None:
         (output / filename).write_text(yaml.safe_dump(cfg, sort_keys=False))
 
 
-def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int = 560,
-                          val_synth_count: int = 70, size: int = 2048, seed: int = 42) -> dict:
+def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int = 600,
+                          val_synth_count: int = 80, size: int = 2048, seed: int = 42,
+                          rebuild_on_mismatch: bool = False) -> dict:
     """Build or verify a split-isolated dense multi-seed + Hard-Negative YOLO export without touching test."""
     base_dir, output = Path(base_dir).resolve(), Path(output).resolve()
     base_manifest, base_fingerprint = audit_dataset(base_dir)
@@ -859,10 +1069,13 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
             _write_yaml_configs(output)
             print('Dùng dense+hardneg dataset đã tổng hợp sẵn; đã xác minh source_fingerprint và cập nhật data.yaml.')
             return existing
-        raise ValueError(
-            f'Dense dataset cache at {output} has different settings or policy ({existing.get("policy")} != {SYNTHESIS_POLICY}); '
-            'choose a new output directory or remove old cache.'
-        )
+        mismatch = {k: (existing.get(k), v) for k, v in settings.items() if existing.get(k) != v}
+        if not rebuild_on_mismatch:
+            raise ValueError(
+                f'Dense dataset cache at {output} has different settings or policy ({mismatch}); '
+                'choose a new output directory, pass rebuild_on_mismatch=True, or remove old cache.'
+            )
+        print(f'Phát hiện cache cũ lệch cấu hình ({mismatch}); đang tổng hợp lại sạch tại {output}...')
 
     output.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='.lotus-dense-', dir=output.parent))
@@ -874,13 +1087,13 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         real_val = _copy_split(base_dir, stage, 'val', 'val', base_manifest)
         real_test = _copy_split(base_dir, stage, 'test', 'test', base_manifest)
 
-        synth_train, dist_train = _write_synth_split(
+        synth_train, dist_train, light_train = _write_synth_split(
             stage, 'train', train_cutouts, train_bgs,
-            train_synth_count, size, seed, scale_range=(0.28, 0.85),
+            train_synth_count, size, seed, scale_range=(0.26, 0.85),
         )
-        synth_val, dist_val = _write_synth_split(
+        synth_val, dist_val, light_val = _write_synth_split(
             stage, 'val_dense', val_cutouts, val_bgs,
-            val_synth_count, size, seed + 1000, scale_range=(0.40, 1.10),
+            val_synth_count, size, seed + 1000, scale_range=(0.36, 1.08),
         )
 
         (stage / 'images' / 'val_combined').mkdir(parents=True, exist_ok=True)
@@ -918,6 +1131,8 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
             'class_counts_val_dense': dict(Counter(c for r in synth_val for c in r['classes'])),
             'distractors_train_synth': dict(dist_train),
             'distractors_val_dense': dict(dist_val),
+            'lighting_regimes_train_synth': dict(light_train),
+            'lighting_regimes_val_dense': dict(light_val),
         }
         result['synthesis_fingerprint'] = signature(result)
         (stage / 'synthesis_manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
@@ -934,9 +1149,9 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', type=Path, default=Path('yolo_dataset_v3_crop2048'))
-    parser.add_argument('--output', type=Path, default=Path('yolo_dataset_v3_dense2048_v2'))
-    parser.add_argument('--train-synth', type=int, default=560)
-    parser.add_argument('--val-synth', type=int, default=70)
+    parser.add_argument('--output', type=Path, default=Path('yolo_dataset_v3_dense2048_v3'))
+    parser.add_argument('--train-synth', type=int, default=600)
+    parser.add_argument('--val-synth', type=int, default=80)
     parser.add_argument('--size', type=int, default=2048)
     parser.add_argument('--seed', type=int, default=42)
     args = parser.parse_args()

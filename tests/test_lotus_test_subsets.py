@@ -13,6 +13,7 @@ from scripts.lotus_test_subsets import (
     TEST_IMPURITY_IMAGES,
     aggregate_subset_diagnostics,
     classify_test_source,
+    evaluate_validation_operating_point,
     resolve_test_manifest,
     stage_yolo_test_subsets,
     summarize_image_diagnostics,
@@ -125,6 +126,55 @@ class TestSubsetAnalysisTests(unittest.TestCase):
         self.assertAlmostEqual(float(agg.loc['with_impurities', 'immature_to_mature_rate']), 1.0)
         self.assertAlmostEqual(float(agg.loc['all', 'immature_to_mature_rate']), 0.5)
 
+    def test_validation_operating_point_rejects_test_and_audits_argmax_collapse(self):
+        import torch
+
+        class _StubBoxes:
+            def __init__(self, xyxy, cls, conf):
+                self.xyxy = torch.tensor(xyxy, dtype=torch.float32)
+                self.cls = torch.tensor(cls, dtype=torch.float32)
+                self.conf = torch.tensor(conf, dtype=torch.float32)
+
+            def __len__(self):
+                return int(self.xyxy.shape[0])
+
+        class _StubRes:
+            def __init__(self, boxes):
+                self.boxes = boxes
+
+        class _StubModel:
+            def __init__(self):
+                self.idx = 0
+
+            def predict(self, **kwargs):
+                i = self.idx
+                self.idx += 1
+                if i == 0:
+                    # True immature misclassified as mature at conf=0.82
+                    return [_StubRes(_StubBoxes([[4, 4, 28, 28]], [1], [0.82]))]
+                # Empty hard-negative image with 1 false positive
+                return [_StubRes(_StubBoxes([[2, 2, 14, 14]], [1], [0.51]))]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            data_dir = Path(tmp) / 'dense_export'
+            (data_dir / 'images/val_dense').mkdir(parents=True)
+            (data_dir / 'labels/val_dense').mkdir(parents=True)
+            Image.new('RGB', (32, 32), (180, 180, 180)).save(data_dir / 'images/val_dense/s0.jpg')
+            (data_dir / 'labels/val_dense/s0.txt').write_text('0 0.5 0.5 0.75 0.75\n')
+            Image.new('RGB', (32, 32), (180, 180, 180)).save(data_dir / 'images/val_dense/s1.jpg')
+            (data_dir / 'labels/val_dense/s1.txt').write_text('')
+
+            with self.assertRaisesRegex(ValueError, 'never pass test'):
+                evaluate_validation_operating_point(_StubModel(), data_dir, splits=('test',))
+
+            df = evaluate_validation_operating_point(_StubModel(), data_dir, model_label='Stub', splits=('val_dense',))
+            row = df.iloc[0]
+            self.assertEqual(int(row['images']), 2)
+            self.assertEqual(int(row['hardneg_empty_images']), 1)
+            self.assertAlmostEqual(float(row['op_immature_recall']), 0.0)
+            self.assertAlmostEqual(float(row['immature_to_mature_rate']), 1.0)
+            self.assertAlmostEqual(float(row['hardneg_fp_per_empty_image']), 1.0)
+
     def test_updated_notebooks_are_valid_json_and_python(self):
         repo_root = Path(__file__).resolve().parent.parent
         notebooks = [
@@ -133,6 +183,12 @@ class TestSubsetAnalysisTests(unittest.TestCase):
             'lotus_yolov8_training.ipynb',
             'lotus_rtdetr_training.ipynb',
             'lotus_yolo_compare.ipynb',
+            'lotus_yolo_video_test.ipynb',
+            'lotus_dataset_construction.ipynb',
+            'core_training/core_yolo11n_training.ipynb',
+            'core_training/core_yolov8n_training.ipynb',
+            'core_training/core_yolo26x_training.ipynb',
+            'core_training/core_rtdetr_x_training.ipynb',
         ]
         for nb_name in notebooks:
             nb = json.loads((repo_root / nb_name).read_text(encoding='utf-8'))

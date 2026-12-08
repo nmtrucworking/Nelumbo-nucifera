@@ -40,6 +40,7 @@ class VideoRunConfig:
     """Explicit configuration for a single managed Lotus video run."""
     input_size: int = 1280
     preprocess_mode: str = 'lotus_letterbox'  # 'lotus_letterbox' | 'raw'
+    color_balance: str = 'none'               # 'none' | 'auto_paper_wb'
     conf: float = 0.25
     iou: float = 0.45
     max_det: int = 1000
@@ -64,6 +65,8 @@ class VideoRunConfig:
             raise ValueError('input_size must be a positive multiple of 32 (at least 32)')
         if self.preprocess_mode not in {'lotus_letterbox', 'raw'}:
             raise ValueError(f'Unsupported preprocess_mode: {self.preprocess_mode}')
+        if self.color_balance not in {'none', 'auto_paper_wb'}:
+            raise ValueError(f'Unsupported color_balance: {self.color_balance}')
         if self.mode not in {'track', 'predict'}:
             raise ValueError(f'Unsupported mode: {self.mode}')
         if self.count_mode not in {'unique_track', 'counting_line'}:
@@ -130,24 +133,63 @@ def read_frame(video_path: str | Path, frame_idx: int = 0) -> np.ndarray:
     return frame
 
 
+def estimate_paper_wb_gains(
+    frame_bgr: np.ndarray,
+    min_val: int = 155,
+    max_sat: int = 55,
+    min_pixel_fraction: float = 0.015,
+    max_gain_delta: float = 0.18,
+) -> np.ndarray:
+    """Estimate luminance-preserving Von Kries BGR white-balance gains from neutral sorting-table pixels."""
+    hsv = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2HSV)
+    mask = (hsv[..., 2] >= min_val) & (hsv[..., 1] <= max_sat)
+    if float(mask.mean()) < min_pixel_fraction:
+        return np.ones(3, dtype=np.float32)
+    med_bgr = np.median(frame_bgr[mask].astype(np.float32), axis=0)
+    if np.any(med_bgr < 40.0):
+        return np.ones(3, dtype=np.float32)
+    lum = float(0.114 * med_bgr[0] + 0.587 * med_bgr[1] + 0.299 * med_bgr[2])
+    gains = lum / np.maximum(med_bgr, 1.0)
+    return np.clip(gains, 1.0 - max_gain_delta, 1.0 + max_gain_delta).astype(np.float32)
+
+
+def apply_von_kries_gains(frame_bgr: np.ndarray, gains_bgr: np.ndarray) -> np.ndarray:
+    """Apply diagonal BGR white-balance gains without modifying spatial geometry."""
+    if np.allclose(gains_bgr, 1.0, atol=1e-3):
+        return frame_bgr
+    scaled = frame_bgr.astype(np.float32) * gains_bgr.reshape((1, 1, 3))
+    return np.clip(scaled, 0.0, 255.0).astype(np.uint8)
+
+
 def preprocess_frame_bgr(
     frame_bgr: np.ndarray,
     input_size: int = 1280,
     preprocess_mode: str = 'lotus_letterbox',
+    color_balance: str = 'none',
+    wb_gains_bgr: np.ndarray | None = None,
 ) -> tuple[np.ndarray, dict[str, Any] | None]:
     """Prepare a BGR OpenCV frame for Ultralytics inference without channel swaps.
 
     When ``preprocess_mode == 'lotus_letterbox'``, mirrors ``scripts/lotus_preprocess.py``:
-    BGR -> RGB PIL -> label-independent square letterbox (LANCZOS + RGB (114, 114, 114) pad)
-    -> explicit RGB -> BGR numpy array for Ultralytics.
+    optional scene-level Von Kries white balance -> BGR -> RGB PIL -> label-independent square letterbox
+    (LANCZOS + RGB (114, 114, 114) pad) -> explicit RGB -> BGR numpy array for Ultralytics.
     """
+    if color_balance not in {'none', 'auto_paper_wb'}:
+        raise ValueError(f'Unsupported color_balance: {color_balance}')
+    work_bgr = frame_bgr
+    if color_balance == 'auto_paper_wb':
+        gains = wb_gains_bgr if wb_gains_bgr is not None else estimate_paper_wb_gains(frame_bgr)
+        work_bgr = apply_von_kries_gains(frame_bgr, gains)
+    elif wb_gains_bgr is not None:
+        work_bgr = apply_von_kries_gains(frame_bgr, wb_gains_bgr)
+
     if preprocess_mode == 'raw':
-        return frame_bgr, None
+        return work_bgr, None
     if preprocess_mode != 'lotus_letterbox':
         raise ValueError(f'Unsupported preprocess_mode: {preprocess_mode}')
-    height, width = frame_bgr.shape[:2]
+    height, width = work_bgr.shape[:2]
     plan = plan_transform(width, height, [], size=input_size, crop_allowed=False)
-    rgb_pil = Image.fromarray(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB))
+    rgb_pil = Image.fromarray(cv2.cvtColor(work_bgr, cv2.COLOR_BGR2RGB))
     rendered_rgb = render_image(rgb_pil, plan)
     rendered_bgr = cv2.cvtColor(np.asarray(rendered_rgb), cv2.COLOR_RGB2BGR)
     return rendered_bgr, plan
@@ -462,6 +504,7 @@ def inspect_frame_comparison(
     max_det: int = 1000,
     device: str = 'auto',
     preprocess_mode: str = 'lotus_letterbox',
+    color_balance: str = 'none',
     model_label: str = '',
 ) -> dict[str, Any]:
     """Run single-frame inference across multiple input sizes for visual & color diagnostics."""
@@ -480,6 +523,7 @@ def inspect_frame_comparison(
         cfg = VideoRunConfig(
             input_size=size,
             preprocess_mode=preprocess_mode,
+            color_balance=color_balance,
             conf=conf,
             iou=iou,
             max_det=max_det,
@@ -490,7 +534,12 @@ def inspect_frame_comparison(
             model_label=model_label or Path(str(weights_or_model)).stem if isinstance(weights_or_model, (str, Path)) else model_label,
         )
         cfg.validate()
-        model_input_bgr, plan = preprocess_frame_bgr(frame_bgr, input_size=size, preprocess_mode=preprocess_mode)
+        model_input_bgr, plan = preprocess_frame_bgr(
+            frame_bgr,
+            input_size=size,
+            preprocess_mode=preprocess_mode,
+            color_balance=color_balance,
+        )
         t0 = time.perf_counter()
         result = _run_model_step(model, model_input_bgr, cfg, resolved_device, use_track=False)
         infer_ms = (time.perf_counter() - t0) * 1000.0
@@ -505,6 +554,7 @@ def inspect_frame_comparison(
         summary_rows.append({
             'input_size': size,
             'preprocess_mode': preprocess_mode,
+            'color_balance': color_balance,
             **counts,
             'total': len(dets),
             'mean_conf': round(mean_conf, 4),
@@ -592,6 +642,7 @@ def run_video_pipeline(
     processed_frames = 0
     total_box_detections = 0
     total_infer_ms = 0.0
+    wb_ema_gains: np.ndarray | None = None
     t_start = time.perf_counter()
 
     try:
@@ -604,10 +655,16 @@ def run_video_pipeline(
                     raw_frame_idx += 1
                     continue
 
+                if config.color_balance == 'auto_paper_wb':
+                    inst_gains = estimate_paper_wb_gains(frame_bgr)
+                    wb_ema_gains = inst_gains if wb_ema_gains is None else (0.85 * wb_ema_gains + 0.15 * inst_gains)
+
                 model_input_bgr, plan = preprocess_frame_bgr(
                     frame_bgr,
                     input_size=config.input_size,
                     preprocess_mode=config.preprocess_mode,
+                    color_balance=config.color_balance,
+                    wb_gains_bgr=wb_ema_gains,
                 )
                 t0 = time.perf_counter()
                 result = _run_model_step(
@@ -690,6 +747,7 @@ def run_video_pipeline(
         'confirmed_total': sum(final_counts.values()),
         'class_switches': aggregator.class_switches if aggregator is not None else 0,
         'output_video': str(out_video_path) if config.save_video else None,
+        'wb_final_gains_bgr': [round(float(x), 4) for x in wb_ema_gains.tolist()] if wb_ema_gains is not None else None,
     }
     try:
         meta.update(detector_metadata(model))

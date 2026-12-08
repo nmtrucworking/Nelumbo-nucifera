@@ -189,6 +189,9 @@ def summarize_image_diagnostics(predictions: list[list[float]], truth: list[list
     mature_to_overripe = sum(int(truth[gi][0]) == 1 and int(predictions[pi][0]) == 2 for _, pi, gi in matches)
     overripe_to_mature = sum(int(truth[gi][0]) == 2 and int(predictions[pi][0]) == 1 for _, pi, gi in matches)
 
+    correct_by_cls = Counter(
+        int(truth[gi][0]) for _, pi, gi in matches if int(predictions[pi][0]) == int(truth[gi][0])
+    )
     unmatched_preds = [predictions[pi] for pi in range(len(predictions)) if pi not in used_p]
     bg_by_cls = Counter(int(p[0]) for p in unmatched_preds)
     missed_by_cls = Counter(int(truth[gi][0]) for gi in range(len(truth)) if gi not in used_g)
@@ -201,6 +204,9 @@ def summarize_image_diagnostics(predictions: list[list[float]], truth: list[list
         'immature_gt_objects': immature_gt,
         'mature_gt_objects': mature_gt,
         'overripe_gt_objects': overripe_gt,
+        'correct_immature': correct_by_cls[0],
+        'correct_mature': correct_by_cls[1],
+        'correct_overripe': correct_by_cls[2],
         'immature_to_mature': immature_to_mature,
         'immature_to_overripe': immature_to_overripe,
         'mature_to_immature': mature_to_immature,
@@ -227,6 +233,7 @@ def aggregate_subset_diagnostics(per_image_df: pd.DataFrame, model_col: str | No
     sum_cols = [
         'ground_truth_objects', 'predicted_objects', 'correct', 'wrong_label',
         'immature_gt_objects', 'mature_gt_objects', 'overripe_gt_objects',
+        'correct_immature', 'correct_mature', 'correct_overripe',
         'immature_to_mature', 'immature_to_overripe', 'mature_to_immature',
         'mature_to_overripe', 'overripe_to_mature',
         'unmatched_predictions', 'bg_fp_immature', 'bg_fp_mature', 'bg_fp_overripe',
@@ -274,6 +281,7 @@ def aggregate_subset_diagnostics(per_image_df: pd.DataFrame, model_col: str | No
                 **{c: int(totals[c]) if n_imgs else 0 for c in present_cols},
                 'bg_fp_per_image': (bg_fp / n_imgs) if n_imgs > 0 else None,
                 'immature_to_mature_rate': (imm_to_mat / imm_gt) if imm_gt > 0 else None,
+                'op_immature_recall': (int(totals.get('correct_immature', 0)) / imm_gt) if imm_gt > 0 and 'correct_immature' in present_cols else None,
                 'op_precision': p_op,
                 'op_recall': r_op,
                 'op_f1': f1_op,
@@ -504,6 +512,122 @@ def plot_subset_comparison(summary_df: pd.DataFrame, save_path: Path | None = No
         save_path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_path, dpi=140, bbox_inches='tight')
     return fig
+
+
+def evaluate_validation_operating_point(
+    model,
+    data_dir: Path,
+    model_label: str = '',
+    splits: tuple[str, ...] = ('val', 'val_dense'),
+    imgsz: int = 2048,
+    device: str = 'cpu',
+    diag_conf: float = 0.25,
+    diag_iou: float = 0.45,
+    match_iou: float = 0.5,
+    max_det: int = 1000,
+    out_csv: Path | None = None,
+) -> pd.DataFrame:
+    """Audit single-label operating-point (.predict conf=0.25) class recall & hard-negative FP on validation splits.
+
+    Strictly forbids 'test' so checkpoint selection exposes argmax class-competition collapse (e.g. immature -> mature)
+    that Ultralytics .val(conf=0.001, multi_label=True) hides, without ever touching the held-out test split.
+    """
+    data_dir = Path(data_dir).resolve()
+    if any(sp == 'test' or sp.startswith('test') for sp in splits):
+        raise ValueError('evaluate_validation_operating_point is strictly for validation splits; never pass test.')
+
+    summary_rows = []
+    for sp in splits:
+        img_dir = data_dir / 'images' / sp
+        lbl_dir = data_dir / 'labels' / sp
+        if not img_dir.is_dir() or not lbl_dir.is_dir():
+            continue
+        img_files = sorted(p for p in img_dir.iterdir() if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'})
+        if not img_files:
+            continue
+
+        diags = []
+        hardneg_imgs, hardneg_fps = 0, 0
+        for img_path in img_files:
+            with Image.open(img_path) as image:
+                rgb = np.asarray(ImageOps.exif_transpose(image).convert('RGB'))
+                w, h = rgb.shape[1], rgb.shape[0]
+            lbl_path = lbl_dir / f'{img_path.stem}.txt'
+            truth = []
+            if lbl_path.is_file():
+                for line in lbl_path.read_text(encoding='utf-8').splitlines():
+                    if not line.strip():
+                        continue
+                    cid, xc, yc, bw, bh = map(float, line.split())
+                    truth.append([
+                        int(cid),
+                        (xc - bw / 2.0) * w,
+                        (yc - bh / 2.0) * h,
+                        (xc + bw / 2.0) * w,
+                        (yc + bh / 2.0) * h,
+                    ])
+            res = model.predict(
+                source=rgb[..., ::-1].copy(),
+                imgsz=imgsz,
+                device=device,
+                conf=diag_conf,
+                iou=diag_iou,
+                max_det=max_det,
+                agnostic_nms=False,
+                augment=False,
+                verbose=False,
+            )[0]
+            predictions = [
+                [int(cid), *coords, float(conf_score)]
+                for coords, cid, conf_score in zip(
+                    res.boxes.xyxy.cpu().tolist(),
+                    res.boxes.cls.cpu().tolist(),
+                    res.boxes.conf.cpu().tolist(),
+                )
+            ] if res.boxes is not None and len(res.boxes) else []
+            d = summarize_image_diagnostics(predictions, truth, match_iou=match_iou)
+            diags.append(d)
+            if len(truth) == 0:
+                hardneg_imgs += 1
+                hardneg_fps += len(predictions)
+
+        df_sp = pd.DataFrame(diags)
+        tot = df_sp.sum()
+        n_imgs = len(df_sp)
+        gt_total = int(tot['ground_truth_objects'])
+        pred_total = int(tot['predicted_objects'])
+        correct_total = int(tot['correct'])
+        imm_gt = int(tot['immature_gt_objects'])
+        mat_gt = int(tot['mature_gt_objects'])
+        ove_gt = int(tot['overripe_gt_objects'])
+
+        p_op = (correct_total / pred_total) if pred_total > 0 else None
+        r_op = (correct_total / gt_total) if gt_total > 0 else None
+        f1_op = (2.0 * p_op * r_op / (p_op + r_op)) if (p_op and r_op and (p_op + r_op) > 0) else 0.0
+        summary_rows.append({
+            'model': model_label or 'detector',
+            'val_split': sp,
+            'images': n_imgs,
+            'hardneg_empty_images': hardneg_imgs,
+            'ground_truth_objects': gt_total,
+            'predicted_objects': pred_total,
+            'op_precision': p_op,
+            'op_recall': r_op,
+            'op_f1': f1_op,
+            'op_immature_recall': (int(tot['correct_immature']) / imm_gt) if imm_gt > 0 else None,
+            'op_mature_recall': (int(tot['correct_mature']) / mat_gt) if mat_gt > 0 else None,
+            'op_overripe_recall': (int(tot['correct_overripe']) / ove_gt) if ove_gt > 0 else None,
+            'immature_to_mature_rate': (int(tot['immature_to_mature']) / imm_gt) if imm_gt > 0 else None,
+            'bg_fp_per_image': float(tot['unmatched_predictions']) / n_imgs if n_imgs > 0 else 0.0,
+            'hardneg_fp_per_empty_image': (hardneg_fps / hardneg_imgs) if hardneg_imgs > 0 else None,
+        })
+
+    out_df = pd.DataFrame(summary_rows)
+    if out_csv is not None and not out_df.empty:
+        out_csv = Path(out_csv)
+        out_csv.parent.mkdir(parents=True, exist_ok=True)
+        out_df.to_csv(out_csv, index=False)
+    return out_df
 
 
 def evaluate_model_on_test_subsets(

@@ -69,6 +69,17 @@ class DenseSynthesisTests(unittest.TestCase):
         # Cache reuse must return identical manifest without rebuilding.
         cached = prepare_dense_dataset(base, dense, train_synth_count=8, val_synth_count=4, size=256, seed=42)
         self.assertEqual(cached['synthesis_fingerprint'], manifest['synthesis_fingerprint'])
+        self.assertIn('lighting_regimes_train_synth', manifest)
+        self.assertEqual(sum(manifest['lighting_regimes_train_synth'].values()), 8)
+
+        # Stale policy/settings must raise by default, and rebuild cleanly when rebuild_on_mismatch=True.
+        with self.assertRaisesRegex(ValueError, 'different settings or policy'):
+            prepare_dense_dataset(base, dense, train_synth_count=6, val_synth_count=4, size=256, seed=42)
+        rebuilt = prepare_dense_dataset(
+            base, dense, train_synth_count=6, val_synth_count=4, size=256, seed=42, rebuild_on_mismatch=True,
+        )
+        self.assertEqual(rebuilt['counts']['train_synth'], 6)
+        self.assertNotEqual(rebuilt['synthesis_fingerprint'], manifest['synthesis_fingerprint'])
 
 
 if __name__ == '__main__':

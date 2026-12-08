@@ -14,6 +14,7 @@ from scripts.lotus_video import (
     TrackAggregator,
     VideoRunConfig,
     build_comparison_tables,
+    estimate_paper_wb_gains,
     get_video_info,
     inspect_frame_comparison,
     map_box_to_original,
@@ -76,6 +77,21 @@ class LotusVideoTests(unittest.TestCase):
         self.assertEqual(tuple(int(v) for v in rendered[64, 0]), (114, 114, 114))
         # Center of content should still be BGR (255, 40, 10)
         self.assertEqual(tuple(int(v) for v in rendered[64, 64]), (255, 40, 10))
+
+    def test_auto_paper_wb_neutralizes_warm_cast_and_preserves_letterbox_bars(self):
+        # Warm yellowish sorting paper BGR = (185, 208, 224) -> B gain > 1, R gain < 1
+        frame = np.full((160, 90, 3), (185, 208, 224), dtype=np.uint8)
+        gains = estimate_paper_wb_gains(frame)
+        self.assertGreater(float(gains[0]), 1.02)
+        self.assertLess(float(gains[2]), 0.98)
+        rendered, _ = preprocess_frame_bgr(
+            frame, input_size=128, preprocess_mode='lotus_letterbox', color_balance='auto_paper_wb',
+        )
+        # Padding strip remains exact (114, 114, 114), while center paper becomes near-neutral gray
+        self.assertEqual(tuple(int(v) for v in rendered[64, 0]), (114, 114, 114))
+        b_c, g_c, r_c = (int(v) for v in rendered[64, 64])
+        self.assertLessEqual(abs(r_c - b_c), 4)
+        self.assertLessEqual(abs(r_c - g_c), 4)
 
     def test_inverse_box_mapping_matches_lotus_preprocess_for_1280_and_2048(self):
         orig_w, orig_h = 720, 1280
