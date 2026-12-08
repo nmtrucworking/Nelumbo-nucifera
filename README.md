@@ -80,7 +80,7 @@ YOLO26x là biến thể Extra Large của YOLO26; RT-DETR-X bổ sung kiến tr
 Checkpoint sau huấn luyện:
 
 ```text
-runs/detect/yolo26x_lotus_accuracy_v3_crop2048/weights/best.pt
+runs/detect/v3_appearance/yolo26x_lotus_accuracy_v3_crop2048/weights/best.pt
 runs/detect/rtdetr_x_lotus_accuracy_v3_crop2048/weights/best.pt
 ```
 
@@ -97,8 +97,8 @@ Notebook `lotus_yolo_compare.ipynb` hỗ trợ cả bốn mô hình; chọn từ
 Checkpoint mặc định sau train:
 
 ```text
-runs/detect/yolo11n_lotus_appearance_v3_crop2048/weights/best.pt
-runs/detect/yolov8n_lotus_appearance_v3_crop2048/weights/best.pt
+runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048/weights/best.pt
+runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048/weights/best.pt
 ```
 
 Nếu run có hậu tố, cập nhật `WEIGHTS`/`RUN_DIR` tương ứng. Các notebook ảnh yêu cầu checkpoint thật đã train; không tự thay bằng model pretrained COCO. Đầu ra dùng trực tiếp `result.boxes` và hậu xử lý native của kiến trúc; không tự đổi nhãn bằng màu hay gộp/tách bbox sau dự đoán.
@@ -134,3 +134,5 @@ Repo cung cấp sẵn `dataset_processed/2048/` (nguồn xử lý và JSON, kho�
 Sau khi clone bản repo mới, chạy cell “Tiền xử lý và giữ nguyên split” như bình thường: helper kiểm tra hash ảnh/nhãn gốc, ảnh xử lý và export, xác nhận split rồi sửa `data.yaml` theo đường dẫn runtime. Không decode toàn bộ ảnh gốc để chia lại và không crop/resize lại. Kiểm tra trên máy local mất khoảng 2 giây; thời gian clone và tốc độ đĩa trên Colab/Kaggle có thể khác. Nếu cache thiếu, helper tạo phần còn thiếu; nếu dữ liệu đã thay đổi, helper báo lỗi thay vì dùng nhãn cũ.
 
 Notebook YOLO26 đã được cập nhật từ các commit Colab mới nhất trước khi bổ sung cache. Checkout Colab cũ không tự pull để tránh ghi đè công việc đang làm; hãy dùng checkout mới/đổi `REPO_DIR` khi cần lấy phiên bản này.
+
+Các lượt chạy đã được gom theo phiên bản trong `runs/detect`; xem [bảng nhóm phiên bản](runs/detect/README.md). `runs/detect/latest` trỏ tới `v6_hardneg` (nhập từ `runs 7`). Notebook suy luận ưu tiên checkpoint v6; compare mặc định chọn YOLO11n, YOLOv8n, YOLO26x. Notebook train tiếp tục ghi vào nhóm `v6_hardneg`.
