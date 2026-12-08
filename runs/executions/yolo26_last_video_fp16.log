@@ -1,0 +1,103 @@
+OUTPUT /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/video/yolo26x_last_2048_fp16_20261209_012416
+MODEL {'model_family': 'yolo', 'architecture': 'yolo26x', 'postprocess': 'class-aware NMS', 'nms_iou_effective': True}
+START test-01_01.mp4 2026-12-09T01:24:17.221503
+DONE test-01_01.mp4 528 1.62
+START test-01_02.mp4 2026-12-09T01:29:44.239307
+DONE test-01_02.mp4 444 1.61
+START test-01_03.mp4 2026-12-09T01:34:19.472831
+Traceback (most recent call last):
+  File "/tmp/lotus_video_yolo26_last.py", line 17, in <module>
+    result=run_video_pipeline(model,src,out/src.stem,cfg);results.append(result)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/scripts/lotus_video.py", line 670, in run_video_pipeline
+    result = _run_model_step(
+        model,
+    ...<3 lines>...
+        use_track=(config.mode == 'track'),
+    )
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/scripts/lotus_video.py", line 410, in _run_model_step
+    results = model.track(
+        source=model_input_bgr,
+    ...<2 lines>...
+        **common_kwargs,
+    )
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/model.py", line 612, in track
+    return self.predict(source=source, stream=stream, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/model.py", line 569, in predict
+    return current.predict_cli(source, cfg=cfg) if is_cli else current(source=source, stream=stream, cfg=cfg)
+                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/predictor.py", line 271, in __call__
+    return list(self.stream_inference(source, model, *args, **kwargs))  # merge list of Results into one
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 71, in inference_mode
+    response = gen.send(None)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/predictor.py", line 433, in stream_inference
+    preds = self.inference(im, *args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/predictor.py", line 226, in inference
+    return self.model(im, *args, augment=self.args.augment, embed=self.args.embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/autobackend.py", line 352, in forward
+    y = self.backend.forward(im, **forward_kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/backends/pytorch.py", line 97, in forward
+    return self.model(im, augment=augment, embed=embed, **kwargs)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/tasks.py", line 163, in forward
+    return self.predict(x, *args, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/tasks.py", line 180, in predict
+    return self._predict_once(x, profile, embed)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/tasks.py", line 202, in _predict_once
+    x = m(x)  # run
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/modules/block.py", line 325, in forward
+    y.extend(m(y[-1]) for m in self.m)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/modules/block.py", line 325, in <genexpr>
+    y.extend(m(y[-1]) for m in self.m)
+             ~^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/modules/block.py", line 359, in forward
+    return self.cv3(torch.cat((self.m(self.cv1(x)), self.cv2(x)), 1))
+                                      ~~~~~~~~^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/nn/modules/conv.py", line 98, in forward_fuse
+    return self.act(self.conv(x))
+                    ~~~~~~~~~^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+KeyboardInterrupt

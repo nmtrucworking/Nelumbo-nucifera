@@ -1,0 +1,3802 @@
+[
+  {
+    "track_id": 1,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 443,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 443
+    },
+    "class_conf_sums": {
+      "mature": 425.3811
+    }
+  },
+  {
+    "track_id": 2,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 443,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 443
+    },
+    "class_conf_sums": {
+      "mature": 429.892
+    }
+  },
+  {
+    "track_id": 3,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 242,
+    "first_frame": 0,
+    "last_frame": 241,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 242
+    },
+    "class_conf_sums": {
+      "mature": 231.2839
+    }
+  },
+  {
+    "track_id": 4,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 271,
+    "first_frame": 0,
+    "last_frame": 270,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 271
+    },
+    "class_conf_sums": {
+      "mature": 256.835
+    }
+  },
+  {
+    "track_id": 5,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 153,
+    "first_frame": 0,
+    "last_frame": 152,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 153
+    },
+    "class_conf_sums": {
+      "mature": 138.6824
+    }
+  },
+  {
+    "track_id": 6,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 190,
+    "first_frame": 0,
+    "last_frame": 189,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 190
+    },
+    "class_conf_sums": {
+      "mature": 182.6634
+    }
+  },
+  {
+    "track_id": 7,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 443,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 443
+    },
+    "class_conf_sums": {
+      "overripe": 426.9075
+    }
+  },
+  {
+    "track_id": 8,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 442,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 441,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 406.0859,
+      "overripe": 0.7091
+    }
+  },
+  {
+    "track_id": 9,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 442,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 14,
+    "class_frame_counts": {
+      "immature": 8,
+      "mature": 434
+    },
+    "class_conf_sums": {
+      "immature": 5.5062,
+      "mature": 398.1589
+    }
+  },
+  {
+    "track_id": 10,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 443,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 443
+    },
+    "class_conf_sums": {
+      "mature": 394.8343
+    }
+  },
+  {
+    "track_id": 11,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 431,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 79,
+    "class_frame_counts": {
+      "mature": 233,
+      "overripe": 198
+    },
+    "class_conf_sums": {
+      "mature": 178.3094,
+      "overripe": 143.3201
+    }
+  },
+  {
+    "track_id": 12,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 433,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 62,
+    "class_frame_counts": {
+      "mature": 384,
+      "overripe": 49
+    },
+    "class_conf_sums": {
+      "mature": 272.5762,
+      "overripe": 29.69
+    }
+  },
+  {
+    "track_id": 13,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 441,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 97,
+    "class_frame_counts": {
+      "immature": 136,
+      "mature": 305
+    },
+    "class_conf_sums": {
+      "immature": 89.3832,
+      "mature": 219.1273
+    }
+  },
+  {
+    "track_id": 14,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 441,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 8,
+    "class_frame_counts": {
+      "immature": 4,
+      "mature": 437
+    },
+    "class_conf_sums": {
+      "immature": 2.3972,
+      "mature": 370.1918
+    }
+  },
+  {
+    "track_id": 15,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 437,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 39,
+    "class_frame_counts": {
+      "immature": 381,
+      "mature": 56
+    },
+    "class_conf_sums": {
+      "immature": 339.9219,
+      "mature": 40.4273
+    }
+  },
+  {
+    "track_id": 16,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 0,
+    "last_frame": 0,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.7232
+    }
+  },
+  {
+    "track_id": 17,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 240,
+    "first_frame": 0,
+    "last_frame": 257,
+    "class_switches": 36,
+    "class_frame_counts": {
+      "immature": 190,
+      "mature": 50
+    },
+    "class_conf_sums": {
+      "immature": 152.2165,
+      "mature": 33.6902
+    }
+  },
+  {
+    "track_id": 18,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 437,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 32,
+    "class_frame_counts": {
+      "immature": 44,
+      "mature": 393
+    },
+    "class_conf_sums": {
+      "immature": 32.8784,
+      "mature": 340.6892
+    }
+  },
+  {
+    "track_id": 19,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 264,
+    "first_frame": 0,
+    "last_frame": 269,
+    "class_switches": 24,
+    "class_frame_counts": {
+      "mature": 15,
+      "overripe": 249
+    },
+    "class_conf_sums": {
+      "mature": 7.666,
+      "overripe": 203.2071
+    }
+  },
+  {
+    "track_id": 20,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 434,
+    "first_frame": 0,
+    "last_frame": 442,
+    "class_switches": 3,
+    "class_frame_counts": {
+      "mature": 432,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 378.0465,
+      "overripe": 1.0273
+    }
+  },
+  {
+    "track_id": 21,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 0,
+    "last_frame": 12,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "mature": 2.8948
+    }
+  },
+  {
+    "track_id": 22,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 0,
+    "last_frame": 0,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4101
+    }
+  },
+  {
+    "track_id": 23,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 9,
+    "first_frame": 0,
+    "last_frame": 14,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 9
+    },
+    "class_conf_sums": {
+      "mature": 4.0355
+    }
+  },
+  {
+    "track_id": 24,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 9,
+    "first_frame": 0,
+    "last_frame": 8,
+    "class_switches": 4,
+    "class_frame_counts": {
+      "mature": 7,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 2.9432,
+      "overripe": 1.3232
+    }
+  },
+  {
+    "track_id": 27,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 70,
+    "first_frame": 3,
+    "last_frame": 74,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 70
+    },
+    "class_conf_sums": {
+      "mature": 46.3725
+    }
+  },
+  {
+    "track_id": 29,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 4,
+    "last_frame": 5,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5247,
+      "mature": 0.7359
+    }
+  },
+  {
+    "track_id": 32,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 7,
+    "last_frame": 12,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 4,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 2.7894,
+      "overripe": 0.6457
+    }
+  },
+  {
+    "track_id": 38,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 432,
+    "first_frame": 9,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 432
+    },
+    "class_conf_sums": {
+      "mature": 411.5013
+    }
+  },
+  {
+    "track_id": 40,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 10,
+    "last_frame": 10,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5164
+    }
+  },
+  {
+    "track_id": 44,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 14,
+    "last_frame": 14,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3405
+    }
+  },
+  {
+    "track_id": 53,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 18,
+    "last_frame": 25,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.2056,
+      "mature": 0.5384
+    }
+  },
+  {
+    "track_id": 56,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 19,
+    "last_frame": 19,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4792
+    }
+  },
+  {
+    "track_id": 57,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 34,
+    "first_frame": 24,
+    "last_frame": 59,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 34
+    },
+    "class_conf_sums": {
+      "mature": 18.7106
+    }
+  },
+  {
+    "track_id": 58,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 29,
+    "first_frame": 27,
+    "last_frame": 62,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 29
+    },
+    "class_conf_sums": {
+      "mature": 11.4909
+    }
+  },
+  {
+    "track_id": 61,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 31,
+    "last_frame": 34,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 2.0131
+    }
+  },
+  {
+    "track_id": 62,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 35,
+    "last_frame": 40,
+    "class_switches": 4,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "immature": 1.6036,
+      "mature": 2.5673
+    }
+  },
+  {
+    "track_id": 63,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 35,
+    "last_frame": 35,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5206
+    }
+  },
+  {
+    "track_id": 72,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 46,
+    "last_frame": 48,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.377,
+      "mature": 0.5848
+    }
+  },
+  {
+    "track_id": 73,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 47,
+    "last_frame": 47,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3687
+    }
+  },
+  {
+    "track_id": 77,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 50,
+    "last_frame": 50,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4037
+    }
+  },
+  {
+    "track_id": 79,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 51,
+    "last_frame": 51,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5514
+    }
+  },
+  {
+    "track_id": 82,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 53,
+    "last_frame": 54,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.0493
+    }
+  },
+  {
+    "track_id": 84,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 54,
+    "last_frame": 54,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.5305
+    }
+  },
+  {
+    "track_id": 90,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 59,
+    "last_frame": 59,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4492
+    }
+  },
+  {
+    "track_id": 92,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 62,
+    "last_frame": 63,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.658,
+      "mature": 0.4844
+    }
+  },
+  {
+    "track_id": 93,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 63,
+    "last_frame": 64,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 0.8573
+    }
+  },
+  {
+    "track_id": 97,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 67,
+    "last_frame": 68,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5379,
+      "mature": 0.5848
+    }
+  },
+  {
+    "track_id": 101,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 71,
+    "last_frame": 72,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.8161
+    }
+  },
+  {
+    "track_id": 102,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 73,
+    "last_frame": 73,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3814
+    }
+  },
+  {
+    "track_id": 103,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 76,
+    "last_frame": 78,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 3
+    },
+    "class_conf_sums": {
+      "immature": 1.7986
+    }
+  },
+  {
+    "track_id": 106,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 77,
+    "last_frame": 79,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.8747,
+      "overripe": 0.4753
+    }
+  },
+  {
+    "track_id": 108,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 4,
+    "first_frame": 80,
+    "last_frame": 83,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 4
+    },
+    "class_conf_sums": {
+      "immature": 2.1384
+    }
+  },
+  {
+    "track_id": 112,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 82,
+    "last_frame": 85,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 3,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 1.1918,
+      "overripe": 0.3578
+    }
+  },
+  {
+    "track_id": 113,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 84,
+    "last_frame": 85,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.2502
+    }
+  },
+  {
+    "track_id": 115,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 86,
+    "last_frame": 89,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "immature": 1.1722,
+      "mature": 1.5389
+    }
+  },
+  {
+    "track_id": 116,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 87,
+    "last_frame": 88,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.6107,
+      "mature": 0.5791
+    }
+  },
+  {
+    "track_id": 123,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 89,
+    "last_frame": 90,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 0.7573
+    }
+  },
+  {
+    "track_id": 124,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 8,
+    "first_frame": 91,
+    "last_frame": 99,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 8
+    },
+    "class_conf_sums": {
+      "mature": 3.1742
+    }
+  },
+  {
+    "track_id": 125,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 92,
+    "last_frame": 93,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.1715
+    }
+  },
+  {
+    "track_id": 127,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 93,
+    "last_frame": 93,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4099
+    }
+  },
+  {
+    "track_id": 128,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 94,
+    "last_frame": 94,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4683
+    }
+  },
+  {
+    "track_id": 131,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 96,
+    "last_frame": 96,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5602
+    }
+  },
+  {
+    "track_id": 133,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 96,
+    "last_frame": 97,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.6182
+    }
+  },
+  {
+    "track_id": 134,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 344,
+    "first_frame": 97,
+    "last_frame": 442,
+    "class_switches": 8,
+    "class_frame_counts": {
+      "mature": 4,
+      "overripe": 340
+    },
+    "class_conf_sums": {
+      "mature": 2.0912,
+      "overripe": 293.3753
+    }
+  },
+  {
+    "track_id": 135,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 99,
+    "last_frame": 101,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.3234,
+      "mature": 0.4858
+    }
+  },
+  {
+    "track_id": 142,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 104,
+    "last_frame": 104,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5563
+    }
+  },
+  {
+    "track_id": 145,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 104,
+    "last_frame": 104,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.517
+    }
+  },
+  {
+    "track_id": 151,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 107,
+    "last_frame": 107,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4319
+    }
+  },
+  {
+    "track_id": 153,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 107,
+    "last_frame": 107,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3701
+    }
+  },
+  {
+    "track_id": 154,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 114,
+    "first_frame": 108,
+    "last_frame": 293,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 114
+    },
+    "class_conf_sums": {
+      "mature": 59.2011
+    }
+  },
+  {
+    "track_id": 156,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 109,
+    "last_frame": 109,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4475
+    }
+  },
+  {
+    "track_id": 157,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 111,
+    "last_frame": 111,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3654
+    }
+  },
+  {
+    "track_id": 159,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 112,
+    "last_frame": 113,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 0.9285
+    }
+  },
+  {
+    "track_id": 162,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 80,
+    "first_frame": 114,
+    "last_frame": 200,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 80
+    },
+    "class_conf_sums": {
+      "mature": 45.4821
+    }
+  },
+  {
+    "track_id": 164,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 227,
+    "first_frame": 115,
+    "last_frame": 341,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 227
+    },
+    "class_conf_sums": {
+      "mature": 214.9727
+    }
+  },
+  {
+    "track_id": 180,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 108,
+    "first_frame": 121,
+    "last_frame": 274,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 108
+    },
+    "class_conf_sums": {
+      "mature": 50.5188
+    }
+  },
+  {
+    "track_id": 186,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 124,
+    "last_frame": 124,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3863
+    }
+  },
+  {
+    "track_id": 189,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 125,
+    "last_frame": 125,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5466
+    }
+  },
+  {
+    "track_id": 190,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 125,
+    "last_frame": 125,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5604
+    }
+  },
+  {
+    "track_id": 193,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 208,
+    "first_frame": 127,
+    "last_frame": 356,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 208
+    },
+    "class_conf_sums": {
+      "mature": 111.6841
+    }
+  },
+  {
+    "track_id": 194,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 104,
+    "first_frame": 127,
+    "last_frame": 257,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 104
+    },
+    "class_conf_sums": {
+      "mature": 53.1262
+    }
+  },
+  {
+    "track_id": 195,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 128,
+    "last_frame": 128,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.481
+    }
+  },
+  {
+    "track_id": 196,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 128,
+    "last_frame": 128,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3352
+    }
+  },
+  {
+    "track_id": 198,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 128,
+    "last_frame": 131,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 3,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 1.3125,
+      "overripe": 0.3353
+    }
+  },
+  {
+    "track_id": 200,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 5,
+    "first_frame": 130,
+    "last_frame": 134,
+    "class_switches": 3,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 3
+    },
+    "class_conf_sums": {
+      "mature": 1.0783,
+      "overripe": 1.7538
+    }
+  },
+  {
+    "track_id": 201,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 131,
+    "last_frame": 134,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "immature": 1.116,
+      "mature": 1.218
+    }
+  },
+  {
+    "track_id": 202,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 131,
+    "last_frame": 131,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.3446
+    }
+  },
+  {
+    "track_id": 205,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 132,
+    "last_frame": 132,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.5183
+    }
+  },
+  {
+    "track_id": 206,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 132,
+    "last_frame": 132,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4102
+    }
+  },
+  {
+    "track_id": 209,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 12,
+    "first_frame": 135,
+    "last_frame": 148,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 12
+    },
+    "class_conf_sums": {
+      "mature": 7.4567
+    }
+  },
+  {
+    "track_id": 210,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 135,
+    "last_frame": 140,
+    "class_switches": 3,
+    "class_frame_counts": {
+      "mature": 4,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 2.2739,
+      "overripe": 1.1539
+    }
+  },
+  {
+    "track_id": 212,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 4,
+    "first_frame": 136,
+    "last_frame": 139,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 4
+    },
+    "class_conf_sums": {
+      "overripe": 2.0663
+    }
+  },
+  {
+    "track_id": 216,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 141,
+    "last_frame": 153,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 1.4777
+    }
+  },
+  {
+    "track_id": 218,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 28,
+    "first_frame": 142,
+    "last_frame": 193,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 28
+    },
+    "class_conf_sums": {
+      "mature": 11.8903
+    }
+  },
+  {
+    "track_id": 220,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 144,
+    "last_frame": 144,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3541
+    }
+  },
+  {
+    "track_id": 223,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 4,
+    "first_frame": 146,
+    "last_frame": 149,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 4
+    },
+    "class_conf_sums": {
+      "overripe": 1.7069
+    }
+  },
+  {
+    "track_id": 225,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 147,
+    "last_frame": 179,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 1.8248
+    }
+  },
+  {
+    "track_id": 229,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 149,
+    "last_frame": 149,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5224
+    }
+  },
+  {
+    "track_id": 231,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 4,
+    "first_frame": 151,
+    "last_frame": 154,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.821,
+      "overripe": 1.098
+    }
+  },
+  {
+    "track_id": 233,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 152,
+    "last_frame": 153,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4408,
+      "overripe": 0.3277
+    }
+  },
+  {
+    "track_id": 237,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 155,
+    "last_frame": 156,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 0.8367
+    }
+  },
+  {
+    "track_id": 240,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 158,
+    "last_frame": 159,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.0677
+    }
+  },
+  {
+    "track_id": 244,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 162,
+    "last_frame": 162,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3801
+    }
+  },
+  {
+    "track_id": 245,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 164,
+    "last_frame": 165,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5408,
+      "mature": 0.4435
+    }
+  },
+  {
+    "track_id": 247,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 167,
+    "last_frame": 171,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "mature": 2.7174
+    }
+  },
+  {
+    "track_id": 248,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 167,
+    "last_frame": 167,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4717
+    }
+  },
+  {
+    "track_id": 251,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 172,
+    "last_frame": 173,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.2408
+    }
+  },
+  {
+    "track_id": 252,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 172,
+    "last_frame": 172,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3935
+    }
+  },
+  {
+    "track_id": 253,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 175,
+    "last_frame": 175,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.409
+    }
+  },
+  {
+    "track_id": 254,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 175,
+    "last_frame": 175,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.3866
+    }
+  },
+  {
+    "track_id": 256,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 176,
+    "last_frame": 177,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.0457
+    }
+  },
+  {
+    "track_id": 257,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 178,
+    "last_frame": 178,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3573
+    }
+  },
+  {
+    "track_id": 263,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 5,
+    "first_frame": 184,
+    "last_frame": 188,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 4
+    },
+    "class_conf_sums": {
+      "mature": 0.533,
+      "overripe": 1.8899
+    }
+  },
+  {
+    "track_id": 264,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 189,
+    "first_frame": 184,
+    "last_frame": 372,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 189
+    },
+    "class_conf_sums": {
+      "mature": 178.5206
+    }
+  },
+  {
+    "track_id": 266,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 186,
+    "last_frame": 186,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.3697
+    }
+  },
+  {
+    "track_id": 280,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 194,
+    "last_frame": 194,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4849
+    }
+  },
+  {
+    "track_id": 281,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 195,
+    "last_frame": 195,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4842
+    }
+  },
+  {
+    "track_id": 285,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 198,
+    "last_frame": 198,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4434
+    }
+  },
+  {
+    "track_id": 290,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 202,
+    "last_frame": 202,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5285
+    }
+  },
+  {
+    "track_id": 292,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 202,
+    "last_frame": 203,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 0.9383
+    }
+  },
+  {
+    "track_id": 294,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 203,
+    "last_frame": 205,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 3
+    },
+    "class_conf_sums": {
+      "mature": 1.4411
+    }
+  },
+  {
+    "track_id": 296,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 204,
+    "last_frame": 207,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 2.3239
+    }
+  },
+  {
+    "track_id": 297,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 206,
+    "last_frame": 206,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3785
+    }
+  },
+  {
+    "track_id": 300,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 208,
+    "last_frame": 208,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5836
+    }
+  },
+  {
+    "track_id": 301,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 208,
+    "last_frame": 209,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.9077
+    }
+  },
+  {
+    "track_id": 304,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 4,
+    "first_frame": 210,
+    "last_frame": 213,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.9307,
+      "overripe": 1.1607
+    }
+  },
+  {
+    "track_id": 306,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 211,
+    "last_frame": 211,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.555
+    }
+  },
+  {
+    "track_id": 307,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 10,
+    "first_frame": 214,
+    "last_frame": 223,
+    "class_switches": 4,
+    "class_frame_counts": {
+      "mature": 5,
+      "overripe": 5
+    },
+    "class_conf_sums": {
+      "mature": 2.7765,
+      "overripe": 2.9142
+    }
+  },
+  {
+    "track_id": 313,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 220,
+    "last_frame": 220,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4389
+    }
+  },
+  {
+    "track_id": 314,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 223,
+    "last_frame": 224,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.409,
+      "overripe": 0.3783
+    }
+  },
+  {
+    "track_id": 315,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 226,
+    "last_frame": 228,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "immature": 0.3787,
+      "mature": 0.9795
+    }
+  },
+  {
+    "track_id": 317,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 229,
+    "last_frame": 233,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "mature": 2.827
+    }
+  },
+  {
+    "track_id": 318,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 9,
+    "first_frame": 230,
+    "last_frame": 238,
+    "class_switches": 6,
+    "class_frame_counts": {
+      "mature": 3,
+      "overripe": 6
+    },
+    "class_conf_sums": {
+      "mature": 1.4977,
+      "overripe": 3.4582
+    }
+  },
+  {
+    "track_id": 321,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 233,
+    "last_frame": 237,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 3
+    },
+    "class_conf_sums": {
+      "mature": 0.8987
+    }
+  },
+  {
+    "track_id": 323,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 235,
+    "last_frame": 235,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5241
+    }
+  },
+  {
+    "track_id": 326,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 239,
+    "last_frame": 239,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4663
+    }
+  },
+  {
+    "track_id": 329,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 241,
+    "last_frame": 241,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4043
+    }
+  },
+  {
+    "track_id": 330,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 242,
+    "last_frame": 246,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "immature": 0.3523,
+      "mature": 1.8226
+    }
+  },
+  {
+    "track_id": 331,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 243,
+    "last_frame": 244,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5651,
+      "mature": 0.4429
+    }
+  },
+  {
+    "track_id": 335,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 245,
+    "last_frame": 249,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 4,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 2.2332,
+      "overripe": 0.6523
+    }
+  },
+  {
+    "track_id": 336,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 245,
+    "last_frame": 245,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4351
+    }
+  },
+  {
+    "track_id": 342,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 13,
+    "first_frame": 250,
+    "last_frame": 262,
+    "class_switches": 8,
+    "class_frame_counts": {
+      "immature": 8,
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "immature": 5.2082,
+      "mature": 3.2052
+    }
+  },
+  {
+    "track_id": 343,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 251,
+    "last_frame": 255,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.9404
+    }
+  },
+  {
+    "track_id": 344,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 256,
+    "last_frame": 257,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.9771
+    }
+  },
+  {
+    "track_id": 349,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 261,
+    "last_frame": 262,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5597,
+      "overripe": 0.2859
+    }
+  },
+  {
+    "track_id": 350,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 7,
+    "first_frame": 265,
+    "last_frame": 271,
+    "class_switches": 3,
+    "class_frame_counts": {
+      "mature": 5,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 2.3673,
+      "overripe": 1.2084
+    }
+  },
+  {
+    "track_id": 351,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 15,
+    "first_frame": 266,
+    "last_frame": 280,
+    "class_switches": 5,
+    "class_frame_counts": {
+      "immature": 8,
+      "mature": 7
+    },
+    "class_conf_sums": {
+      "immature": 6.0082,
+      "mature": 3.5647
+    }
+  },
+  {
+    "track_id": 358,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 280,
+    "last_frame": 282,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 3
+    },
+    "class_conf_sums": {
+      "mature": 1.1255
+    }
+  },
+  {
+    "track_id": 361,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 36,
+    "first_frame": 282,
+    "last_frame": 322,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 36
+    },
+    "class_conf_sums": {
+      "mature": 19.014
+    }
+  },
+  {
+    "track_id": 362,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 9,
+    "first_frame": 283,
+    "last_frame": 291,
+    "class_switches": 3,
+    "class_frame_counts": {
+      "immature": 4,
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "immature": 2.9541,
+      "mature": 3.6391
+    }
+  },
+  {
+    "track_id": 366,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 20,
+    "first_frame": 289,
+    "last_frame": 308,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 20
+    },
+    "class_conf_sums": {
+      "mature": 13.5988
+    }
+  },
+  {
+    "track_id": 367,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 290,
+    "last_frame": 290,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.377
+    }
+  },
+  {
+    "track_id": 368,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 150,
+    "first_frame": 291,
+    "last_frame": 442,
+    "class_switches": 12,
+    "class_frame_counts": {
+      "mature": 12,
+      "overripe": 138
+    },
+    "class_conf_sums": {
+      "mature": 6.3059,
+      "overripe": 112.5199
+    }
+  },
+  {
+    "track_id": 371,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 296,
+    "last_frame": 296,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5971
+    }
+  },
+  {
+    "track_id": 376,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 8,
+    "first_frame": 300,
+    "last_frame": 308,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 8
+    },
+    "class_conf_sums": {
+      "mature": 4.4402
+    }
+  },
+  {
+    "track_id": 377,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 300,
+    "last_frame": 300,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.427
+    }
+  },
+  {
+    "track_id": 378,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 301,
+    "last_frame": 301,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4083
+    }
+  },
+  {
+    "track_id": 382,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 7,
+    "first_frame": 304,
+    "last_frame": 310,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 6
+    },
+    "class_conf_sums": {
+      "immature": 0.8523,
+      "mature": 3.1562
+    }
+  },
+  {
+    "track_id": 386,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 306,
+    "last_frame": 306,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.3874
+    }
+  },
+  {
+    "track_id": 387,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 135,
+    "first_frame": 308,
+    "last_frame": 442,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 134,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 124.1734,
+      "overripe": 0.3796
+    }
+  },
+  {
+    "track_id": 390,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 313,
+    "last_frame": 315,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.9436,
+      "overripe": 0.5309
+    }
+  },
+  {
+    "track_id": 394,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 314,
+    "last_frame": 314,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5344
+    }
+  },
+  {
+    "track_id": 397,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 316,
+    "last_frame": 317,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.0003
+    }
+  },
+  {
+    "track_id": 404,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 321,
+    "last_frame": 328,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 5
+    },
+    "class_conf_sums": {
+      "mature": 2.6803
+    }
+  },
+  {
+    "track_id": 406,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 322,
+    "last_frame": 322,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4904
+    }
+  },
+  {
+    "track_id": 407,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 3,
+    "first_frame": 322,
+    "last_frame": 324,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 3
+    },
+    "class_conf_sums": {
+      "overripe": 1.589
+    }
+  },
+  {
+    "track_id": 408,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 323,
+    "last_frame": 323,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4602
+    }
+  },
+  {
+    "track_id": 411,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 324,
+    "last_frame": 326,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.0354,
+      "mature": 0.5931
+    }
+  },
+  {
+    "track_id": 412,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 325,
+    "last_frame": 325,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4964
+    }
+  },
+  {
+    "track_id": 416,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 18,
+    "first_frame": 325,
+    "last_frame": 360,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 18
+    },
+    "class_conf_sums": {
+      "mature": 7.4289
+    }
+  },
+  {
+    "track_id": 420,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 330,
+    "last_frame": 330,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.4548
+    }
+  },
+  {
+    "track_id": 423,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 332,
+    "last_frame": 333,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 1.051
+    }
+  },
+  {
+    "track_id": 424,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 332,
+    "last_frame": 332,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5053
+    }
+  },
+  {
+    "track_id": 426,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 334,
+    "last_frame": 334,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4791
+    }
+  },
+  {
+    "track_id": 431,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 338,
+    "last_frame": 339,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5394,
+      "mature": 0.5264
+    }
+  },
+  {
+    "track_id": 437,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 340,
+    "last_frame": 340,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.3764
+    }
+  },
+  {
+    "track_id": 438,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 342,
+    "last_frame": 344,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5442,
+      "overripe": 0.4079
+    }
+  },
+  {
+    "track_id": 441,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 344,
+    "last_frame": 347,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 2
+    },
+    "class_conf_sums": {
+      "immature": 0.9515
+    }
+  },
+  {
+    "track_id": 442,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 344,
+    "last_frame": 348,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 2
+    },
+    "class_conf_sums": {
+      "immature": 1.0255
+    }
+  },
+  {
+    "track_id": 443,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 346,
+    "last_frame": 348,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.1152,
+      "mature": 0.4614
+    }
+  },
+  {
+    "track_id": 446,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 349,
+    "last_frame": 352,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 2.0436
+    }
+  },
+  {
+    "track_id": 447,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 349,
+    "last_frame": 352,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 1.7549
+    }
+  },
+  {
+    "track_id": 451,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 93,
+    "first_frame": 350,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 93
+    },
+    "class_conf_sums": {
+      "mature": 88.4929
+    }
+  },
+  {
+    "track_id": 454,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 1,
+    "first_frame": 352,
+    "last_frame": 352,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 1
+    },
+    "class_conf_sums": {
+      "immature": 0.5182
+    }
+  },
+  {
+    "track_id": 456,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 85,
+    "first_frame": 354,
+    "last_frame": 441,
+    "class_switches": 11,
+    "class_frame_counts": {
+      "immature": 74,
+      "mature": 11
+    },
+    "class_conf_sums": {
+      "immature": 57.6472,
+      "mature": 6.8569
+    }
+  },
+  {
+    "track_id": 468,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 34,
+    "first_frame": 363,
+    "last_frame": 396,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 34
+    },
+    "class_conf_sums": {
+      "mature": 30.9422
+    }
+  },
+  {
+    "track_id": 469,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 368,
+    "last_frame": 370,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.8847,
+      "overripe": 0.6082
+    }
+  },
+  {
+    "track_id": 473,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 373,
+    "last_frame": 375,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4041,
+      "overripe": 0.4234
+    }
+  },
+  {
+    "track_id": 474,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 373,
+    "last_frame": 378,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 1.8222
+    }
+  },
+  {
+    "track_id": 475,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 374,
+    "last_frame": 376,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 3
+    },
+    "class_conf_sums": {
+      "mature": 1.4895
+    }
+  },
+  {
+    "track_id": 481,
+    "confirmed": true,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 5,
+    "first_frame": 376,
+    "last_frame": 380,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 5
+    },
+    "class_conf_sums": {
+      "immature": 3.2143
+    }
+  },
+  {
+    "track_id": 488,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 380,
+    "last_frame": 382,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 1.0068
+    }
+  },
+  {
+    "track_id": 489,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 4,
+    "first_frame": 380,
+    "last_frame": 384,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 3
+    },
+    "class_conf_sums": {
+      "mature": 0.4476,
+      "overripe": 1.4347
+    }
+  },
+  {
+    "track_id": 492,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 59,
+    "first_frame": 381,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 59
+    },
+    "class_conf_sums": {
+      "mature": 35.4974
+    }
+  },
+  {
+    "track_id": 493,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 62,
+    "first_frame": 381,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 62
+    },
+    "class_conf_sums": {
+      "mature": 58.7587
+    }
+  },
+  {
+    "track_id": 495,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 382,
+    "last_frame": 382,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4877
+    }
+  },
+  {
+    "track_id": 498,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 385,
+    "last_frame": 388,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 3,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 1.6511,
+      "overripe": 0.4523
+    }
+  },
+  {
+    "track_id": 499,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 3,
+    "first_frame": 386,
+    "last_frame": 388,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "immature": 2,
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "immature": 1.1786,
+      "mature": 0.5264
+    }
+  },
+  {
+    "track_id": 500,
+    "confirmed": false,
+    "resolved_cls_id": 0,
+    "resolved_class": "immature",
+    "frames_seen": 2,
+    "first_frame": 386,
+    "last_frame": 388,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "immature": 2
+    },
+    "class_conf_sums": {
+      "immature": 0.7634
+    }
+  },
+  {
+    "track_id": 505,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 389,
+    "last_frame": 389,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4867
+    }
+  },
+  {
+    "track_id": 508,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 2,
+    "first_frame": 391,
+    "last_frame": 392,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.6919
+    }
+  },
+  {
+    "track_id": 509,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 392,
+    "last_frame": 392,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4046
+    }
+  },
+  {
+    "track_id": 510,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 393,
+    "last_frame": 393,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4153
+    }
+  },
+  {
+    "track_id": 516,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 7,
+    "first_frame": 396,
+    "last_frame": 403,
+    "class_switches": 4,
+    "class_frame_counts": {
+      "mature": 5,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 3.2566,
+      "overripe": 1.2058
+    }
+  },
+  {
+    "track_id": 520,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 28,
+    "first_frame": 397,
+    "last_frame": 429,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 28
+    },
+    "class_conf_sums": {
+      "mature": 11.9732
+    }
+  },
+  {
+    "track_id": 521,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 28,
+    "first_frame": 397,
+    "last_frame": 424,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 28
+    },
+    "class_conf_sums": {
+      "mature": 10.2819
+    }
+  },
+  {
+    "track_id": 525,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 35,
+    "first_frame": 399,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 35
+    },
+    "class_conf_sums": {
+      "mature": 14.9405
+    }
+  },
+  {
+    "track_id": 526,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 400,
+    "last_frame": 401,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "overripe": 1.1942
+    }
+  },
+  {
+    "track_id": 529,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 400,
+    "last_frame": 400,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4201
+    }
+  },
+  {
+    "track_id": 531,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 34,
+    "first_frame": 401,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 34
+    },
+    "class_conf_sums": {
+      "mature": 23.6223
+    }
+  },
+  {
+    "track_id": 532,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 8,
+    "first_frame": 401,
+    "last_frame": 420,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 8
+    },
+    "class_conf_sums": {
+      "mature": 2.5529
+    }
+  },
+  {
+    "track_id": 537,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 3,
+    "first_frame": 406,
+    "last_frame": 408,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.4771,
+      "overripe": 0.7216
+    }
+  },
+  {
+    "track_id": 544,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 7,
+    "first_frame": 410,
+    "last_frame": 422,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 7
+    },
+    "class_conf_sums": {
+      "mature": 2.7687
+    }
+  },
+  {
+    "track_id": 545,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 5,
+    "first_frame": 412,
+    "last_frame": 416,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "mature": 3,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 2.0093,
+      "overripe": 1.4259
+    }
+  },
+  {
+    "track_id": 551,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 414,
+    "last_frame": 414,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4073
+    }
+  },
+  {
+    "track_id": 558,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 419,
+    "last_frame": 421,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 2,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 1.1005,
+      "overripe": 0.5179
+    }
+  },
+  {
+    "track_id": 560,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 420,
+    "last_frame": 420,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4119
+    }
+  },
+  {
+    "track_id": 561,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 421,
+    "last_frame": 421,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4825
+    }
+  },
+  {
+    "track_id": 563,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 3,
+    "first_frame": 424,
+    "last_frame": 426,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 2
+    },
+    "class_conf_sums": {
+      "mature": 0.3819,
+      "overripe": 1.3106
+    }
+  },
+  {
+    "track_id": 564,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 424,
+    "last_frame": 433,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 6
+    },
+    "class_conf_sums": {
+      "mature": 2.3544
+    }
+  },
+  {
+    "track_id": 566,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 426,
+    "last_frame": 431,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 5,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 3.8039,
+      "overripe": 0.4442
+    }
+  },
+  {
+    "track_id": 571,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 2,
+    "first_frame": 429,
+    "last_frame": 430,
+    "class_switches": 1,
+    "class_frame_counts": {
+      "mature": 1,
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4098,
+      "overripe": 0.6052
+    }
+  },
+  {
+    "track_id": 574,
+    "confirmed": true,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 6,
+    "first_frame": 430,
+    "last_frame": 435,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 6
+    },
+    "class_conf_sums": {
+      "overripe": 3.1595
+    }
+  },
+  {
+    "track_id": 578,
+    "confirmed": false,
+    "resolved_cls_id": 2,
+    "resolved_class": "overripe",
+    "frames_seen": 1,
+    "first_frame": 435,
+    "last_frame": 435,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "overripe": 1
+    },
+    "class_conf_sums": {
+      "overripe": 0.4205
+    }
+  },
+  {
+    "track_id": 579,
+    "confirmed": true,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 6,
+    "first_frame": 436,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 6
+    },
+    "class_conf_sums": {
+      "mature": 2.6154
+    }
+  },
+  {
+    "track_id": 581,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 4,
+    "first_frame": 438,
+    "last_frame": 442,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 4
+    },
+    "class_conf_sums": {
+      "mature": 1.2233
+    }
+  },
+  {
+    "track_id": 582,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 439,
+    "last_frame": 439,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.4269
+    }
+  },
+  {
+    "track_id": 583,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 3,
+    "first_frame": 439,
+    "last_frame": 441,
+    "class_switches": 2,
+    "class_frame_counts": {
+      "immature": 1,
+      "mature": 2
+    },
+    "class_conf_sums": {
+      "immature": 0.3253,
+      "mature": 0.8851
+    }
+  },
+  {
+    "track_id": 584,
+    "confirmed": false,
+    "resolved_cls_id": 1,
+    "resolved_class": "mature",
+    "frames_seen": 1,
+    "first_frame": 439,
+    "last_frame": 439,
+    "class_switches": 0,
+    "class_frame_counts": {
+      "mature": 1
+    },
+    "class_conf_sums": {
+      "mature": 0.5279
+    }
+  }
+]

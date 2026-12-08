@@ -1,0 +1,328 @@
+[
+  {
+    "source": "runs/detect/lotus_predict_notebook",
+    "destination": "runs/detect/v2_multiseed/lotus_predict_notebook",
+    "file_count": 8,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/lotus_predict_notebook-2",
+    "destination": "runs/detect/v3_color/lotus_predict_notebook-2",
+    "file_count": 10,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/lotus_predict_notebook-3",
+    "destination": "runs/detect/v4_instance_color/lotus_predict_notebook-3",
+    "file_count": 10,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/lotus_test_notebook",
+    "destination": "runs/detect/v2_multiseed/lotus_test_notebook",
+    "file_count": 14,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/lotus_test_notebook-2",
+    "destination": "runs/detect/v3_color/lotus_test_notebook-2",
+    "file_count": 14,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/lotus_test_notebook-3",
+    "destination": "runs/detect/v4_instance_color/lotus_test_notebook-3",
+    "file_count": 14,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048",
+    "file_count": 34,
+    "checkpoints_sha256": {
+      "weights/best.pt": "ae48f3ea98f5dd4f24cf1b5f5933896171c8451443af98337428400e6d6abb0e"
+    }
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048_reports",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048_reports",
+    "file_count": 11,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048_test",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048_test",
+    "file_count": 67,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048_test_local",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048_test_local",
+    "file_count": 69,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048_validation",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048_validation",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_appearance_v3_crop2048_validation_dense",
+    "destination": "runs/detect/v3_appearance/yolo11n_lotus_appearance_v3_crop2048_validation_dense",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_baseline",
+    "destination": "runs/detect/v1_baseline/yolo11n_lotus_baseline",
+    "file_count": 1,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_baseline-2",
+    "destination": "runs/detect/v1_baseline/yolo11n_lotus_baseline-2",
+    "file_count": 24,
+    "checkpoints_sha256": {
+      "weights/last.pt": "a75a823676930f1d0ee6c737a8aba04cf52e6a5bc3fb7b0f8d5c81662e3816d6",
+      "weights/best.pt": "f2bc3075b967035494f5a381d1920da6d282571636dcfda156801df087bce589"
+    }
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_color_v3",
+    "destination": "runs/detect/v3_color/yolo11n_lotus_color_v3",
+    "file_count": 8,
+    "checkpoints_sha256": {
+      "weights/last.pt": "c4bacf72c9a584db0d3798cd9ac3fb6d33c22b8b0887be1532e3a7f97305bbff",
+      "weights/best.pt": "c4bacf72c9a584db0d3798cd9ac3fb6d33c22b8b0887be1532e3a7f97305bbff"
+    }
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_color_v3-2",
+    "destination": "runs/detect/v3_color/yolo11n_lotus_color_v3-2",
+    "file_count": 24,
+    "checkpoints_sha256": {
+      "weights/last.pt": "d237694295245384171317e187eb1bc21065b27054e74e7cf01310ee98ec4c8f",
+      "weights/best.pt": "ee30f1505bc720e9551d8a583cd477bfbf830578dda8e3ac9356d97de709dc7f"
+    }
+  },
+  {
+    "source": "runs/detect/yolo11n_lotus_multiseed_v2",
+    "destination": "runs/detect/v2_multiseed/yolo11n_lotus_multiseed_v2",
+    "file_count": 24,
+    "checkpoints_sha256": {
+      "weights/last.pt": "628aa9aa69124ba842e05c152f1bffa175887e6ac3e4374eb59bf3f77ba422bb",
+      "weights/best.pt": "5fc7a8c5dd238d14d090d2b8ebc6c26d63a1874da9e094bf9a22a44756061e62"
+    }
+  },
+  {
+    "source": "runs/detect/yolo26x_lotus_accuracy_v3_crop2048",
+    "destination": "runs/detect/v3_appearance/yolo26x_lotus_accuracy_v3_crop2048",
+    "file_count": 3,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo26x_lotus_accuracy_v3_crop2048-2",
+    "destination": "runs/detect/v3_appearance/yolo26x_lotus_accuracy_v3_crop2048-2",
+    "file_count": 3,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo26x_lotus_accuracy_v3_crop2048-6",
+    "destination": "runs/detect/v3_appearance/yolo26x_lotus_accuracy_v3_crop2048-6",
+    "file_count": 30,
+    "checkpoints_sha256": {
+      "weights/best.pt": "aba66bdaddf539cace6ed59fa1bee21684b3188c968ce8224d946e4b26765abc"
+    }
+  },
+  {
+    "source": "runs/detect/yolo26x_lotus_accuracy_v3_crop2048_mps960",
+    "destination": "runs/detect/v3_appearance/yolo26x_lotus_accuracy_v3_crop2048_mps960",
+    "file_count": 6,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolo26x_lotus_hardneg_v5_crop2048_reports",
+    "destination": "runs/detect/v5_hardneg/yolo26x_lotus_hardneg_v5_crop2048_reports",
+    "file_count": 11,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_crop2048",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048",
+    "file_count": 29,
+    "checkpoints_sha256": {
+      "weights/best.pt": "70b64a7acc5ffefbacce97c0159b85bae31932e1a6f5d7a72800e5dae1d3be8c"
+    }
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_crop2048_test",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048_test",
+    "file_count": 69,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_crop2048_test_local",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048_test_local",
+    "file_count": 67,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_crop2048_validation",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048_validation",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_crop2048_validation_dense",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_crop2048_validation_dense",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_appearance_v3_interrupted_check",
+    "destination": "runs/detect/v3_appearance/yolov8n_lotus_appearance_v3_interrupted_check",
+    "file_count": 10,
+    "checkpoints_sha256": {
+      "weights/last.pt": "b581f5a1975e2a3d9ed120a93045b5b3d795c97cd7b1010861edef2081366e51",
+      "weights/best.pt": "b581f5a1975e2a3d9ed120a93045b5b3d795c97cd7b1010861edef2081366e51"
+    }
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_hardneg_v5_crop2048",
+    "destination": "runs/detect/v5_hardneg/yolov8n_lotus_hardneg_v5_crop2048",
+    "file_count": 32,
+    "checkpoints_sha256": {
+      "weights/best.pt": "0ffe89d4f181aad90737c8058bce51ec1937d95e752cb46a7eda56b1f8727174"
+    }
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_hardneg_v5_crop2048_reports",
+    "destination": "runs/detect/v5_hardneg/yolov8n_lotus_hardneg_v5_crop2048_reports",
+    "file_count": 11,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_hardneg_v5_crop2048_test",
+    "destination": "runs/detect/v5_hardneg/yolov8n_lotus_hardneg_v5_crop2048_test",
+    "file_count": 69,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_hardneg_v5_crop2048_validation",
+    "destination": "runs/detect/v5_hardneg/yolov8n_lotus_hardneg_v5_crop2048_validation",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_hardneg_v5_crop2048_validation_dense",
+    "destination": "runs/detect/v5_hardneg/yolov8n_lotus_hardneg_v5_crop2048_validation_dense",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_instance_color_v4",
+    "destination": "runs/detect/v4_instance_color/yolov8n_lotus_instance_color_v4",
+    "file_count": 22,
+    "checkpoints_sha256": {
+      "weights/last.pt": "5610f0a0545df1d3c62cc836d3bbf88be34840f228fda7150a5a5c99e583ff74",
+      "weights/best.pt": "b8f11e1b930ee68fafe67f47c5f1f7b0efd2e5305c1d6ab0c7b44cff03fa0a4e"
+    }
+  },
+  {
+    "source": "runs/detect/yolov8n_lotus_instance_color_v4_validation",
+    "destination": "runs/detect/v4_instance_color/yolov8n_lotus_instance_color_v4_validation",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo11n_lotus_hardneg_v6/yolo11n_lotus_hardneg_v6_crop2048",
+    "destination": "runs/detect/v6_hardneg/yolo11n_lotus_hardneg_v6_crop2048",
+    "file_count": 35,
+    "checkpoints_sha256": {
+      "weights/best.pt": "cabec3c83e498aaaa4f0a4c672324d9c50bda201164fb58a8f843639c9a81627"
+    }
+  },
+  {
+    "source": "runs/detect/runs 7/yolo11n_lotus_hardneg_v6/yolo11n_lotus_hardneg_v6_crop2048_test",
+    "destination": "runs/detect/v6_hardneg/yolo11n_lotus_hardneg_v6_crop2048_test",
+    "file_count": 67,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo11n_lotus_hardneg_v6/yolo11n_lotus_hardneg_v6_crop2048_validation",
+    "destination": "runs/detect/v6_hardneg/yolo11n_lotus_hardneg_v6_crop2048_validation",
+    "file_count": 12,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo11n_lotus_hardneg_v6/yolo11n_lotus_hardneg_v6_crop2048_validation_dense",
+    "destination": "runs/detect/v6_hardneg/yolo11n_lotus_hardneg_v6_crop2048_validation_dense",
+    "file_count": 12,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048",
+    "file_count": 35,
+    "checkpoints_sha256": {
+      "weights/best.pt": "6c0132df90435ef0b9b6cd25c678d3d8b1e913b0372c7810679daf15e14959ea"
+    }
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048_test",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048_test",
+    "file_count": 67,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048_validation",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048_validation",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048_validation-2",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048_validation-2",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048_validation_dense",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048_validation_dense",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolo26x_lotus_hardneg_v6/yolo26x_lotus_hardneg_v6_crop2048_validation_dense-2",
+    "destination": "runs/detect/v6_hardneg/yolo26x_lotus_hardneg_v6_crop2048_validation_dense-2",
+    "file_count": 13,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolov8n_lotus_hardneg_v6/yolov8n_lotus_hardneg_v6_crop2048",
+    "destination": "runs/detect/v6_hardneg/yolov8n_lotus_hardneg_v6_crop2048",
+    "file_count": 35,
+    "checkpoints_sha256": {
+      "weights/best.pt": "855c0b7665922b09d64fde63154af44f909c92627609b82e18e46096631b1ec6"
+    }
+  },
+  {
+    "source": "runs/detect/runs 7/yolov8n_lotus_hardneg_v6/yolov8n_lotus_hardneg_v6_crop2048_test",
+    "destination": "runs/detect/v6_hardneg/yolov8n_lotus_hardneg_v6_crop2048_test",
+    "file_count": 67,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolov8n_lotus_hardneg_v6/yolov8n_lotus_hardneg_v6_crop2048_validation",
+    "destination": "runs/detect/v6_hardneg/yolov8n_lotus_hardneg_v6_crop2048_validation",
+    "file_count": 12,
+    "checkpoints_sha256": {}
+  },
+  {
+    "source": "runs/detect/runs 7/yolov8n_lotus_hardneg_v6/yolov8n_lotus_hardneg_v6_crop2048_validation_dense",
+    "destination": "runs/detect/v6_hardneg/yolov8n_lotus_hardneg_v6_crop2048_validation_dense",
+    "file_count": 12,
+    "checkpoints_sha256": {}
+  }
+]

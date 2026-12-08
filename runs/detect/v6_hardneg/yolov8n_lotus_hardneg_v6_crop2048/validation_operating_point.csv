@@ -1,0 +1,3 @@
+model,val_split,images,hardneg_empty_images,ground_truth_objects,predicted_objects,op_precision,op_recall,op_f1,op_immature_recall,op_mature_recall,op_overripe_recall,immature_to_mature_rate,bg_fp_per_image,hardneg_fp_per_empty_image
+YOLOv8n,val,104,0,105,109,0.908256880733945,0.9428571428571428,0.9252336448598131,1.0,0.8913043478260869,0.96,0.0,0.04807692307692308,
+YOLOv8n,val_dense,80,1,1252,1264,0.9683544303797469,0.9776357827476039,0.972972972972973,0.9983050847457627,0.918918918918919,1.0,0.001694915254237288,0.15,0.0

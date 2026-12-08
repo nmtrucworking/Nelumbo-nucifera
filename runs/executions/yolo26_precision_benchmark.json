@@ -1,0 +1,39 @@
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+WARNING ⚠️ 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+[
+  {
+    "half": false,
+    "timings_sec": [
+      14.074197834008373,
+      4.188832791987807,
+      4.137184209015686
+    ],
+    "detections": 77,
+    "classes": [
+      14,
+      46,
+      17
+    ]
+  },
+  {
+    "half": true,
+    "timings_sec": [
+      14.023094832955394,
+      1.2850029169931076,
+      1.7213450830313377
+    ],
+    "detections": 77,
+    "classes": [
+      14,
+      46,
+      17
+    ]
+  }
+]

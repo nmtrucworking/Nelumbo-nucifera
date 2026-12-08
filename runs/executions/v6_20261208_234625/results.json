@@ -1,0 +1,50 @@
+{
+  "comparison_dir": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/compare/test_v3_20261208_234629_104020",
+  "video_dir": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/video/20261209_000551_916629",
+  "executed_notebooks": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/executions/v6_20261208_234625",
+  "map_summary": [
+    {
+      "model": "YOLO11n",
+      "subset": "all",
+      "labeled_images": 102,
+      "total_images": 102,
+      "precision": 0.7227088438816102,
+      "recall": 0.8189651445537542,
+      "mAP50": 0.8462583990085214,
+      "mAP50_95": 0.703691263246915
+    },
+    {
+      "model": "YOLOv8n",
+      "subset": "all",
+      "labeled_images": 102,
+      "total_images": 102,
+      "precision": 0.7054424704386814,
+      "recall": 0.855321243629732,
+      "mAP50": 0.8444665941208443,
+      "mAP50_95": 0.6931652981355995
+    },
+    {
+      "model": "YOLO26x",
+      "subset": "all",
+      "labeled_images": 102,
+      "total_images": 102,
+      "precision": 0.6963743748736184,
+      "recall": 0.7744860781226249,
+      "mAP50": 0.7513622654148601,
+      "mAP50_95": 0.6054263110118118
+    }
+  ],
+  "video_outputs": 18,
+  "input_videos": 9,
+  "processed_frames": 8326,
+  "video_weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/v6_hardneg/yolov8n_lotus_hardneg_v6_crop2048/weights/best.pt",
+  "video_weights_sha256": "855c0b7665922b09d64fde63154af44f909c92627609b82e18e46096631b1ec6",
+  "checks": [
+    "comparison snapshot hashes match sources",
+    "video snapshot hash matches source",
+    "18 complete videos; JSONL and MP4 frame counts match inputs",
+    "first and last MP4 frames decode",
+    "18 unique video/size rows in each summary CSV",
+    "executed notebooks have no errors"
+  ]
+}

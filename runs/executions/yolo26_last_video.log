@@ -1,0 +1,55 @@
+OUTPUT /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/video/yolo26x_last_2048_20261209_012026
+MODEL {'model_family': 'yolo', 'architecture': 'yolo26x', 'postprocess': 'class-aware NMS', 'nms_iou_effective': True}
+START test-01_01.mp4 2026-12-09T01:20:27.141826
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+WARNING ⚠️ NMS time limit 2.050s exceeded
+Traceback (most recent call last):
+  File "/tmp/lotus_video_yolo26_last.py", line 17, in <module>
+    result=run_video_pipeline(model,src,out/src.stem,cfg);results.append(result)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/scripts/lotus_video.py", line 670, in run_video_pipeline
+    result = _run_model_step(
+        model,
+    ...<3 lines>...
+        use_track=(config.mode == 'track'),
+    )
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/scripts/lotus_video.py", line 410, in _run_model_step
+    results = model.track(
+        source=model_input_bgr,
+    ...<2 lines>...
+        **common_kwargs,
+    )
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/model.py", line 612, in track
+    return self.predict(source=source, stream=stream, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/model.py", line 569, in predict
+    return current.predict_cli(source, cfg=cfg) if is_cli else current(source=source, stream=stream, cfg=cfg)
+                                                               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/predictor.py", line 271, in __call__
+    return list(self.stream_inference(source, model, *args, **kwargs))  # merge list of Results into one
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 71, in inference_mode
+    response = gen.send(None)
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/engine/predictor.py", line 441, in stream_inference
+    self.results = self.postprocess(preds, im, im0s)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/models/yolo/detect/predict.py", line 55, in postprocess
+    preds = nms.non_max_suppression(
+        preds,
+    ...<8 lines>...
+        return_idxs=save_feats,
+    )
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/utils/nms.py", line 104, in non_max_suppression
+    x[:, :4] = xywh2xyxy(x[:, :4])
+               ~~~~~~~~~^^^^^^^^^^
+  File "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/.venv/lib/python3.13/site-packages/ultralytics/utils/ops.py", line 353, in xywh2xyxy
+    def xywh2xyxy(x):
+    
+KeyboardInterrupt

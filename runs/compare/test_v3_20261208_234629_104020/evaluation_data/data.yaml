@@ -1,0 +1,7 @@
+path: /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/compare/test_v3_20261208_234629_104020/evaluation_data
+train: images/val
+val: images/val
+names:
+  0: immature
+  1: mature
+  2: overripe

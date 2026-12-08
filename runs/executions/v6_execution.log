@@ -1,0 +1,26 @@
+START lotus_yolo_compare.ipynb 2026-12-08T23:46:25.354810
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+CELL lotus_yolo_compare.ipynb 2 2026-12-08T23:46:25.796513
+CELL lotus_yolo_compare.ipynb 4 2026-12-08T23:46:27.256747
+CELL lotus_yolo_compare.ipynb 6 2026-12-08T23:46:29.094095
+CELL lotus_yolo_compare.ipynb 8 2026-12-08T23:46:29.102470
+CELL lotus_yolo_compare.ipynb 10 2026-12-08T23:46:29.399831
+CELL lotus_yolo_compare.ipynb 11 2026-12-08T23:46:29.408743
+CELL lotus_yolo_compare.ipynb 12 2026-12-08T23:46:29.415340
+CELL lotus_yolo_compare.ipynb 13 2026-12-08T23:46:29.419776
+CELL lotus_yolo_compare.ipynb 14 2026-12-08T23:46:29.426652
+CELL lotus_yolo_compare.ipynb 16 2026-12-08T23:51:14.368276
+CELL lotus_yolo_compare.ipynb 18 2026-12-08T23:51:14.493045
+CELL lotus_yolo_compare.ipynb 19 2026-12-09T00:05:45.759979
+CELL lotus_yolo_compare.ipynb 21 2026-12-09T00:05:45.795192
+CELL lotus_yolo_compare.ipynb 23 2026-12-09T00:05:46.061496
+DONE lotus_yolo_compare.ipynb
+SAVED /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/executions/v6_20261208_234625/lotus_yolo_compare.ipynb
+START lotus_yolo_video_test.ipynb 2026-12-09T00:05:48.773380
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+CELL lotus_yolo_video_test.ipynb 1 2026-12-09T00:05:49.349628
+CELL lotus_yolo_video_test.ipynb 3 2026-12-09T00:05:50.605994
+CELL lotus_yolo_video_test.ipynb 5 2026-12-09T00:05:51.914514
+DONE lotus_yolo_video_test.ipynb
+SAVED /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/executions/v6_20261208_234625/lotus_yolo_video_test.ipynb
+ALL DONE /Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/executions/v6_20261208_234625
