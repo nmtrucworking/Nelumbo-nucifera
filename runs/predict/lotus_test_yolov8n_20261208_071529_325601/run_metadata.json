@@ -1,0 +1,23 @@
+{
+  "source_weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/runs/detect/yolov8n_lotus_appearance_v3_crop2048/weights/best.pt",
+  "weights_sha256": "70b64a7acc5ffefbacce97c0159b85bae31932e1a6f5d7a72800e5dae1d3be8c",
+  "source_images": "/Users/nguyenminhtruc-mac/Developer/Projects/active/lotus/dataset_processed/2048/test",
+  "images": 102,
+  "conf": 0.25,
+  "iou": 0.45,
+  "inference": "whole_image",
+  "agnostic_nms": false,
+  "max_det": 1000,
+  "imgsz": 2048,
+  "device": "mps",
+  "classes": {
+    "0": "immature",
+    "1": "mature",
+    "2": "overripe"
+  },
+  "created_at": "2026-12-08T07:15:29.363878",
+  "model_family": "yolo",
+  "architecture": "",
+  "postprocess": "class-aware NMS",
+  "nms_iou_effective": true
+}
