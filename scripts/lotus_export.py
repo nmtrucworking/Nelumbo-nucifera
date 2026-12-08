@@ -17,10 +17,10 @@ import yaml
 
 try:
     from .lotus_dataset import NAMES
-    from .lotus_models import MODEL_SPECS, detector_metadata, load_registered
+    from .lotus_models import MODEL_SPECS, detector_metadata, load_registered, default_checkpoint
 except ImportError:
     from lotus_dataset import NAMES
-    from lotus_models import MODEL_SPECS, detector_metadata, load_registered
+    from lotus_models import MODEL_SPECS, detector_metadata, load_registered, default_checkpoint
 
 
 def _sha256_file(path: Path) -> str:
@@ -45,9 +45,12 @@ def _resolve_active_run_dir(root_dir: Path, model_key: str, run_dir: Path | None
     spec = MODEL_SPECS[model_key]
     prefix = spec.architecture.replace('-', '_')
     detect_dir = root_dir / 'runs/detect'
+    preferred = default_checkpoint(root_dir, model_key)
+    if preferred.is_file():
+        return preferred.parent.parent.resolve()
     candidates = sorted(
         [
-            d for d in detect_dir.glob(f'{prefix}*')
+            d for d in detect_dir.rglob(f'{prefix}*')
             if d.is_dir()
             and not any(tag in d.name for tag in ('_validation', '_test'))
             and (d / 'weights/best.pt').is_file()
@@ -234,7 +237,7 @@ def export_benchmark_bundle(
             data=str(val_yaml), split='val', imgsz=eval_imgsz, batch=eval_batch,
             conf=0.001, iou=0.7, max_det=1000, device=device, workers=0,
             agnostic_nms=False, augment=False, plots=True,
-            project=str(root / 'runs/detect'), name=run_label + '_validation', exist_ok=True,
+            project=str(active_run_dir.parent), name=run_label + '_validation', exist_ok=True,
         )
 
     val_overall, all_per_class_rows = {}, []
@@ -337,11 +340,10 @@ def export_benchmark_bundle(
         display(per_class_df.round(4))
 
     if pack_artifacts:
-        detect_root = root / 'runs/detect'
         folders = [active_run_dir]
         if include_eval_runs:
             for suffix in ('_validation', '_test'):
-                for extra_dir in sorted(detect_root.glob(f'{run_label}{suffix}*')):
+                for extra_dir in sorted(active_run_dir.parent.glob(f'{run_label}{suffix}*')):
                     if extra_dir.is_dir() and extra_dir not in folders:
                         folders.append(extra_dir)
         out_bundle_dir = Path('/content') if in_colab else (root / 'outputs')

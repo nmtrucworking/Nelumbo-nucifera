@@ -20,6 +20,25 @@ MODEL_SPECS = {
 }
 
 
+def default_checkpoint(root, model_name):
+    """Find a checkpoint by experiment version, including grouped local runs."""
+    detect = Path(root) / 'runs/detect'
+    spec = MODEL_SPECS[model_name]
+    prefix = spec.architecture.replace('-', '_')
+    for tag, group in [('hardneg_v6', 'v6_hardneg'), ('hardneg_v5', 'v5_hardneg')]:
+        filename = f'{prefix}_lotus_{tag}_crop2048/weights/best.pt'
+        for parent in (detect / group, detect):
+            candidate = parent / filename
+            if candidate.is_file():
+                return candidate
+    filename = f'{spec.run_name}_crop2048/weights/best.pt'
+    for parent in (detect / 'v3_appearance', detect):
+        candidate = parent / filename
+        if candidate.is_file():
+            return candidate
+    return detect / 'v6_hardneg' / f'{prefix}_lotus_hardneg_v6_crop2048/weights/best.pt'
+
+
 _LEGACY_SCALES = {(0.33, 0.25): 'n', (0.33, 0.5): 's', (0.67, 0.75): 'm', (1.0, 1.0): 'l', (1.0, 1.25): 'x'}
 
 
