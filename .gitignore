@@ -1,6 +1,7 @@
 # ==========================================
 # Dataset Media & Archives (keep folder structure via .gitkeep)
 # ==========================================
+*.tar
 
 # ==========================================
 # Object Detection / Deep Learning Artifacts
