@@ -1,0 +1,96 @@
+{
+  "dataset": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_v3_crop2048",
+  "source_fingerprint": "29c0d675a1e3fb54abbe373c901a4d9b8e1b11be5cc78d5fefcccbf827659aa5",
+  "splits": [
+    "train",
+    "val"
+  ],
+  "seed": 42,
+  "review_mode": "PROVISIONAL \u2014 automatic QC only",
+  "roi_max_side": 256,
+  "min_side": 24,
+  "min_fg_ratio": 0.15,
+  "min_dominance": 0.8,
+  "texture_side": 96,
+  "min_texture_short": 32,
+  "min_interior": 256,
+  "levels": 16,
+  "distances": [
+    1,
+    3
+  ],
+  "angles": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "lbp_specs": [
+    [
+      8,
+      1
+    ],
+    [
+      16,
+      2
+    ]
+  ],
+  "features": [
+    "glcm_d1_contrast",
+    "glcm_d1_dissimilarity",
+    "glcm_d1_homogeneity",
+    "glcm_d1_asm",
+    "glcm_d1_energy",
+    "glcm_d1_correlation",
+    "glcm_d3_contrast",
+    "glcm_d3_dissimilarity",
+    "glcm_d3_homogeneity",
+    "glcm_d3_asm",
+    "glcm_d3_energy",
+    "glcm_d3_correlation",
+    "lbp_p8_r1_00",
+    "lbp_p8_r1_01",
+    "lbp_p8_r1_02",
+    "lbp_p8_r1_03",
+    "lbp_p8_r1_04",
+    "lbp_p8_r1_05",
+    "lbp_p8_r1_06",
+    "lbp_p8_r1_07",
+    "lbp_p8_r1_08",
+    "lbp_p8_r1_09",
+    "lbp_p16_r2_00",
+    "lbp_p16_r2_01",
+    "lbp_p16_r2_02",
+    "lbp_p16_r2_03",
+    "lbp_p16_r2_04",
+    "lbp_p16_r2_05",
+    "lbp_p16_r2_06",
+    "lbp_p16_r2_07",
+    "lbp_p16_r2_08",
+    "lbp_p16_r2_09",
+    "lbp_p16_r2_10",
+    "lbp_p16_r2_11",
+    "lbp_p16_r2_12",
+    "lbp_p16_r2_13",
+    "lbp_p16_r2_14",
+    "lbp_p16_r2_15",
+    "lbp_p16_r2_16",
+    "lbp_p16_r2_17",
+    "gradient_mean",
+    "gradient_std",
+    "gradient_p90",
+    "edge_density"
+  ]
+}

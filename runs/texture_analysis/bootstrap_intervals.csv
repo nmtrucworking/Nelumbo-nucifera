@@ -1,0 +1,3 @@
+split,baseline,valid_replicates,ci_low,ci_high
+val,Dummy,500,0.4294918818764859,0.5712060767246937
+val,Brightness (2),500,-0.10587671542559524,0.054849716441956325
