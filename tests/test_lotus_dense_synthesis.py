@@ -1,4 +1,5 @@
-"""Verify split isolation, valid tight labels, and cache contracts for dense synthesis."""
+"""Verify split isolation, stratified regimes, provenance, audit integrity, and cache contracts for dense synthesis."""
+from collections import Counter
 import json
 import tempfile
 import unittest
@@ -8,7 +9,15 @@ import cv2
 import numpy as np
 
 from scripts.lotus_dataset import NAMES, digest, prepare_dataset
-from scripts.lotus_dense_synthesis import prepare_dense_dataset
+from scripts.lotus_dense_synthesis import (
+    allocate_scene_regimes,
+    audit_cutout_pool,
+    audit_dense_dataset,
+    evaluate_photometry_and_distractors,
+    prepare_dense_dataset,
+    prepare_synthesis_pool,
+    synthesize_scene_stages,
+)
 
 
 class DenseSynthesisTests(unittest.TestCase):
@@ -66,11 +75,32 @@ class DenseSynthesisTests(unittest.TestCase):
                     self.assertTrue(0.0 <= xc <= 1.0 and 0.0 <= yc <= 1.0)
                     self.assertTrue(0.0 < bw <= 1.0 and 0.0 < bh <= 1.0)
 
-        # Cache reuse must return identical manifest without rebuilding.
+        # Cache reuse must verify integrity and return identical manifest without rebuilding.
+        audited, fp = audit_dense_dataset(dense, base_dir=base)
+        self.assertEqual(fp, manifest['synthesis_fingerprint'])
+        self.assertEqual(audited['counts'], manifest['counts'])
+
+        samples_file = dense / 'synthetic_samples.jsonl'
+        self.assertTrue(samples_file.is_file())
+        sample_rows = [json.loads(ln) for ln in samples_file.read_text().splitlines() if ln.strip()]
+        self.assertEqual(len(sample_rows), 8 + 4)
+        self.assertTrue(all('scene_seed' in r and 'instances' in r and 'image_sha256' in r for r in sample_rows))
+
         cached = prepare_dense_dataset(base, dense, train_synth_count=8, val_synth_count=4, size=256, seed=42)
         self.assertEqual(cached['synthesis_fingerprint'], manifest['synthesis_fingerprint'])
         self.assertIn('lighting_regimes_train_synth', manifest)
         self.assertEqual(sum(manifest['lighting_regimes_train_synth'].values()), 8)
+
+        # File tampering inside cache must be caught by audit_dense_dataset and prepare_dense_dataset.
+        extra_file = dense / 'labels/train/extra_unmanifested.txt'
+        extra_file.write_text('')
+        with self.assertRaisesRegex(ValueError, 'Corrupted dense dataset cache'):
+            prepare_dense_dataset(base, dense, train_synth_count=8, val_synth_count=4, size=256, seed=42)
+        recovered = prepare_dense_dataset(
+            base, dense, train_synth_count=8, val_synth_count=4, size=256, seed=42, rebuild_on_mismatch=True,
+        )
+        self.assertEqual(recovered['counts']['train_synth'], 8)
+        self.assertFalse(extra_file.exists())
 
         # Stale policy/settings must raise by default, and rebuild cleanly when rebuild_on_mismatch=True.
         with self.assertRaisesRegex(ValueError, 'different settings or policy'):
@@ -80,6 +110,45 @@ class DenseSynthesisTests(unittest.TestCase):
         )
         self.assertEqual(rebuilt['counts']['train_synth'], 6)
         self.assertNotEqual(rebuilt['synthesis_fingerprint'], manifest['synthesis_fingerprint'])
+
+    def test_stratified_regime_allocation_preserves_minority_negatives(self):
+        val_80 = Counter(allocate_scene_regimes(80, seed=1042))
+        self.assertEqual(sum(val_80.values()), 80)
+        self.assertEqual(val_80['hard_negative'], 11)
+        self.assertEqual(val_80['negative'], 2)
+        self.assertEqual(val_80['pile'], 21)
+        self.assertEqual(val_80['cluster'], 17)
+        self.assertEqual(val_80['mixed'], 21)
+        self.assertEqual(val_80['sparse_small'], 8)
+
+        train_600 = Counter(allocate_scene_regimes(600, seed=42))
+        self.assertEqual(
+            dict(train_600),
+            {'pile': 156, 'cluster': 132, 'mixed': 156, 'sparse_small': 60, 'hard_negative': 84, 'negative': 12},
+        )
+
+    def test_public_pool_and_stage_helpers_refuse_test_split(self):
+        base = self.root / 'yolo_base'
+        prepare_dataset(base, self.source, seed=42)
+        with self.assertRaisesRegex(ValueError, 'restricted to train/val'):
+            prepare_synthesis_pool(base, 'test')
+        with self.assertRaisesRegex(ValueError, 'restricted to train/val'):
+            audit_cutout_pool(base, 'test')
+
+        diag = audit_cutout_pool(base, 'train')
+        self.assertEqual(len(diag), 12)
+        self.assertTrue(all(d['accepted'] and d['med_hsv'] is not None and d['med_lab'] is not None for d in diag))
+
+        cutouts, bgs = prepare_synthesis_pool(base, 'train', max_records=6)
+        by_class = {c: [x for x in cutouts if x['class_id'] == c] for c in range(3)}
+        staged = synthesize_scene_stages(by_class, bgs, size=256, seed=7, regime='cluster')
+        for key in ('canvas_bg', 'canvas_pre_distractors', 'canvas_seeds_3d_ao', 'canvas_final'):
+            self.assertEqual(staged['stages'][key].shape, (256, 256, 3))
+        self.assertTrue(all(0.0 < inst['visible_ratio'] <= 1.0 for inst in staged['instances']))
+
+        photo = evaluate_photometry_and_distractors(cutouts[:3], seed=42, n_distractors=25, ref_size=96.0)
+        self.assertEqual(len(photo['seed_photometry']), 3 * 5)
+        self.assertEqual(len(photo['distractors']), 25)
 
 
 if __name__ == '__main__':
