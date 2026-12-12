@@ -1,0 +1,3 @@
+split,baseline,valid_replicates,ci_low,ci_high
+val,Dummy,500,0.38018839903111,0.5164688502641097
+val,Global geometry (7),500,0.23193789543789542,0.4644306302420559

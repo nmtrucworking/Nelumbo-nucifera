@@ -1,0 +1,58 @@
+{
+  "dataset": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_v3_crop2048",
+  "source_fingerprint": "29c0d675a1e3fb54abbe373c901a4d9b8e1b11be5cc78d5fefcccbf827659aa5",
+  "grouping": "exact pixels only; capture/specimen independence unverified",
+  "splits": [
+    "train",
+    "val"
+  ],
+  "seed": 42,
+  "review_mode": "PROVISIONAL \u2014 automatic QC only",
+  "roi_max_side": 256,
+  "min_side": 24,
+  "min_fg_ratio": 0.15,
+  "min_dominance": 0.8,
+  "min_axis_length": 48,
+  "min_axis_width": 24,
+  "cap_fraction": 0.2,
+  "profile_bands": [
+    [
+      0.05,
+      0.15
+    ],
+    [
+      0.15,
+      0.25
+    ],
+    [
+      0.25,
+      0.35
+    ]
+  ],
+  "features": [
+    "width_10_mean",
+    "width_10_gap",
+    "width_20_mean",
+    "width_20_gap",
+    "width_30_mean",
+    "width_30_gap",
+    "cap_area_mean",
+    "cap_area_gap",
+    "lateral_symmetry",
+    "end_symmetry",
+    "tip_dark_mean",
+    "tip_dark_gap",
+    "tip_bright_mean",
+    "tip_bright_gap"
+  ],
+  "baseline_geometry": [
+    "aspect_ratio",
+    "circularity",
+    "eccentricity",
+    "solidity",
+    "rotated_extent",
+    "convexity",
+    "ellipse_fill"
+  ],
+  "landmark_review": "None"
+}

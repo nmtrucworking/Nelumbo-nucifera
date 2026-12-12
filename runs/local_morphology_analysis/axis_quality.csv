@@ -1,0 +1,7 @@
+split,class_name,size,mean
+train,immature,137,0.0
+train,mature,183,0.0
+train,overripe,96,0.0
+val,immature,34,0.0
+val,mature,46,0.0
+val,overripe,25,0.0
