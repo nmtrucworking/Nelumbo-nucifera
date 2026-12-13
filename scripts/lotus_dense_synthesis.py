@@ -32,11 +32,14 @@ except ImportError:
     from lotus_dataset import NAMES, audit_dataset, digest, signature, yolo_text
 
 SYNTHESIS_POLICY = 'dense_cut_paste_hardneg_wb_3d_v3_1'
+APPEARANCE_POLICY = 'dense_cut_paste_appearance_chroma_v1'
 KNOWN_SYNTHESIS_POLICIES: frozenset[str] = frozenset({
     'dense_cut_paste_split_isolated_v1',
     'dense_cut_paste_hardneg_daylight_v2',
     'dense_cut_paste_hardneg_wb_3d_v3',
     SYNTHESIS_POLICY,
+    APPEARANCE_POLICY,
+    'dense_cut_paste_appearance_only_v4',  # Historical appearance-only export before chroma fix.
 })
 
 SCENE_REGIME_WEIGHTS: dict[str, float] = {
@@ -89,7 +92,8 @@ def _cutout_median_lab(bgr: np.ndarray, alpha: np.ndarray) -> tuple[float, float
 
 def inspect_cutout_extraction(image_bgr: np.ndarray, box: list[float], min_fg_ratio: float = 0.45,
                               max_fg_ratio: float = 0.92, border_margin: int = 2,
-                              rng_seed: int | None = None, return_arrays: bool = False) -> dict:
+                              rng_seed: int | None = None, return_arrays: bool = False,
+                              class_independent: bool = False) -> dict:
     """Run GrabCut seed extraction with full diagnostic metrics and optional intermediate masks."""
     if rng_seed is not None:
         cv2.setRNGSeed(rng_seed)
@@ -175,7 +179,7 @@ def inspect_cutout_extraction(image_bgr: np.ndarray, box: list[float], min_fg_ra
     binary = cv2.morphologyEx(binary, cv2.MORPH_OPEN, _ELLIPSE_3)
 
     local_hsv = cv2.cvtColor(local_bgr, cv2.COLOR_BGR2HSV)
-    if cid in (0, 1):
+    if not class_independent and cid in (0, 1):
         # Strip dark on-axis camera-flash crescent shadow clinging to the outer rim of green/olive seeds.
         inner = cv2.erode(binary, _ELLIPSE_9, iterations=2)
         rim = (binary > 0) & (inner == 0)
@@ -228,11 +232,13 @@ def inspect_cutout_extraction(image_bgr: np.ndarray, box: list[float], min_fg_ra
 
 def _extract_seed_cutout(image_bgr: np.ndarray, box: list[float], min_fg_ratio: float = 0.45,
                          max_fg_ratio: float = 0.92, border_margin: int = 2,
-                         rng_seed: int | None = None) -> tuple[np.ndarray, np.ndarray] | None:
+                         rng_seed: int | None = None,
+                         class_independent: bool = False) -> tuple[np.ndarray, np.ndarray] | None:
     """Extract an individual seed BGR patch and soft alpha mask strictly from its ground-truth box."""
     res = inspect_cutout_extraction(
         image_bgr, box, min_fg_ratio=min_fg_ratio, max_fg_ratio=max_fg_ratio,
         border_margin=border_margin, rng_seed=rng_seed, return_arrays=True,
+        class_independent=class_independent,
     )
     if not res['accepted']:
         return None
@@ -262,7 +268,8 @@ def _extract_clean_background(image_bgr: np.ndarray, boxes: list[list[float]]) -
 
 
 def prepare_synthesis_pool(base_dir: Path, split: str, max_backgrounds: int = 80,
-                           max_records: int | None = None) -> tuple[list[dict], list[dict]]:
+                           max_records: int | None = None,
+                           class_independent: bool = False) -> tuple[list[dict], list[dict]]:
     """Public split-isolated pool builder (cutouts + background records); strictly refuses test split."""
     if split not in ('train', 'val'):
         raise ValueError(f'Synthesis pool extraction is strictly restricted to train/val (got {split!r})')
@@ -283,7 +290,8 @@ def prepare_synthesis_pool(base_dir: Path, split: str, max_backgrounds: int = 80
             bg = {'source_id': rec['id'], 'bgr': _extract_clean_background(img, rec['boxes'])}
         local_cutouts: list[dict] = []
         for box_idx, box in enumerate(rec['boxes']):
-            extracted = _extract_seed_cutout(img, box, rng_seed=100003 + idx * 257 + box_idx)
+            extracted = _extract_seed_cutout(img, box, rng_seed=100003 + idx * 257 + box_idx,
+                                             class_independent=class_independent)
             if extracted is None:
                 continue
             patch_bgr, alpha = extracted
@@ -444,6 +452,41 @@ def _clamp_blue_sentinel(bgr: np.ndarray) -> np.ndarray:
     return bgr
 
 
+def sample_appearance_lighting(seed: int) -> dict:
+    """Class-independent, neutral illumination for the appearance baseline.
+
+    Geometry/contact shadows and sensor softness remain; no warm WB, class-specific
+    saturation/gamma or additive brightness can change the intended class colors.
+    """
+    rng = random.Random(seed)
+    light = _sample_scene_lighting(rng)
+    light.update(photometry_policy='class_independent_chroma_v1',
+                 lighting_regime='neutral_exposure', wb_bgr=(1.0, 1.0, 1.0),
+                 paper_gain=rng.uniform(0.97, 1.06), seed_v_gain=rng.uniform(0.92, 1.08),
+                 seed_gamma=1.0, immature_s_gain=1.0, mature_s_gain=1.0,
+                 dome_shade=rng.uniform(0.04, 0.12),
+                 sensor_downscale=rng.choice((0.75, 1.0, 1.0)))
+    return light
+
+
+def apply_appearance_photometry(bgr: np.ndarray, lighting: dict) -> np.ndarray:
+    """Multiply B/G/R by the SAME per-pixel factor, independent of class.
+
+    Bound that common factor before uint8 conversion to avoid channel clipping.
+    Chromaticity is preserved before rounding; compositing/JPEG may still shift it.
+    """
+    h, w = bgr.shape[:2]
+    nx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
+    ny = np.linspace(-1.0, 1.0, h, dtype=np.float32)[:, None]
+    directional = nx * float(lighting['light_x']) + ny * float(lighting['light_y'])
+    curvature = 1.0 - 0.75 * np.clip(nx * nx + ny * ny, 0.0, 1.3)
+    factor = float(lighting['seed_v_gain']) * (
+        1.0 + float(lighting['dome_shade']) * (0.72 * directional + 0.28 * curvature))
+    values = bgr.astype(np.float32)
+    factor = np.minimum(factor, 254.0 / np.maximum(1.0, values.max(axis=2)))
+    return np.rint(values * np.maximum(0.0, factor[..., None])).astype(np.uint8)
+
+
 def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> np.ndarray:
     gains = np.asarray(wb_bgr, dtype=np.float32)[None, None, :]
     out = np.clip(bgr.astype(np.float32) * gains, 0.0, 255.0).astype(np.uint8)
@@ -453,6 +496,8 @@ def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> 
 def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, float, float],
                            rng: random.Random, lighting: dict) -> np.ndarray:
     """Apply scene-coherent exposure, diffuse flash de-veiling, 3D directional dome shading, and Von Kries WB."""
+    if lighting.get('photometry_policy') == 'class_independent_chroma_v1':
+        return apply_appearance_photometry(bgr, lighting)
     hsv_u8 = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     h, w = hsv_u8.shape[:2]
 
@@ -1012,9 +1057,13 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
                       scale_range: tuple[float, float],
                       return_lighting: bool = False,
                       return_details: bool = False,
-                      capture_stages: bool = False):
+                      capture_stages: bool = False,
+                      include_distractors: bool = True):
     """Compose one synthetic scene (lotus seeds + unlabeled Hard-Negative distractors) under coherent 3D lighting."""
-    lighting = _sample_scene_lighting(rng)
+    if not include_distractors and regime in ('hard_negative', 'negative'):
+        raise ValueError('Appearance-only scenes must contain seeds, not negative regimes')
+    lighting = (_sample_scene_lighting(rng) if include_distractors else
+                sample_appearance_lighting(rng.getrandbits(64)))
     canvas, active_box, bg_source_id = _make_canvas(backgrounds, size, rng, lighting=lighting, return_source=True)
     stages: dict[str, np.ndarray] = {}
     if capture_stages:
@@ -1033,6 +1082,7 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
 
     distractor_counts: Counter = Counter()
     details_base = {
+        'photometry_policy': lighting.get('photometry_policy', 'legacy_class_conditioned_v3'),
         'lighting_regime': str(lighting['lighting_regime']),
         'wb_bgr': tuple(round(float(x), 4) for x in wb_bgr),
         'sensor_downscale': round(float(lighting['sensor_downscale']), 4),
@@ -1102,6 +1152,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         n_pre_distractors = rng.randint(2, 7) if rng.random() < 0.85 else 0
         n_post_distractors = rng.randint(1, 4) if rng.random() < 0.70 else 0
 
+    if not include_distractors:
+        n_pre_distractors = n_post_distractors = 0
     cluster_centers = []
     if regime in ('cluster', 'pile'):
         n_clusters = 1 if (regime == 'pile' or rng.random() < 0.7) else 2
@@ -1315,12 +1367,14 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
 
 def synthesize_scene_stages(cutouts_by_class: dict[int, list[dict]], backgrounds: list,
                             size: int = 2048, seed: int = 42, regime: str = 'pile',
-                            scale_range: tuple[float, float] = (0.26, 0.85)) -> dict:
+                            scale_range: tuple[float, float] = (0.26, 0.85),
+                            include_distractors: bool = True) -> dict:
     """Public helper returning intermediate rendering stages, final boxes, and per-instance occlusion metadata."""
     rng = random.Random(seed)
     canvas, boxes, dist_cnt, details = _synthesize_scene(
         cutouts_by_class, backgrounds, size=size, rng=rng, regime=regime,
         scale_range=scale_range, return_details=True, capture_stages=True,
+        include_distractors=include_distractors,
     )
     return {
         'regime': regime,
@@ -1333,25 +1387,30 @@ def synthesize_scene_stages(cutouts_by_class: dict[int, list[dict]], backgrounds
     }
 
 
-def allocate_scene_regimes(count: int, seed: int = 42) -> list[str]:
+def allocate_scene_regimes(count: int, seed: int = 42, include_distractors: bool = True) -> list[str]:
     """Deterministically allocate scene regimes matching target proportions for ANY split size (Hamilton method)."""
     if count < 0:
         raise ValueError('count must be non-negative')
     if count == 0:
         return []
-    exact = {k: count * w for k, w in SCENE_REGIME_WEIGHTS.items()}
+    weights = dict(SCENE_REGIME_WEIGHTS)
+    if not include_distractors:
+        weights = {k:v for k,v in weights.items() if k not in ('hard_negative', 'negative')}
+        total = sum(weights.values())
+        weights = {k:v/total for k,v in weights.items()}
+    exact = {k: count * w for k, w in weights.items()}
     floors = {k: int(math.floor(v)) for k, v in exact.items()}
     rem = count - sum(floors.values())
     # Prioritize largest fractional remainder; break ties in favor of rarer regimes (e.g. negative/hard_negative).
     order = sorted(
-        SCENE_REGIME_WEIGHTS,
-        key=lambda k: (round(exact[k] - floors[k], 12), -SCENE_REGIME_WEIGHTS[k]),
+        weights,
+        key=lambda k: (round(exact[k] - floors[k], 12), -weights[k]),
         reverse=True,
     )
     for k in order[:rem]:
         floors[k] += 1
 
-    schedule = [k for k in SCENE_REGIME_WEIGHTS for _ in range(floors[k])]
+    schedule = [k for k in weights for _ in range(floors[k])]
     rng = random.Random(seed ^ 0x5A17_C3E1)
     rng.shuffle(schedule)
     # Swap (never overwrite) so index 0 is a dense multi-seed pile and index 1 is a hard_negative preview scene.
@@ -1380,7 +1439,8 @@ def _copy_split(base_dir: Path, stage: Path, src_split: str, dst_split: str, man
 
 def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgrounds: list,
                        count: int, size: int, seed: int,
-                       scale_range: tuple[float, float]) -> tuple[list[dict], Counter, Counter, Counter]:
+                       scale_range: tuple[float, float],
+                       include_distractors: bool = True) -> tuple[list[dict], Counter, Counter, Counter]:
     """Generate and write synthetic multi-seed + Hard-Negative images/labels in parallel with deterministic per-scene seeds."""
     (stage / 'images' / split_name).mkdir(parents=True, exist_ok=True)
     (stage / 'labels' / split_name).mkdir(parents=True, exist_ok=True)
@@ -1390,13 +1450,14 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
 
     master_rng = random.Random(seed)
     scene_seeds = [master_rng.getrandbits(64) for _ in range(count)]
-    regime_schedule = allocate_scene_regimes(count, seed=seed)
+    regime_schedule = allocate_scene_regimes(count, seed=seed, include_distractors=include_distractors)
 
     def _build_one(idx: int) -> tuple[dict, Counter, str]:
         regime = regime_schedule[idx]
         scene_rng = random.Random(scene_seeds[idx])
         img_bgr, boxes, dist_cnt, details = _synthesize_scene(
             by_class, backgrounds, size, scene_rng, regime, scale_range, return_details=True,
+            include_distractors=include_distractors,
         )
         stem = f'synth_{split_name}_{idx:04d}'
         img_path = stage / 'images' / split_name / (stem + '.jpg')
@@ -1414,6 +1475,7 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
             'height': size,
             'regime': regime,
             'lighting_regime': light_regime,
+            'photometry_policy': details['photometry_policy'],
             'wb_bgr': list(details['wb_bgr']),
             'sensor_downscale': details['sensor_downscale'],
             'active_box': details['active_box'],
@@ -1531,6 +1593,10 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
         raise ValueError(f'Tampered synthesis_manifest.json fingerprint in {output}')
 
     counts = manifest['counts']
+    if policy == APPEARANCE_POLICY:
+        for key in ('distractors_train_synth', 'distractors_val_dense'):
+            if any(manifest.get(key, {}).values()):
+                raise ValueError('Appearance-only export contains foreign distractors')
     splits = ('train', 'val', 'val_dense', 'val_combined', 'test')
     expected_files: set[Path] = set()
 
@@ -1622,6 +1688,12 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
             raise ValueError('synthetic_samples.jsonl row count mismatch')
         for ln in lines:
             rec = json.loads(ln)
+            if policy == APPEARANCE_POLICY and (rec.get('distractors') or rec.get('regime') in ('hard_negative', 'negative')):
+                raise ValueError('Appearance-only provenance contains distractors/negative scenes')
+            if policy == APPEARANCE_POLICY and (
+                    rec.get('photometry_policy') != 'class_independent_chroma_v1' or
+                    rec.get('wb_bgr') != [1.0, 1.0, 1.0]):
+                raise ValueError('Appearance chroma policy requires class-independent neutral photometry')
             sp = rec['split']
             stem = rec['image_id']
             im_p = output / 'images' / sp / f'{stem}.jpg'
@@ -1644,12 +1716,14 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
 
 def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int = 600,
                           val_synth_count: int = 80, size: int = 2048, seed: int = 42,
-                          rebuild_on_mismatch: bool = False) -> dict:
+                          rebuild_on_mismatch: bool = False,
+                          include_distractors: bool = True) -> dict:
     """Build or verify a split-isolated dense multi-seed + Hard-Negative YOLO export without using test as synthesis source."""
     base_dir, output = Path(base_dir).resolve(), Path(output).resolve()
     base_manifest, base_fingerprint = audit_dataset(base_dir)
+    policy = SYNTHESIS_POLICY if include_distractors else APPEARANCE_POLICY
     settings = {
-        'policy': SYNTHESIS_POLICY,
+        'policy': policy,
         'source_fingerprint': base_fingerprint,
         'train_synth_count': train_synth_count,
         'val_synth_count': val_synth_count,
@@ -1661,7 +1735,7 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         existing = json.loads(manifest_file.read_text())
         if all(existing.get(k) == v for k, v in settings.items()):
             try:
-                audited, _ = audit_dense_dataset(output, base_dir=base_dir, expected_policy=SYNTHESIS_POLICY)
+                audited, _ = audit_dense_dataset(output, base_dir=base_dir, expected_policy=policy)
                 _write_yaml_configs(output)
                 print('Dùng dense+hardneg dataset đã tổng hợp sẵn; đã xác minh toàn vẹn hash ảnh/nhãn, provenance và data.yaml.')
                 return audited
@@ -1681,8 +1755,8 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
     output.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='.lotus-dense-', dir=output.parent))
     try:
-        train_cutouts, train_bgs = _prepare_pool(base_dir, 'train')
-        val_cutouts, val_bgs = _prepare_pool(base_dir, 'val')
+        train_cutouts, train_bgs = prepare_synthesis_pool(base_dir, 'train', class_independent=not include_distractors)
+        val_cutouts, val_bgs = prepare_synthesis_pool(base_dir, 'val', class_independent=not include_distractors)
 
         real_train = _copy_split(base_dir, stage, 'train', 'train', base_manifest)
         real_val = _copy_split(base_dir, stage, 'val', 'val', base_manifest)
@@ -1691,10 +1765,12 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         synth_train, dist_train, light_train, regimes_train = _write_synth_split(
             stage, 'train', train_cutouts, train_bgs,
             train_synth_count, size, seed, scale_range=(0.26, 0.85),
+            include_distractors=include_distractors,
         )
         synth_val, dist_val, light_val, regimes_val = _write_synth_split(
             stage, 'val_dense', val_cutouts, val_bgs,
             val_synth_count, size, seed + 1000, scale_range=(0.36, 1.08),
+            include_distractors=include_distractors,
         )
 
         (stage / 'images' / 'val_combined').mkdir(parents=True, exist_ok=True)
@@ -1721,6 +1797,7 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
                     'scene_seed': rec['scene_seed'],
                     'regime': rec['regime'],
                     'lighting_regime': rec['lighting_regime'],
+                    'photometry_policy': rec['photometry_policy'],
                     'wb_bgr': rec['wb_bgr'],
                     'sensor_downscale': rec['sensor_downscale'],
                     'active_box': rec['active_box'],
@@ -1766,7 +1843,7 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         }
         result['synthesis_fingerprint'] = signature(result)
         (stage / 'synthesis_manifest.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
-        audit_dense_dataset(stage, base_dir=base_dir, expected_policy=SYNTHESIS_POLICY)
+        audit_dense_dataset(stage, base_dir=base_dir, expected_policy=policy)
         if output.exists():
             shutil.rmtree(output)
         stage.rename(output)

@@ -3,6 +3,8 @@ from collections import Counter
 import json
 import tempfile
 import unittest
+import random
+from unittest.mock import patch
 from pathlib import Path
 
 import cv2
@@ -11,6 +13,11 @@ import numpy as np
 from scripts.lotus_dataset import NAMES, digest, prepare_dataset
 from scripts.lotus_dense_synthesis import (
     allocate_scene_regimes,
+    APPEARANCE_POLICY,
+    apply_appearance_photometry,
+    sample_appearance_lighting,
+    inspect_cutout_extraction,
+    _apply_seed_photometry,
     audit_cutout_pool,
     audit_dense_dataset,
     evaluate_photometry_and_distractors,
@@ -126,6 +133,53 @@ class DenseSynthesisTests(unittest.TestCase):
             dict(train_600),
             {'pile': 156, 'cluster': 132, 'mixed': 156, 'sparse_small': 60, 'hard_negative': 84, 'negative': 12},
         )
+
+    def test_appearance_profile_keeps_multiseed_without_foreign_objects(self):
+        base, dense = self.root / 'base', self.root / 'appearance'
+        prepare_dataset(base, self.source)
+        with patch('scripts.lotus_dense_synthesis._sample_distractor', side_effect=AssertionError('foreign object generated')):
+            manifest = prepare_dense_dataset(base, dense, train_synth_count=4, val_synth_count=2,
+                                             size=256, include_distractors=False)
+        self.assertEqual(manifest['policy'], APPEARANCE_POLICY)
+        self.assertFalse(manifest['distractors_train_synth'])
+        self.assertFalse(manifest['distractors_val_dense'])
+        schedule = allocate_scene_regimes(600, include_distractors=False)
+        self.assertEqual(len(schedule), 600)
+        self.assertTrue(set(schedule) <= {'pile','cluster','mixed','sparse_small'})
+        samples = [json.loads(s) for s in (dense/'synthetic_samples.jsonl').read_text().splitlines()]
+        self.assertTrue(all(not s['distractors'] and s['instances'] for s in samples))
+        self.assertTrue(all(s['photometry_policy'] == 'class_independent_chroma_v1' for s in samples))
+        self.assertTrue(all(s['wb_bgr'] == [1.,1.,1.] for s in samples))
+        self.assertTrue(any(len(s['instances']) > 1 for s in samples))
+        audit_dense_dataset(dense, base_dir=base, expected_policy=manifest['policy'])
+        # The default old profile must refuse to reuse the appearance-only cache.
+        with self.assertRaisesRegex(ValueError, 'different settings or policy'):
+            prepare_dense_dataset(base, dense, train_synth_count=4, val_synth_count=2, size=256)
+
+    def test_appearance_photometry_cannot_use_class_label_or_shift_chromaticity(self):
+        rng = np.random.default_rng(42)
+        bgr = rng.integers(32, 256, (40, 50, 3), dtype=np.uint8)
+        for seed in range(10):
+            light = sample_appearance_lighting(seed)
+            outputs = [_apply_seed_photometry(bgr, cid, (33.,190.,110.), random.Random(seed), light)
+                       for cid in range(3)]
+            self.assertTrue(all(np.array_equal(outputs[0], out) for out in outputs[1:]))
+            # Per-pixel normalized BGR is invariant up to <=1 uint8 rounding level.
+            before = bgr.astype(float) / bgr.sum(axis=2, keepdims=True)
+            after = outputs[0].astype(float) / outputs[0].sum(axis=2, keepdims=True)
+            self.assertLess(np.abs(before-after).max(), .01)
+            self.assertLessEqual(outputs[0].max(), 254)
+            self.assertTrue(np.array_equal(outputs[0], apply_appearance_photometry(bgr,light)))
+
+    def test_appearance_cutout_mask_does_not_depend_on_label(self):
+        image = cv2.imread(str(self.source/NAMES[0]/f'{NAMES[0]}_0.png'))
+        masks = []
+        for cid in range(3):
+            info = inspect_cutout_extraction(image, [cid,80,90,176,166],
+                                            class_independent=True, rng_seed=42, return_arrays=True)
+            self.assertTrue(info['accepted'])
+            masks.append(info['alpha'])
+        self.assertTrue(all(np.array_equal(masks[0], mask) for mask in masks[1:]))
 
     def test_public_pool_and_stage_helpers_refuse_test_split(self):
         base = self.root / 'yolo_base'

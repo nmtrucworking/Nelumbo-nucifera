@@ -174,6 +174,11 @@ class TestSubsetAnalysisTests(unittest.TestCase):
             self.assertAlmostEqual(float(row['op_immature_recall']), 0.0)
             self.assertAlmostEqual(float(row['immature_to_mature_rate']), 1.0)
             self.assertAlmostEqual(float(row['hardneg_fp_per_empty_image']), 1.0)
+            self.assertEqual(int(row['immature_to_mature']), 1)
+            self.assertEqual(int(row['missed_immature']), 0)
+            self.assertIsNone(row['mature_to_immature_rate'])
+            self.assertAlmostEqual(float(row['op_macro_f1']), 0.0)
+            self.assertAlmostEqual(float(row['op_mature_precision']), 0.0)
 
     def test_updated_notebooks_are_valid_json_and_python(self):
         repo_root = Path(__file__).resolve().parent.parent

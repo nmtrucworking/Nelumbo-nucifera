@@ -207,6 +207,9 @@ def summarize_image_diagnostics(predictions: list[list[float]], truth: list[list
         'correct_immature': correct_by_cls[0],
         'correct_mature': correct_by_cls[1],
         'correct_overripe': correct_by_cls[2],
+        'predicted_immature': sum(int(p[0]) == 0 for p in predictions),
+        'predicted_mature': sum(int(p[0]) == 1 for p in predictions),
+        'predicted_overripe': sum(int(p[0]) == 2 for p in predictions),
         'immature_to_mature': immature_to_mature,
         'immature_to_overripe': immature_to_overripe,
         'mature_to_immature': mature_to_immature,
@@ -601,6 +604,16 @@ def evaluate_validation_operating_point(
         mat_gt = int(tot['mature_gt_objects'])
         ove_gt = int(tot['overripe_gt_objects'])
 
+        # Count wrong-class boxes both as a false positive for the predicted class
+        # and a false negative for the true class; misses/extra boxes remain errors.
+        class_metrics = {}
+        for cname, gt_count in zip(NAMES, (imm_gt, mat_gt, ove_gt)):
+            tp = int(tot[f'correct_{cname}'])
+            pred_count = int(tot[f'predicted_{cname}'])
+            class_metrics[f'op_{cname}_precision'] = tp / pred_count if pred_count else 0.0
+            class_metrics[f'op_{cname}_f1'] = 2 * tp / (gt_count + pred_count) if gt_count + pred_count else 0.0
+        class_metrics['op_macro_f1'] = sum(class_metrics[f'op_{c}_f1'] for c in NAMES) / len(NAMES)
+
         p_op = (correct_total / pred_total) if pred_total > 0 else None
         r_op = (correct_total / gt_total) if gt_total > 0 else None
         f1_op = (2.0 * p_op * r_op / (p_op + r_op)) if (p_op and r_op and (p_op + r_op) > 0) else 0.0
@@ -614,10 +627,21 @@ def evaluate_validation_operating_point(
             'op_precision': p_op,
             'op_recall': r_op,
             'op_f1': f1_op,
+            **class_metrics,
             'op_immature_recall': (int(tot['correct_immature']) / imm_gt) if imm_gt > 0 else None,
             'op_mature_recall': (int(tot['correct_mature']) / mat_gt) if mat_gt > 0 else None,
             'op_overripe_recall': (int(tot['correct_overripe']) / ove_gt) if ove_gt > 0 else None,
             'immature_to_mature_rate': (int(tot['immature_to_mature']) / imm_gt) if imm_gt > 0 else None,
+            'mature_to_immature_rate': (int(tot['mature_to_immature']) / mat_gt) if mat_gt > 0 else None,
+            'immature_gt_objects': imm_gt,
+            'mature_gt_objects': mat_gt,
+            'immature_to_mature': int(tot['immature_to_mature']),
+            'mature_to_immature': int(tot['mature_to_immature']),
+            'missed_immature': int(tot['missed_immature']),
+            'missed_mature': int(tot['missed_mature']),
+            'conf': diag_conf,
+            'nms_iou': diag_iou,
+            'match_iou': match_iou,
             'bg_fp_per_image': float(tot['unmatched_predictions']) / n_imgs if n_imgs > 0 else 0.0,
             'hardneg_fp_per_empty_image': (hardneg_fps / hardneg_imgs) if hardneg_imgs > 0 else None,
         })

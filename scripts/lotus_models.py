@@ -25,7 +25,8 @@ def default_checkpoint(root, model_name):
     detect = Path(root) / 'runs/detect'
     spec = MODEL_SPECS[model_name]
     prefix = spec.architecture.replace('-', '_')
-    for tag, group in [('hardneg_v6', 'v6_hardneg'), ('hardneg_v5', 'v5_hardneg')]:
+    for tag, group in [('appearance_v7_chroma', 'v7_appearance_only'),
+                       ('hardneg_v6', 'v6_hardneg'), ('hardneg_v5', 'v5_hardneg')]:
         filename = f'{prefix}_lotus_{tag}_crop2048/weights/best.pt'
         for parent in (detect / group, detect):
             candidate = parent / filename

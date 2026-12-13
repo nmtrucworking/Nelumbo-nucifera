@@ -1,5 +1,17 @@
 # Phát hiện và phân loại hạt sen — Nelumbo nucifera
 
+## Hướng hiện tại v7: ngoại quan ba lớp, triển khai qua notebook
+
+Bắt đầu ở [lotus_appearance_training.ipynb](lotus_appearance_training.ipynb): notebook báo cáo khoa học có bảng dữ liệu, phân bố đặc trưng, probe đối chứng, minh họa cảnh nhiều hạt và thiết kế kiểm chứng. Giữ **YOLO Detection**, model YOLO11n/YOLOv8n/YOLO26x hiện có và đầu vào 2048. **Giữ ghép nhiều hạt/che khuất/ánh sáng để kiểm thử video; bỏ riêng tạp chất tổng hợp và cảnh hard-negative.**
+
+Train tiếp bằng các notebook hiện có: [YOLO11n](lotus_yolo_training.ipynb), [YOLOv8n](lotus_yolov8_training.ipynb), [YOLO26x](lotus_yolo26_training.ipynb). Tham số được trình bày trực tiếp trong notebook, mặc định RUN_TRAIN=False. Export mới `yolo_dataset_v7_appearance_chroma2048` dùng 415 ảnh train thật + 600 synth, 104 val thật + 80 val_dense; policy `dense_cut_paste_appearance_chroma_v1`. Nguồn/split vẫn cô lập; không đổi dữ liệu hoặc checkpoint v6. Chưa tạo full export hoặc train v7 local; notebook sẽ tổng hợp trên Colab.
+
+Sau khi chốt bằng validation, chạy [lotus_yolo_video_test.ipynb](lotus_yolo_video_test.ipynb) với best.pt v7. Notebook giữ letterbox/ByteTrack/vote nhãn theo track, xuất video và bảng so sánh; bổ sung `video_protocol.json` và hồ sơ train. Chưa có GT video nên không gọi số track hoặc độ ổn định nhãn là accuracy. Các hướng dẫn v3/v6 phía dưới mô tả cơ sở và lịch sử; tham số thực thi hiện hành nằm trong các notebook v7.
+
+Mở trực tiếp trên Colab: [YOLO11n](https://colab.research.google.com/github/nmtrucworking/Nelumbo-nucifera/blob/main/lotus_yolo_training.ipynb), [YOLOv8n](https://colab.research.google.com/github/nmtrucworking/Nelumbo-nucifera/blob/main/lotus_yolov8_training.ipynb), [YOLO26x](https://colab.research.google.com/github/nmtrucworking/Nelumbo-nucifera/blob/main/lotus_yolo26_training.ipynb). Chọn GPU; RUN_TRAIN=True để train. Cả ba notebook có cell thử video trực tiếp sau khi chốt checkpoint; cell export chỉ hoạt động khi RUN_DIR hiện tại có best.pt.
+
+Khảo sát CPU chi tiết: [reports/appearance_v7/REPORT.md](reports/appearance_v7/REPORT.md). Chạy lại bằng `.venv/bin/python -m scripts.lotus_appearance_audit --source dataset_processed/2048 --output reports/appearance_v7_rerun`, hoặc bật RUN_EXTRACTION trong notebook khoa học. Probe ROI có bbox thật không phải kết quả YOLO; mask hiện mới QC tự động.
+
 Đề tài Object Detection: phát hiện vị trí **từng hạt sen**, phân loại ngoại quan và đếm hạt theo ba lớp trong ảnh một hoặc nhiều hạt.
 
 | Class ID | Nhãn | Ý nghĩa |
@@ -136,3 +148,5 @@ Sau khi clone bản repo mới, chạy cell “Tiền xử lý và giữ nguyên
 Notebook YOLO26 đã được cập nhật từ các commit Colab mới nhất trước khi bổ sung cache. Checkout Colab cũ không tự pull để tránh ghi đè công việc đang làm; hãy dùng checkout mới/đổi `REPO_DIR` khi cần lấy phiên bản này.
 
 Các lượt chạy đã được gom theo phiên bản trong `runs/detect`; xem [bảng nhóm phiên bản](runs/detect/README.md). `runs/detect/latest` trỏ tới `v6_hardneg` (nhập từ `runs 7`). Notebook suy luận ưu tiên checkpoint v6; compare mặc định chọn YOLO11n, YOLOv8n, YOLO26x. Notebook train tiếp tục ghi vào nhóm `v6_hardneg`.
+
+Bản sửa immature→mature: xem mục 5b của notebook khoa học. Mã nguồn v7 không còn điều chỉnh saturation/gamma theo nhãn; validation báo thêm lỗi hai chiều, precision/F1 từng lớp và macro-F1 tại điểm vận hành. Không tự sửa nhãn hoặc checkpoint cũ.

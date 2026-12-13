@@ -19,6 +19,7 @@ ImageHash
 PyYAML
 pandas
 scikit-learn
+scikit-image
 scipy
 matplotlib
 seaborn
