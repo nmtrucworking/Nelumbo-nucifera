@@ -64,3 +64,10 @@ Thumbs.db
 
 # Machine-specific Ultralytics scan caches
 *.cache
+
+# Regenerated machine-local path lists; portable selection manifest is retained.
+reports/yolo11_refinement/training_views/*/data.yaml
+reports/yolo11_refinement/training_views/*/train.txt
+reports/yolo11_refinement/training_views/*/val.txt
+reports/yolo11_refinement/training_views/*/data_val_real_multi.yaml
+reports/yolo11_refinement/training_views/*/val_real_multi.txt

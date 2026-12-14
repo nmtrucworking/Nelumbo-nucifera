@@ -192,7 +192,7 @@ class TestSubsetAnalysisTests(unittest.TestCase):
             def predict(self,**kwargs):return [SimpleNamespace(boxes=None)]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);rows=[]
-            for kind,count in [('real_single',1),('synthetic_multi',2)]:
+            for kind,count in [('real_single',1),('real_multi',3),('synthetic_multi',2)]:
                 image=Path('images/val')/kind/'sample.png'
                 label=Path('labels/val')/kind/'sample.txt'
                 (root/image).parent.mkdir(parents=True);(root/label).parent.mkdir(parents=True)
@@ -201,11 +201,13 @@ class TestSubsetAnalysisTests(unittest.TestCase):
                 rows.append(dict(image=str(image),label=str(label),kind=kind))
             (root/'complete_manifest.json').write_text(json.dumps({'splits':{'val':rows}}))
             output=root/'operating.csv'
-            result=evaluate_validation_operating_point(EmptyModel(),root,splits=('val','val_dense'),out_csv=output)
+            result=evaluate_validation_operating_point(EmptyModel(),root,splits=('val','val_dense','val_real_multi'),out_csv=output)
             by_split=result.set_index('val_split')
-            self.assertEqual(int(by_split.loc['val','images']),1)
-            self.assertEqual(int(by_split.loc['val','ground_truth_objects']),1)
+            self.assertEqual(int(by_split.loc['val','images']),2)
+            self.assertEqual(int(by_split.loc['val','ground_truth_objects']),4)
             self.assertEqual(int(by_split.loc['val_dense','ground_truth_objects']),2)
+            self.assertEqual(int(by_split.loc['val_real_multi','images']),1)
+            self.assertEqual(int(by_split.loc['val_real_multi','ground_truth_objects']),3)
             self.assertTrue(output.with_name('operating_per_image.csv').is_file())
             with self.assertRaises(ValueError):evaluate_validation_operating_point(EmptyModel(),root,splits=('train',))
 

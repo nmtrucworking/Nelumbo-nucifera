@@ -1,5 +1,49 @@
 # Tinh chỉnh YOLO11n — giữ nguyên dataset chuẩn
 
+## Lượt hiện hành: multi_scene600 — mục tiêu video đa hạt
+
+Thông tin mục tiêu sử dụng đã rõ: frame video chứa nhiều hạt. Do đó real_mix150 không còn là mặc định; giảm synthetic xuống 150 và giữ 413 single làm lệch mục tiêu cảnh. Profile mặc định root/core nay là **multi_scene600** (helper phiên bản 4).
+
+| Loại ảnh train | Số ảnh | Tỷ trọng ảnh |
+|---|---:|---:|
+| Đa hạt thật | 54 | 6,72% |
+| Đa hạt tổng hợp | 600 | 74,63% |
+| Đơn hạt thật | 150 | 18,66% |
+| Tổng | 804 | 100% |
+
+654/804 = 81,34% ảnh đa hạt. Giữ toàn bộ real_multi và synthetic_multi train; single chọn 50/lớp theo SHA256(seed:id), không xem validation để chọn. Parent epoch48 đã được train trên toàn bộ 413 single thật; 263 ảnh single còn lại không bị xoá, chỉ không được lấy trong lượt thích nghi cuối. Đây là giả thuyết về thành phần fine-tune theo miền sử dụng, không phải tỷ lệ tối ưu đã xác nhận. Các tham số giữ nguyên gentle_geometry; không bật biến đổi màu. Không lấy frame test video đưa vào train.
+
+Fingerprint view: `451dff91cb83e67466395929075980821b7594197d2cae0b96d9d3cdee1aff64`. File `training_views/multi_scene600_seed42/training_view.json` ghi danh sách và thống kê. Bbox synthetic vẫn chiếm 9264/10068 = 92,01%; 54 cảnh thật là hạn chế dữ liệu rõ rệt. Số ảnh/bbox không đo được độc lập mẫu, mức che khuất, kích thước hạt, chuyển động hoặc độ giống video.
+
+Validation thật gồm 103 single + 12 multi; chỉ số gộp có thể che khuất lỗi trên multi. Bổ sung YAML/TXT tham chiếu riêng 12 real_multi và điểm vận hành `val_real_multi`. Với profile này, candidate phải cải thiện mAP/F1 hoặc nhầm lớp trên nhóm đa hạt thật, đồng thời không tăng nhầm hai chiều; mAP và F1 của nhóm không giảm quá 0,5 điểm %. Các guard aggregate và dense trước đó vẫn áp dụng. Không quyết định bằng test và không chuyển dữ liệu test qua train. 12 ảnh là mẫu nhỏ; cần validation cảnh video thật độc lập theo phiên quay, không dùng các frame gần nhau ở hai split để chứng minh chất lượng thực tế.
+
+Run mới: `yolo11n_ft_multi_scene600_ep48`. Chưa train ở môi trường local không có CUDA/MPS. Nạp dữ liệu và kiểm thử được thực hiện với Ultralytics 8.4.226; không công bố kết quả cải thiện trước khi có lượt train/validation mới.
+
+## real_mix150 — đề xuất trước, chưa train, đã bỏ làm mặc định
+
+Notebook đã nhận cho thấy gentle_geometry hoàn tất 20 epochs. mAP validation thật tăng 0.887857 → 0.895292, nhưng immature → mature tăng 2/73 → 4/73; mature → immature giảm 14/100 → 11/100. Candidate giữ vai trò thử nghiệm, parent epoch48 vẫn là mốc. Không có bằng chứng chỉ tăng epochs sẽ giải quyết đánh đổi này.
+
+Giả thuyết mới: giảm mức chi phối của ảnh copy-paste trong giai đoạn thích nghi cuối. So với gentle_geometry, **chỉ thay thành phần train**, giữ toàn bộ hyperparameters và parent. Tỷ lệ 150/600 synthetic là lựa chọn thử nghiệm đã công bố trước khi có kết quả, chưa phải tỷ lệ tối ưu đã được xác nhận.
+
+| Thành phần | gentle_geometry trước | real_mix150 mới |
+|---|---:|---:|
+| Ảnh train thật đơn hạt | 413 | 413 |
+| Ảnh train thật đa hạt | 54 | 54 |
+| Ảnh train tổng hợp | 600 | 150 |
+| Tổng ảnh train | 1067 | 617 |
+| Bbox thật | 1067 | 1067 |
+| Bbox tổng hợp | 9264 | 2123 |
+| Validation thật / synthetic | 115 / 80 | 115 / 80 |
+| Test (không dùng tinh chỉnh) | 39 | 39 |
+
+Không loại ảnh khỏi bộ chuẩn, không thay nhãn, không copy ảnh. Helper tạo YAML/TXT bên ngoài dataset, tham chiếu ảnh có sẵn; Ultralytics hỗ trợ TXT đường dẫn ảnh: https://docs.ultralytics.com/datasets/detect/ . 150 synthetic chọn bằng thứ tự SHA256(seed:id), không dùng lỗi hay nhãn validation để chọn. Fingerprint view: `1b2d45c21362e5a1a75391ed117f7b78cf68a05daa4c19554133f727a9ec6b2a`. Danh sách portable và số bbox từng lớp/nguồn: `training_views/real_mix150_seed42/training_view.json`; thông tin này cũng được lưu trong experiment.json và benchmark export.
+
+Giữ 2048 px, batch8, lr0=5e-5, cls=1.0, freeze=0, 20 epochs/patience8, HSV/Albumentations tắt, seed42. Số lượt cập nhật optimizer sẽ ít hơn do ít ảnh; so sánh này cố định epochs/lượt nhìn từng ảnh thật, không cố định tổng bước optimizer. Không thể suy ra nguyên nhân chỉ từ một run/seed. 150 ảnh synthetic vẫn đóng góp 66.55% bbox, nên không mô tả đây là cân bằng bbox.
+
+Guard cũ giữ nguyên, thêm giới hạn giảm tối đa 0.01 mAP50–95 trên val_dense so với parent. Cả parent/candidate đánh giá cùng 80 ảnh synthetic; chúng chỉ là guard phụ, không chứng minh tổng quát hóa sang cảnh đa hạt thật. Không chấp nhận giảm nhầm lớp bằng cách bỏ sót hạt: macro-F1 và mAP thật vẫn bị kiểm soát.
+
+Chạy notebook root hoặc core từ đầu sau khi đồng bộ helper phiên bản 3. Run mới `yolo11n_ft_real_mix150_ep48`; không dùng recovery notebook cho lượt train mới. Chưa train lượt này ở máy local: PyTorch 2.15.0 không có CUDA/MPS. Tập validation chỉ có 73 bbox immature; một lỗi tương ứng 1.37 điểm %. Lặp tinh chỉnh nhiều lần có thể overfit validation; cần giữ test kín đến khi ngừng chọn cấu hình và bổ sung cảnh chụp độc lập để đánh giá sau cùng.
+
 ## Mốc hiện có
 
 Parent: YOLO11n best.pt epoch 48, SHA256 `0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c`.
@@ -19,7 +63,7 @@ evaluate_validation_operating_point trước đây chỉ dùng iterdir trên th�
 
 ## Hai profile, cùng parent và ngân sách
 
-| Tham số | continue_control | gentle_geometry (mặc định) |
+| Tham số | continue_control | gentle_geometry (lượt trước) |
 |---|---:|---:|
 | Initial weights | Parent epoch48 | Parent epoch48 |
 | Epochs / patience | 20 / 8 | 20 / 8 |
@@ -44,4 +88,4 @@ Phần 4 warm-start parent, resume=False và optimizer mới. Lưu run riêng �
 
 mAP@50:95 và macro-F1 không được giảm quá 0,5 điểm phần trăm; hai chiều nhầm immature ↔ mature không tăng; cần có ít nhất một chỉ số tốt hơn để thay parent. Đây là guard kỹ thuật, không phải kiểm định ý nghĩa thống kê. Candidate không đạt sẽ ghi keep_parent trong validation_selection.json.
 
-Test mặc định tắt; phần test yêu cầu người chạy chốt model và candidate đã qua guard. Checkpoint đã fine-tune chưa được huấn luyện ở máy này: local không có CUDA/MPS; không có kết quả cải thiện mới để công bố. Kết quả CPU ở trên chỉ là chẩn đoán parent, không phải kết quả fine-tune.
+Test mặc định tắt. Candidate qua guard có thể đánh giá dưới vai trò model được chọn. Nếu guard không đạt hoặc thiếu quyết định, yêu cầu test thủ công vẫn được chạy nhưng ghi rõ diagnostic, không tự promote và không nhập vào headline benchmark của model được chọn. Checkpoint đã fine-tune chưa được huấn luyện ở máy này: local không có CUDA/MPS; không có kết quả cải thiện mới để công bố. Kết quả CPU ở trên chỉ là chẩn đoán parent, không phải kết quả fine-tune.

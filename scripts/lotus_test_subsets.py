@@ -544,7 +544,7 @@ def evaluate_validation_operating_point(
     that Ultralytics .val(conf=0.001, multi_label=True) hides, without ever touching the held-out test split.
     """
     data_dir = Path(data_dir).resolve()
-    if any(sp not in ('val', 'val_dense', 'val_combined') for sp in splits):
+    if any(sp not in ('val', 'val_dense', 'val_combined', 'val_real_multi') for sp in splits):
         raise ValueError('evaluate_validation_operating_point is strictly for validation splits; never pass test.')
 
     summary_rows = []
@@ -552,10 +552,13 @@ def evaluate_validation_operating_point(
     complete_file = data_dir / 'complete_manifest.json'
     complete = json.loads(complete_file.read_text()) if complete_file.is_file() else None
     for sp in splits:
+        if sp=='val_real_multi' and complete is None:
+            raise ValueError('Real multi validation requires complete_manifest.json')
         if complete is not None:
             records = complete['splits']['val']
             if sp == 'val': records = [r for r in records if r['kind'].startswith('real_')]
             elif sp == 'val_dense': records = [r for r in records if r['kind'] == 'synthetic_multi']
+            elif sp == 'val_real_multi': records = [r for r in records if r['kind'] == 'real_multi']
             pairs = [(data_dir/r['image'], data_dir/r['label']) for r in records]
         else:
             img_dir, lbl_dir = data_dir/'images'/sp, data_dir/'labels'/sp
