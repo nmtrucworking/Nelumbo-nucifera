@@ -186,6 +186,29 @@ class TestSubsetAnalysisTests(unittest.TestCase):
                     src = ''.join(cell.get('source', []))
                     ast.parse(src, filename=f'{nb_name}#cell_{idx}')
 
+    def test_grouped_validation_real_and_synthetic_are_not_mixed(self):
+        from types import SimpleNamespace
+        class EmptyModel:
+            def predict(self,**kwargs):return [SimpleNamespace(boxes=None)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);rows=[]
+            for kind,count in [('real_single',1),('synthetic_multi',2)]:
+                image=Path('images/val')/kind/'sample.png'
+                label=Path('labels/val')/kind/'sample.txt'
+                (root/image).parent.mkdir(parents=True);(root/label).parent.mkdir(parents=True)
+                Image.new('RGB',(32,32),(100,100,100)).save(root/image)
+                (root/label).write_text('0 0.5 0.5 0.4 0.4\n'*count)
+                rows.append(dict(image=str(image),label=str(label),kind=kind))
+            (root/'complete_manifest.json').write_text(json.dumps({'splits':{'val':rows}}))
+            output=root/'operating.csv'
+            result=evaluate_validation_operating_point(EmptyModel(),root,splits=('val','val_dense'),out_csv=output)
+            by_split=result.set_index('val_split')
+            self.assertEqual(int(by_split.loc['val','images']),1)
+            self.assertEqual(int(by_split.loc['val','ground_truth_objects']),1)
+            self.assertEqual(int(by_split.loc['val_dense','ground_truth_objects']),2)
+            self.assertTrue(output.with_name('operating_per_image.csv').is_file())
+            with self.assertRaises(ValueError):evaluate_validation_operating_point(EmptyModel(),root,splits=('train',))
+
 
 if __name__ == '__main__':
     unittest.main()

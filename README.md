@@ -70,3 +70,7 @@ Sửa nguồn không tự cập nhật bộ chuẩn đã chốt. Khi duyệt l�
 Cache nằm trong `/content/drive/MyDrive/lotus_cache/`, tên gồm tên dataset và 16 ký tự đầu fingerprint. Không yêu cầu `lotus_datasets_v3_2048.tar`, không dùng dataset v3/v6 và không tự tạo augmentation. Cache được lưu bằng file tar tạm rồi đổi tên; khôi phục kiểm tra đường dẫn, fingerprint và hash toàn bộ ảnh/nhãn. Nếu Drive không mount/ghi thất bại, dataset đã xác minh vẫn dùng được trên runtime và notebook thông báo chưa lưu cache.
 
 Train luôn đọc dữ liệu từ ổ local của runtime; không đọc hàng nghìn ảnh trực tiếp qua Drive. Có thể đặt `CACHE_DATASET_TO_DRIVE=False` để dùng repo/runtime mà không ghi cache. Dataset trong repo phải được push đầy đủ trước lần tải đầu tiên.
+
+## Tinh chỉnh YOLO11n
+
+Notebook YOLO11n đầy đủ và core hiện warm-start từ best.pt epoch 48 đã duyệt, không khởi tạo lại từ COCO. Chọn `gentle_geometry` (mặc định) hoặc `continue_control` ở phần cấu hình; cùng lr0=5e-5, 20 epochs, giữ dataset/màu. Parent có thể lấy từ ZIP benchmark trên Drive; thiếu parent thì dừng rõ ràng, không thay checkpoint. So sánh parent/candidate trên validation thật ở phần 5B, chỉ tiếp tục test sau khi chọn model. Xem [kế hoạch và chẩn đoán validation](reports/yolo11_refinement/PLAN.md).

@@ -1,0 +1,479 @@
+{
+  "created_at": "2026-12-14T11:08:58.980993+00:00",
+  "source": "/Users/nguyenminhtruc-mac/Downloads/runs 11",
+  "destination": "runs/detect/rebalanced2048",
+  "files_verified": 117,
+  "dataset_fingerprint_matches_standard": true,
+  "best_pt_sha256_verified": true,
+  "sources_retained_in_downloads": true,
+  "files": [
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/BoxF1_curve.png",
+      "sha256": "841d4cdf7627df883bb64bc20e98a7d0882404322227b29b52983df514d8dcf3"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/BoxPR_curve.png",
+      "sha256": "a60f375872183ee7e3956c5cb4e6edd486f8e9fe340eabecf6977f86e4c8d98c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/BoxP_curve.png",
+      "sha256": "b83553fbedb04858375c9416f0b9a3bea716ea500d8d373081b7e014a4b4259b"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/BoxR_curve.png",
+      "sha256": "836aa5a7fbf6c05368fa8670124e3cf451ff2f727a90dfa181c4547e8cecd88b"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/args.yaml",
+      "sha256": "6f13bcbd841104d93834a6cb8fc26b3f999d899564cd41a6e6839ee559e01957"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/benchmark_per_class.csv",
+      "sha256": "2c344817f6ea8c981717805fbf79ce77098888edc925eb9a2786504e207a7ab6"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/benchmark_specs.json",
+      "sha256": "a7b9d59c74743a10c36157018039979efb4e71c373409ee01f35a57a753c035d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/benchmark_summary.csv",
+      "sha256": "6dcedbcc7e5470b16e5e02f7bf5465d6387932f0962decbd8628e2ae4e711ce2"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/color_shift_diagnostics.csv",
+      "sha256": "2f576eed905dfafbfc9961ab17373044008627b607cfc6b339c7a676ffe20df0"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/confusion_matrix.png",
+      "sha256": "c186ec894b0a55b2fe41a6d7b0f20a9a305f6e02caa6644287992433d7b0f922"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/confusion_matrix_normalized.png",
+      "sha256": "0e6e298db23504ea072da974a69f3c6a40b64adc22b6442a9a5d378864889f87"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/confusion_matrix_test.csv",
+      "sha256": "52f8c9bb0abd20e2e1366eeb69cf4777aa053d54544ca0d323d39b5e65a8b835"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/confusion_matrix_val.csv",
+      "sha256": "08c74f2e93601386ff53d3bc903aff013e4e5dbdb35bbecb939f01759cc62f34"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/experiment.json",
+      "sha256": "63528811328e08e4a57c55cf1bdf10dc1f6087b06611979753d359545cddd8f3"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/labels.jpg",
+      "sha256": "6a104283e13fe686a79265554daf0b382dfa4104176f51b482acb54ce97835a1"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/results.csv",
+      "sha256": "bc1cbaaf00014ce811c7e84bafdd05ef256b0b69797573792242fe7062695e98"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/results.png",
+      "sha256": "6325574d4ca67c4beb71b51fd11868ca6ae26c956db48de738ad0e28d27bd06e"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/test_subset_comparison.png",
+      "sha256": "4f5a5104de0cfd213a052ed02163516abf5ed15a93fae1ba9bb2c77dcdcc4ad7"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/test_subset_per_class.csv",
+      "sha256": "c1da8518aee52fd02c13241f372bbe59d32ecaa4e716e2cb96f70a2224e78470"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/test_subset_per_image.csv",
+      "sha256": "c155fc98a9f5bd508fc0af71d676555eea42ae42411a612a33d0c66554734452"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/test_subset_summary.csv",
+      "sha256": "e1160040be15df2195c7bb474de0ac4e16932ba4bbf9a4f9ab719ddc9d37d663"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch0.jpg",
+      "sha256": "8f72585d8a7bb8df21262dd0fa5630cabd966ef9c03ce084f9e9c4cd9d54b49c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch1.jpg",
+      "sha256": "4a3835d0d3f755449dbca27cc8db24729f4b06871cd69c9e6f6ce72a4e150193"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch2.jpg",
+      "sha256": "13ca898d93194ff490b660f923dd6fad1f3688d39eae10001c5a4d1e8f625e26"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch5360.jpg",
+      "sha256": "38042e1ffb9777a205c0e5c96a6c2cd5c25d216019f14a3bcc8ceba2bbdf4de3"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch5361.jpg",
+      "sha256": "9da56d60d3ba026b0f451db5cda8b65e24b0987faaae6875ef201651ec00d41b"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/train_batch5362.jpg",
+      "sha256": "d8b78f87179b52ba3bd94850dcf60c33ca338a43a2f00541bacfd575b4acbf45"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch0_labels.jpg",
+      "sha256": "45f974a0481a35330ae32d2dd54ac3d18aa61468d425b29ba51c8f14ca979c30"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch0_pred.jpg",
+      "sha256": "2c87e2542d60440e03109fc83532809e0243f98c781c4101e57bd89cb46dc802"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch1_labels.jpg",
+      "sha256": "6a218f679e560c4c2299308afa49053cdc041d3753789190f3ff5b3238713c4c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch1_pred.jpg",
+      "sha256": "951cfd38848be8b81bfd59b669b2efd87c3477174abc8ff744896f881c73a74d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch2_labels.jpg",
+      "sha256": "0d725d491cfbc290bfbed5cc0bc6aa0bd53c281ce10de3aab8492b5b79479cfb"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/val_batch2_pred.jpg",
+      "sha256": "b1eeea2dab1156cdaabe963cb62f27ee6d1e1cccd1ff48d5958c6c0f8b926e1d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+      "sha256": "e547a54227333353b51092edf9b757b40e363c04c7747fa22485d749689d9c05"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/BoxF1_curve.png",
+      "sha256": "df345bbf990d717fd8e1acafac546514b516024cbdbb962f7eed1bb6460290fa"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/BoxPR_curve.png",
+      "sha256": "c20ed9db8f59adb58c6d53e962aa48b4dd3ff9c3a167b1f34904aaaaeb19b40d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/BoxP_curve.png",
+      "sha256": "e69bfba3affa2c5100d7c9ff78295e030674f8ec24fdaac4c2f4605658bfe36e"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/BoxR_curve.png",
+      "sha256": "54d2ee44e48a9eef95c16b73ec17bf98dfef69570f183ee8db9d23900a7627ca"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/color_shift_diagnostics.csv",
+      "sha256": "2f576eed905dfafbfc9961ab17373044008627b607cfc6b339c7a676ffe20df0"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/confusion_matrix.png",
+      "sha256": "7fc88e21059a74cd14e6b3c9194df6b7825b4ed60ddcc00ba2b800ad1fc453bf"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/confusion_matrix_normalized.png",
+      "sha256": "138251f5e3cde58ef3a9f357b070666b9d7985a191e0c1507544d3c71efb8b8a"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/metrics.json",
+      "sha256": "b4db53206d741e08ee76dc06862aa198314d96a0369fe7b97dae56d1e0328a52"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/per_class_metrics.csv",
+      "sha256": "5c7a145e29007cb00c633271b5f5d96dbc6ac4451da3c295823b53fd194bf309"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/BoxF1_curve.png",
+      "sha256": "2add4839295d4a5e8b6a062736d20ce52a61617c4b2af150fd23c8e200b69412"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/BoxPR_curve.png",
+      "sha256": "34b7cc3f6c8520df3d779e7269399b0336212eb7b3e8c01f020c8290798c9626"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/BoxP_curve.png",
+      "sha256": "ab4d79332632a5cf55f2cbe0bef9dd19465291a5eec849024863de470a12af98"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/BoxR_curve.png",
+      "sha256": "338e5c574a55ed3543c09eacd7b5723a380222d1742664ed3370a45625d4d0a9"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/confusion_matrix.png",
+      "sha256": "54673b95e17c76e112f91b0a3764d42a02c6e8af482a72190965ee12f5bf3102"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/confusion_matrix_normalized.png",
+      "sha256": "d2710b70ea948a7fa3683b82e67383c0e4afbdb2854a8096b31fe5d071747748"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch0_labels.jpg",
+      "sha256": "1412c837fa21fd7e6c623dc6dbfbdb13c2bff5022125122ac334a66c61c8e6a2"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch0_pred.jpg",
+      "sha256": "a8ef5d9f5d4fca881a056f7727cdd00c99723be1a52dead7c392df493e16bc08"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch1_labels.jpg",
+      "sha256": "e4c8e8a39209f7a193f38882a230a487c0c6e171d1feed362a56a2d9702a0a93"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch1_pred.jpg",
+      "sha256": "6fde4199db0ca5079a502bc9c56661661cdb318026ed287901412d4f3260a274"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch2_labels.jpg",
+      "sha256": "8d3a99e5b3995ca883c45a4b5f7eb3ecb02ae5d5ab221cd428a3c8f4f90c95e9"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean/val_batch2_pred.jpg",
+      "sha256": "5844b61576ab8125d789939e4911725edf8548fec13bf54c63e895e62abb3e2b"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/BoxF1_curve.png",
+      "sha256": "e9bfdc7ff915de75686a7db58ceda8cbb65172dd16daae84659154d32271f4e3"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/BoxPR_curve.png",
+      "sha256": "972ea399fd52ca00095ff2cc02edc8e01c1cefbc6fb90d8e45a7aad3c1d8ba54"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/BoxP_curve.png",
+      "sha256": "f91919675c3157bdd3e5daf8520d4c70096f499d08dc4852675e43ffe94a9141"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/BoxR_curve.png",
+      "sha256": "522b68a0bcafa5bd6ab0b023804196e28f69da574bedd298eebf0c1bf3923dc8"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/confusion_matrix.png",
+      "sha256": "d3ac6fd7c4b9fca70de6afa4335498d6fe15063eb44dd2739e29ddfa949125a6"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/confusion_matrix_normalized.png",
+      "sha256": "dd2c2b0607f27d9cd792b00f5fee92eb46bb66532be948fee6d5d4731c7ed7cf"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/val_batch0_labels.jpg",
+      "sha256": "4e3d34785c3e104d0170e4d18071b520b5fc3282c0e33734de86f84393ba1693"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_multi/val_batch0_pred.jpg",
+      "sha256": "ce4121d0b4857a1545212658c2082539a094bc901afb60531b2a07cc0b3609b5"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/BoxF1_curve.png",
+      "sha256": "42b0ec5dc0db12fb21683488bc850eb97f0f2291620d31cbd0bd3a595b9fa1ac"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/BoxPR_curve.png",
+      "sha256": "8ef9b935ad4ed6f064711bd702dbabffaab834680a157524dd6d0c60e3361154"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/BoxP_curve.png",
+      "sha256": "85250f1719f43dcbd62bf480a67600e8af469f5383b6162d206d4e9c16e66573"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/BoxR_curve.png",
+      "sha256": "1b66c3e781ad115ceca93f92bde8e761d48e1492eb22c878165e5410ab05bcbb"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/confusion_matrix.png",
+      "sha256": "8a34e7be20ed37fdc22fc061fbb2583c7934e485988cbde659dbabfaecfbb1eb"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/confusion_matrix_normalized.png",
+      "sha256": "8cdf2eee6235ae6ebfe8a75d08b7ec5c76a03f7c19fb695af2a09072d13e864d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch0_labels.jpg",
+      "sha256": "e89aa4703402cc26325a708ad72dfd02188b3b54025c806c6dcd803aa63272ec"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch0_pred.jpg",
+      "sha256": "20d225894dc55ab0e06fec7d5ee7c1c043fa4e1ee926d2e3d624619e7c8b5cba"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch1_labels.jpg",
+      "sha256": "bbd1d4d27f4e5fe500a087f4e12c42dcaee1402a6e567b56b34e3c114e43ef39"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch1_pred.jpg",
+      "sha256": "936ce770a28446ae3830c278052c6acbcde7b95b7268f61ca8d3db1a5ab1bef0"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch2_labels.jpg",
+      "sha256": "ed697e50a4aab77249cce29a176cf3327a0cd46ec3f0c2d1448cdb1236aed3c2"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/clean_single/val_batch2_pred.jpg",
+      "sha256": "3a072ef44da53af24d3aa154004ae1da8856a6a01fdddde820a297ac472006af"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/BoxF1_curve.png",
+      "sha256": "c6959dcf4c08fbf78f77f359ffbd5591423e82d388f660a2bb204b90199be89e"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/BoxPR_curve.png",
+      "sha256": "2e42c546a37e00a06d7d18be609be1a576323801e6ff7dcc77b5a5206b598a44"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/BoxP_curve.png",
+      "sha256": "e044816e9af3c99b0380f9776fc801b851fc45c12939d3cbef8b22ed688e2dc3"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/BoxR_curve.png",
+      "sha256": "bcaa98507005e40735c49bf56fcd25efdebf4cf3f663c9d3adc2486d4a67e68f"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/confusion_matrix.png",
+      "sha256": "e36308d2bd701e7398970d52d0b4d40a666e5191a3a5ade0d7f1aa23a3146b3c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/confusion_matrix_normalized.png",
+      "sha256": "a9fe536c774920728a65b9207819177727e416f6df6c9b906b720fd034f04791"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/val_batch0_labels.jpg",
+      "sha256": "aa514e596784bed2c4c8730d454661eeb7b67b30ca841048da126fdde2e7a206"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/subsets/with_impurities/val_batch0_pred.jpg",
+      "sha256": "678b8f01ec782598a38d94257c20addebedb706eaeb2db443f9725f4ced0133c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/test_subset_comparison.png",
+      "sha256": "4f5a5104de0cfd213a052ed02163516abf5ed15a93fae1ba9bb2c77dcdcc4ad7"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/test_subset_per_class.csv",
+      "sha256": "c1da8518aee52fd02c13241f372bbe59d32ecaa4e716e2cb96f70a2224e78470"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/test_subset_per_image.csv",
+      "sha256": "c155fc98a9f5bd508fc0af71d676555eea42ae42411a612a33d0c66554734452"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/test_subset_summary.csv",
+      "sha256": "e1160040be15df2195c7bb474de0ac4e16932ba4bbf9a4f9ab719ddc9d37d663"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch0_labels.jpg",
+      "sha256": "dfd36b67756858790582de93e60f0216a153fae52dfadab2bab353965d2e2486"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch0_pred.jpg",
+      "sha256": "d7c583f766279e240220c5f0c2c3ea7759d286274b9fccb4cd0c284303a7602d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch1_labels.jpg",
+      "sha256": "b8774c3a01daa12ae874771842d1951860d15b4a352ea862cb300688c45bddcc"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch1_pred.jpg",
+      "sha256": "9cac08c04f545ce263ab17b68ca0640000589e01aad3d3919ea8ca6dd0a297fa"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch2_labels.jpg",
+      "sha256": "294b96a1e425bc3722e420536909a7f2dca8696c6a5a5f2a9e277fc55e8452ad"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_test/val_batch2_pred.jpg",
+      "sha256": "cb633be52ea060441ac57119e34b62dbbe2d6740278db20627aadab31dce17f8"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/BoxF1_curve.png",
+      "sha256": "a95592e2956730b86e650a3e58edcae2a7ca316bfb60849879ab562ebab8861a"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/BoxPR_curve.png",
+      "sha256": "1d509eacea075230314218ccc9c6ede9d2bceb56107ee1bcd31b9c58ae895f76"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/BoxP_curve.png",
+      "sha256": "d9dd904efb4f5436a7d2ae3c6c96d2a4d65215c6a7ed39045644fb409a0bfe06"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/BoxR_curve.png",
+      "sha256": "3f38ae9c2065f8c1cf08430f4b4d7310f7bacc8e8cae49060b45eb3508c60c84"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/confusion_matrix.png",
+      "sha256": "1276423da340dfcc6ae265b1b5060b100b33c8841cb0c0af0ffc428188f4e225"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/confusion_matrix_normalized.png",
+      "sha256": "d15d340acb04e85fe2e15bdb582c76c60b0d72b5cffaa6cb3ab5febb134b9132"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch0_labels.jpg",
+      "sha256": "c720ba9790c7f93460f8403bc1c79c3f04131d77252e04d16db7b746027e3645"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch0_pred.jpg",
+      "sha256": "3ca3dd75a545c2b0cd5eec15432e3ff41e9fed2aba1623c29995690d78dab198"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch1_labels.jpg",
+      "sha256": "48325270bf2cee4a94458c31d8d760b2d8c26a472eb28ab8bc04454845742395"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch1_pred.jpg",
+      "sha256": "663e672eb74b85137addba1dde6ae1faaf81f69482f1ff93091391d4bff4a5cc"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch2_labels.jpg",
+      "sha256": "a43cb9c31fbb825af165704b336915bceff6aac9996acefafedb710b9375c036"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation/val_batch2_pred.jpg",
+      "sha256": "25f21569a0789bbd7297c0edffe56857e5a27ff993f3e55537c0e940022f13c1"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/BoxF1_curve.png",
+      "sha256": "c3faeeacdd5c626d6aa93fe04a5a9bce86eb943fab0b954df99b37ea98e1d436"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/BoxPR_curve.png",
+      "sha256": "518768bad1a2d24735b20e805708cf12ade06d0e2d690145bceaf9af47718f0f"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/BoxP_curve.png",
+      "sha256": "e4f0efadb02e516f894124ab61ca5f38bd60482516e034a9bbdcfb0e00856949"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/BoxR_curve.png",
+      "sha256": "d01ac96bf9aec05dc10dd753b0042893380eb1aba6cd6b4fbf0a9c8db95a4db8"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/confusion_matrix.png",
+      "sha256": "4f202a92126042a0118cfbd732ed25c7fc0392d24fc1bf91d556dc7b95c0ad73"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/confusion_matrix_normalized.png",
+      "sha256": "10a06d32d9d413a81e09b7eb64b9ef908877102a1dcb6c369a7bf4614f061e90"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch0_labels.jpg",
+      "sha256": "257725f990bc6a1bd624abaf8903b7c04698d1880631d0cf87e60d4f699a257c"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch0_pred.jpg",
+      "sha256": "f53475e30bb84afdb7e1c23f26fbd5fe0825fe8f0fba39551495f28771a8a726"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch1_labels.jpg",
+      "sha256": "ab8e07f024997524925f93ab987498b96736ccb91d22d9a6190858fc6267c12d"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch1_pred.jpg",
+      "sha256": "13171d67637b2dbfe7375e67d14f69db7f81be780eb08d24ae586248a94bc59b"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch2_labels.jpg",
+      "sha256": "ddda9650eb3db4f9f1d4ad6426f3fc82031b543d9814892b84adce3db57907e1"
+    },
+    {
+      "path": "runs/detect/rebalanced2048/yolov8n_lotus_appearance_v7_chroma_v2_rebalanced2048_validation_dense/val_batch2_pred.jpg",
+      "sha256": "e14d41cbd017fe163a455be898a21b5b8b4462912c5ce1b236b9bbc414a3c793"
+    }
+  ]
+}

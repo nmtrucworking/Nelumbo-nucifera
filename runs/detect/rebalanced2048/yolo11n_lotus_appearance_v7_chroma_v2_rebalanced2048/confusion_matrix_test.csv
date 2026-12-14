@@ -1,0 +1,5 @@
+,true_immature,true_mature,true_overripe,true_background
+pred_immature,59,5,5,41
+pred_mature,2,52,2,119
+pred_overripe,0,0,40,71
+pred_background,0,0,0,0
