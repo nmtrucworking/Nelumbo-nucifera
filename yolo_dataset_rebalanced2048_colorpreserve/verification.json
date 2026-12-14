@@ -1,0 +1,21 @@
+{
+  "fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "real_multi": {
+    "train": 54,
+    "val": 12,
+    "test": 11
+  },
+  "real_single": {
+    "train": 413,
+    "val": 103,
+    "test": 28
+  },
+  "synthetic": {
+    "train": 600,
+    "val": 80,
+    "test": 0
+  },
+  "tests_passed": 23,
+  "training_started": false,
+  "benchmark_contract": "new split; old test scores not directly comparable"
+}

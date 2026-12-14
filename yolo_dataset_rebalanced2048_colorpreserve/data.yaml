@@ -1,0 +1,9 @@
+path: /Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_rebalanced2048_colorpreserve
+train: images/train
+val: val_real.txt
+test: images/test
+nc: 3
+names:
+  0: immature
+  1: mature
+  2: overripe

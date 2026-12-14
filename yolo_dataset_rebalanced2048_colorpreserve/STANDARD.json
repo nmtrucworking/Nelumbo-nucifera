@@ -1,0 +1,6 @@
+{
+  "fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "images": 1301,
+  "frozen": true,
+  "policy": "Read/audit only; no automatic preprocessing, repartition or regeneration."
+}
