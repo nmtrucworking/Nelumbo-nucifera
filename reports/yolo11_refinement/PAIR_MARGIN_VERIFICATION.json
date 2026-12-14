@@ -1,0 +1,32 @@
+{
+  "profile": "pair_margin_cls",
+  "framework": "Ultralytics 8.4.226",
+  "unit_tests_passed": 26,
+  "native_trainer_smoke": {
+    "device": "cpu",
+    "fixture_images_train": 2,
+    "fixture_images_val": 2,
+    "imgsz": 64,
+    "epochs": 1,
+    "passed": true,
+    "first_batch_optimizer_lrs": [
+      5e-05,
+      5e-05,
+      5e-05
+    ],
+    "custom_objective_active": true,
+    "trainability_guard_passed": true,
+    "native_checkpoint_load_predict_passed": true,
+    "training_only_module_absent_from_checkpoint": true
+  },
+  "training_data": {
+    "images": 804,
+    "same_samples_as_runs15": true,
+    "standard_dataset_unchanged": true
+  },
+  "quality_evaluation": "not run; CPU fixtures are implementation verification only",
+  "next_run": "yolo11n_ft_pair_margin_cls_ep48_e50",
+  "max_epochs": 50,
+  "patience": 12,
+  "control_profile": "pair_margin_control"
+}

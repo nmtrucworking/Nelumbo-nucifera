@@ -23,3 +23,7 @@ Chi tiết nguồn → tệp đích, SHA256, các xung đột và vị trí bả
 ## Runs 14 — YOLO11n multi_scene600
 
 Đã nhập 132 tệp / 33.947.159 bytes vào `runs/detect/yolo11_refinement/`, kiểm chứng SHA256; giữ nguyên nguồn Downloads. Checkpoint thực tế YOLO11n (không phải YOLOv8), 20/20 epochs, best epoch17; cấu hình 50/12 local chưa được dùng. View train804 ảnh khớp fingerprint; quyết định keep_parent vì mAP đa hạt thật giảm và nhầm immature → mature tăng. Test được gắn diagnostic, không promote. Chi tiết: [RUNS14_REVIEW.md](yolo11_refinement/RUNS14_REVIEW.md), [manifest nhập](runs14_import.json).
+
+## Runs15 — YOLO11n multi_cls_only
+
+Đã nhập136 tệp/59.289.467 bytes, kiểm chứng SHA256 và giữ nguồn Downloads. Mô hình thực tế YOLO11n; cấu hình50/12, hoàn tất18 epochs, best6. View804 ảnh khớp local;64.297 tham số classification trainable. Candidate không đạt guard vì F1 giảm và nhầm immature → mature tăng; giữ parent. [Báo cáo](yolo11_refinement/RUNS15_REVIEW.md), [manifest](runs15_import.json).

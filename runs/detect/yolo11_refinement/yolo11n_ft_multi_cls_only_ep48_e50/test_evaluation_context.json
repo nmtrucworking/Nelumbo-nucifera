@@ -1,0 +1,25 @@
+{
+  "evaluation_role": "diagnostic_candidate_not_promoted",
+  "recommended_model": "keep_parent",
+  "validation_decision_source": "validation_selection.json",
+  "validation_decision_applicable": true,
+  "selection_issue": null,
+  "validation_checks": {
+    "map_preserved": true,
+    "macro_f1_preserved": false,
+    "immature_to_mature_not_worse": false,
+    "mature_to_immature_not_worse": true,
+    "dense_map_preserved": true,
+    "real_multi_map_preserved": true,
+    "real_multi_f1_preserved": false,
+    "real_multi_immature_to_mature_rate_not_worse": false,
+    "real_multi_mature_to_immature_rate_not_worse": true,
+    "real_multi_gain": true
+  },
+  "promote_candidate": false,
+  "weights": "/content/lotus_colorpreserve/runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/best.pt",
+  "weights_sha256": "d7f250e4af1885f05e6cffa307228c7e8ebd7a9fd920fb1656c45765c7e8ddca",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "manual_test_requested": true,
+  "test_results_must_not_change_validation_selection": true
+}

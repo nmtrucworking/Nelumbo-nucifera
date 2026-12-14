@@ -1,0 +1,834 @@
+{
+  "review_date": "2026-12-14",
+  "source": "/Users/nguyenminhtruc-mac/Downloads/runs 15",
+  "actual_model": "YOLO11n",
+  "files_verified": 136,
+  "bytes_verified": 59289467,
+  "best_pt_sha256": "d7f250e4af1885f05e6cffa307228c7e8ebd7a9fd920fb1656c45765c7e8ddca",
+  "best_pt_sha256_verified": true,
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "training_view_fingerprint": "9d3ea875ada00eddc098025a82a4846157c4483bd1ede1dc9d392eafbbf22c0e",
+  "epochs_completed": 18,
+  "configured_epochs": 50,
+  "configured_patience": 12,
+  "selection": "keep_parent",
+  "sources_retained": true,
+  "files": [
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxF1_curve.png",
+      "sha256": "2676173d71cd3d8109b5bea4b23179e201aec0fb03adc2ef79a6213883c37dd4",
+      "bytes": 147010
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxPR_curve.png",
+      "sha256": "d5d4cba40535d9872ddaee3c0b321a1be065d5ef76ca5a1b1c11b3a4d160729c",
+      "bytes": 104702
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxP_curve.png",
+      "sha256": "39d8de12ead609008d4d4cd2a660b8bf2928d039e59e160d1b8035add1ce41cf",
+      "bytes": 129440
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/BoxR_curve.png",
+      "sha256": "87155ad2c081f45f01350062c0d5e38db4a270680a3495778fc9b47c76ecc80d",
+      "bytes": 141073
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/args.yaml",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/args.yaml",
+      "sha256": "f51ed7f9fc57d76fe48f131ee7c9237918f77baabd20fede2eb0ae21ed5c17b6",
+      "bytes": 2145
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_per_class.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_per_class.csv",
+      "sha256": "f22bc47ccd9e07731fcc5033c397e626a4297f22ac5c4350e8a9056fc2369ab0",
+      "bytes": 569
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_specs.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_specs.json",
+      "sha256": "558dcad68890724c34f869c7b6a0869c1451720e6f3ccca3ad762378a5afb872",
+      "bytes": 324008
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_summary.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/benchmark_summary.csv",
+      "sha256": "e5dd56b6b5d64664f91c023dbb1cfead705c85cee3ac74fa6072269d9f9c88e1",
+      "bytes": 759
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix.png",
+      "sha256": "6d84fc2f27678ead950b50406156f4fc6645400ecd2e63451dae024d2f303002",
+      "bytes": 121476
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix_normalized.png",
+      "sha256": "a744ef042b8bdfe2c81690ca7d069d70e8e622d161aea059ead92718a0916e1f",
+      "bytes": 136858
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix_val.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/confusion_matrix_val.csv",
+      "sha256": "e8b5651bb45867171a397145f5b218bea3cc81c669337ae6ee1e56deb751a8cc",
+      "bytes": 153
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_color_shift_diagnostics.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_color_shift_diagnostics.csv",
+      "sha256": "2f576eed905dfafbfc9961ab17373044008627b607cfc6b339c7a676ffe20df0",
+      "bytes": 1321
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_comparison.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_comparison.png",
+      "sha256": "d9e6b80438f131650a8e0bdeab4f7d81e7bb71b0d316e230a083eaf6dfae40ba",
+      "bytes": 80714
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_per_class.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_per_class.csv",
+      "sha256": "516824548899dc2c3d3d059419304449c01e27019eaa31d0cdd758ae03db65eb",
+      "bytes": 2407
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_per_image.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_per_image.csv",
+      "sha256": "7bb1ddd5e8ae25ef5ca79a07dd1498e6d94597a287f4f2fa7e5be390e1e2f5cc",
+      "bytes": 6620
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_summary.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/diagnostic_test_subset_summary.csv",
+      "sha256": "6c46cc76028bba7ab0c1ca1d6e5d8a4aebee6ee9bb4f62f2fcb10b9ead05e212",
+      "bytes": 2239
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/experiment.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/experiment.json",
+      "sha256": "d414022c38e21bdc1d2c9d651064aea6c43f7f1d921e5f713fa40a72222ee1f7",
+      "bytes": 305785
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/immature_mature_validation.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/immature_mature_validation.png",
+      "sha256": "649caff1a86cba5b61d17830f6e853f604cf0a1814236430e21687d98e3de315",
+      "bytes": 50349
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/labels.jpg",
+      "sha256": "f4d2bf6e39b3b7ddf0267710de6cc2f931901254b6af3e251267c40c2ed633a7",
+      "bytes": 130444
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/parent_validation_operating_point.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/parent_validation_operating_point.csv",
+      "sha256": "6e3c7f37686e39b65daa5c1e0cc1ffffdf3245177588f00323aa193b0cfff176",
+      "bytes": 1226
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/parent_validation_operating_point_per_image.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/parent_validation_operating_point_per_image.csv",
+      "sha256": "0f4d2bde153dc4a6e045d4c6a1ad22185353283b2713abdd6228455b586811dc",
+      "bytes": 23371
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/results.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/results.csv",
+      "sha256": "71032d62b892af137a969e04b413cb83817c30b7784b38a193f5170f1d44b5e3",
+      "bytes": 2429
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/results.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/results.png",
+      "sha256": "df29ec93426ee9ed1e6afcd02d929c04245f4db5831a09065776cdbc4acd0896",
+      "bytes": 377762
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/test_evaluation_context.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/test_evaluation_context.json",
+      "sha256": "46bda20fa540cd5d3f9a97c457233791ae2939c60ac98c6d0b46dec43f68cd30",
+      "bytes": 1089
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch0.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch0.jpg",
+      "sha256": "254c77b7dc77d1b54edcb85db1427f75944b070238dcee0b6d83dac388362aa6",
+      "bytes": 333151
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch1.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch1.jpg",
+      "sha256": "34eef4f93090bae5bfde452232a65fa9b393fe302d7198686ea56c9cefc06337",
+      "bytes": 223455
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch2.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/train_batch2.jpg",
+      "sha256": "7f5eadc5e030da1e98dcef9ff8ef860bab085a900aae4b7aa6865cc472317bd8",
+      "bytes": 284101
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/trainability.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/trainability.json",
+      "sha256": "d216c8e182c6d3d63f63c4dadb1afcec4c49d565692e66116137d676ded00bd7",
+      "bytes": 2151
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch0_labels.jpg",
+      "sha256": "45f974a0481a35330ae32d2dd54ac3d18aa61468d425b29ba51c8f14ca979c30",
+      "bytes": 520643
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch0_pred.jpg",
+      "sha256": "c50863ca7c71c8366436862bd6ac22766385ea0e7e8bb71bc8e0fb0e51aa8a91",
+      "bytes": 578481
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch1_labels.jpg",
+      "sha256": "6a218f679e560c4c2299308afa49053cdc041d3753789190f3ff5b3238713c4c",
+      "bytes": 319465
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch1_pred.jpg",
+      "sha256": "0bf33bbf175c6f08f021606570a6c0c69e105956a08af1e0a6d8aa94686986c3",
+      "bytes": 332207
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch2_labels.jpg",
+      "sha256": "0d725d491cfbc290bfbed5cc0bc6aa0bd53c281ce10de3aab8492b5b79479cfb",
+      "bytes": 319555
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/val_batch2_pred.jpg",
+      "sha256": "bc9b347f00f61d8bd90ee048893bb9327f6496f407901f93c093eacb83380ede",
+      "bytes": 332158
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_operating_point.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_operating_point.csv",
+      "sha256": "1dec63144acc9823e1629806c54c2cab27513563b08fc1484325737479add3e9",
+      "bytes": 1552
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_operating_point_per_image.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_operating_point_per_image.csv",
+      "sha256": "31792edbf721ff5e28a9807d4a8d8f6f6bd32b0e1f57d4e8cbfed1706d11eb1c",
+      "bytes": 38245
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_selection.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/validation_selection.json",
+      "sha256": "d56f0a8fb19b98b662d0f2288aadc806d4beae885843ea5ee4e97712a78af1b7",
+      "bytes": 1698
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/best.pt",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/best.pt",
+      "sha256": "d7f250e4af1885f05e6cffa307228c7e8ebd7a9fd920fb1656c45765c7e8ddca",
+      "bytes": 5980442
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch0.pt",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch0.pt",
+      "sha256": "72d407df71e00885b8307173a2bbab589f76b4c3bc8c22c2238cd02aaba10947",
+      "bytes": 6559829
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch10.pt",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch10.pt",
+      "sha256": "cb999ad06cf19c275621ed3d4600f6d399858ba6ed0410e946bef173cddf51d6",
+      "bytes": 6561173
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch15.pt",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch15.pt",
+      "sha256": "50a544fb44b01f33fd71f79b37f2e595c3d85afb91fd59b872ede63f99d07987",
+      "bytes": 6561813
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch5.pt",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50/weights/epoch5.pt",
+      "sha256": "73326019cdc32cb1701f6877b81b7bc2020f710ec7357d94e5ccc246f405c766",
+      "bytes": 6560533
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxF1_curve.png",
+      "sha256": "7e4876d140d671f4569e6f523e144afce8f7d8c70309828bcde2823c127d55dd",
+      "bytes": 154981
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxPR_curve.png",
+      "sha256": "0331bbf8465f5e710df887141dde9ff715117986694658a3fa655eb2166dded4",
+      "bytes": 105562
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxP_curve.png",
+      "sha256": "0946d9d28cae3c9e29d32524fdf922faf8d3684183273c21443d1d50bdedeb19",
+      "bytes": 141453
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/BoxR_curve.png",
+      "sha256": "ac01f765bf1d895416b38399ac24522457787e529a92adebec069f0a0d1ae750",
+      "bytes": 147525
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/color_shift_diagnostics.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/color_shift_diagnostics.csv",
+      "sha256": "2f576eed905dfafbfc9961ab17373044008627b607cfc6b339c7a676ffe20df0",
+      "bytes": 1321
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/confusion_matrix.png",
+      "sha256": "0e46043a6ac5080cc917b1a27d217f1dcec7dcac611d7a1cbbf1087d60833f84",
+      "bytes": 120651
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/confusion_matrix_normalized.png",
+      "sha256": "0b065dec0d5ec15efd03744cd57d4da55f039fe2c1e447d1f71ce6b0094bda29",
+      "bytes": 134844
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/metrics.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/metrics.json",
+      "sha256": "d99c3fd635d789e3cd6e209706996077565e888f953a540fa5202c1c22e060a5",
+      "bytes": 211
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/per_class_metrics.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/per_class_metrics.csv",
+      "sha256": "0f444eba656aced5d86b53fbd30f217460adf710f30b2420b484aa49486cea55",
+      "bytes": 290
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxF1_curve.png",
+      "sha256": "d906709e44755785edb2d9ec142f81d9c71897bcd51ff606334ae34587dc727a",
+      "bytes": 154078
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxPR_curve.png",
+      "sha256": "31d37649bf271c8a9a70e6b6816a4b7401dfc3c03d55e99c78f70b13fe67cc2d",
+      "bytes": 101212
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxP_curve.png",
+      "sha256": "2bb8def03b31176e88a56f7e0bc965b288fd1c3ca5b74c4af893f88b7d76d9ff",
+      "bytes": 138614
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/BoxR_curve.png",
+      "sha256": "a8cfbb367eecf020aaf9f21d0aa9518b3218ae2adcff8ac6f0c1c21636161428",
+      "bytes": 146227
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/confusion_matrix.png",
+      "sha256": "1def18cc9882000b3f8f95c4f11a10ec67781120e929631282dbd8d0879aac9c",
+      "bytes": 125303
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/confusion_matrix_normalized.png",
+      "sha256": "0e067599113fbd5dd4b2c321eed37d1732fbcd573c4aa03c963b9db7e97866a6",
+      "bytes": 137136
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch0_labels.jpg",
+      "sha256": "1412c837fa21fd7e6c623dc6dbfbdb13c2bff5022125122ac334a66c61c8e6a2",
+      "bytes": 452891
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch0_pred.jpg",
+      "sha256": "a8aec9e64ba5bcdf2ce7612aa13049fee890ab177d19bd745baa5ac0b1c4eede",
+      "bytes": 472705
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch1_labels.jpg",
+      "sha256": "e4c8e8a39209f7a193f38882a230a487c0c6e171d1feed362a56a2d9702a0a93",
+      "bytes": 425979
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch1_pred.jpg",
+      "sha256": "15518fc89441bddac17bcf1fb32e2cfd5c1f8a81fbee1cb5958ca1e439090c71",
+      "bytes": 441052
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch2_labels.jpg",
+      "sha256": "8d3a99e5b3995ca883c45a4b5f7eb3ecb02ae5d5ab221cd428a3c8f4f90c95e9",
+      "bytes": 405103
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean/val_batch2_pred.jpg",
+      "sha256": "661427de35b61d66fda39a6f7cb12c5601497b047b41d3b036aa2f06acac39b6",
+      "bytes": 412395
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxF1_curve.png",
+      "sha256": "ff3a1689f4a2d5487fb409be2b1bbce2c96776a66365eaa2f2c6833b7646646a",
+      "bytes": 140134
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxPR_curve.png",
+      "sha256": "dd7ba9a22f72dfdbcafe9d00afae9e09118effb58635099ab99d454cd24259e4",
+      "bytes": 96365
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxP_curve.png",
+      "sha256": "39e4e94c9bc1a4eedfa679b91c16d03f8fd11837bff9343904e9bba79e9fb64b",
+      "bytes": 131202
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/BoxR_curve.png",
+      "sha256": "91abae04575bd8059f82b3a16823d3a7153ce708206aff7467bab4c1f78fd714",
+      "bytes": 140663
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/confusion_matrix.png",
+      "sha256": "0e2ecb0c612b65d620b690e4ba23876d0f2c951a1be1882a4d55cf04cbfc37a3",
+      "bytes": 117031
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/confusion_matrix_normalized.png",
+      "sha256": "ee3465726065479f4c904553022ab9d52b7e73814964f3d84d813915d37c2fce",
+      "bytes": 134340
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/val_batch0_labels.jpg",
+      "sha256": "4e3d34785c3e104d0170e4d18071b520b5fc3282c0e33734de86f84393ba1693",
+      "bytes": 416164
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_multi/val_batch0_pred.jpg",
+      "sha256": "ce3cfad2b089393df3f26ed98dd82b6999b76a8da9db09d9a3d04f0232b1e515",
+      "bytes": 459451
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxF1_curve.png",
+      "sha256": "3af86f43cbb76292d94c4657fb631c5c8d8e023111ef63b1ee6f3ac2b13e3e74",
+      "bytes": 169483
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxPR_curve.png",
+      "sha256": "44242c23fb2ea6c858c437bcfe3709e62b177410e8ef7d3408cef197a55f6389",
+      "bytes": 90254
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxP_curve.png",
+      "sha256": "98c4e93b11553e72a4ff93f01444ba4779eeb62ad8c0e2ae2c7694c6935091aa",
+      "bytes": 147804
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/BoxR_curve.png",
+      "sha256": "514279809ee0cfaa2ddd60a37b760e96938fefb037abd914cb139cea3e946a36",
+      "bytes": 130419
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/confusion_matrix.png",
+      "sha256": "d20f7ab7f8a59239e59a5c592f07190fc27a58bbf05ba4b97b59c9ffd0fa38d8",
+      "bytes": 110613
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/confusion_matrix_normalized.png",
+      "sha256": "7cbc547eb026799e559007c7235146d42f04a9ea6c3b42a8761d55b2c98c6fbb",
+      "bytes": 131641
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch0_labels.jpg",
+      "sha256": "e89aa4703402cc26325a708ad72dfd02188b3b54025c806c6dcd803aa63272ec",
+      "bytes": 407536
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch0_pred.jpg",
+      "sha256": "155edc68b9b3b7b82b01ef1f9294bf1b7d7e5f1ca1ca6dac6955e64b1883e421",
+      "bytes": 411425
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch1_labels.jpg",
+      "sha256": "bbd1d4d27f4e5fe500a087f4e12c42dcaee1402a6e567b56b34e3c114e43ef39",
+      "bytes": 413903
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch1_pred.jpg",
+      "sha256": "501751e2d6ad1838a1608e226c1004cd118a9835d43d752294a72e0c4d485662",
+      "bytes": 417130
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch2_labels.jpg",
+      "sha256": "ed697e50a4aab77249cce29a176cf3327a0cd46ec3f0c2d1448cdb1236aed3c2",
+      "bytes": 376656
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/clean_single/val_batch2_pred.jpg",
+      "sha256": "77b7bc69e9d407d1ee8cc25ab8cdbc9beacb1542c8831497bd4ce103ca92f634",
+      "bytes": 380463
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxF1_curve.png",
+      "sha256": "48747f3b31a708b22d38838da82eeed6653153887fcc7bab3cfd669079cc77c1",
+      "bytes": 150997
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxPR_curve.png",
+      "sha256": "7d56c2bc99ff465f9da35c231d10a9b9d5983902890e67578ca31c2f88d903ee",
+      "bytes": 94261
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxP_curve.png",
+      "sha256": "bf9a92a1e6aaf4a2d7743d676626674ad881f3975d7ad5356ed6abaabb1f0e42",
+      "bytes": 147598
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/BoxR_curve.png",
+      "sha256": "aaeab40a0f268af6e35135a7e80355017650702f09c3993e1bbcd2b09bb15cfc",
+      "bytes": 137055
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/confusion_matrix.png",
+      "sha256": "099eab185b0dbe9c271337733aba94129b0e09fff3dec4a1cbc9233f76ef823d",
+      "bytes": 115603
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/confusion_matrix_normalized.png",
+      "sha256": "4898b588aa7839f13d6df38fd8e99aa55fa488de30ef0f1c4b82e4c993eb1c5e",
+      "bytes": 133094
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/val_batch0_labels.jpg",
+      "sha256": "aa514e596784bed2c4c8730d454661eeb7b67b30ca841048da126fdde2e7a206",
+      "bytes": 363119
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/subsets/with_impurities/val_batch0_pred.jpg",
+      "sha256": "a00e6ae619aef89d64124aea58a34b096ed175b68da1183c640a5166009f79f9",
+      "bytes": 383459
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_evaluation_context.json",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_evaluation_context.json",
+      "sha256": "294752863b8115845affcd86ca79bd102f27938c5c738fc19a36b356211a9d1a",
+      "bytes": 1088
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_comparison.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_comparison.png",
+      "sha256": "d9e6b80438f131650a8e0bdeab4f7d81e7bb71b0d316e230a083eaf6dfae40ba",
+      "bytes": 80714
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_per_class.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_per_class.csv",
+      "sha256": "516824548899dc2c3d3d059419304449c01e27019eaa31d0cdd758ae03db65eb",
+      "bytes": 2407
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_per_image.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_per_image.csv",
+      "sha256": "7bb1ddd5e8ae25ef5ca79a07dd1498e6d94597a287f4f2fa7e5be390e1e2f5cc",
+      "bytes": 6620
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_summary.csv",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/test_subset_summary.csv",
+      "sha256": "6c46cc76028bba7ab0c1ca1d6e5d8a4aebee6ee9bb4f62f2fcb10b9ead05e212",
+      "bytes": 2239
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch0_labels.jpg",
+      "sha256": "dfd36b67756858790582de93e60f0216a153fae52dfadab2bab353965d2e2486",
+      "bytes": 475438
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch0_pred.jpg",
+      "sha256": "cb85a11ae426d8a4222ba0148759f4805459dbbeb76f2ce98c9a5eab2715ba60",
+      "bytes": 520913
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch1_labels.jpg",
+      "sha256": "b8774c3a01daa12ae874771842d1951860d15b4a352ea862cb300688c45bddcc",
+      "bytes": 390827
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch1_pred.jpg",
+      "sha256": "948917423b25b0fc95d17f990a5a1b5b89d547445adad1f29ef42261b2065e44",
+      "bytes": 411520
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch2_labels.jpg",
+      "sha256": "294b96a1e425bc3722e420536909a7f2dca8696c6a5a5f2a9e277fc55e8452ad",
+      "bytes": 415703
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_test_diagnostic/val_batch2_pred.jpg",
+      "sha256": "258c78703d3d7ac4b1a0fd21baa79ac2ef364d4d7a1b9a4cc55efe511d72abc6",
+      "bytes": 417939
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxF1_curve.png",
+      "sha256": "f9f00de6fd8331b8aca4e90c91d9dbb0cd6bbc84c200b7300f0efdb4068e5b3c",
+      "bytes": 146928
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxPR_curve.png",
+      "sha256": "c59f2a335779510aa32b913001e6360411ec3f228bfec6c6b0f70988dfe5bc37",
+      "bytes": 105221
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxP_curve.png",
+      "sha256": "6c6995cb27330e80d4264a5a6e38a173d93a6fb51699422b564bba62d02a6ff3",
+      "bytes": 129430
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/BoxR_curve.png",
+      "sha256": "b3a2831a54f6767a816451cf55a3731520725987dc4e89c1e84cbaf012053906",
+      "bytes": 141575
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/confusion_matrix.png",
+      "sha256": "db35d6d4355211043d3bda9b9e517fcf95a36848f629021acc97cff0b522f074",
+      "bytes": 122158
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/confusion_matrix_normalized.png",
+      "sha256": "0467fba999ac8bf86ea87288084a9baabc57aa89bd37576c8784a204e667c6e0",
+      "bytes": 136860
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch0_labels.jpg",
+      "sha256": "c720ba9790c7f93460f8403bc1c79c3f04131d77252e04d16db7b746027e3645",
+      "bytes": 417873
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch0_pred.jpg",
+      "sha256": "72051b6ecda629dcaecae47143e2fadfc452ebeb4ccfaf242db4c4759728d8af",
+      "bytes": 456476
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch1_labels.jpg",
+      "sha256": "48325270bf2cee4a94458c31d8d760b2d8c26a472eb28ab8bc04454845742395",
+      "bytes": 336172
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch1_pred.jpg",
+      "sha256": "37e9773c774aa6c699e704f7786ea3d026c2af098aa44033c3116cf6953504f4",
+      "bytes": 367157
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch2_labels.jpg",
+      "sha256": "a43cb9c31fbb825af165704b336915bceff6aac9996acefafedb710b9375c036",
+      "bytes": 242921
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation/val_batch2_pred.jpg",
+      "sha256": "71de727bda8ec06ddf737bfbd583c1319e218a0466e0c2ab3beb6e7d6d7776b9",
+      "bytes": 250243
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxF1_curve.png",
+      "sha256": "e940b477712314b040938a1454043b5cee7f1b3f40ed11c21dc022a33fc2fe60",
+      "bytes": 140068
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxPR_curve.png",
+      "sha256": "98007da56a93c99c8e6bfda2c364277fa8e5099e4d9d2b2d50e5b675a6df4a42",
+      "bytes": 109272
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxP_curve.png",
+      "sha256": "bdc19de714ccd420cbe94295a898518e0d4fe2355cbeda6a670a8a5095093cf0",
+      "bytes": 122716
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/BoxR_curve.png",
+      "sha256": "fa1d1c5c2ef4d83c78b514397abef31d7eda40c09b29dba9254ba314de894246",
+      "bytes": 144125
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/confusion_matrix.png",
+      "sha256": "dc5c789ec850b88eed11cb4b3f9cf19a52fc83190f1c074c5f9e8c7ee96bc0bd",
+      "bytes": 128495
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/confusion_matrix_normalized.png",
+      "sha256": "c8eda208f5e8c343a18988b5762ffa3844741843c5558033aa8f7c58802a697c",
+      "bytes": 134025
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch0_labels.jpg",
+      "sha256": "257725f990bc6a1bd624abaf8903b7c04698d1880631d0cf87e60d4f699a257c",
+      "bytes": 338098
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch0_pred.jpg",
+      "sha256": "43d8ecb2b49d11ac8a10b5b462f2d00b3df98fe0deeb2fd117353f561ef4144d",
+      "bytes": 384376
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch1_labels.jpg",
+      "sha256": "ab8e07f024997524925f93ab987498b96736ccb91d22d9a6190858fc6267c12d",
+      "bytes": 356976
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch1_pred.jpg",
+      "sha256": "46638117fa9d3b98b69ecdbef3243e2b3ab4c1d2a7f49efb9a36a1f70ccbb9cb",
+      "bytes": 407329
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch2_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch2_labels.jpg",
+      "sha256": "ddda9650eb3db4f9f1d4ad6426f3fc82031b543d9814892b84adce3db57907e1",
+      "bytes": 409929
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch2_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_dense/val_batch2_pred.jpg",
+      "sha256": "6482814d8556d1779d3ee7a9e138284597ac4e2b2406e09c2967023eba9b49a7",
+      "bytes": 458767
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxF1_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxF1_curve.png",
+      "sha256": "3f2e4c8d67afe30acbdd2d871555bb3ef2a95909aaf6557dd4ad4f55e3230bf4",
+      "bytes": 147007
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxPR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxPR_curve.png",
+      "sha256": "19a3f00807bb8db7a1b161ffb7a961430a0cb3a214ce31cfddb660073a2d51a0",
+      "bytes": 101800
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxP_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxP_curve.png",
+      "sha256": "16099d36c46bb06de435084f70c898df9e5f3b6abb398be9ce5ffc196f1ffb1c",
+      "bytes": 127142
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxR_curve.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/BoxR_curve.png",
+      "sha256": "ad49bdc834a48e5be8e15913caa9a81452773e522f091586e0ca8672ed0f0880",
+      "bytes": 141927
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/confusion_matrix.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/confusion_matrix.png",
+      "sha256": "d5596bc27907cd0232e2f7a60403e757001cd62f7bf445910304e391cbe9f15b",
+      "bytes": 124731
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/confusion_matrix_normalized.png",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/confusion_matrix_normalized.png",
+      "sha256": "c85ddc4d4369d2037b18b59a6f04ec4730e9a51c711f923bc36267c778bac89b",
+      "bytes": 137011
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch0_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch0_labels.jpg",
+      "sha256": "c720ba9790c7f93460f8403bc1c79c3f04131d77252e04d16db7b746027e3645",
+      "bytes": 417873
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch0_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch0_pred.jpg",
+      "sha256": "72051b6ecda629dcaecae47143e2fadfc452ebeb4ccfaf242db4c4759728d8af",
+      "bytes": 456476
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch1_labels.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch1_labels.jpg",
+      "sha256": "e98187ce769d4ca61a64c7b7f68fcbe4da4785b1f9427cd81d149040960d42bf",
+      "bytes": 356826
+    },
+    {
+      "source_relative": "detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch1_pred.jpg",
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_multi_cls_only_ep48_e50_validation_real_multi/val_batch1_pred.jpg",
+      "sha256": "e4cdc7615b727217ae22c45646fdd88add747aae120cf48922380fd0e784387d",
+      "bytes": 394079
+    }
+  ]
+}

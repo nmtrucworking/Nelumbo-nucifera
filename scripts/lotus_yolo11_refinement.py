@@ -12,23 +12,26 @@ from scripts.lotus_complete_dataset import STANDARD_FINGERPRINT
 
 PARENT_RUN = 'yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048'
 PARENT_SHA256 = '0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c'
-REFINEMENT_VERSION = 5
-MULTI_SCENE_PROFILES = ('multi_scene600','multi_cls_only')
+REFINEMENT_VERSION = 6
+MULTI_SCENE_PROFILES = ('multi_scene600','multi_cls_only','pair_margin_cls','pair_margin_control')
 
 
-def refinement_profile(name='multi_cls_only'):
+def refinement_profile(name='pair_margin_cls'):
     """Share parent/LR; geometry controls and composition ablations are separate."""
     common=dict(lr0=0.00005,lrf=0.1,warmup_epochs=1.0,freeze=0)
-    if name=='multi_cls_only':
+    if name in ('multi_cls_only','pair_margin_cls','pair_margin_control'):
         # Standard YOLO11n: modules 0..22 backbone/neck, module23 Detect.
         # Native Ultralytics also keeps frozen BatchNorm running stats fixed.
-        return dict(common,freeze=list(range(23))+['23.cv2'],
+        result=dict(common,freeze=list(range(23))+['23.cv2'],
                     degrees=5.0,translate=0.02,scale=0.15,mosaic=0.0,close_mosaic=0)
+        if name in ('pair_margin_cls','pair_margin_control'):
+            result['warmup_bias_lr']=common['lr0']
+        return result
     if name=='continue_control':
         return dict(common,degrees=15.0,translate=0.08,scale=0.5,mosaic=0.5,close_mosaic=10)
     if name in ('gentle_geometry','real_mix150','multi_scene600'):
         return dict(common,degrees=5.0,translate=0.02,scale=0.15,mosaic=0.0,close_mosaic=0)
-    raise ValueError('Unknown refinement profile; use continue_control, gentle_geometry, real_mix150, multi_scene600 or multi_cls_only')
+    raise ValueError('Unknown refinement profile')
 
 
 def audit_refinement_trainability(trainer, profile):
@@ -36,7 +39,7 @@ def audit_refinement_trainability(trainer, profile):
     from ultralytics.utils.torch_utils import unwrap_model
     network=unwrap_model(trainer.model)
     trainable=[name for name,p in network.named_parameters() if p.requires_grad]
-    if profile=='multi_cls_only':
+    if profile in ('multi_cls_only','pair_margin_cls','pair_margin_control'):
         if not trainable or any(not name.startswith('model.23.cv3.') for name in trainable):
             raise ValueError('Expected only YOLO11n Detect.cv3 classification parameters to be trainable')
         required=[f'model.{i}.' for i in range(23)]+['model.23.cv2.','.dfl']
@@ -51,7 +54,7 @@ def audit_refinement_trainability(trainer, profile):
     return report
 
 
-def prepare_refinement_data(data_dir, view_dir, profile='multi_cls_only', seed=42):
+def prepare_refinement_data(data_dir, view_dir, profile='pair_margin_cls', seed=42):
     """Select existing train images without copying pixels or changing the standard.
 
     real_mix150 changes only train composition relative to gentle_geometry.

@@ -27,6 +27,8 @@ class RefinementTests(unittest.TestCase):
         self.assertEqual(refinement_profile('multi_scene600'),refinement_profile('gentle_geometry'))
 
     def test_classification_profile_changes_freeze_only(self):
+        self.assertEqual(refinement_profile('pair_margin_cls'),refinement_profile('pair_margin_control'))
+        self.assertEqual(refinement_profile('pair_margin_cls')['warmup_bias_lr'],5e-5)
         full=refinement_profile('multi_scene600');cls=refinement_profile('multi_cls_only')
         self.assertEqual(cls.pop('freeze'),list(range(23))+['23.cv2'])
         full.pop('freeze')

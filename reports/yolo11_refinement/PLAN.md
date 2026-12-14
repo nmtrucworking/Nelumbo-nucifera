@@ -1,6 +1,33 @@
 # Tinh chỉnh YOLO11n — giữ nguyên dataset chuẩn
 
-## Lượt hiện hành: multi_cls_only — giới hạn cập nhật vào nhánh phân lớp
+## Lượt hiện hành: pair_margin_cls — đổi mục tiêu học và sửa warmup bias
+
+Sau runs14/15 chưa qua guard, không tiếp tục đổi tỷ lệ ảnh hoặc tăng epochs. Kiểm tra loss native8.4.226 xác nhận classification BCE độc lập theo lớp; bổ sung objective phân biệt trực tiếp immature/mature ở các anchors đã được TAL gán positive. Đây là thử nghiệm kỹ thuật, không hứa hẹn cải thiện hay đóng góp nghiên cứu mới.
+
+**Phát hiện cấu hình:** args.yaml của cả runs14/15 ghi lr0=0.00005 nhưng warmup_bias_lr=0.1. Native trainer khởi động nhóm bias từ warmup_bias_lr, tức mức đầu gấp2000 lần lr0; đây là lệch có thật trong cấu hình, chưa chứng minh là nguyên nhân sai lớp. Profile mới đặt warmup_bias_lr=5e-5. `pair_margin_control` có cùng sửa warmup và toàn bộ hyperparameters/dữ liệu/freeze, chỉ dùng BCE gốc; profile này là đối chứng cho objective mới. So sánh duy nhất với runs15 thay cảwarmup lẫnloss nên không thể xác định tác động từng yếu tố.
+
+Objective trên một positive immature: BCE +0.25*t_immature*softplus(0.5 +z_mature −z_immature); chiều mature đối xứng. t là soft assignment target native, không phải nhãn validation. Auxiliary đặt ở phần tử lớp đúng trong tensor loss; tổng vẫn được native YOLO chuẩn hóa bằng target_scores_sum và nhân cls gain. Background và overripe anchors không có auxiliary; BCE, TAL, bbox/DFL, optimizer và inference giữ cơ chế native. Pair softplus có gradient hữu hạn và được tính float32 dưới AMP. Đây là khuyến khích margin, không phải ràng buộc cứng hoặc bảo đảm calibration.
+
+| Thiết lập | Lượt mới |
+|---|---|
+| Profile | pair_margin_cls; đối chứng pair_margin_control |
+| Parent | Epoch48 đã xác minh SHA; không khởi tạo từ candidate bị loại |
+| Train | Đúng cùng804 sample IDs/hashes như runs15;54 multi thật+600 synthetic+150 single thật |
+| Phạm vi cập nhật | Detect.cv3,64.297 tham số; giữ frozen BN stats |
+| Budget |50 epochs /patience12;checkpoint mỗi5 epochs |
+| lr0 /warmup_bias_lr |5e-5 /5e-5 |
+| Pair margin /weight |0.5 logit /0.25 |
+| Màu | Không đổi pixel nguồn;HSV/Albumentations tắt |
+| Guard | Giữ nguyên115 real,12 real_multi,80 synthetic;không hạ ngưỡng |
+| Test | Tắt, không dùng chọn hyperparameters |
+
+Run mới `yolo11n_ft_pair_margin_cls_ep48_e50`. Helper phiên bản6, thêm `scripts/lotus_pair_margin.py`; root/core tự reload module. experiment.json và objective.json ghi objective chính xác. Callbacks cài criterion sau khi native EMA đã khởi tạo và xóa criterion khỏi EMA trước validation/save; training-only class không vào .pt. Validation loss vẫn BCE chuẩn, training cls_loss gồm BCE+aux, không so trực tiếp hai đường loss như cùng objective.
+
+Đã kiểm tra native trainer1 epoch trên fixture2 ảnh64px ởCPU, objective active và trainability đúng;best.pt không chứa tham chiếu module loss tùy chỉnh, load/predict bằng YOLO chuẩn thành công. Các fixture chỉ là kiểm thử tích hợp và đã xóa, không phải dataset mới/kết quả chất lượng2048. Unit tests kiểm tra weight0 tương đươngBCE, background/overripe không đổi, gradient đẩy đúng cảhai chiều, logits cực trị hữu hạn. Còn phải chạy Colab2048 và kiểm định thực tế;12 cảnh validation đa hạt vẫn là hạn chế lớn. Không tự sửa nhãn để làm candidate qua guard.
+
+Nguồn kỹ thuật đối chiếu: mã cài đặt Ultralytics8.4.226 (v8DetectionLoss,BaseTrainer) và https://docs.ultralytics.com/usage/engine/ .
+
+## multi_cls_only — lượt trước, runs15 không đạt guard — giới hạn cập nhật vào nhánh phân lớp
 
 Runs14 học toàn mạng với view804 ảnh: synthetic mAP tăng nhưng mAP đa hạt thật giảm 0.854628 → 0.848915; immature → mature đa hạt tăng 1/39 → 2/39. Parent epoch48 vẫn được chọn. Không xem hay dùng điểm test để thiết kế lượt này.
 
@@ -120,3 +147,7 @@ Test mặc định tắt. Candidate qua guard có thể đánh giá dưới vai 
 ## Kết quả đã nhận từ runs14
 
 Lượt multi_scene600 đã train ở Colab với **20 epochs/patience8**, best epoch17; chưa sử dụng ngân sách50/12. Đã nhập/checksum đầy đủ; kiểm chứng checkpoint là YOLO11n. Không đạt guard: mAP đa hạt thật 0.854628 → 0.848915; immature → mature đa hạt 1/39 → 2/39. Giữ parent, không thay mô hình phục vụ video. Xem [RUNS14_REVIEW.md](RUNS14_REVIEW.md). Các câu “chưa train local” ở trên mô tả môi trường local; hiện đã nhận được kết quả Colab và checkpoint candidate.
+
+## Kết quả đã nhận từ runs15
+
+Đã nhận checkpoint Colab profile multi_cls_only, ngân sách50/patience12, kết thúc18, best6. Đã nhập136 tệp và xác minh checksum/kiến trúc/view train. mAP đa hạt thật0.855216 nhỉnh hơn parent0.854628 nhưng macro-F1 giảm0.907625 →0.894572 và immature → mature1/39 →2/39; không đạt guard, tiếp tục giữ parent. Xem [RUNS15_REVIEW.md](RUNS15_REVIEW.md). Các mô tả “chưa có kết quả” phía trên là trạng thái trước khi nhận runs15; không phải trạng thái hiện tại.
