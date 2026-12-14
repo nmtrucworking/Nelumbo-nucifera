@@ -544,26 +544,33 @@ def evaluate_validation_operating_point(
     that Ultralytics .val(conf=0.001, multi_label=True) hides, without ever touching the held-out test split.
     """
     data_dir = Path(data_dir).resolve()
-    if any(sp == 'test' or sp.startswith('test') for sp in splits):
+    if any(sp not in ('val', 'val_dense', 'val_combined') for sp in splits):
         raise ValueError('evaluate_validation_operating_point is strictly for validation splits; never pass test.')
 
     summary_rows = []
+    per_image_rows = []
+    complete_file = data_dir / 'complete_manifest.json'
+    complete = json.loads(complete_file.read_text()) if complete_file.is_file() else None
     for sp in splits:
-        img_dir = data_dir / 'images' / sp
-        lbl_dir = data_dir / 'labels' / sp
-        if not img_dir.is_dir() or not lbl_dir.is_dir():
-            continue
-        img_files = sorted(p for p in img_dir.iterdir() if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'})
-        if not img_files:
+        if complete is not None:
+            records = complete['splits']['val']
+            if sp == 'val': records = [r for r in records if r['kind'].startswith('real_')]
+            elif sp == 'val_dense': records = [r for r in records if r['kind'] == 'synthetic_multi']
+            pairs = [(data_dir/r['image'], data_dir/r['label']) for r in records]
+        else:
+            img_dir, lbl_dir = data_dir/'images'/sp, data_dir/'labels'/sp
+            pairs = [(p, lbl_dir/p.relative_to(img_dir).with_suffix('.txt')) for p in sorted(img_dir.rglob('*'))
+                     if p.is_file() and p.suffix.lower() in {'.jpg', '.jpeg', '.png'}]
+        if not pairs:
             continue
 
         diags = []
         hardneg_imgs, hardneg_fps = 0, 0
-        for img_path in img_files:
+        for index, (img_path, lbl_path) in enumerate(pairs,1):
             with Image.open(img_path) as image:
                 rgb = np.asarray(ImageOps.exif_transpose(image).convert('RGB'))
                 w, h = rgb.shape[1], rgb.shape[0]
-            lbl_path = lbl_dir / f'{img_path.stem}.txt'
+            if not lbl_path.is_file():raise FileNotFoundError(f'Missing validation label: {lbl_path}')
             truth = []
             if lbl_path.is_file():
                 for line in lbl_path.read_text(encoding='utf-8').splitlines():
@@ -598,6 +605,9 @@ def evaluate_validation_operating_point(
             ] if res.boxes is not None and len(res.boxes) else []
             d = summarize_image_diagnostics(predictions, truth, match_iou=match_iou)
             diags.append(d)
+            per_image_rows.append(dict(val_split=sp,image=str(img_path),**d))
+            if index % 25 == 0 or index == len(pairs):
+                print(f'Validation operating point {sp}: {index}/{len(pairs)}',flush=True)
             if len(truth) == 0:
                 hardneg_imgs += 1
                 hardneg_fps += len(predictions)
@@ -659,6 +669,7 @@ def evaluate_validation_operating_point(
         out_csv = Path(out_csv)
         out_csv.parent.mkdir(parents=True, exist_ok=True)
         out_df.to_csv(out_csv, index=False)
+        pd.DataFrame(per_image_rows).to_csv(out_csv.with_name(out_csv.stem+'_per_image.csv'),index=False)
     return out_df
 
 

@@ -25,6 +25,9 @@ def default_checkpoint(root, model_name):
     detect = Path(root) / 'runs/detect'
     spec = MODEL_SPECS[model_name]
     prefix = spec.architecture.replace('-', '_')
+    current = detect / 'rebalanced2048' / f'{prefix}_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt'
+    if current.is_file():
+        return current
     for tag, group in [('appearance_v7_chroma_v2', 'v7_appearance_only'),
                        ('appearance_v7_chroma', 'v7_appearance_only'),
                        ('hardneg_v6', 'v6_hardneg'), ('hardneg_v5', 'v5_hardneg')]:
