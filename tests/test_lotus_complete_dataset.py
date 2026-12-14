@@ -131,6 +131,56 @@ class CompleteDatasetTests(unittest.TestCase):
         self.assertEqual(result['synthesis_fingerprint'],data['synthesis_fingerprint'])
         audit_complete_dataset(self.output)
 
+    def test_partial_directory_without_manifest_restores_from_drive(self):
+        import shutil
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        data=self.build();cache=self.root/'drive-cache'
+        ensure_standard_dataset(self.output,cache,data['synthesis_fingerprint'])
+        (self.output/'complete_manifest.json').unlink()
+        (self.output/data['splits']['train'][0]['image']).unlink()
+        with patch('scripts.lotus_complete_dataset._download_standard_dataset',side_effect=AssertionError('Drive cache should repair local data')):
+            restored=ensure_standard_dataset(self.output,cache,data['synthesis_fingerprint'])
+        self.assertEqual(restored['synthesis_fingerprint'],data['synthesis_fingerprint'])
+        audit_complete_dataset(self.output)
+        self.assertFalse(list(self.root.glob('.*-repair-*')))
+
+    def test_partial_download_reuses_verified_images_and_installs_atomically(self):
+        from types import SimpleNamespace
+        import shutil
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        data=self.build();known=self.root/'remote';shutil.copytree(self.output,known)
+        missing=data['splits']['train'][0]['image']
+        (self.output/'complete_manifest.json').unlink();(self.output/missing).unlink()
+        (self.output/'my-note.txt').write_text('Keep this unrelated file')
+        requested=[]
+        class Client:
+            def request(client,method,url,**kwargs):
+                rel=url.split('/fakecommit/complete/',1)[1];requested.append(rel)
+                return SimpleNamespace(status=200,data=(known/rel).read_bytes())
+        with patch('subprocess.check_output',return_value='fakecommit'),patch('urllib3.PoolManager',return_value=Client()):
+            ensure_standard_dataset(self.output,expected_fingerprint=data['synthesis_fingerprint'])
+        self.assertEqual(set(requested),{'complete_manifest.json',missing})
+        self.assertEqual(audit_complete_dataset(self.output)[1],data['synthesis_fingerprint'])
+        self.assertTrue((self.output/'README.md').is_file())
+        extras=list(self.root.glob('.*-extra-files-*'))
+        self.assertEqual(len(extras),1)
+        self.assertEqual((extras[0]/'my-note.txt').read_text(),'Keep this unrelated file')
+
+    def test_failed_repair_keeps_original_partial_directory(self):
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        self.output.mkdir();(self.output/'note.txt').write_text('original')
+        with patch('scripts.lotus_complete_dataset._download_standard_dataset',side_effect=OSError('network interrupted')):
+            with self.assertRaises(OSError):ensure_standard_dataset(self.output)
+        self.assertEqual((self.output/'note.txt').read_text(),'original')
+
+    def test_existing_other_fingerprint_is_not_repaired_silently(self):
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        data=self.build()
+        with patch('scripts.lotus_complete_dataset._download_standard_dataset',side_effect=AssertionError('Must not download another standard')):
+            with self.assertRaisesRegex(ValueError,'refusing replacement'):
+                ensure_standard_dataset(self.output,expected_fingerprint='other')
+        self.assertEqual(audit_complete_dataset(self.output)[1],data['synthesis_fingerprint'])
+
     def test_grouped_export_can_stage_test_without_base_manifest(self):
         from scripts.lotus_test_subsets import stage_yolo_test_subsets
         self.build()

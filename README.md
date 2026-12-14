@@ -74,3 +74,5 @@ Train luôn đọc dữ liệu từ ổ local của runtime; không đọc hàng
 ## Tinh chỉnh YOLO11n
 
 Notebook YOLO11n đầy đủ và core hiện warm-start từ best.pt epoch 48 đã duyệt, không khởi tạo lại từ COCO. Chọn `gentle_geometry` (mặc định) hoặc `continue_control` ở phần cấu hình; cùng lr0=5e-5, 20 epochs, giữ dataset/màu. Parent có thể lấy từ ZIP benchmark trên Drive; thiếu parent thì dừng rõ ràng, không thay checkpoint. So sánh parent/candidate trên validation thật ở phần 5B, chỉ tiếp tục test sau khi chọn model. Xem [kế hoạch và chẩn đoán validation](reports/yolo11_refinement/PLAN.md).
+
+Nếu runtime có sẵn thư mục dataset nhưng thiếu `complete_manifest.json` hoặc tệp chưa tải đủ, helper v2 tự khôi phục đúng fingerprint. Bản thay thế chỉ được cài sau khi kiểm tra hash; ảnh local đã đúng hash được tái sử dụng để giảm tải mạng. Tệp không thuộc dataset được bảo toàn riêng. Sau khi cập nhật helper, chạy lại 0B rồi 0C; cell 0C reload module và kiểm tra phiên bản, không cần xóa dataset thủ công.

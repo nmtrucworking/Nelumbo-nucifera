@@ -26,6 +26,7 @@ CHROMA_POLICY = 'lotus_complete_strict_multiseed_chroma_v2'
 POLICY = 'lotus_complete_strict_multiseed_source_color_v1'
 STANDARD_DIR = 'yolo_dataset_rebalanced2048_colorpreserve'
 STANDARD_FINGERPRINT = '8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1'
+STANDARD_LOADER_VERSION = 2
 
 
 def load_standard_dataset(output=None):
@@ -41,6 +42,46 @@ def load_standard_dataset(output=None):
                 splits={s:[dict(r,image=real_paths[r['id']]['image'],label=real_paths[r['id']]['label'])
                            for r in rows] for s,rows in data['base_records'].items()})
     return data, fingerprint, real
+
+
+def _install_standard_stage(stage, output, expected_fingerprint):
+    """Replace an incomplete runtime copy only after the replacement is verified."""
+    stage, output = Path(stage), Path(output)
+    data, fingerprint, _ = load_standard_dataset(stage)
+    if fingerprint != expected_fingerprint:raise ValueError('Replacement fingerprint mismatch')
+    if not output.exists():
+        stage.rename(output)
+        return
+    if not output.is_dir() or output.is_symlink():raise ValueError('Dataset target is not a regular directory')
+    expected = {Path(r[k]) for rows in data['splits'].values() for r in rows for k in ('image','label')}
+    expected.update(Path(n) for n in ('complete_manifest.json','STANDARD.json','val_real.txt','data.yaml',
+                                     'data_val_real.yaml','data_val_dense.yaml','data_val_combined.yaml'))
+    metadata_names={'README.md','statistics.csv','per_image.csv','verification.json','color_preservation_verification.json'}
+    extras=[]
+    for path in output.rglob('*'):
+        if not path.is_file() and not path.is_symlink():continue
+        rel=path.relative_to(output)
+        if rel in expected or path.name=='.DS_Store' or path.suffix=='.cache':continue
+        metadata=(rel.parts[0]=='provenance' or rel.as_posix() in metadata_names or
+                  (len(rel.parts)==1 and path.stem.startswith('preview') and path.suffix in ('.png','.jpg')))
+        if metadata and not path.is_symlink():
+            target=stage/rel;target.parent.mkdir(parents=True,exist_ok=True)
+            if not target.exists():shutil.copy2(path,target)
+        else:extras.append(rel)
+    backup=Path(tempfile.mkdtemp(prefix='.'+output.name+'-repair-',dir=output.parent))
+    backup.rmdir()
+    output.rename(backup)
+    try:stage.rename(output)
+    except BaseException:
+        backup.rename(output)
+        raise
+    if extras:
+        recovered=Path(tempfile.mkdtemp(prefix='.'+output.name+'-extra-files-',dir=output.parent))
+        for rel in extras:
+            target=recovered/rel;target.parent.mkdir(parents=True,exist_ok=True)
+            (backup/rel).rename(target)
+        print(f'Preserved {len(extras)} unrecognized local files outside dataset: {recovered}',flush=True)
+    shutil.rmtree(backup)
 
 
 def _download_standard_dataset(output, expected_fingerprint):
@@ -64,6 +105,8 @@ def _download_standard_dataset(output, expected_fingerprint):
         data = json.loads(response.data)
         if data['synthesis_fingerprint'] != expected_fingerprint:
             raise ValueError('Repo dataset fingerprint differs from the selected standard; no cache or dataset will be substituted')
+        if signature({k:v for k,v in data.items() if k!='synthesis_fingerprint'}) != expected_fingerprint:
+            raise ValueError('Repo manifest integrity check failed')
         tasks=[]
         for rows in data['splits'].values():
             for row in rows:
@@ -73,11 +116,17 @@ def _download_standard_dataset(output, expected_fingerprint):
                         raise ValueError('Unsafe standard manifest path')
                     (stage/relative).parent.mkdir(parents=True,exist_ok=True)
                 (stage/row['label']).write_text(yolo_text(row))
-                tasks.append(row['image'])
-        def fetch(relative):
+                tasks.append((row['image'],row['image_sha256']))
+        def fetch(item):
+            relative, expected_sha = item
+            local=output/relative
+            if local.is_file() and not local.is_symlink() and digest(local)==expected_sha:
+                shutil.copy2(local,stage/relative)
+                return
             result=http.request('GET',url+'/'+relative,timeout=60.0)
             if result.status != 200:raise OSError(f'Standard image download failed: {relative}')
             (stage/relative).write_bytes(result.data)
+            if digest(stage/relative)!=expected_sha:raise ValueError(f'Downloaded image hash mismatch: {relative}')
         with ThreadPoolExecutor(max_workers=8) as pool:
             for count, _ in enumerate(pool.map(fetch,tasks),1):
                 if count % 100 == 0 or count == len(tasks):
@@ -85,7 +134,7 @@ def _download_standard_dataset(output, expected_fingerprint):
         audit_complete_dataset(stage)
         write_configs(stage,output)
         (stage/'STANDARD.json').write_text(json.dumps(dict(fingerprint=data['synthesis_fingerprint'],images=sum(map(len,data['splits'].values()))),indent=2)+'\n')
-        stage.rename(output)
+        _install_standard_stage(stage,output,expected_fingerprint)
         return data
     except BaseException:
         shutil.rmtree(stage,ignore_errors=True)
@@ -115,7 +164,7 @@ def _restore_standard_cache(archive, output, expected_fingerprint):
         data, fingerprint, _ = load_standard_dataset(stage)
         if fingerprint != expected_fingerprint:raise ValueError('Drive cache fingerprint mismatch')
         write_configs(stage,output)
-        stage.rename(output)
+        _install_standard_stage(stage,output,expected_fingerprint)
         return data
     except BaseException:
         shutil.rmtree(stage,ignore_errors=True)
@@ -155,13 +204,24 @@ def ensure_standard_dataset(output=None, drive_cache_dir=None, expected_fingerpr
         cache = Path(drive_cache_dir).resolve()
         if cache == output or cache.is_relative_to(output):raise ValueError('Drive cache must be outside the standard export')
         archive = cache / f'{output.name}_{expected_fingerprint[:16]}.tar'
+    data = None
     if output.exists():
-        data, fingerprint, _ = load_standard_dataset(output)
-        if fingerprint != expected_fingerprint:raise ValueError('Local dataset differs from the selected frozen standard')
-        write_configs(output)
-        print('Verified frozen dataset on local runtime disk.',flush=True)
-    else:
-        data = None
+        if not output.is_dir() or output.is_symlink():raise ValueError('Dataset path must be a regular directory')
+        manifest_file=output/'complete_manifest.json'
+        if manifest_file.is_file():
+            try:local_manifest=json.loads(manifest_file.read_text())
+            except json.JSONDecodeError:local_manifest=None
+            if isinstance(local_manifest,dict) and local_manifest.get('synthesis_fingerprint')!=expected_fingerprint:
+                raise ValueError('Local dataset differs from the selected frozen standard; refusing replacement')
+        try:
+            data, fingerprint, _ = load_standard_dataset(output)
+        except (FileNotFoundError,ValueError,KeyError,TypeError) as exc:
+            print(f'Incomplete or damaged local dataset ({exc}); restoring exact frozen standard.',flush=True)
+        else:
+            if fingerprint != expected_fingerprint:raise ValueError('Local dataset differs from the selected frozen standard')
+            write_configs(output)
+            print('Verified frozen dataset on local runtime disk.',flush=True)
+    if data is None:
         if archive is not None and archive.is_file():
             print(f'Restoring fingerprint-matched Drive cache: {archive.name}',flush=True)
             try:data = _restore_standard_cache(archive,output,expected_fingerprint)
