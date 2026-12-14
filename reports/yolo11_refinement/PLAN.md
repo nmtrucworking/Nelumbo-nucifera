@@ -1,6 +1,31 @@
 # Tinh chỉnh YOLO11n — giữ nguyên dataset chuẩn
 
-## Lượt hiện hành: multi_scene600 — mục tiêu video đa hạt
+## Lượt hiện hành: multi_cls_only — giới hạn cập nhật vào nhánh phân lớp
+
+Runs14 học toàn mạng với view804 ảnh: synthetic mAP tăng nhưng mAP đa hạt thật giảm 0.854628 → 0.848915; immature → mature đa hạt tăng 1/39 → 2/39. Parent epoch48 vẫn được chọn. Không xem hay dùng điểm test để thiết kế lượt này.
+
+Giả thuyết: giới hạn thích nghi vào nhánh phân lớp để hạn chế làm lệch backbone/neck và nhánh bbox. Đây chưa phải bằng chứng đặc trưng/định vị bị trôi là nguyên nhân. Giữ đúng 804 ảnh và nhãn như runs14, không thêm/sửa pixel, không đưa validation/test vào train. Profile `multi_cls_only` đóng băng modules0..22 và Detect.cv2 của YOLO11n; chỉ Detect.cv3 trainable, DFL vẫn frozen mặc định. Tham số native freeze của Ultralytics8.4.226 cũng giữ frozen BatchNorm running statistics ở eval; nguồn đã đối chiếu mã cài đặt và tài liệu https://docs.ultralytics.com/modes/train/ .
+
+| Tham số | Cấu hình mới |
+|---|---|
+| Initial weights | Parent epoch48, SHA256 đối chiếu |
+| Phạm vi train | Detect.cv3 — 64.297/2.605.369 tham số (2,47%) |
+| Train view | 54 real_multi +600 synthetic_multi +150 real_single, đúng cùng sample IDs với runs14 |
+| Epochs / patience | Tối đa50 /12 |
+| Checkpoint định kỳ | Mỗi5 epochs, ngoài best/last |
+| lr0 / lrf / warmup | 5e-5 /0.1 /1 epoch |
+| Optimizer / imgsz / batch | AdamW /2048 /8 |
+| HSV / Albumentations | 0 /tắt |
+| Geometry | Giữ gentle_geometry |
+| Selection | Giữ guard real toàn bộ, real_multi, synthetic; test mặc định tắt |
+
+Run mới `yolo11n_ft_multi_cls_only_ep48_e50`, root/core đồng bộ; helper phiên bản5 được kiểm tra để tránh dùng module cached cũ. Callback on_train_start đối chiếu tensor trainable và native freeze patterns; sai phạm vi sẽ dừng. Ghi `trainability.json` để kiểm chứng trong ZIP. Tham số bbox frozen không bảo đảm mAP không đổi: thay đổi confidence/nhãn có thể đổi NMS và tập detection cuối.
+
+Profile `multi_scene600` vẫn có thể chạy làm đối chứng toàn mạng ở cùng50/12; không suy riêng tác động freeze bằng so sánh duy nhất với runs14 chỉ20/8. Dataset chuẩn và danh sách view cũ không bị chỉnh. Fingerprint view mới ghi trong `training_views/multi_cls_only_seed42/training_view.json`; khác tên profile nhưng cùng sample IDs/hashes của runs14.
+
+Kiểm tra triển khai: nạp parent thực trên CPU, mô phỏng native freeze, chạy native BaseTrainer._model_train rồi một bước loss/backward/AdamW với batch2 ở64px. Nhánh classification đổi; tất cả trọng số và buffers ngoài cv3 bitwise không đổi; 69 BatchNorm ở phần frozen đang eval. Guard từ chối khi cố bật trainable ở backbone. Đây là smoke test kỹ thuật, **không phải lượt fine-tune2048 hoặc kết quả chất lượng**. Local không có CUDA/MPS; chưa có checkpoint mới đã train theo profile này. Validation chỉ12 cảnh đa hạt thật nên không đại diện đầy đủ video; giữ nguyên guard thay vì hạ ngưỡng để promote.
+
+## multi_scene600 — lượt trước, kết quả runs14 không đạt guard
 
 Thông tin mục tiêu sử dụng đã rõ: frame video chứa nhiều hạt. Do đó real_mix150 không còn là mặc định; giảm synthetic xuống 150 và giữ 413 single làm lệch mục tiêu cảnh. Profile mặc định root/core nay là **multi_scene600** (helper phiên bản 4).
 
@@ -11,11 +36,13 @@ Thông tin mục tiêu sử dụng đã rõ: frame video chứa nhiều hạt. D
 | Đơn hạt thật | 150 | 18,66% |
 | Tổng | 804 | 100% |
 
-654/804 = 81,34% ảnh đa hạt. Giữ toàn bộ real_multi và synthetic_multi train; single chọn 50/lớp theo SHA256(seed:id), không xem validation để chọn. Parent epoch48 đã được train trên toàn bộ 413 single thật; 263 ảnh single còn lại không bị xoá, chỉ không được lấy trong lượt thích nghi cuối. Đây là giả thuyết về thành phần fine-tune theo miền sử dụng, không phải tỷ lệ tối ưu đã xác nhận. Các tham số giữ nguyên gentle_geometry; không bật biến đổi màu. Không lấy frame test video đưa vào train.
+654/804 = 81,34% ảnh đa hạt. Giữ toàn bộ real_multi và synthetic_multi train; single chọn 50/lớp theo SHA256(seed:id), không xem validation để chọn. Parent epoch48 đã được train trên toàn bộ 413 single thật; 263 ảnh single còn lại không bị xoá, chỉ không được lấy trong lượt thích nghi cuối. Đây là giả thuyết về thành phần fine-tune theo miền sử dụng, không phải tỷ lệ tối ưu đã xác nhận. Các siêu tham số ngoài ngân sách train giữ nguyên gentle_geometry; không bật biến đổi màu. Ngân sách hiện hành tăng lên tối đa 50 epochs, patience=12 (trước đó 20/8). Vì đồng thời đổi thành phần train và ngân sách, không quy toàn bộ chênh lệch kết quả cho riêng tỷ lệ ảnh. Không lấy frame test video đưa vào train.
 
 Fingerprint view: `451dff91cb83e67466395929075980821b7594197d2cae0b96d9d3cdee1aff64`. File `training_views/multi_scene600_seed42/training_view.json` ghi danh sách và thống kê. Bbox synthetic vẫn chiếm 9264/10068 = 92,01%; 54 cảnh thật là hạn chế dữ liệu rõ rệt. Số ảnh/bbox không đo được độc lập mẫu, mức che khuất, kích thước hạt, chuyển động hoặc độ giống video.
 
 Validation thật gồm 103 single + 12 multi; chỉ số gộp có thể che khuất lỗi trên multi. Bổ sung YAML/TXT tham chiếu riêng 12 real_multi và điểm vận hành `val_real_multi`. Với profile này, candidate phải cải thiện mAP/F1 hoặc nhầm lớp trên nhóm đa hạt thật, đồng thời không tăng nhầm hai chiều; mAP và F1 của nhóm không giảm quá 0,5 điểm %. Các guard aggregate và dense trước đó vẫn áp dụng. Không quyết định bằng test và không chuyển dữ liệu test qua train. 12 ảnh là mẫu nhỏ; cần validation cảnh video thật độc lập theo phiên quay, không dùng các frame gần nhau ở hai split để chứng minh chất lượng thực tế.
+
+Early stopping theo fitness mặc định Ultralytics, không theo guard nhầm lớp. best.pt vẫn cần qua guard validation sau train; chưa có bằng chứng 50 epochs là tối ưu.
 
 Run mới: `yolo11n_ft_multi_scene600_ep48`. Chưa train ở môi trường local không có CUDA/MPS. Nạp dữ liệu và kiểm thử được thực hiện với Ultralytics 8.4.226; không công bố kết quả cải thiện trước khi có lượt train/validation mới.
 
@@ -89,3 +116,7 @@ Phần 4 warm-start parent, resume=False và optimizer mới. Lưu run riêng �
 mAP@50:95 và macro-F1 không được giảm quá 0,5 điểm phần trăm; hai chiều nhầm immature ↔ mature không tăng; cần có ít nhất một chỉ số tốt hơn để thay parent. Đây là guard kỹ thuật, không phải kiểm định ý nghĩa thống kê. Candidate không đạt sẽ ghi keep_parent trong validation_selection.json.
 
 Test mặc định tắt. Candidate qua guard có thể đánh giá dưới vai trò model được chọn. Nếu guard không đạt hoặc thiếu quyết định, yêu cầu test thủ công vẫn được chạy nhưng ghi rõ diagnostic, không tự promote và không nhập vào headline benchmark của model được chọn. Checkpoint đã fine-tune chưa được huấn luyện ở máy này: local không có CUDA/MPS; không có kết quả cải thiện mới để công bố. Kết quả CPU ở trên chỉ là chẩn đoán parent, không phải kết quả fine-tune.
+
+## Kết quả đã nhận từ runs14
+
+Lượt multi_scene600 đã train ở Colab với **20 epochs/patience8**, best epoch17; chưa sử dụng ngân sách50/12. Đã nhập/checksum đầy đủ; kiểm chứng checkpoint là YOLO11n. Không đạt guard: mAP đa hạt thật 0.854628 → 0.848915; immature → mature đa hạt 1/39 → 2/39. Giữ parent, không thay mô hình phục vụ video. Xem [RUNS14_REVIEW.md](RUNS14_REVIEW.md). Các câu “chưa train local” ở trên mô tả môi trường local; hiện đã nhận được kết quả Colab và checkpoint candidate.

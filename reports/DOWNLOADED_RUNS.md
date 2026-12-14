@@ -19,3 +19,7 @@ Tên run không đủ để xác định phiên bản dữ liệu: chroma_v3 dù
 Đã sao chép và kiểm chứng dữ liệu trong repo. Chưa xóa được 27 nguồn ở Downloads: thao tác unlink thử trên một ZIP đã được xác minh trả về `PermissionError: Operation not permitted`. Vì thế đây chưa phải thao tác move hoàn tất; các bản gốc vẫn còn nguyên.
 
 Chi tiết nguồn → tệp đích, SHA256, các xung đột và vị trí bản cũ nằm trong `reports/downloaded_runs_import.json`. Các tệp trọng số được giữ nguyên, không nạp thực thi hoặc huấn luyện lại.
+
+## Runs 14 — YOLO11n multi_scene600
+
+Đã nhập 132 tệp / 33.947.159 bytes vào `runs/detect/yolo11_refinement/`, kiểm chứng SHA256; giữ nguyên nguồn Downloads. Checkpoint thực tế YOLO11n (không phải YOLOv8), 20/20 epochs, best epoch17; cấu hình 50/12 local chưa được dùng. View train804 ảnh khớp fingerprint; quyết định keep_parent vì mAP đa hạt thật giảm và nhầm immature → mature tăng. Test được gắn diagnostic, không promote. Chi tiết: [RUNS14_REVIEW.md](yolo11_refinement/RUNS14_REVIEW.md), [manifest nhập](runs14_import.json).

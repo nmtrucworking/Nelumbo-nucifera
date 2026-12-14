@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from scripts.lotus_yolo11_refinement import refinement_profile,resolve_parent_checkpoint,validation_selection,prepare_test_evaluation,prepare_refinement_data
+from scripts.lotus_yolo11_refinement import refinement_profile,resolve_parent_checkpoint,validation_selection,prepare_test_evaluation,prepare_refinement_data,audit_refinement_trainability
 
 
 class RefinementTests(unittest.TestCase):
@@ -26,6 +26,12 @@ class RefinementTests(unittest.TestCase):
         self.assertEqual(refinement_profile('real_mix150'),refinement_profile('gentle_geometry'))
         self.assertEqual(refinement_profile('multi_scene600'),refinement_profile('gentle_geometry'))
 
+    def test_classification_profile_changes_freeze_only(self):
+        full=refinement_profile('multi_scene600');cls=refinement_profile('multi_cls_only')
+        self.assertEqual(cls.pop('freeze'),list(range(23))+['23.cv2'])
+        full.pop('freeze')
+        self.assertEqual(full,cls)
+
     def test_video_profile_has_all_multi_and_balanced_single_exemplars(self):
         import json
         from collections import Counter
@@ -45,6 +51,8 @@ class RefinementTests(unittest.TestCase):
             manifest=dict(names=['immature','mature','overripe'],splits=dict(train=singles+multi+synth,val=[vm,vs],test=[]))
             with patch('scripts.lotus_complete_dataset.load_standard_dataset',return_value=(manifest,STANDARD_FINGERPRINT,{})):
                 path,contract=prepare_refinement_data(data,Path(tmp)/'view')
+                _,control=prepare_refinement_data(data,Path(tmp)/'control',profile='multi_scene600')
+            self.assertEqual(contract['samples'],control['samples'])
             self.assertEqual(contract['counts'],dict(real_single=150,real_multi=4,synthetic_multi=600))
             chosen={r['id'] for r in contract['samples']}
             self.assertTrue({r['id'] for r in multi+synth}<=chosen)
@@ -143,7 +151,7 @@ class RefinementTests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         configs=[]
         wanted={'REFINEMENT_PROFILE','IMGSZ','BATCH','WORKERS','CACHE','AMP','DETERMINISTIC',
-                'RUN_TRAIN','RUN_VALIDATION','RUN_TEST','FINAL_MODEL_SELECTED','EPOCHS','PATIENCE'}
+                'RUN_TRAIN','RUN_VALIDATION','RUN_TEST','FINAL_MODEL_SELECTED','EPOCHS','PATIENCE','SAVE_PERIOD'}
         for name in ('lotus_yolo_training.ipynb','core_training/core_yolo11n_training.ipynb'):
             values={};hyper=None
             for cell in json.loads((root/name).read_text())['cells']:

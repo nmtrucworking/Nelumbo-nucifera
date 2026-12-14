@@ -12,20 +12,46 @@ from scripts.lotus_complete_dataset import STANDARD_FINGERPRINT
 
 PARENT_RUN = 'yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048'
 PARENT_SHA256 = '0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c'
-REFINEMENT_VERSION = 4
+REFINEMENT_VERSION = 5
+MULTI_SCENE_PROFILES = ('multi_scene600','multi_cls_only')
 
 
-def refinement_profile(name='multi_scene600'):
+def refinement_profile(name='multi_cls_only'):
     """Share parent/LR; geometry controls and composition ablations are separate."""
     common=dict(lr0=0.00005,lrf=0.1,warmup_epochs=1.0,freeze=0)
+    if name=='multi_cls_only':
+        # Standard YOLO11n: modules 0..22 backbone/neck, module23 Detect.
+        # Native Ultralytics also keeps frozen BatchNorm running stats fixed.
+        return dict(common,freeze=list(range(23))+['23.cv2'],
+                    degrees=5.0,translate=0.02,scale=0.15,mosaic=0.0,close_mosaic=0)
     if name=='continue_control':
         return dict(common,degrees=15.0,translate=0.08,scale=0.5,mosaic=0.5,close_mosaic=10)
     if name in ('gentle_geometry','real_mix150','multi_scene600'):
         return dict(common,degrees=5.0,translate=0.02,scale=0.15,mosaic=0.0,close_mosaic=0)
-    raise ValueError('Unknown refinement profile; use continue_control, gentle_geometry, real_mix150 or multi_scene600')
+    raise ValueError('Unknown refinement profile; use continue_control, gentle_geometry, real_mix150, multi_scene600 or multi_cls_only')
 
 
-def prepare_refinement_data(data_dir, view_dir, profile='multi_scene600', seed=42):
+def audit_refinement_trainability(trainer, profile):
+    """Fail before training if cls-only freezing did not survive trainer setup."""
+    from ultralytics.utils.torch_utils import unwrap_model
+    network=unwrap_model(trainer.model)
+    trainable=[name for name,p in network.named_parameters() if p.requires_grad]
+    if profile=='multi_cls_only':
+        if not trainable or any(not name.startswith('model.23.cv3.') for name in trainable):
+            raise ValueError('Expected only YOLO11n Detect.cv3 classification parameters to be trainable')
+        required=[f'model.{i}.' for i in range(23)]+['model.23.cv2.','.dfl']
+        if any(name not in trainer.freeze_layer_names for name in required):
+            raise ValueError('Native freeze configuration missing; frozen BatchNorm stats would not be protected')
+    report=dict(profile=profile,trainable_parameter_names=trainable,
+                trainable_parameters=sum(p.numel() for p in network.parameters() if p.requires_grad),
+                total_parameters=sum(p.numel() for p in network.parameters()),
+                freeze_layer_names=list(trainer.freeze_layer_names),
+                frozen_batchnorm_policy='native BaseTrainer._model_train sets frozen BatchNorm2d to eval')
+    (Path(trainer.save_dir)/'trainability.json').write_text(json.dumps(report,indent=2)+'\n')
+    return report
+
+
+def prepare_refinement_data(data_dir, view_dir, profile='multi_cls_only', seed=42):
     """Select existing train images without copying pixels or changing the standard.
 
     real_mix150 changes only train composition relative to gentle_geometry.
@@ -47,7 +73,7 @@ def prepare_refinement_data(data_dir, view_dir, profile='multi_scene600', seed=4
     if len(real)+len(synthetic)!=len(rows):
         raise ValueError('Unknown training sample kind')
     rank=lambda r: hashlib.sha256(f'{seed}:{r["id"]}'.encode()).hexdigest()
-    if profile=='multi_scene600':
+    if profile in MULTI_SCENE_PROFILES:
         # Parent already learned all real singles. Retain all real multi scenes
         # and 50 single-seed exemplars per class for this final adaptation.
         singles=[]
@@ -57,7 +83,7 @@ def prepare_refinement_data(data_dir, view_dir, profile='multi_scene600', seed=4
             singles.extend(sorted(pool,key=rank)[:50])
         real=[r for r in real if r['kind']=='real_multi']+singles
     count = 150 if profile=='real_mix150' else len(synthetic)
-    if profile=='multi_scene600':count=600
+    if profile in MULTI_SCENE_PROFILES:count=600
     if len(synthetic)<count:raise ValueError('Not enough synthetic train images')
     ranked = sorted(synthetic,key=rank)
     selected = sorted(real+ranked[:count],key=lambda r:r['image'])
@@ -84,7 +110,7 @@ def prepare_refinement_data(data_dir, view_dir, profile='multi_scene600', seed=4
                                 image_sha256=r['image_sha256'],label_sha256=r['label_sha256']) for r in selected],
                   synthetic_selection='sha256(seed:id) ascending; no validation mining',
                   test_used_for_tuning=False)
-    if profile=='multi_scene600':
+    if profile in MULTI_SCENE_PROFILES:
         contract['single_selection']='50 per class; sha256(seed:id); all real_multi retained'
     contract['training_view_fingerprint']=hashlib.sha256(json.dumps(contract,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     view_dir.mkdir(parents=True,exist_ok=True)
