@@ -45,8 +45,8 @@ class ColorPreserveTests(unittest.TestCase):
 
     def test_active_notebooks_disable_all_added_color_augmentation(self):
         root=Path(__file__).resolve().parents[1]
-        paths=[root/n for n in ('lotus_yolo_training.ipynb','lotus_yolov8_training.ipynb','lotus_yolo26_training.ipynb','lotus_rtdetr_training.ipynb')]
-        paths+=list((root/'core_training').glob('*training.ipynb'))
+        paths=[root/n for n in ('notebooks/03_training/full/lotus_yolo_training.ipynb','notebooks/03_training/full/lotus_yolov8_training.ipynb','notebooks/03_training/full/lotus_yolo26_training.ipynb','notebooks/03_training/full/lotus_rtdetr_training.ipynb')]
+        paths+=list((root/'notebooks/03_training/core').glob('*training.ipynb'))
         self.assertEqual(len(paths),8)
         for path in paths:
             found=False

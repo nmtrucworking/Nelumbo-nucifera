@@ -1,0 +1,327 @@
+{
+  "schema": "lotus_review_overlay_v1",
+  "status": "partial_pending_geometry_and_conflicts",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "review_sha256": "236802a12669106a1047e154fe525e6f34b542acab847f5b6874508b80885a6c",
+  "source_dataset_unchanged": true,
+  "train_images_added": 0,
+  "changes": [
+    {
+      "image_id": "cd799b9fdeceaf2d2c6a",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "cd799b9fdeceaf2d2c6a:gt:0"
+      ]
+    },
+    {
+      "image_id": "ba64cc562c7e191eedfc",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "ba64cc562c7e191eedfc:gt:0"
+      ]
+    },
+    {
+      "image_id": "4d895ee490b69bb3d793",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "4d895ee490b69bb3d793:gt:0"
+      ]
+    },
+    {
+      "image_id": "b2d0d15bb2ff6faa4ffd",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "b2d0d15bb2ff6faa4ffd:gt:0"
+      ]
+    },
+    {
+      "image_id": "94b8de89dde75b72cfd7",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "94b8de89dde75b72cfd7:gt:0"
+      ]
+    },
+    {
+      "image_id": "46f5cfb3854e799e08c7",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "46f5cfb3854e799e08c7:gt:0",
+        "46f5cfb3854e799e08c7:fp:parent:0"
+      ]
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "gt_index": 4,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "e4874e75603667a4c541:fp:parent:21"
+      ]
+    },
+    {
+      "image_id": "418bd1a18e75dfeeb6e6",
+      "gt_index": 6,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "418bd1a18e75dfeeb6e6:gt:6"
+      ]
+    },
+    {
+      "image_id": "ba09365ff606d2cf8368",
+      "gt_index": 12,
+      "old_label": 1,
+      "new_label": "remove",
+      "review_ids": [
+        "ba09365ff606d2cf8368:gt:12"
+      ]
+    },
+    {
+      "image_id": "823b3c5d1d69572befe2",
+      "gt_index": 8,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "823b3c5d1d69572befe2:gt:8"
+      ]
+    },
+    {
+      "image_id": "823b3c5d1d69572befe2",
+      "gt_index": 3,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "823b3c5d1d69572befe2:gt:3"
+      ]
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "gt_index": 10,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "e4874e75603667a4c541:gt:10"
+      ]
+    },
+    {
+      "image_id": "37ed254fa6ab25cb7edb",
+      "gt_index": 1,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "37ed254fa6ab25cb7edb:gt:1"
+      ]
+    },
+    {
+      "image_id": "cf20872b6b9b9e008fb8",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 0,
+      "review_ids": [
+        "cf20872b6b9b9e008fb8:gt:0"
+      ]
+    },
+    {
+      "image_id": "a396b0060d0554c79a7d",
+      "gt_index": 0,
+      "old_label": 1,
+      "new_label": 2,
+      "review_ids": [
+        "a396b0060d0554c79a7d:gt:0"
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "reason": "uncertain_or_unspecified_label",
+      "ids": [
+        "cf20872b6b9b9e008fb8:gt:1"
+      ],
+      "decision": {
+        "verdict": "uncertain",
+        "note": "ảnh bị ảnh hưởng bải ánh sáng, ánh sáng lệch dẫn đến tạo bóng trên bề mặt, immature sẽ bị nhầm thành mature. Có thể xoá"
+      }
+    },
+    {
+      "reason": "possible_missing_seed_needs_manual_bbox",
+      "ids": [
+        "ba09365ff606d2cf8368:fp:parent:16"
+      ],
+      "suggested_label": "2",
+      "proposal_bbox": [
+        628.4951171875,
+        810.5909423828125,
+        805.544921875,
+        1015.4093017578125
+      ]
+    },
+    {
+      "reason": "possible_missing_seed_needs_manual_bbox",
+      "ids": [
+        "00c3585a99f31a45d057:fp:parent:26"
+      ],
+      "suggested_label": "2",
+      "proposal_bbox": [
+        1129.9959716796875,
+        934.1722412109375,
+        1293.0360107421875,
+        1060.3082275390625
+      ]
+    },
+    {
+      "reason": "possible_missing_seed_needs_manual_bbox",
+      "ids": [
+        "823b3c5d1d69572befe2:fp:parent:16"
+      ],
+      "suggested_label": "0",
+      "proposal_bbox": [
+        976.5157470703125,
+        820.4791259765625,
+        1235.5225830078125,
+        1100.58154296875
+      ]
+    },
+    {
+      "reason": "uncertain_or_unspecified_label",
+      "ids": [
+        "e4874e75603667a4c541:fp:candidate:24"
+      ],
+      "decision": {
+        "note": "có thể xoá",
+        "verdict": "change_label"
+      }
+    },
+    {
+      "reason": "possible_missing_seed_needs_manual_bbox",
+      "ids": [
+        "e4874e75603667a4c541:fp:candidate:23"
+      ],
+      "suggested_label": "2",
+      "proposal_bbox": [
+        1075.18701171875,
+        1495.02880859375,
+        1276.75537109375,
+        1679.68212890625
+      ]
+    },
+    {
+      "reason": "conflicting_labels_same_existing_box",
+      "image_id": "2a76a2c626ad13c19b5f",
+      "gt_index": 4,
+      "ids": [
+        "2a76a2c626ad13c19b5f:fp:parent:9",
+        "2a76a2c626ad13c19b5f:gt:4"
+      ],
+      "proposals": [
+        {
+          "id": "2a76a2c626ad13c19b5f:fp:parent:9",
+          "value": 1
+        },
+        {
+          "id": "2a76a2c626ad13c19b5f:gt:4",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "noops": [
+    {
+      "id": "6ad9561bce1021da40f9:fp:parent:1",
+      "reason": "confirmed_background_no_annotation_to_remove"
+    },
+    {
+      "id": "94aed1038bc6aa42a8a0:fp:candidate:12",
+      "reason": "confirmed_background_no_annotation_to_remove"
+    },
+    {
+      "id": "94aed1038bc6aa42a8a0:fp:parent:11",
+      "reason": "confirmed_background_no_annotation_to_remove"
+    },
+    {
+      "ids": [
+        "6ad9561bce1021da40f9:gt:0"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "f5fd87888ed655cdbfa5:gt:0",
+        "f5fd87888ed655cdbfa5:fp:parent:1"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "144c9f0cd242f5794fa5:gt:0"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "94aed1038bc6aa42a8a0:gt:8"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "1278d2c5c09fc5803e5e:gt:1"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "1278d2c5c09fc5803e5e:gt:0"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "e4874e75603667a4c541:fp:parent:19"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "94aed1038bc6aa42a8a0:fp:parent:10"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "05bb83f999f1659e9901:fp:parent:0",
+        "05bb83f999f1659e9901:gt:0"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "00c3585a99f31a45d057:gt:25"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "94aed1038bc6aa42a8a0:gt:6"
+      ],
+      "reason": "label_unchanged"
+    },
+    {
+      "ids": [
+        "37ed254fa6ab25cb7edb:gt:0"
+      ],
+      "reason": "label_unchanged"
+    }
+  ]
+}

@@ -168,12 +168,14 @@ def export_benchmark_bundle(
     eval_imgsz = int(exp_info.get('imgsz') or trainer_args.get('imgsz') or 2048)
     eval_batch = int(exp_info.get('batch') or trainer_args.get('batch') or 1)
 
+    print(f'[Export 1/4] Nạp checkpoint: {best_pt}', flush=True)
     loaded_model = load_registered(model_key, best_pt)
     runtime_meta = detector_metadata(loaded_model)
     net = loaded_model.model
     n_params = int(get_num_params(net))
     n_grads = int(get_num_gradients(net))
     n_layers = len(list(net.modules()))
+    print('[Export 2/4] Đo kiến trúc/FLOPs và tạo báo cáo; chưa sao lưu Drive.', flush=True)
     gflops_640 = round(float(get_flops(net, imgsz=640)), 3)
     gflops_eval = round(float(get_flops(net, imgsz=eval_imgsz)), 3)
     best_size_mb = round(best_pt.stat().st_size / (1024 ** 2), 3)
@@ -352,6 +354,7 @@ def export_benchmark_bundle(
         zip_path = out_bundle_dir / f'{run_label}_benchmark_{stamp}.zip'
 
         archived_count = 0
+        print(f'[Export 3/4] Đóng gói ZIP local: {zip_path}', flush=True)
         with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
             for folder in folders:
                 for item in sorted(folder.rglob('*')):
@@ -359,6 +362,8 @@ def export_benchmark_bundle(
                         continue
                     archive.write(item, item.relative_to(root).as_posix())
                     archived_count += 1
+                    if archived_count % 25 == 0:
+                        print(f'  ZIP: đã ghi {archived_count} tệp', flush=True)
         print(f'Đã đóng gói {archived_count} file ({zip_path.stat().st_size / 1024**2:.2f} MB) -> {zip_path}')
 
         if in_colab and save_to_drive:
@@ -367,6 +372,7 @@ def export_benchmark_bundle(
                 drive.mount('/content/drive')
             drive_export_dir = Path(drive_export_dir)
             drive_export_dir.mkdir(parents=True, exist_ok=True)
+            print(f'[Export 4/4] Chép {zip_path.stat().st_size / 1024**2:.2f} MB lên Drive; ZIP local đã có tại {zip_path}', flush=True)
             shutil.copy2(zip_path, drive_export_dir / zip_path.name)
             run_report_drive = drive_export_dir / f'{run_label}_reports'
             run_report_drive.mkdir(parents=True, exist_ok=True)

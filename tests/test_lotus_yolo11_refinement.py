@@ -154,7 +154,7 @@ class RefinementTests(unittest.TestCase):
         configs=[]
         wanted={'REFINEMENT_PROFILE','IMGSZ','BATCH','WORKERS','CACHE','AMP','DETERMINISTIC',
                 'RUN_TRAIN','RUN_VALIDATION','RUN_TEST','FINAL_MODEL_SELECTED','EPOCHS','PATIENCE','SAVE_PERIOD'}
-        for name in ('lotus_yolo_training.ipynb','core_training/core_yolo11n_training.ipynb'):
+        for name in ('notebooks/03_training/full/lotus_yolo_training.ipynb','notebooks/03_training/core/core_yolo11n_training.ipynb'):
             values={};hyper=None
             for cell in json.loads((root/name).read_text())['cells']:
                 if cell['cell_type']!='code':continue

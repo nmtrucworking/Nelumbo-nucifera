@@ -1,0 +1,183 @@
+{
+  "schema": "lotus_manual_review_v1",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "checkpoint_sha256": {
+    "parent": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+    "candidate": "6eaedd1a4330cf520c1043d81688955311fd90bd7ff7dad2a9aadf0b8e9a86ae"
+  },
+  "reviewed_at": "2026-12-14T16:49:44.006Z",
+  "label_policy": {},
+  "decisions": {
+    "6ad9561bce1021da40f9:gt:0": {
+      "verdict": "keep",
+      "proposed_label": "0",
+      "bbox_status": "good"
+    },
+    "6ad9561bce1021da40f9:fp:parent:1": {
+      "verdict": "not_seed"
+    },
+    "f5fd87888ed655cdbfa5:gt:0": {
+      "verdict": "keep",
+      "proposed_label": "0",
+      "bbox_status": "good"
+    },
+    "f5fd87888ed655cdbfa5:fp:parent:1": {
+      "verdict": "keep",
+      "proposed_label": "0"
+    },
+    "cd799b9fdeceaf2d2c6a:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "ba64cc562c7e191eedfc:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "144c9f0cd242f5794fa5:gt:0": {
+      "verdict": "keep",
+      "proposed_label": "1"
+    },
+    "4d895ee490b69bb3d793:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "b2d0d15bb2ff6faa4ffd:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "94b8de89dde75b72cfd7:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "94aed1038bc6aa42a8a0:gt:8": {
+      "proposed_label": "1",
+      "verdict": "keep"
+    },
+    "1278d2c5c09fc5803e5e:gt:1": {
+      "proposed_label": "2",
+      "verdict": "keep"
+    },
+    "1278d2c5c09fc5803e5e:gt:0": {
+      "verdict": "keep",
+      "proposed_label": "2"
+    },
+    "cf20872b6b9b9e008fb8:gt:1": {
+      "verdict": "uncertain",
+      "note": "ảnh bị ảnh hưởng bải ánh sáng, ánh sáng lệch dẫn đến tạo bóng trên bề mặt, immature sẽ bị nhầm thành mature. Có thể xoá"
+    },
+    "46f5cfb3854e799e08c7:gt:0": {
+      "verdict": "change_label",
+      "proposed_label": "0"
+    },
+    "ba09365ff606d2cf8368:fp:parent:16": {
+      "verdict": "change_label",
+      "proposed_label": "2"
+    },
+    "00c3585a99f31a45d057:fp:parent:26": {
+      "note": "ảnh này là hạt bị che",
+      "proposed_label": "2",
+      "verdict": "change_label"
+    },
+    "823b3c5d1d69572befe2:fp:parent:16": {
+      "note": "ảnh này là hạt bị che",
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "e4874e75603667a4c541:fp:candidate:24": {
+      "note": "có thể xoá",
+      "verdict": "change_label"
+    },
+    "e4874e75603667a4c541:fp:candidate:23": {
+      "note": "hạt bị che",
+      "proposed_label": "2",
+      "verdict": "change_label"
+    },
+    "e4874e75603667a4c541:fp:parent:21": {
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "e4874e75603667a4c541:fp:parent:19": {
+      "proposed_label": "1",
+      "verdict": "change_label",
+      "bbox_status": "",
+      "note": ""
+    },
+    "94aed1038bc6aa42a8a0:fp:candidate:12": {
+      "verdict": "not_seed"
+    },
+    "94aed1038bc6aa42a8a0:fp:parent:11": {
+      "verdict": "not_seed"
+    },
+    "94aed1038bc6aa42a8a0:fp:parent:10": {
+      "proposed_label": "1",
+      "verdict": "change_label"
+    },
+    "2a76a2c626ad13c19b5f:fp:parent:9": {
+      "proposed_label": "1",
+      "verdict": "change_label"
+    },
+    "05bb83f999f1659e9901:fp:parent:0": {
+      "proposed_label": "1",
+      "verdict": "change_label"
+    },
+    "46f5cfb3854e799e08c7:fp:parent:0": {
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "418bd1a18e75dfeeb6e6:gt:6": {
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "ba09365ff606d2cf8368:gt:12": {
+      "verdict": "not_seed"
+    },
+    "00c3585a99f31a45d057:gt:25": {
+      "proposed_label": "0",
+      "verdict": "keep"
+    },
+    "823b3c5d1d69572befe2:gt:8": {
+      "note": "hạt bị che",
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "823b3c5d1d69572befe2:gt:3": {
+      "proposed_label": "0",
+      "note": "hạt bị che",
+      "verdict": "change_label"
+    },
+    "e4874e75603667a4c541:gt:10": {
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "94aed1038bc6aa42a8a0:gt:6": {
+      "verdict": "keep",
+      "proposed_label": "2"
+    },
+    "2a76a2c626ad13c19b5f:gt:4": {
+      "proposed_label": "0",
+      "verdict": "keep"
+    },
+    "37ed254fa6ab25cb7edb:gt:1": {
+      "verdict": "change_label",
+      "proposed_label": "0",
+      "note": "ảnh bị ảnh hưởng bải ánh sáng, ánh sáng lệch dẫn đến tạo bóng trên bề mặt, immature sẽ bị nhầm thành mature. Có thể xoá"
+    },
+    "37ed254fa6ab25cb7edb:gt:0": {
+      "verdict": "keep",
+      "proposed_label": "1"
+    },
+    "cf20872b6b9b9e008fb8:gt:0": {
+      "note": "ảnh bị ảnh hưởng bải ánh sáng, ánh sáng lệch dẫn đến tạo bóng trên bề mặt, immature sẽ bị nhầm thành mature. Có thể xoá",
+      "proposed_label": "0",
+      "verdict": "change_label"
+    },
+    "05bb83f999f1659e9901:gt:0": {
+      "proposed_label": "1",
+      "verdict": "change_label"
+    },
+    "a396b0060d0554c79a7d:gt:0": {
+      "proposed_label": "2",
+      "verdict": "change_label"
+    }
+  }
+}

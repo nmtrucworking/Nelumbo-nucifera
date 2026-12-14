@@ -1,0 +1,170 @@
+{
+  "status": "processed_into_draft_with_explicit_assumptions",
+  "source_sha256": "7fef96135256364677e9073a101ac63006b5f110bfca219f4043992a4cdfdc78",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "source_dataset_unchanged": true,
+  "items": [
+    {
+      "id": "cf20872b6b9b9e008fb8:gt:1:round2",
+      "image_id": "cf20872b6b9b9e008fb8",
+      "original_review_id": "cf20872b6b9b9e008fb8:gt:1",
+      "gt_index": 1,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "uncertain",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        570.4126984126983,
+        874.6666666666666,
+        828.4444444444445,
+        1070.2222222222222
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "ba09365ff606d2cf8368:fp:parent:16:round2",
+      "image_id": "ba09365ff606d2cf8368",
+      "original_review_id": "ba09365ff606d2cf8368:fp:parent:16",
+      "gt_index": null,
+      "instruction": {
+        "proposed_label": "2",
+        "verdict": "change_label",
+        "bbox_status": "",
+        "note": ""
+      },
+      "delete_requested": false,
+      "suggested_bbox": [
+        628.4951171875,
+        810.5909423828125,
+        805.544921875,
+        1015.4093017578125
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "00c3585a99f31a45d057:fp:parent:26:round2",
+      "image_id": "00c3585a99f31a45d057",
+      "original_review_id": "00c3585a99f31a45d057:fp:parent:26",
+      "gt_index": null,
+      "instruction": {
+        "verdict": "change_label",
+        "proposed_label": "2",
+        "bbox_status": "",
+        "note": ""
+      },
+      "delete_requested": false,
+      "suggested_bbox": [
+        1129.9959716796875,
+        934.1722412109375,
+        1293.0360107421875,
+        1060.3082275390625
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "823b3c5d1d69572befe2:fp:parent:16:round2",
+      "image_id": "823b3c5d1d69572befe2",
+      "original_review_id": "823b3c5d1d69572befe2:fp:parent:16",
+      "gt_index": null,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        976.5157470703125,
+        820.4791259765625,
+        1235.5225830078125,
+        1100.58154296875
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "e4874e75603667a4c541:fp:candidate:24:round2",
+      "image_id": "e4874e75603667a4c541",
+      "original_review_id": "e4874e75603667a4c541:fp:candidate:24",
+      "gt_index": null,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        1022.69091796875,
+        1181.7545166015625,
+        1197.99951171875,
+        1374.2259521484375
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "e4874e75603667a4c541:fp:candidate:23:round2",
+      "image_id": "e4874e75603667a4c541",
+      "original_review_id": "e4874e75603667a4c541:fp:candidate:23",
+      "gt_index": null,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        1075.18701171875,
+        1495.02880859375,
+        1276.75537109375,
+        1679.68212890625
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "2a76a2c626ad13c19b5f:fp:parent:9:round2",
+      "image_id": "2a76a2c626ad13c19b5f",
+      "original_review_id": "2a76a2c626ad13c19b5f:fp:parent:9",
+      "gt_index": null,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        528.5216064453125,
+        570.2437744140625,
+        763.8155517578125,
+        837.1270751953125
+      ],
+      "manual_bbox": null
+    },
+    {
+      "id": "2a76a2c626ad13c19b5f:gt:4:round2",
+      "image_id": "2a76a2c626ad13c19b5f",
+      "original_review_id": "2a76a2c626ad13c19b5f:gt:4",
+      "gt_index": 4,
+      "instruction": {
+        "note": "xoá",
+        "verdict": "",
+        "proposed_label": "",
+        "bbox_status": ""
+      },
+      "delete_requested": true,
+      "suggested_bbox": [
+        535.3650793650793,
+        569.9047619047619,
+        765.4603174603174,
+        840.1269841269841
+      ],
+      "manual_bbox": null
+    }
+  ],
+  "processed_into": "../review_v1_draft",
+  "remaining_limitation": "two model-proposed boxes still lack manual coordinate confirmation"
+}

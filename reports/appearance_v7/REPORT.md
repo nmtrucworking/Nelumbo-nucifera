@@ -38,7 +38,7 @@ StandardScaler và LogisticRegression (C=1, class_weight=balanced) chỉ fit tra
 
 ## Cấu hình và triển khai theo notebook hiện có
 
-Notebook báo cáo chính: `lotus_appearance_training.ipynb`. Giữ YOLO11n/YOLOv8n/YOLO26x và input 2048 của dự án; các notebook train tương ứng và core_training đã chuyển sang profile v7. Giữ cảnh nhiều hạt/che khuất/ánh sáng/cảm biến để phục vụ video; chỉ tắt vật thể ngoại lai và cảnh hard-negative/negative bằng `include_distractors=False`.
+Notebook báo cáo chính: `notebooks/02_analysis/lotus_appearance_training.ipynb`. Giữ YOLO11n/YOLOv8n/YOLO26x và input 2048 của dự án; các notebook train tương ứng và core_training đã chuyển sang profile v7. Giữ cảnh nhiều hạt/che khuất/ánh sáng/cảm biến để phục vụ video; chỉ tắt vật thể ngoại lai và cảnh hard-negative/negative bằng `include_distractors=False`.
 
 Export mới `yolo_dataset_v7_appearance_chroma2048`, policy `dense_cut_paste_appearance_chroma_v1`, 415 real + 600 synth train, 104 val_real + 80 val_dense. Cache mới có fingerprint riêng; không ghi đè export/checkpoint v6. Test không làm nguồn cutout/nền. Chưa tạo full export v7 local; notebook train sẽ tạo trên Colab.
 
@@ -48,7 +48,7 @@ Chọn checkpoint bằng validation val_combined và báo cáo tách val_real/va
 
 ## Sau train: video nhiều hạt
 
-Giữ `lotus_yolo_video_test.ipynb`: checkpoint v7 → letterbox → YOLO → ByteTrack → vote nhãn theo track. Trước tiên chạy thử 120 frame để kiểm tra luồng, sau đó chạy hết video theo protocol đã chốt bằng validation. Notebook xuất MP4, thống kê frame/track, bảng số lượng và tốc độ; thêm hash checkpoint/video và hồ sơ train để truy xuất nguồn.
+Giữ `notebooks/04_inference/lotus_yolo_video_test.ipynb`: checkpoint v7 → letterbox → YOLO → ByteTrack → vote nhãn theo track. Trước tiên chạy thử 120 frame để kiểm tra luồng, sau đó chạy hết video theo protocol đã chốt bằng validation. Notebook xuất MP4, thống kê frame/track, bảng số lượng và tốc độ; thêm hash checkpoint/video và hồ sơ train để truy xuất nguồn.
 
 Không có GT bbox/class/ID theo frame thì chỉ báo cáo định tính, ổn định nhãn và tốc độ; số track không đồng nghĩa số hạt thật, có thể đổi ID/đếm lặp. Không tuning trên video giữ cho đánh giá cuối. Model vẫn có thể nhận nhầm ngoại lai tự nhiên; v7 không tối ưu riêng mục tiêu đó.
 

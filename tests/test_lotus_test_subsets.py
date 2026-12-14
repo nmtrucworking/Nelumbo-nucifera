@@ -166,17 +166,17 @@ class TestSubsetAnalysisTests(unittest.TestCase):
     def test_updated_notebooks_are_valid_json_and_python(self):
         repo_root = Path(__file__).resolve().parent.parent
         notebooks = [
-            'lotus_yolo26_training.ipynb',
-            'lotus_yolo_training.ipynb',
-            'lotus_yolov8_training.ipynb',
-            'lotus_rtdetr_training.ipynb',
-            'lotus_yolo_compare.ipynb',
-            'lotus_yolo_video_test.ipynb',
-            'lotus_dataset_construction.ipynb',
-            'core_training/core_yolo11n_training.ipynb',
-            'core_training/core_yolov8n_training.ipynb',
-            'core_training/core_yolo26x_training.ipynb',
-            'core_training/core_rtdetr_x_training.ipynb',
+            'notebooks/03_training/full/lotus_yolo26_training.ipynb',
+            'notebooks/03_training/full/lotus_yolo_training.ipynb',
+            'notebooks/03_training/full/lotus_yolov8_training.ipynb',
+            'notebooks/03_training/full/lotus_rtdetr_training.ipynb',
+            'notebooks/archive/lotus_yolo_compare.ipynb',
+            'notebooks/04_inference/lotus_yolo_video_test.ipynb',
+            'notebooks/archive/lotus_dataset_construction.ipynb',
+            'notebooks/03_training/core/core_yolo11n_training.ipynb',
+            'notebooks/03_training/core/core_yolov8n_training.ipynb',
+            'notebooks/03_training/core/core_yolo26x_training.ipynb',
+            'notebooks/03_training/core/core_rtdetr_x_training.ipynb',
         ]
         for nb_name in notebooks:
             nb = json.loads((repo_root / nb_name).read_text(encoding='utf-8'))

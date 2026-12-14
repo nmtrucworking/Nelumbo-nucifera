@@ -1,0 +1,5210 @@
+[
+  {
+    "path": "dataset/immature/immature_0041.jpg",
+    "kind": "image",
+    "sha256": "e53ff2296527b0e972febd6eda9766c0942cd24a0053c496311cd53b3209d356",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0042.jpg",
+    "kind": "image",
+    "sha256": "a528e949f7ace957ca70f220ccbc6febda955418042e7ec0ae04f3ca2cd4401f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0043.jpg",
+    "kind": "image",
+    "sha256": "3ee9b436866c49d772ea9868774fe656cc20f67d216619b0e57cb5c4d7a09b89",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0044.jpg",
+    "kind": "image",
+    "sha256": "6ed3edb899a4d043a21cc3f159a5aee0b240b024a5e0f787179e08d051052496",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0045.jpg",
+    "kind": "image",
+    "sha256": "ec5b41341fbe33431b7da3fd1ccb548d0cc9dfb30a26e95d0f4622a67ba55df6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0046.jpg",
+    "kind": "image",
+    "sha256": "c981f7459880c7fc8a8390c912fb89bb5f164546db405e7225918d5a93d56187",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0047.jpg",
+    "kind": "image",
+    "sha256": "6c3e0070dae09e18e096fab46915ea02832c32e325e6ebb8465afc2a62af490b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0048.jpg",
+    "kind": "image",
+    "sha256": "6fd3a4063ec44157b4a460212b61a230489f08f931bbbe986b840a9cc1e31eab",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0049.jpg",
+    "kind": "image",
+    "sha256": "2dd454607496815f0be8a5856e12ca3a2230951d12e92cdc31fc79b5e951bfa4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0050.jpg",
+    "kind": "image",
+    "sha256": "a666020b35546d4c690d2eb67b5752600e4154d604d66a8de78122526a146112",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0051.jpg",
+    "kind": "image",
+    "sha256": "8e321cbde69309151b3ab17759b5efa7f0f5860e4f732247e30315322b5165c6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0052.jpg",
+    "kind": "image",
+    "sha256": "f888fcaf49b24da14a7ed6766a35d44b9ae0c6cb44913558e9c448ff776956b4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0053.jpg",
+    "kind": "image",
+    "sha256": "3b606d1761f0415104c4a33e24c092a8abc81b65d9e2d016837c82ea200c7930",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0054.jpg",
+    "kind": "image",
+    "sha256": "24b4e92108c0b1af560bffe3619d99d98e4aba651e758f414602fa4d0a5c8ed6",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0055.jpg",
+    "kind": "image",
+    "sha256": "362376f8d59896840cfafbe6badc516fa585160c07f94e607960744fc691ca89",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0056.jpg",
+    "kind": "image",
+    "sha256": "1bfccf1362c07c6f04139966675723dced87da770b8076a8e0d3ead2fa262cc1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0057.jpg",
+    "kind": "image",
+    "sha256": "fe9afcd56160e73ee7663853d0922049fec968792ca5013c91c089c74ce7621e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0058.jpg",
+    "kind": "image",
+    "sha256": "a98d0a922c6a5296bcb63acfae3636bad9fe15846595b8284f84acf4983e4310",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0059.jpg",
+    "kind": "image",
+    "sha256": "b9b0c1e3ad25fba5d9705ecbf31f99b53c1c62946d22edd0a54653a07d4357ca",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0060.jpg",
+    "kind": "image",
+    "sha256": "9fa822558cb909f01aad9b260ac0096d2a568fe97736f799c879cd01a3fd1f1a",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0061.jpg",
+    "kind": "image",
+    "sha256": "4b7b482698e98f0e0e2fd1876f8f7520c3eed37757e3a2ebe373441b5a259a55",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0062.jpg",
+    "kind": "image",
+    "sha256": "afd265e6417cd9dd84d63d5ab5bd7d3935bd079e0d42df1f4e1fb2cdea8956bb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0063.jpg",
+    "kind": "image",
+    "sha256": "b2bc5a5dab5cf2b4f01955d4585a4a84a039ab54d4a92cf1614f5bd94268d949",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0064.jpg",
+    "kind": "image",
+    "sha256": "3d1ab4253a7cf9abf8d3166922c31455bd5906d3281e21f3ec403a6b32edb133",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0065.jpg",
+    "kind": "image",
+    "sha256": "e7b7244763bf9247698a2d1f159b94a8b2b81b554eb79a240431c2059d902da0",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0066.jpg",
+    "kind": "image",
+    "sha256": "be6496e131ebcaf450b2e6fe374e510ca300eb0d4b9083058b3d8ad51069fe1d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0067.jpg",
+    "kind": "image",
+    "sha256": "4f567bbda3c95e2cbcd2e2383b2ed56214e14530da625584a13d34b00e152cae",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0068.jpg",
+    "kind": "image",
+    "sha256": "6f1343ad607e7055f6db64fa7297ae2ac23397fbb9707ac27da7d69acc0ef9bc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0069.jpg",
+    "kind": "image",
+    "sha256": "0d9d259dd688a222f8d2318334f4769ac6b36c7c742743b2f47d09757f25390b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0070.jpg",
+    "kind": "image",
+    "sha256": "1ce36f8b87a420521010a818b6f8a5908cac0798cd775229a6ba801492bd6301",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0071.jpg",
+    "kind": "image",
+    "sha256": "9bb1c00d3063698505748ee820c271b2b3c1df411fbcb4396fcb7cd7d6c07492",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0072.jpg",
+    "kind": "image",
+    "sha256": "98ded5e652bfe2937691ecd43c28951545fa53f66c495f5da9f82957abce05fa",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0073.jpg",
+    "kind": "image",
+    "sha256": "44c076f8276dc49f07f19b55335093fd8204e96333264c6b8a271d53454be054",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0074.jpg",
+    "kind": "image",
+    "sha256": "02e2e83478b93de6fd1836dfcb57a28ea41cb6c350117d21426d3dfd372be6d2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0075.jpg",
+    "kind": "image",
+    "sha256": "e3210fdbeeff8c0a8dbb6617e32693755eb62ad36c0b9431900bbe158343e6cf",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0076.jpg",
+    "kind": "image",
+    "sha256": "7b986f3ff99a36086bbb36f9bf27376adf5b6332645adf64dc1c2095309803f0",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0077.jpg",
+    "kind": "image",
+    "sha256": "9bde11164bcb0d7a23404285abf452ba511e31814d45b59e508a8899e4d108f7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0078.jpg",
+    "kind": "image",
+    "sha256": "b90200ae5fa014d9dd6c87394313dd5e211b3223b046c3bd90de12160f0732f8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0079.jpg",
+    "kind": "image",
+    "sha256": "b48efbcb98806c9b030c39a839f416eba317510f4137708e86caf94e54fb2195",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0080.jpg",
+    "kind": "image",
+    "sha256": "954230e3d47bb1b910a23f661d8e222ed7e4a23b8d30060b68dc62423b0778ba",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0081.jpg",
+    "kind": "image",
+    "sha256": "8b8441426da966506031b186fdfe7c805c1503db94e55975de6e09a13e674df7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0082.jpg",
+    "kind": "image",
+    "sha256": "de2120e167ddb05531cbc97412e93a161d1c02a3f5d63838d3da1fbad9566942",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0083.jpg",
+    "kind": "image",
+    "sha256": "aadafa918797509cf0f1a0dfc7c2b4dfbe85b99b415c58affd17872e1f5fa83c",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0084.jpg",
+    "kind": "image",
+    "sha256": "cf94af28d6da1312ea8ee9ff58fb99f6d8bd8fb75cc47715e17ff5b7266f89b9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0085.jpg",
+    "kind": "image",
+    "sha256": "478786dacabe8dc4544523442697d9e0a6c17df9cf2034abc5cb94c89ee9d42a",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0086.jpg",
+    "kind": "image",
+    "sha256": "9a75cc206f9db5a4cb6eed1feb367d34fc24eb156ac398c81ae81849b57ab120",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0087.jpg",
+    "kind": "image",
+    "sha256": "a83bcc3859ffaae10aaf25d9ad099084a43642d3e7faa85a2511e610a76b4a5b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0088.jpg",
+    "kind": "image",
+    "sha256": "ac5f5b5e1358c28d10b2437543441d4b71d2129d6ee2fec7e7899e5af672f484",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0089.jpg",
+    "kind": "image",
+    "sha256": "cc2982e8de36bd9d6d5d9639fa9e271e3704b2a54354b09c07f5bd0272b000a9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0090.jpg",
+    "kind": "image",
+    "sha256": "9f1cdfab6c4e96b3a45d7366f544454e0dace689390405d59b3817b77785e8cb",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0091.jpg",
+    "kind": "image",
+    "sha256": "dc8c6371f950fd922cbdfbe661242deee3ff005d42995102fa701a85a35ee906",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0092.jpg",
+    "kind": "image",
+    "sha256": "6fde35cd64f03bb54038cbc02c9ba16a1918efb81cc2d3aebdb2564d44ef6a19",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0093.jpg",
+    "kind": "image",
+    "sha256": "134626462cbd9ee9a478b7ba9029311a71fce6cf0bfbcd1796d865c5537a35ac",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0094.jpg",
+    "kind": "image",
+    "sha256": "3a8ca0c9cb793771ed986dd0abdd6c01db182852303ef4f7965b2ee2f144c3d1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0095.jpg",
+    "kind": "image",
+    "sha256": "adfe3e5225debc3d1e97fef3096d4fc40843636626271b5be7552d0398625de7",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0096.jpg",
+    "kind": "image",
+    "sha256": "588b6cdeec4bd21221710c400d427e5818c8fc1a8a027aec0cf1e2f769521028",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0097.jpg",
+    "kind": "image",
+    "sha256": "e15bd715f2600f45efc8b81ff802a0a9b44eff7709f7c96cc7f884eb98217d3e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0098.jpg",
+    "kind": "image",
+    "sha256": "e3f375ea3d4e0325edbec24246212257b12e4adb1815852dc5ea4cd7c256fef6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0099.jpg",
+    "kind": "image",
+    "sha256": "de30642e12039c152739be6f0888e94434412aae0446c1cad3c5590b7872a66e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0100.jpg",
+    "kind": "image",
+    "sha256": "175d4706b5a3a5f90664d9c35ccbd2da97ae54cd112f305965bd71268e8e5fcc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0101.jpg",
+    "kind": "image",
+    "sha256": "5c90698bc58f627c93a569758675536ccb9964fa503e21d19a99c9cab76bfc24",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0102.jpg",
+    "kind": "image",
+    "sha256": "af3e0ad34432a284c77f93df6b29adabf367029fdd0110ed63a68cd588dd3a1e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0103.jpg",
+    "kind": "image",
+    "sha256": "172e9bf0f1353a88f52d77b298b7e5b3852fd696a6036b1ec1b6f1ea2c9afc3c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0104.jpg",
+    "kind": "image",
+    "sha256": "0e723dd4365cef1aa205566e7341b4729fb23caea44e1d8e3108a8a220e0415e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0105.jpg",
+    "kind": "image",
+    "sha256": "8437f7d3a59c71b1e2ac578cc626c87a7aa5a8471d5ac79de6bec3245031bbb1",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0106.jpg",
+    "kind": "image",
+    "sha256": "def8924ec322f803af14f1972407f4045d27f8ae8f783e4c8c12c2d9037ca800",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0107.jpg",
+    "kind": "image",
+    "sha256": "0f4e8afdf05a6dcea8e3c192a3069eacbac38fd21f15168d4c815808033e7a3c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0108.jpg",
+    "kind": "image",
+    "sha256": "e056ea26e19c9fddb766e7cff53dd99506d5eb677b6d92d3e61f2aa3b1304404",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0109.jpg",
+    "kind": "image",
+    "sha256": "8e10c097b5234cc65c179b456d20682f55bcdff367b90e4b30d06d15c83df12c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0110.jpg",
+    "kind": "image",
+    "sha256": "59a78e07943980108928c71f685562d4fae5d49b6ccd5c138cae2c3c9f9b5dc5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0111.jpg",
+    "kind": "image",
+    "sha256": "657de19f075137853f5b241e9c501afca752027562c5f2cf0636f231d6d8a840",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0112.jpg",
+    "kind": "image",
+    "sha256": "4141c6c6f4215964dd6f87cb625c7e80ad8a23a492a8495925adef540ffc354f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0113.jpg",
+    "kind": "image",
+    "sha256": "40aa471e19c87605ddd213b1a4687ac21c404057140909b03268385e2022f399",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0114.jpg",
+    "kind": "image",
+    "sha256": "ff1af88bc3f0efa6163dc644942268591bde7f731de3dc3e694e6eef75c8be9b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0115.jpg",
+    "kind": "image",
+    "sha256": "a3a0bdaa12352b6cd7ffdaba1082bf498ff6c2d5c5946b77a85ff1093c6887f3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0116.jpg",
+    "kind": "image",
+    "sha256": "f1d9e1b5d10668eda2d6701a736184102eebe4151f60aa9b91b1e1dea91e5ac4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0117.jpg",
+    "kind": "image",
+    "sha256": "62384e60fd66d0556397608f5ffddb407a6736a45f06f4369977c409d628912b",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0118.jpg",
+    "kind": "image",
+    "sha256": "61646e9f6426808d6e579909aca42585528ae475bcd28447993b0c9ed12033d0",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0119.jpg",
+    "kind": "image",
+    "sha256": "b3e226eed421b6e0a0d9d851d70ebba86c38f76321713acb9841f30ea5b60c26",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0120.jpg",
+    "kind": "image",
+    "sha256": "2374c603ee6d39a51609034f4c0a5a7d0b3aa061d86f861aa485955345f205ed",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0121.jpg",
+    "kind": "image",
+    "sha256": "4e659fcd500507dc414593f0223288dd3f72e101ca205c8f9afd536f6105f940",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0122.jpg",
+    "kind": "image",
+    "sha256": "4134fa87424e8a2532c0a2c57e9825ecc84711429ed73df42232abcb30005440",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0123.jpg",
+    "kind": "image",
+    "sha256": "62acfe6a290faf4021a49565a0a3f9eb4c31d089c4287232ce8bd66e576f3407",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0124.jpg",
+    "kind": "image",
+    "sha256": "9f6fedeaf0ac5d1b3f45a174f4bf2063883d588068a74dd72ac09bdd9739f67c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0125.jpg",
+    "kind": "image",
+    "sha256": "4122e77086fcae5158d1f957a286f6953eb5a100e8a38ae1c2b821cb1da4ed0d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0126.jpg",
+    "kind": "image",
+    "sha256": "62937f9d3445b79077dd55b0f351b00277e65872e11a8bba35014a353868fcf3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0127.jpg",
+    "kind": "image",
+    "sha256": "657ce18574274e182127b5381124bbd493cd63c0d3c9e77e8ab1b0ef6bad2071",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0128.jpg",
+    "kind": "image",
+    "sha256": "48aa5a6ba4e7b5ab969969bc212c46481e1b9f6c139296edd0670dbb10f8ecea",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0129.jpg",
+    "kind": "image",
+    "sha256": "73a88f6babf2bdd12c2e4210296d5fbd892dca26f43c8428b3a3656325630b15",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0130.jpg",
+    "kind": "image",
+    "sha256": "0b5ffcf65d8a023e4ea15b5eaee8041b5885913415234e985b9011ef97e91296",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0131.jpg",
+    "kind": "image",
+    "sha256": "1f2140f3cd72b6a05b92f77b895f0d3c775f1a66933733faf633d691b17fba14",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0132.jpg",
+    "kind": "image",
+    "sha256": "9a8f55488b7593311b142e91e2c4d3ee278f3f447931b47a5f1ee75bfc6e6c31",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0133.jpg",
+    "kind": "image",
+    "sha256": "224023347bc8ed9792b402292f89b81468ced2f643e57f54fde67b7f44df7d90",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0134.jpg",
+    "kind": "image",
+    "sha256": "f9e7dd2e7cae61720b0fb35dc23f1f8f50a4e71072e5bdaeaf1ee1165f001db9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0135.jpg",
+    "kind": "image",
+    "sha256": "3dbe24195ee890b790b55f9bac06585833c871aedf34b3e489b082353c23b41a",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0136.jpg",
+    "kind": "image",
+    "sha256": "f0d99a4d30dd6c3320a4dd708a528ca165c796ce34a15a61b2986de994567202",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0137.jpg",
+    "kind": "image",
+    "sha256": "dedad13e86d1f41acb21fa4e78c39425c9cc95b304661afb2613cff88b4811de",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0138.jpg",
+    "kind": "image",
+    "sha256": "c5f87cb22114fca2a901e098a4023ec5e32a632fe3daf237feef9978aad6907d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0139.jpg",
+    "kind": "image",
+    "sha256": "aac175cb76ebc84702a8e853c560098bd40514f544a5f6c61e5e114d2cf2e91c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0140.jpg",
+    "kind": "image",
+    "sha256": "c233a348a7c471bde8e147a0906c6543699a28c0c180d509204d21a95df9c25f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0141.jpg",
+    "kind": "image",
+    "sha256": "f10888bc7e95186ee11d3534c98cf692c38f66359565f7d7cfc45820ddb59815",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0142.jpg",
+    "kind": "image",
+    "sha256": "7f3d7745ee8972e92437bbd7f4c0c339182d34a9bcc61e0e4dc6ccccc1803665",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0143.jpg",
+    "kind": "image",
+    "sha256": "caa4cf5f123c50ce206ed63a4c15456f539a3b85c4b89301a97ecc2a3e31d0ef",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0144.jpg",
+    "kind": "image",
+    "sha256": "76d4813746db2ce8d662ff520ecb96de49f3d5bcb43aa46e0d735dfa4b4fe5c0",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0145.jpg",
+    "kind": "image",
+    "sha256": "2aa805694f40bdcccfced6b6310ef3ba0eddfeb15e40df3b3a66c33db498df77",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0146.jpg",
+    "kind": "image",
+    "sha256": "2ba3ffe643a49b843a0dc2461ce41b34699822b7017cb42a1e89c048b49cecf8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0147.jpg",
+    "kind": "image",
+    "sha256": "60921f84c8b27fb6f9aef12fde3f13ac8097926bf9408e26c356e374f404ad21",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0148.jpg",
+    "kind": "image",
+    "sha256": "2902d6d649a5db99f861bb0780720d5629220c78b8ce3ac1c6c94036182b8ff3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0149.jpg",
+    "kind": "image",
+    "sha256": "a68114509455c3800e982cf802aa4ec6c78abe2741282ea8ad398e9b4452fc2a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0150.jpg",
+    "kind": "image",
+    "sha256": "fe806377fdd3a1ecad64b7161909b2367db45c6e966d8509c9d3f8353ad59590",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0151.jpg",
+    "kind": "image",
+    "sha256": "e9bb7a4fcd72c1024b1d2f73ee6b1b255ece3ee11d1a4fecd125719b687e0ee6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0152.jpg",
+    "kind": "image",
+    "sha256": "ce2a869c0875b55fbb886c12acaa9c75f254c0343b9b016588daa57a068e9d01",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0153.jpg",
+    "kind": "image",
+    "sha256": "1a4473b85f1dcdc65b587d1d1e454f6d2c8e3777944005fd1d3f1d442b28eaf5",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0154.jpg",
+    "kind": "image",
+    "sha256": "21e1f5bb585e98c58b3b3ea442a07afeb269671f16b4c010209964da30e5119a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0155.jpg",
+    "kind": "image",
+    "sha256": "e608b16f15781eaa02e54b2630f01d27431570641598ee36246e8fed141c60b5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0156.jpg",
+    "kind": "image",
+    "sha256": "fa4353de55a02edbcf8a796f53d131178b598f9542d555b186784ecb388e1bcc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0157.jpg",
+    "kind": "image",
+    "sha256": "b12a430200436dadd29ee9ef49e74fc6bdd51372e56158ac7af2e4e2f829d675",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0158.jpg",
+    "kind": "image",
+    "sha256": "e78767c5501f338ece1a884a8481cb3defbe1daf928eff896125b13ddf91bd17",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0159.jpg",
+    "kind": "image",
+    "sha256": "384da407f2762c43369423efa3d53ba0e82e0e42a97569ddc3114b7eee6424dc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0160.jpg",
+    "kind": "image",
+    "sha256": "4a3d4ebdba50d75a5101cbfdcde6a33ff13aa29eaac591842729ccb538bb08fe",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0161.jpg",
+    "kind": "image",
+    "sha256": "313def4c23f881b4f0f815a52e8ccd30391b1e8869412b12a75bc9ed85c3fc42",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0162.jpg",
+    "kind": "image",
+    "sha256": "a76c45ad904abef67466606b148fba6b72d2de65fc89342cb0ecc00ef2bcf958",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0163.jpg",
+    "kind": "image",
+    "sha256": "ea36b0a697569750ea0807179074f966080f9021905a39d376302b5d8d6a2327",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0164.jpg",
+    "kind": "image",
+    "sha256": "377bcf2fded226011ac2d0173d3f0e567ceab6c58e06e93e37d55ede33e6a472",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0165.jpg",
+    "kind": "image",
+    "sha256": "f2646470b80964dd0304aafea12d1799353e7ef8d183c7e819ace311a9609c44",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0166.jpg",
+    "kind": "image",
+    "sha256": "5f23d91f4baf8e76a3ab4644592746d7613478032c818c325474f6429894e90c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0167.jpg",
+    "kind": "image",
+    "sha256": "a028591626a8c228fa45dca57ef3bdfc90e8ed7b1262b6df3835ebd500230214",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0168.jpg",
+    "kind": "image",
+    "sha256": "9b3a4c649ec55bffe7a49d6a4368868b705435add791d0d07b76dc3d30b22266",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0169.jpg",
+    "kind": "image",
+    "sha256": "fbdcab04a043b34270604425a2930a552f5927ac619f6b12591a30873129690f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0170.jpg",
+    "kind": "image",
+    "sha256": "46360581a77506648e18dfd64b04168bef2ef15ca6c0435c323341438a8fcf07",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0171.jpg",
+    "kind": "image",
+    "sha256": "00827e93717a3793c8f42452f4074aa30ee3cef86fc28afea0b5f953d5ada55a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0172.jpg",
+    "kind": "image",
+    "sha256": "d1a82a84b66356a5c62d58526187452a8c9b290c4944de46c1abc4b14449ca74",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0173.jpg",
+    "kind": "image",
+    "sha256": "0ecc9bfc7d5d263bde37d1dd82895d71aaec3c63f36bcee88916938b11b2f9a6",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0174.jpg",
+    "kind": "image",
+    "sha256": "5793958ea5d238cd5604bd0c6a0c8e74773d2129f2f499d43b1119fef80e05a4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0175.jpg",
+    "kind": "image",
+    "sha256": "96a2eef9b89c4acd973a5527470617cc447bd005110ba382ce38573253fb1180",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0176.jpg",
+    "kind": "image",
+    "sha256": "c3c0f61634be9f9274d551352c8c256680ecf880847bf30c93e260cab396c250",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0177.jpg",
+    "kind": "image",
+    "sha256": "9d3433dfd96fdaecb3714344818a0dc70f6b807992c39820b5ed8f9f2ceb4480",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0178.jpg",
+    "kind": "image",
+    "sha256": "e4b8fd4ff9a9a48bb3b016346a171af332f4d7153bbb92d86d0f7006e6937925",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0179.jpg",
+    "kind": "image",
+    "sha256": "bef94e8af3e5d96b3875e7c72fdc637667b4072d9b16f2913e98b4f5837a60d6",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0180.jpg",
+    "kind": "image",
+    "sha256": "f0292eb8bf2f4c654da213ad669400cb069b108faad7b5571bb0df7f0bd82985",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0181.jpg",
+    "kind": "image",
+    "sha256": "64efb0ea7af13687e56251da96e77d24322aceedb08140abe4297aa5097a015a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0182.jpg",
+    "kind": "image",
+    "sha256": "0caf0fe0b0563cd62923557c5aa67c43c72cb63cd29b84d61401d4d7532d09e1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0183.jpg",
+    "kind": "image",
+    "sha256": "0fff1e210d42e0e783a3340a00499f06b1112d83354d0985aab9eb391d2eec88",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0184.jpg",
+    "kind": "image",
+    "sha256": "5f7c3d59396a3e612663ddba6e68e462a3770796f24bf7e481aa0ec2d0915446",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0185.jpg",
+    "kind": "image",
+    "sha256": "b19c45c7fa94ea33c202781b961ac06ed46bd00598bc7ec4abe568b6fa5ceedd",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0186.jpg",
+    "kind": "image",
+    "sha256": "5a7eeca3928dac2215910bb6d9e9531d981fbaba34b5329157ffb53c2f4cee1a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0187.jpg",
+    "kind": "image",
+    "sha256": "64a4940561926b2640e14dad5b66dd36fbc22189dbccb536ec5c1e1bba3232fd",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0188.jpg",
+    "kind": "image",
+    "sha256": "fce52a9b8c366020ce5e707d0e6f498755ada8df4bfc028d0d40ff7aeff35483",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0189.jpg",
+    "kind": "image",
+    "sha256": "78552539b98dc0ce93b6890f191905584e591c79729c7d0a702d493ee35d17f1",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0190.jpg",
+    "kind": "image",
+    "sha256": "0044b931df7b95f3e0395fe21a48e6f7bc536b54ed9b6d9423074dab9a217dc1",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0191.jpg",
+    "kind": "image",
+    "sha256": "52c7fc48eda2e862bacc91c8b8b7e0566108a29d584c8993fab69d45a0feb4a7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0192.jpg",
+    "kind": "image",
+    "sha256": "e4f132568722fa18f2aed1ab3e6bf9e10c5dec2c79fd4de3338b520acf4648e9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0193.jpg",
+    "kind": "image",
+    "sha256": "bdb067147b73b65f25ccb96e7530c893e0838989090ec1811db1351213f60b29",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0194.jpg",
+    "kind": "image",
+    "sha256": "5c96a385a186c75a6709dceea007631eec4745b7def067c96c3925e337171362",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0195.jpg",
+    "kind": "image",
+    "sha256": "17e90eb9d53bfd5a79b9d25b4a097548936f04ec7feaed5e4c04979106abefb2",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0196.jpg",
+    "kind": "image",
+    "sha256": "d09b230f50d680dba4aa94a9c8becfa746235dd92855c1b006abe0b03619b8df",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0197.jpg",
+    "kind": "image",
+    "sha256": "374811c2b0e469aedf56f1188e39b053bae309e249d341838418245b8295960e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0198.jpg",
+    "kind": "image",
+    "sha256": "b488737db636d60d1c37a0a722f24187170db54cf87ab8edfdc7026c06e89553",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0199.jpg",
+    "kind": "image",
+    "sha256": "cac28db9aafd04d7e77624a3a233d95e03405ea19de75da5e4330ffc422fd3d8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0200.jpg",
+    "kind": "image",
+    "sha256": "84218ba13f80355286acab26c96cc36394d47e5730d2aa34a76fbfd64947a33b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0201.jpg",
+    "kind": "image",
+    "sha256": "97231b75cad502ca90bd082adb9ac45486128e8f355ee77c34d7be60cdb928f8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0202.jpg",
+    "kind": "image",
+    "sha256": "8c43a6a841ccc1412b8619ed68d603861cd6dce47c9ab4d848cc289d68e61edd",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0203.jpg",
+    "kind": "image",
+    "sha256": "7f15a33619c139efd4ed8479da6d2da50962609cff5e26bebfc3ad00fe403f60",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0204.jpg",
+    "kind": "image",
+    "sha256": "f58f4f02aaa228e96ad65f4571b36b767ccc4b7229f4388c0a3e00a3de56e4dc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0205.jpg",
+    "kind": "image",
+    "sha256": "522da082dedc38caec010487dc1472fc3e5ae569e1f05e152e6c3da70b869f59",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0206.jpg",
+    "kind": "image",
+    "sha256": "4a1c9c64a25ee08976ae65e5604ce67700e894fa6ab60306e393dfe77f774255",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0207.jpg",
+    "kind": "image",
+    "sha256": "c102098cbcd9f5bf585f0994f51e1a2863274950f9fa583a2edff1fab03276e4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0208.jpg",
+    "kind": "image",
+    "sha256": "585f8ea679b43f96131166d7a08d115c710be2c97891304b024ce5ed0759b9be",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0209.jpg",
+    "kind": "image",
+    "sha256": "478f5cc0c98502622916df187e287a6f7572f8bef116e10bc73e1a02a95dc9ac",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0210.jpg",
+    "kind": "image",
+    "sha256": "e6d461f17310fe43a0b03b3cd9c0f3f545da1bd451f69c1ac14beb4571ef3c12",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/immature/immature_0212.jpg",
+    "kind": "image",
+    "sha256": "10f412cadd4fa51763743258bee4aa9c478161159d22bbd17826e5a7b7911a21",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0003.jpg",
+    "kind": "image",
+    "sha256": "bf36d50f40512f3b91655e0013a4f8d373690708aecb52b1c88ee4e69c798d55",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0004.jpg",
+    "kind": "image",
+    "sha256": "677ce8930fc37d735350f39a52e6c02adf80f3d4d9e09c16d0ec484fa87b6c99",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0005.jpg",
+    "kind": "image",
+    "sha256": "e7498ef6f6349655ca1036154caa8d337893f85712f86ae5968f418f9188ea0f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0006.jpg",
+    "kind": "image",
+    "sha256": "bd3ff2959e0ecb0647b808bc772eabf7d59e344ed0f429dc0e4fd0bc322c8403",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0007.jpg",
+    "kind": "image",
+    "sha256": "74de082f3deacb9a3c4ab30c0155cc4e1fc013ac6aa624f1905dd2c819aa4d88",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0008.jpg",
+    "kind": "image",
+    "sha256": "53c809b1c9ff02cfaf9fcd1c581230fc8fd5de84f48087afd7973692b9b95dbe",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0009.jpg",
+    "kind": "image",
+    "sha256": "8ba864b1d9dcd5ceddd7017eb7f7815c57161b07480985a8cce15190145f6696",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0011.jpg",
+    "kind": "image",
+    "sha256": "5399dae8d7acf4dcc089cfca035798da6e89c1b1b4f4315f1e5d0a709016d2b7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0012.jpg",
+    "kind": "image",
+    "sha256": "8f851c472d99639f8aaa591a602d3220016ed813ce68e2d949f67cb18fe90711",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0014.jpg",
+    "kind": "image",
+    "sha256": "d42d7f9f6eff862cb5c27b9b9e591398bee581fdf0c039f86b378e08b75cb398",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0015.jpg",
+    "kind": "image",
+    "sha256": "0e7dfbb127e15008a6a3a4a8e46663f8f4eef48681475fa86b901a9e1966f49a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0016.jpg",
+    "kind": "image",
+    "sha256": "8907e86ddbe0a7b123f9669b6cc61a5284c5700bb57795014ba6c2802f01d9b1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0017.jpg",
+    "kind": "image",
+    "sha256": "7d5caf084a776d4134802ce83e77450008135e2bc5f173226d4bbf7bb4d9f7cc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0018.jpg",
+    "kind": "image",
+    "sha256": "3a8360622c19a1ea8039058315cdf66a6f4b9aac2b659ac5ad3b650af610ec99",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0019.jpg",
+    "kind": "image",
+    "sha256": "caaffd5bcffbfdddf19af573dd57bf831c73acd9079f980a6a13f0177f220721",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0020.jpg",
+    "kind": "image",
+    "sha256": "ad2e19cbe6fdf5e1031313ebf6b7e2ef850457f6e3b150fbe901177d9a09fb34",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0021.jpg",
+    "kind": "image",
+    "sha256": "bd94eb2713ac4bb1036bc6363b95a95009c93c131bd35073bed6eaf5e2530ee2",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0022.jpg",
+    "kind": "image",
+    "sha256": "03d11fe9c0fa267ff2d6b67de4d9490cdec4b6269e46104c2e70ace982632832",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0023.jpg",
+    "kind": "image",
+    "sha256": "35bedbc0cbde42d52105bd92351fc50d805a8e565d764c92debe1fd8fea12c4d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0024.jpg",
+    "kind": "image",
+    "sha256": "096492fdabd4c6354f622c18b7803c3c6b9cdc49e688cfe5ecdbb3daef9a36fc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0025.jpg",
+    "kind": "image",
+    "sha256": "396a45187646954272fa96122f10a6910523f1880d2774a32517e2ac692bb538",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0026.jpg",
+    "kind": "image",
+    "sha256": "f86ab56d2829a0408cf0c5d18db7decce3f072c27e8e1665d16790121da0a0c9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0027.jpg",
+    "kind": "image",
+    "sha256": "a430990fa4de01ba2fe5be34abd2a6b62e2d911bbc65050792f1533d68446565",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0028.jpg",
+    "kind": "image",
+    "sha256": "dac68087eb6a3a8385fea3a92a8c42bd9a6d7f139420ae36929240a0bc2e3817",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0029.jpg",
+    "kind": "image",
+    "sha256": "aabfd9aaed395b74273dd12821d52a8f7fb173f5e8f5810ae19f7dc72a0a3e50",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0030.jpg",
+    "kind": "image",
+    "sha256": "bd57e5aac8c01a89cb28fe91fbb5b32a646eb18d8f5c0bfb8c861f55d2199a2a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0031.jpg",
+    "kind": "image",
+    "sha256": "4fa249356ed5530d50a65225c03fb5d9d105e4270a7b2e7eaae43f41c4cd71d8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0032.jpg",
+    "kind": "image",
+    "sha256": "e07c81a49b2bd4f048c255a8625226e1ea1c03dcbcaef019fd51772ba235a144",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0033.jpg",
+    "kind": "image",
+    "sha256": "742e1cac9aeaeea64df06fca197264857ced96a8c97e642314e05787478a7bfb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0034.jpg",
+    "kind": "image",
+    "sha256": "d28e88acef549b077fa2c0ab1e2df802d01e1b378599ef2cebfff68ab0802444",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0035.jpg",
+    "kind": "image",
+    "sha256": "99cabef42c6024589e9594a37b0774643f8859d10f7824449d85b10a54fd2182",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0036.jpg",
+    "kind": "image",
+    "sha256": "97e61e5b58e265c6a17d6290c837df2d231131363cc6d90e38972d4e106df01f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0037.jpg",
+    "kind": "image",
+    "sha256": "3be3936ee950ebe24728d17a76643fec35c90db98097514d3f03e93c0d239e5e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0038.jpg",
+    "kind": "image",
+    "sha256": "987406ee844a3f0575c7b145133b6c8c8b60df23d701f034e34dc1cc0f5ecab5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0039.jpg",
+    "kind": "image",
+    "sha256": "ccc5860c3505e444d7b94c432cc836825fca9b8d39a158873fcee871bf848b0e",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0040.jpg",
+    "kind": "image",
+    "sha256": "ad659e9653011cc3c1b1e89209968bf6fa0365044901e818037cf9f5a1885ada",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0041.jpg",
+    "kind": "image",
+    "sha256": "5d69011015e8baba4f33fc1f1b4b0d40bc387abd77dea695dadc2031e2200341",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0042.jpg",
+    "kind": "image",
+    "sha256": "5f2c6924a6d805e11f85238edc278181588ffa7ddc232166a04ed93bb4d84e47",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0043.jpg",
+    "kind": "image",
+    "sha256": "9aba9785c76507391c7bd986097ee01f11434448b7acfff1def711cd38ab3c57",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0044.jpg",
+    "kind": "image",
+    "sha256": "acb230ab38bafe2ebd75befc8baf63f014b2ad2111f1a1561ad8d0f33d1c148a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0045.jpg",
+    "kind": "image",
+    "sha256": "0b40640bf3df40b4ab5636bbf933329595dbdb04e0cfd72a7f88255002a99b95",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0046.jpg",
+    "kind": "image",
+    "sha256": "604b25168db499fa8828730e35c3063840f53481ed5098bfc22704adfdc1ba35",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0047.jpg",
+    "kind": "image",
+    "sha256": "259eb010ca176293c51f77c563f90ddf6e51e666a33fc8c332b6412a018aecca",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0048.jpg",
+    "kind": "image",
+    "sha256": "17bb9f2f9936f58d20cabc389706db3154df217cb63861fa86f943a48123eaff",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0049.jpg",
+    "kind": "image",
+    "sha256": "be78f9f529d3cf4472e835c9574513e84cf6791e83b52749de1131e134d00aa9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0050.jpg",
+    "kind": "image",
+    "sha256": "0a6a24315ea2af439a9f804b3bb61845503036af9e666dcfeee03ca50e58b6c2",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0051.jpg",
+    "kind": "image",
+    "sha256": "579a79f75665f8343aa4456545e2fe396b5d3a71fb4998f4866e652bdd4b3f79",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0052.jpg",
+    "kind": "image",
+    "sha256": "99e561d588b295f21fdfb3f7ee672dc44f6f8d28b4144e7b00ac6737adaf757e",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0053.jpg",
+    "kind": "image",
+    "sha256": "243ac0344356d46fce386a653f0a535cdb882dce81c2033247ba389ac2768fbc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0054.jpg",
+    "kind": "image",
+    "sha256": "db607fe6b3ca9f9b7422117ee4b099ac16c118309db84fd409dc25fa78fc53d5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0055.jpg",
+    "kind": "image",
+    "sha256": "f84171b9893fc6589cfea8e89935ba3a9b1c49ecd118a45bdcd61e2c273023bc",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0056.jpg",
+    "kind": "image",
+    "sha256": "364aa9b7796954f6a09055557ca36161890a1f77c9831f90d3884ec9b7237923",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0057.jpg",
+    "kind": "image",
+    "sha256": "39765939395334e4a4e5dfc7f7c6741b573656fa5833bace8965280eb25a229f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0058.jpg",
+    "kind": "image",
+    "sha256": "5745e52718bf68285b7bd94e5ace1000d3c9bfc1dfa347140acf84cc2bdf0caa",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0059.jpg",
+    "kind": "image",
+    "sha256": "33c752982027b91c4a7164ede7dd49f0e6ad3f3bc5d1daf3002064477041d037",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0060.jpg",
+    "kind": "image",
+    "sha256": "9d07d9ea3701ac38a3846c1aba772c5a1ce96b7952dfbb81f0099e76295c0973",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0061.jpg",
+    "kind": "image",
+    "sha256": "26f404448f04338c9b7857491e5192ff8aef5a72bfb17624eee5d8fe8e442b4d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0062.jpg",
+    "kind": "image",
+    "sha256": "d078875efe8804e58152ee81594ab4033e91c60b0a2e9e1de11a20d8f839d821",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0063.jpg",
+    "kind": "image",
+    "sha256": "37ea6adfa150ad1cda17fcb46f3b0f279ec24339b170df3473167cad05180923",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0064.jpg",
+    "kind": "image",
+    "sha256": "4d323e5e178d3491aa0d1971420a89edcfab4d85ef1492010ed2d97ac774ba99",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0065.jpg",
+    "kind": "image",
+    "sha256": "d0ef396d7635dc35b55fb80884b6cb1e5f2558d0fba983f5802967f3c578c983",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0066.jpg",
+    "kind": "image",
+    "sha256": "5cd4a6f01eee44b547d24d898f241e84321f712fdc602516147373355a07f639",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0067.jpg",
+    "kind": "image",
+    "sha256": "a0feafa56bd9847c385c074a6d1caaed4cd02399e011f69005c52509285c564f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0068.jpg",
+    "kind": "image",
+    "sha256": "ed424a6730435d28a30053044d02df81d7a3e4f370f042f229a50982d6b64d2d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0069.jpg",
+    "kind": "image",
+    "sha256": "90f133d1ae804fe2cd23f86fa57f44321fd61b8d13fa825335888ec134705c21",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0070.jpg",
+    "kind": "image",
+    "sha256": "4684ff1d294a10cb64da6e48147332e74432746b4cf413a1987299233d28ab46",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0071.jpg",
+    "kind": "image",
+    "sha256": "3592ef7a87df613ca6592282caaea921bb94c40b62eccf299c0ba73ac56bf195",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0072.jpg",
+    "kind": "image",
+    "sha256": "bd0e73ffdc01d083c2b29e76182bbfaee886b631df4ab35e4fb729d1bf5796fd",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0073.jpg",
+    "kind": "image",
+    "sha256": "222514f7eb40e754735e9ce31b46fdd990f39f46adf62a46e79cb45504982ec6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0074.jpg",
+    "kind": "image",
+    "sha256": "12ca39135e420d1d04f98b76a3683dac87654a8517c3315111dd18a1497b733e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0075.jpg",
+    "kind": "image",
+    "sha256": "c82bff493e7ed6bbc63005bc423e11ec3d94b86b912c07c46e6afd71ca64041b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0076.jpg",
+    "kind": "image",
+    "sha256": "87d7476d6f026aea47670dfe971d69335a28aa39b318e01fe223c9716d3ca391",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0077.jpg",
+    "kind": "image",
+    "sha256": "a5f816bd2160da295b5152a6323ca5bdf3a2d6ea00252f2f370924ed16a1708a",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0078.jpg",
+    "kind": "image",
+    "sha256": "a7977c65ae4cf17d2d6e7cb2b390f1215fe81c2512dd0e41f9c19392ac76d62a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0079.jpg",
+    "kind": "image",
+    "sha256": "7bf4f51d91bf1b839ea1e1f3b60e536618c36e3e2ccd8dcdc578dfb68954737a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0081.jpg",
+    "kind": "image",
+    "sha256": "3545d4d96b9dca4921b13b281876c48647fda47cedbb2b17d15736b2e4db96a7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0082.jpg",
+    "kind": "image",
+    "sha256": "ea6e437a26514ed300df386a51f7a42832810b50bde525010eb8a346caed34c3",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0083.jpg",
+    "kind": "image",
+    "sha256": "0d12de89ee8acb597bf51fb66ed6ad84233d51ed7f05102db046edd4be36ffee",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0084.jpg",
+    "kind": "image",
+    "sha256": "4c62f1c1026a03eeb37c223f9258f606ec075dc36b078b3776982fa051c2e8d8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0085.jpg",
+    "kind": "image",
+    "sha256": "b882ac5554d9b8f26fda520260fba6cf3ea2111315e07064d00b45fae46180cf",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0086.jpg",
+    "kind": "image",
+    "sha256": "e8beb170124f94b9d75eda0bfd02b9cda0af776c19afde3ea6075122a2fa916f",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0087.jpg",
+    "kind": "image",
+    "sha256": "e81e76548485377ab4df07368e8157c610ca50190a14cfa10361e14c75330090",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0088.jpg",
+    "kind": "image",
+    "sha256": "5a22374c045423899fc65b17f715b8049d58ec377ba82a822dbbb6960fc662c6",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0089.jpg",
+    "kind": "image",
+    "sha256": "a5dcfa8bacaeeebc673fa252657a8ddb4b39849f629a349f09218392af9b4b45",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0090.jpg",
+    "kind": "image",
+    "sha256": "357cb28aa9b7f12aa9d53c3cbbea6c9dfd0fe84b945e25db3106a919b414a32c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0091.jpg",
+    "kind": "image",
+    "sha256": "3ae2bc557eae486e29e3b7fac3f8230f07191bfac183324191b9be76d0586fe6",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0092.jpg",
+    "kind": "image",
+    "sha256": "ea72337cc48eae754d69c184ddadbc93a48c38aa60cd485138fed843bbccf546",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0094.jpg",
+    "kind": "image",
+    "sha256": "ef584a2869d4faf7d6b0f201992eca6a100c520416a5be239fdb9f9ee8bef463",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0095.jpg",
+    "kind": "image",
+    "sha256": "7f8e9298f233a92019ae33f0142253ee121bcc98fc3123cad940b7fdb1261329",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0096.jpg",
+    "kind": "image",
+    "sha256": "1db1e6cf8a0fcdc00f4a676d4766f063c245d6ae59e2307d615f4d59d52e2052",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0097.jpg",
+    "kind": "image",
+    "sha256": "e28b9c955a36ddc5d1503cae7919b4c4dd76eb11bb383d848af14a70ee8ca0c8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0098.jpg",
+    "kind": "image",
+    "sha256": "c9d41f410280d36f96d3f5f6d26196a0f7eb81d3a3595232c67dd50e23391945",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0099.jpg",
+    "kind": "image",
+    "sha256": "34b0f9cbcb3131f2194d602cb31331b289592b24b478e91df5b2eea38303f3bb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0100.jpg",
+    "kind": "image",
+    "sha256": "461039de52446e2b6e807c2e625b992ddad96a3d9194f588f71c005c2f4b6fc9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0101.jpg",
+    "kind": "image",
+    "sha256": "2b8b291b11dff849092497b693f5c77fd10e874db00ad694e8f237e921458ade",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0102.jpg",
+    "kind": "image",
+    "sha256": "ad58bf186da70b6143630501734e71c103bb0e54b351dfa187f6600ca65d2d4e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0103.jpg",
+    "kind": "image",
+    "sha256": "8d70ae2c9176b76f639d2684cc2a424777ee1b2e55eaf7d03f65c213c425a1f6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0104.jpg",
+    "kind": "image",
+    "sha256": "685aeffb5b4a70d71d2a97a65fa23ecd2b89d68945d7c6d93b1092785e9c5fd9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0105.jpg",
+    "kind": "image",
+    "sha256": "09a5408a5b4126961a457bed7d420f1780d33385f3c506c90be21f927c7a6fd9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0106.jpg",
+    "kind": "image",
+    "sha256": "78e2d994c3aac99e685b009bc86ec79652c807389449a56a258e84d2a834708e",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0107.jpg",
+    "kind": "image",
+    "sha256": "204c101b0e7464018f783e90d514957f53242edce1f5ede7a1c99e90bdd9bdc4",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0108.jpg",
+    "kind": "image",
+    "sha256": "5acca964b7e7c4990a6e36a5d6a9b8467bc0911e1dafb4202f418ee576dc61ec",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0109.jpg",
+    "kind": "image",
+    "sha256": "0c2559f560f70bd8be6dbfbae1abcb504e483af286a4f74d613d2ae3f2fc55c6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0110.jpg",
+    "kind": "image",
+    "sha256": "43bd9f04b3874f7aa6e2a7d7842ec7bc45a3e30dae06b994d6efb9e54f2b5add",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0111.jpg",
+    "kind": "image",
+    "sha256": "e0bae3218946d7c8013e6db5e049dfd3dd704cc508ec4ed1e0c6d37690cc83ac",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0112.jpg",
+    "kind": "image",
+    "sha256": "24857df667c7a4a58b6a664c7eb861162304ec0398768c0f91dde3519b294d0d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0113.jpg",
+    "kind": "image",
+    "sha256": "5e630d011e5157bd582535cad48145d1d7b92fab977a265e8e338619e068c117",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0114.jpg",
+    "kind": "image",
+    "sha256": "1907fbdf031982b1bb582d89bb1f31104665750827fbe7be3958b4b59326321a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0115.jpg",
+    "kind": "image",
+    "sha256": "fe9afee25adc8fb0a5c5885ca388a6cfb68b1e162aa1894c94edaf0bfa9fe260",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0116.jpg",
+    "kind": "image",
+    "sha256": "f74f00ff88c6c1dbf14a094ed81a2dacb9f8a66f4c088f1f86a6e2edcdada722",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0117.jpg",
+    "kind": "image",
+    "sha256": "56dc2ea8f315b29e7ebf3c10338bdfaa4eaf0e40b72137fa64c32fc1ac8715a5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0118.jpg",
+    "kind": "image",
+    "sha256": "ab9be669a121487d87d8f180f5df8237f4673603244de9db9b16e8758abbeb3a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0119.jpg",
+    "kind": "image",
+    "sha256": "7f901c17786d9365f363115e0034664725499b3744de18078a431f17d95fbb3c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0120.jpg",
+    "kind": "image",
+    "sha256": "86b928b254c1ca4496ef972c94435d03c48fa3b5a3dacbbe632db889eb746989",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0121.jpg",
+    "kind": "image",
+    "sha256": "179385e0198081566312c7c3f313c251759dd518640406e59524511b137b8733",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0122.jpg",
+    "kind": "image",
+    "sha256": "05ff770a1b2603199b65c460d1eb3edb0576b8ba8e86d48ec95e5950dbf32914",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0123.jpg",
+    "kind": "image",
+    "sha256": "369ee26ed21e8350b8649df421ba9e1f8333e52a6de775a2bcce12ff0c4685a0",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0124.jpg",
+    "kind": "image",
+    "sha256": "30721071a5b742045e536004a19be9bd53fc106e56f2491b7315a454d8e6be4e",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0125.jpg",
+    "kind": "image",
+    "sha256": "b0ac39195b3f38e8b3775ce351515876d160148320672fcaf7c515d0b83b57ea",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0126.jpg",
+    "kind": "image",
+    "sha256": "55dc5edf0598371c4798277e47267da5d0463eaad4d2ef7bbf6770d26ae02c67",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0127.jpg",
+    "kind": "image",
+    "sha256": "55cb5e386091b8beb84e01b2377b45c22b7d87847e021ce1eb571f1b924b6312",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0128.jpg",
+    "kind": "image",
+    "sha256": "69c401e58728a0f813e3af91a1ada13160d96d05dfad16538b30b838ec90c4aa",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0129.jpg",
+    "kind": "image",
+    "sha256": "c04a5a017a80d8508c0c1aaefb8a8341b8f1538922b3f724bfc487b00ea0a97b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0130.jpg",
+    "kind": "image",
+    "sha256": "5b36d8c4ccbbfcefc5143223e57ae227ae909a928f344ad28e06399f0964fab9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0131.jpg",
+    "kind": "image",
+    "sha256": "b0f1b2fa88f53abf3cd21a5f81055f84b4f77b83a017085ed0e8e6242a76e96b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0132.jpg",
+    "kind": "image",
+    "sha256": "f649d6770f614497b7918111f3d9e864a16dfee0fe061ad55c13c853cec2b0f9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0133.jpg",
+    "kind": "image",
+    "sha256": "3eb175f0703ce8452aca07886300010bcae01f01522c403cad63d7059efaa6ca",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0134.jpg",
+    "kind": "image",
+    "sha256": "f0c18ef4a0a282f82916abfc39adc67fe4a79d745c5fe1a834a4348a02cd06fa",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0135.jpg",
+    "kind": "image",
+    "sha256": "d5e988d717ac0f8cfba57fac4124475d90bcb7344ea3a1cc2f1044bcad66d571",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0137.jpg",
+    "kind": "image",
+    "sha256": "9598820cc0811db7648808e6edb89609ac91a1f96595a2d420c0f64ebde00782",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0139.jpg",
+    "kind": "image",
+    "sha256": "2eee283620ed897f1bbaabc989ddc4c22f4f30ea42cda1c9c97534a20d76ff90",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0141.jpg",
+    "kind": "image",
+    "sha256": "51ed6a952715c2e7471dc353d9d44ed6dd812f9c21eb6df4fc090d9176e9af01",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0143.jpg",
+    "kind": "image",
+    "sha256": "3e6d100559b55080cfe3d1632d8685374f814fb161f4bc8281604b3b8241da9b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0145.jpg",
+    "kind": "image",
+    "sha256": "796e9e32ad326e21798b3a80bd4c81229a1680c6023fe7e03d3f7a9e188fcbb4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0147.jpg",
+    "kind": "image",
+    "sha256": "b10fc1d56a96ae0d80d8a0040285c706823f085e635d0438b538cb31ae339f58",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0149.jpg",
+    "kind": "image",
+    "sha256": "1caa54c8690774bdb253aba102891be43a65c472d46a182122111ae8b2f8352b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0151.jpg",
+    "kind": "image",
+    "sha256": "8d56f0d1746b848626aaf4ff94c2a4bcb28ca129bcca3897267599327a15e395",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0153.jpg",
+    "kind": "image",
+    "sha256": "dd18c2a947416ebee08c1ee3721fa17b342a941e24063e6756be2795955eda6e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0155.jpg",
+    "kind": "image",
+    "sha256": "aefe24e4d150488a9fd3249501a1959011c7d24e62cb10021b68c0bb7cd7157d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0156.jpg",
+    "kind": "image",
+    "sha256": "71bbd2ccf6f60f2c45f4fc5aa7ba3ade8320ea5f48423951720225c7db54cc1a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0157.jpg",
+    "kind": "image",
+    "sha256": "4228dd0d99fcc6f6595fe6f568b6defd3439e10404a186ca09007564e35c268a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0158.jpg",
+    "kind": "image",
+    "sha256": "ac70df4bfae6d398768d6cbceb1364fb0488a4cbf2cc00abf3d74a6d88ec1ea4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0160.jpg",
+    "kind": "image",
+    "sha256": "6bd489d13067ba8252fd7fda74baeca9c8700dd8b9a7c117f5e0195deb5b7799",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0162.jpg",
+    "kind": "image",
+    "sha256": "008c6e56d7c2ed8402505cdc8766c1c802ae099a7344bbc21b036a2ca9ce96d9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0164.jpg",
+    "kind": "image",
+    "sha256": "54c4b33a12487ec0f8f77c5a3029454bd4591cf81386d3718b9b74a7148df189",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0166.jpg",
+    "kind": "image",
+    "sha256": "52e3fb9a7bff0d8e21d60ec01a59b69e0f9250b2a7fb8568b555412535606948",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0168.jpg",
+    "kind": "image",
+    "sha256": "0890d1ec223b557066cc0a1003427bfe226a423ec17669c35905daa36ed05ab3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0170.jpg",
+    "kind": "image",
+    "sha256": "61174739da7bfd86eae13af6b0b0c23d455f0cf5f23905d7873c6927621e9945",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0172.jpg",
+    "kind": "image",
+    "sha256": "8bcf2426d3a51778abc177d88a6edb2ef013c66f58672f0a6d9323f88320da04",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0174.jpg",
+    "kind": "image",
+    "sha256": "36655486f312f8ba5b2874d394cccfa734559bc0d1794330f4b280c5250aa92d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0176.jpg",
+    "kind": "image",
+    "sha256": "2ed502819c52a7cff44656ba6d76273b362f9026b4fded5df3b27a35a85db7eb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0178.jpg",
+    "kind": "image",
+    "sha256": "7931080c6261c4d655c64951f2e277325d2b24f27e1b277d48fd682abc23f747",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0180.jpg",
+    "kind": "image",
+    "sha256": "2b0f1b2abd3ae4a8cf52537a108b7ac8e3e1f58d34f25782f09a4f7adbc03b7e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0182.jpg",
+    "kind": "image",
+    "sha256": "e7cd9530dbcd62fd68eaee635e25118e87420c679009cc7cb3a8b5bb933d1884",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0184.jpg",
+    "kind": "image",
+    "sha256": "79d5abc36d8886d533ed81a6a0ee0ccf6d8628108b9cac56ae70689f5ba9148c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0186.jpg",
+    "kind": "image",
+    "sha256": "7259e6147d6de83fafa46ca28bb54b49e3f710b800a8481012bface1f9f3906d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0188.jpg",
+    "kind": "image",
+    "sha256": "4cf3eb7d6e35e5291cb31ab812dc8ca53f91855f4f441223590bc51440706c97",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0190.jpg",
+    "kind": "image",
+    "sha256": "7e86814ba9602cb85d22826732e5707aceb409d65302d93d7b5ed748217807fc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0192.jpg",
+    "kind": "image",
+    "sha256": "7aaa824848ff20dafaede7d709f547c5523b43c41f268d92cdd8bfc062118dfb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0194.jpg",
+    "kind": "image",
+    "sha256": "6ed0726f6571df5610a5c54cc4cd35a81fde1b359d37e90ba0bf7390269ccfb3",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0196.jpg",
+    "kind": "image",
+    "sha256": "0a9e4330a6ca8f3185f757d350cada81d3e471d01ab433a9eb49dcd4d49d5e5a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0198.jpg",
+    "kind": "image",
+    "sha256": "51cca10900b7103a07af3496e0857cf4af6f2e648fe71b64ce9f6643a249ef18",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0200.jpg",
+    "kind": "image",
+    "sha256": "49992f1e7d3c4a4f4ebe78a7c00c7fcb16ec5c480c2a78b422d9968105f114ad",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0202.jpg",
+    "kind": "image",
+    "sha256": "9a19af7654a7a10e74b9b351fbcffaa200bf117aefc966923fa34cd6394b5f77",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0204.jpg",
+    "kind": "image",
+    "sha256": "8fcbea8c64f8ed087b911cc52e53cba158d91b0699eecb7d68ae84c4742e4247",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0206.jpg",
+    "kind": "image",
+    "sha256": "61fcd84a786dd19db0fb617ce2adc09ec3b8c168e0e303a1dcb987ae35db903f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0208.jpg",
+    "kind": "image",
+    "sha256": "31356fa072409ba48d4e37ef3f3df2b748498918f1b40b53d822bd8551413f43",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0210.jpg",
+    "kind": "image",
+    "sha256": "0dc5fed3ec0b67279bce57090d4255962a5d0d8b66dd25ac8e69a0bb449c701f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0212.jpg",
+    "kind": "image",
+    "sha256": "0248045f1466b25e64923dd9a437c28317c6bddab309123d26bedf5066a62a22",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0214.jpg",
+    "kind": "image",
+    "sha256": "705daa4dd0f4bdf2d1144545195c6dc642bb619e995a8ca0cf573541b1646449",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0216.jpg",
+    "kind": "image",
+    "sha256": "9d7950790dee8a0cf382984746d0617091a9d6601ba1b486e553edb0877448c7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0218.jpg",
+    "kind": "image",
+    "sha256": "4aef2040be1c29ec2f3e6c97da34d55cd17b3153d07187af01fb91ecff27891c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0220.jpg",
+    "kind": "image",
+    "sha256": "ba96d513fd96ebcb2598c7d54e365c496e38e7460e8b0e3d9b2899116bb87a1c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0222.jpg",
+    "kind": "image",
+    "sha256": "c8281800ac369a7983e527fb5120d35319a836465aed0f1ab4cf08790ac58de8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0224.jpg",
+    "kind": "image",
+    "sha256": "e13084a77ec38e88dcfed710548b2fbf5be427efd725da7594aaf4d3b7a2b990",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0226.jpg",
+    "kind": "image",
+    "sha256": "da9df48c50bd844ef463a435fd3a0f89ae0ab54dc7a7168cc0689e8204f3574b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0228.jpg",
+    "kind": "image",
+    "sha256": "bfd717cfad7146680c0ef0056ebf694a07bf046b662deb828fa5fcca5202948e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0230.jpg",
+    "kind": "image",
+    "sha256": "e454156f0e8dff502a0dc4c01552083796eb2768e74f96bdd290cdd4bc468c89",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0232.jpg",
+    "kind": "image",
+    "sha256": "f03e0c5f5010e64f748fe553dca3d6e2c47e7ad1b100f910c367ed6bb5c54ff9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0234.jpg",
+    "kind": "image",
+    "sha256": "79ea778c9d921193b1b9ac475d9ad67a638828d05900d9dab9f91e2140099133",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0236.jpg",
+    "kind": "image",
+    "sha256": "eafd19d395a4b35cbb745b69c7d00346648553f6ae7c98b856b95c6b17e07233",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0238.jpg",
+    "kind": "image",
+    "sha256": "73717091923f863c32ccaecd221e8ee54c69b5fbb0beaf78b3382bfc0ff6fe68",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0240.jpg",
+    "kind": "image",
+    "sha256": "a57e63f89c6940e0b55183d6784bf5d4d1d9e5a7bb8fb7e23b93c0792d176a71",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0242.jpg",
+    "kind": "image",
+    "sha256": "1a50c926537efc27e4f35c92798003227f9198c1233ed52254473b3631752beb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0244.jpg",
+    "kind": "image",
+    "sha256": "59a757061ff12ba5b04af3e3ffd374fd0bfd2f323d89d29efd57cf8ae388b97e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0246.jpg",
+    "kind": "image",
+    "sha256": "76f69cc2229334ee43c6a49f77caaaa3395f13f6939da0a084b5ac692baf09f3",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0248.jpg",
+    "kind": "image",
+    "sha256": "1b28ea8de4f0740c30e3bbf4fb7fa874725cb845584e2d49a789266e3e60bd55",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0252.jpg",
+    "kind": "image",
+    "sha256": "66d94393cbc4177dab2cc3d0eeeb9af6bd6f7c2c4a84627a373192f3e029e0d8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0254.jpg",
+    "kind": "image",
+    "sha256": "e9ae89b48e28b6b2295fc05222fc7f0951bc9b8490b21b4acfba98b962aab9f4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0256.jpg",
+    "kind": "image",
+    "sha256": "5f25e8f422e141c98a90d270447f48fa25d045b0da3813eafff9c4969aa3df1b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0258.jpg",
+    "kind": "image",
+    "sha256": "519c2f7e5253aa056f697fff4bfb20296b3754f8e624642e8c0a12f726b04b77",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0260.jpg",
+    "kind": "image",
+    "sha256": "08fe14d7954bdf5a827b3c22962d4330a534e29b2313f9ef3cc27f1f2695387f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0261.jpg",
+    "kind": "image",
+    "sha256": "364d5a279050bd087673f875efc1bc7d270a5b2b68fe46eb7dafd7ab8ed28351",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0263.jpg",
+    "kind": "image",
+    "sha256": "622c4da01a560064e3c788019a5ec5a997a2f147765bd216ab788b3037762688",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0265.jpg",
+    "kind": "image",
+    "sha256": "8a954d49340b9c23b6b64147af0a9574babd9418ae7d4a67cdbc34782cf0ff4d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0267.jpg",
+    "kind": "image",
+    "sha256": "5b26674d99cf2e1b3a2c98703e791311994eb9959740b8c70193ec416f606c2c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0269.jpg",
+    "kind": "image",
+    "sha256": "bb0ed4c5e091baf4b2f6d51fd2dce87d946517b670243859a877568f497c0524",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0271.jpg",
+    "kind": "image",
+    "sha256": "b6b9e01f8c9f8648ea651851adf2b71fb971a111a15ce5d00c3be5c232bf5a07",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0273.jpg",
+    "kind": "image",
+    "sha256": "4150c741831fdbf29de82f21a615febe5796a58553d41610d3d5a45c734667a4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0275.jpg",
+    "kind": "image",
+    "sha256": "18904f86e791b7261fd58865e68f2cbf562d086d7bffe636e6d908391ac6e96b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0277.jpg",
+    "kind": "image",
+    "sha256": "66b531af7a945ac96c83d4c0077ed4af80d90cf7e5c75370c36e2b062b37516d",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0279.jpg",
+    "kind": "image",
+    "sha256": "71d87abd191435975b62c27d582f33dbdb0f3585f2c3b461e6b7a7aa7409b256",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0281.jpg",
+    "kind": "image",
+    "sha256": "5214d367c69b519724ac95648dd4d3bc6e54c519fb270a4a3306a39f25ea0a32",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0283.jpg",
+    "kind": "image",
+    "sha256": "d9baa9883949b1391ab5a3d3f5975a967b85e8d6fef8b0f88285c78c0b14cca2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0285.jpg",
+    "kind": "image",
+    "sha256": "0283b3dfe1f94db6d739331e188eb8717bb27e3f31f1d44b920194fcbab81e58",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0287.jpg",
+    "kind": "image",
+    "sha256": "621c5ed099eb3c3088ce2b93d2e708c617bcd0ed3903568ee62d921074f062e1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0289.jpg",
+    "kind": "image",
+    "sha256": "bb7a4b3df33195f97ed2ce65a99849b2fa17aa591d4cd26a9ff734bce2817c9a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0291.jpg",
+    "kind": "image",
+    "sha256": "15f8adac9471ad983fe2cb36c14368387fd56c2716cb6e0b75d7996a2ba6847e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0293.jpg",
+    "kind": "image",
+    "sha256": "89034c0312fcae6f35c120db5fd6d1ce156803d6967ecf14a8331c0019026ce6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0295.jpg",
+    "kind": "image",
+    "sha256": "62e80a9296cf21b172bec22ecab71c28cca76ead36b7ce9efdd7e3aecff27d65",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0297.jpg",
+    "kind": "image",
+    "sha256": "3ba9fbeb9d83903b73509821542a3f6577877039813d5b4e7d74f1a24cac7647",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0299.jpg",
+    "kind": "image",
+    "sha256": "2fa90de4d1c2d66827c9d35071376bf87233ec9bcbf9718d1d81d11ec7b87373",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0301.jpg",
+    "kind": "image",
+    "sha256": "d98a693293f9a3e18e8e90932882dcecf5f4d1c75d5279f0f28d843b74428bd3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0303.jpg",
+    "kind": "image",
+    "sha256": "1afed672c630185bc9957bc6ac98bcfc08f755cb04a91186b7e261f20abda555",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0305.jpg",
+    "kind": "image",
+    "sha256": "2e8b295231c1003f6d032d049e963d8f01c0636407df21b7833632ccef2505df",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0307.jpg",
+    "kind": "image",
+    "sha256": "8b23df4a9eba071b0c7c1b89e2e6131b25f2042c40a12d6ea7f5e17b39bf4c76",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0309.jpg",
+    "kind": "image",
+    "sha256": "adf7d106cf90a436ae9f24eb469b8b3832076cfaa3298f7b0867dfc378c1a705",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0311.jpg",
+    "kind": "image",
+    "sha256": "dfb1039f9178047f10fbdd8747cc8dddab1f1b485dd39c5cd2dfcf3de5aeb09d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0313.jpg",
+    "kind": "image",
+    "sha256": "ad438d6109502513bc62463a7d2cd1595da57969ad4cbe0db5a440d9b27582bb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0315.jpg",
+    "kind": "image",
+    "sha256": "07b24e8c7b0cf45b6d9bf169627d6e2eb7ebf7846d328bd0708d4aef90b827af",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0317.jpg",
+    "kind": "image",
+    "sha256": "51066758f432e43361a652825a5691fe2c6ab3068be7203f35373ebf8e003baa",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0319.jpg",
+    "kind": "image",
+    "sha256": "d28fe31fe64efd0d2774216ce3ea64f821bd65f95aeb3bb70990e2f28bdcc17f",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0321.jpg",
+    "kind": "image",
+    "sha256": "c4946ca834c0d77fc89135fabb9e4900441d2fe480f2452a66650ad53539c6dc",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0323.jpg",
+    "kind": "image",
+    "sha256": "fbed5b6dcfabe1cbd50673a1aafad140d41c50476c6a447c41d32d7091cae65e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0325.jpg",
+    "kind": "image",
+    "sha256": "ecdb961bc368b82803b01d472aed03bc587caf1473d3d487a873e923bf67bd92",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0327.jpg",
+    "kind": "image",
+    "sha256": "59aa63a3cd12ab30550d1bbc2bde4fff04d7e4c145154866fd5a3ef8fc45f1af",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0329.jpg",
+    "kind": "image",
+    "sha256": "8b2d8082ce205f3ab41975bb52994a8272392a72db92a5908124a78738abd7a2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0331.jpg",
+    "kind": "image",
+    "sha256": "303a80247e9dfc3137d1c822431dea30398234446b59aab5186ab9194afc78c2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mature/mature_0337.jpg",
+    "kind": "image",
+    "sha256": "3be45cc301e863c8b2951b9bf4facc8886d99b50074e366c6747fe49b6270a8c",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_01.mp4",
+    "kind": "video",
+    "sha256": "177cd1dca2e953259e2200695061e1a1a546f8744bb1369b79368630cfba20d4",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_02.mp4",
+    "kind": "video",
+    "sha256": "609a683ddd1ef3841641703806df8709f413cda8aa050a5f923b1665348a45d6",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_03.mp4",
+    "kind": "video",
+    "sha256": "1bd08840af6eaf5a2872f2bdaa91d84f17585868e1ae74a534c48bb6610bcd74",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_04.mp4",
+    "kind": "video",
+    "sha256": "d13ea12e267dcf76b1281c5b9c4f2fa2b8300693ecb56519fd1f5932ee9c8ecd",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_05.mp4",
+    "kind": "video",
+    "sha256": "25582df5dd0ca3e7850c0505f635e78acc2e818377fb6c747aacb2c186976655",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_06.mp4",
+    "kind": "video",
+    "sha256": "8466a714c66591d5c7971c477201f7fb62cf8f64b735b7b65ad9f78b8d3566a0",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_07.mp4",
+    "kind": "video",
+    "sha256": "d640d1acdc351c875025bea5c683ca0995bf762ad72f29b6cc102983a1826d00",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_08.mp4",
+    "kind": "video",
+    "sha256": "768c129c949d4fa8936ada27a9d5e0840842a87bdb097d1309f3e97932f7c3b8",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/mp4/test-01_09.mp4",
+    "kind": "video",
+    "sha256": "4929bed24bb1dbdaa9d310b2e794f8de9d66d951b9a82aa836901888d8483346",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0002.jpg",
+    "kind": "image",
+    "sha256": "0a8c2e607d223f14ecc2ff644bbc6b8bd92efe1ecc962a363e035164b7c698f5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0003.jpg",
+    "kind": "image",
+    "sha256": "b192a3919fe9800a6b777046acc0c4e20801f67ebdcc7b1dd507eae83067d23c",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0005.jpg",
+    "kind": "image",
+    "sha256": "09264e3cad549b07dca9f5f8aba928535e2bdfb4361e7c15632e8ca76d0c33ee",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0006.jpg",
+    "kind": "image",
+    "sha256": "7871e009d71362e4cf94daa4847c3c72ab6f015641ad468cfaf7fad98742061d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0007.jpg",
+    "kind": "image",
+    "sha256": "7f455bde450732c85eb6690f4544c0e66a3971c84c59bde59d188e21503b4414",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0008.jpg",
+    "kind": "image",
+    "sha256": "d485b75016a6641fcf437e9453df5caabad2d4ce69db891f238bc05aad6fc117",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0009.jpg",
+    "kind": "image",
+    "sha256": "d76aac09586fdad8fd5f89b08984292c3702ce9cb8d67d315df0bd63849b13a4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0010.jpg",
+    "kind": "image",
+    "sha256": "f5d64a78c5813625870ec492a6546e4a0f52ccc3b6a8942a0c5c39e1d7e88c67",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0011.jpg",
+    "kind": "image",
+    "sha256": "998957da87ddac74c6d64b64af0e9f008fdbaf7195b0a834a5f1210824b32041",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0012.jpg",
+    "kind": "image",
+    "sha256": "e5db833e21cb775b2aba116fe6265c20ed36de3521f498cf796b26aef465ff5f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0013.jpg",
+    "kind": "image",
+    "sha256": "8dda53a25bdb220c640f572c5d49f779733aa37c358f44f79f3991d8fbc9c84e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0014.jpg",
+    "kind": "image",
+    "sha256": "da9ffbd80bb33ccaf3996fe6b4b26ae133c29f73243eb901ec75504872e63d0f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0015.jpg",
+    "kind": "image",
+    "sha256": "0d8fe121b25a3d5a1318f69bed8db31789a8b5f3c8fe29d9f300d8c2b1c4be58",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0016.jpg",
+    "kind": "image",
+    "sha256": "5d0ba09d16f2c76552b89083ffce236d69ff190048987d70468fefef40cc48e2",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0017.jpg",
+    "kind": "image",
+    "sha256": "6c16f1adf3dfc0d9bb4b8a4010c99dfc2a0e6947d3de1991b34f3562760d441b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0018.jpg",
+    "kind": "image",
+    "sha256": "473c68fb9b09fbf9a84a1ca4bc4277eb2b53cf4f42bf30a96df1c78bb4225ecf",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0019.jpg",
+    "kind": "image",
+    "sha256": "e1f7a5893a9251b30c2da1a089d6308a457c157b8f995376a5dcb2561d937140",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0020.jpg",
+    "kind": "image",
+    "sha256": "c9c86d1a61058d1de176e476a0a71ae6dc7e8e5151ca2c69339ae462bf39f141",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0021.jpg",
+    "kind": "image",
+    "sha256": "25897e77420bd86cc850b24ba9b1cb3ebbc8496fedbd6704f219a91c0b460eee",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0022.jpg",
+    "kind": "image",
+    "sha256": "a7763d9eb9c93fcb054da7f914417c29a073a2e4e9f2274ec14ea4ddb26e4e9b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0023.jpg",
+    "kind": "image",
+    "sha256": "6ccec7e1bc3f79996e3528357d48a870b0a5f9aa6e11665e4b4908cb362c0072",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0024.jpg",
+    "kind": "image",
+    "sha256": "1f2faf3e77e36dba94706bb9373032fd99de0261264687a13b0c8c9cd513ae13",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0025.jpg",
+    "kind": "image",
+    "sha256": "0f0d98ff96b841614b8bdaa1395e7e28997561a4a8410e403657d31b7908c8cc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0026.jpg",
+    "kind": "image",
+    "sha256": "d2b0181a53dd88d4fc303d4ae3825d7c5750c322aacf4032f4c9460c9773c531",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0027.jpg",
+    "kind": "image",
+    "sha256": "9a3a094892cfabd4b34c1664342a3c902999d2d28ee35d703b713cbcfcc588a9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0028.jpg",
+    "kind": "image",
+    "sha256": "8131be5f4f918efee81b5914d1947186463692f583a4b1786586c70996688198",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0029.jpg",
+    "kind": "image",
+    "sha256": "b2dec808fb4ab71eb7d800de167567e0342c15deae5ea8c73e81dbb5c5a18575",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0030.jpg",
+    "kind": "image",
+    "sha256": "2af47acc827e7ca4588f7b09955068a51d83e5ed072cec6c07e0cfc35b9a476d",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0031.jpg",
+    "kind": "image",
+    "sha256": "6d541507765b0f805a39db3ff6e3d6eb05547cb5a001a2c3c387eb15d0a3c8f2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0032.jpg",
+    "kind": "image",
+    "sha256": "6f94addce9daf555ba06f05c5074299d6f4e95c4f76e50e500d512106f964012",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0033.jpg",
+    "kind": "image",
+    "sha256": "5f00bdc078a7d56620d5f541ddea39652c5a8349add931e858b8b85e2d06a7f1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0034.jpg",
+    "kind": "image",
+    "sha256": "a6ca157325614163a650d4e11dff33c642246582e0433049ae7e4266378b3db5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0035.jpg",
+    "kind": "image",
+    "sha256": "f88065046111676e6b32b2d747d2e937c068fe4d510104a216032b737b004e57",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0036.jpg",
+    "kind": "image",
+    "sha256": "7f9a10fb2c947b4e3e29b4108670610ef5678d7b3a93a68bc4bea8da33c4b5f7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0037.jpg",
+    "kind": "image",
+    "sha256": "76504758ba628141360be5e5fa6134df517e935dafdb3fd37317caf8eddb71bf",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0038.jpg",
+    "kind": "image",
+    "sha256": "c2695e0eb37148875e25278bd55a361050e6e9d7142e9fc1189f6b1310084fa8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0039.jpg",
+    "kind": "image",
+    "sha256": "978de04db82bcd9898afac98e8622532fdec6090648122c045a9bd173c611696",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0040.jpg",
+    "kind": "image",
+    "sha256": "bdafb114f8079adf5947ec51c497feeaf86446404758790bb0718266cd51e37d",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0041.jpg",
+    "kind": "image",
+    "sha256": "115b0fb099a4e9d186c940a64ff2603b3b9a7df29915c669dbbf3e899d806ae7",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0042.jpg",
+    "kind": "image",
+    "sha256": "14f7c08da10721d94e2bf2f4cbccb73b1654539ebb422fd45303145bb1bbb8a3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0043.jpg",
+    "kind": "image",
+    "sha256": "b96ea030fb533f470382287d0ba0d63e7fec30e10d5ce2161eec5b4bce9c7e02",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0044.jpg",
+    "kind": "image",
+    "sha256": "b1d74d358f0408a0c14b4903cbf3c41ae14879655ef994fe485467365f9e6bfb",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0045.jpg",
+    "kind": "image",
+    "sha256": "8b9c24570088ac96b6b89f8ab6c13d50ae31d396a758d1501218f2d5c0358eb5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0046.jpg",
+    "kind": "image",
+    "sha256": "bc707276711322ffb5396ccabfa9b7d60813daeaf6bfa969b96c42606b9477cc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0047.jpg",
+    "kind": "image",
+    "sha256": "6a32c1f4f31200e314aa65d4a9f2a03858aaf3fdfddadec5520b322a926c8ca6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0048.jpg",
+    "kind": "image",
+    "sha256": "a140ccb6756f64e2437787ab9b2763c8e001873090dd2bfbddc6b8e69ef67de7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0049.jpg",
+    "kind": "image",
+    "sha256": "190e1ba6a729371d854bdf9951ace20f6a5c621c8f938e836c025d371159b2fa",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0050.jpg",
+    "kind": "image",
+    "sha256": "00108a696a4c971facb357f40ed2aa290c4d130fbaa0a9981eb484284a01e6b4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0051.jpg",
+    "kind": "image",
+    "sha256": "c2e1320c24b2eff8ea55aa9daf34d2552fa25ac7a897b703520ecaebbecc690a",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0052.jpg",
+    "kind": "image",
+    "sha256": "0dddcc4e9e76d6e1ab418a9229b8babd0215fd829bd75899446c159515a0f7a1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0053.jpg",
+    "kind": "image",
+    "sha256": "977f207896829c071a2464e5a9c84d45be5872477ac35eb5e76458465e9f1259",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0054.jpg",
+    "kind": "image",
+    "sha256": "06704c7cf99fb0c09206044dbb19106bbc463b78c5e15841da247962c9ad3858",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0055.jpg",
+    "kind": "image",
+    "sha256": "f178bb7444eb00e9608082f1a0d6c0b2e8dc80945576b031233d8b1a927c7920",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0056.jpg",
+    "kind": "image",
+    "sha256": "06dd69717f722ba765c24fe14cc770bf616ea7223a7d9ac6eed58a494110abe0",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0057.jpg",
+    "kind": "image",
+    "sha256": "ecd35f3b98dac0b1a8fb5a244a65c4c064cbe6dd37a31264ec5827d0357a35d6",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0058.jpg",
+    "kind": "image",
+    "sha256": "45661a14de68202e8ba924969ff2ea3f2f856cbe488c06c8c7afabab4a78c32b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0059.jpg",
+    "kind": "image",
+    "sha256": "7366ca8e2807c4923a42849825eb080e70aeac307833c29db369b625181d36fe",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0060.jpg",
+    "kind": "image",
+    "sha256": "13279c6dad20f3d68f8c1b084fdf72cde555b4227032e0e213b1dd30a08d8f87",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0061.jpg",
+    "kind": "image",
+    "sha256": "a83e5d02f120ae40c918c8f0445f6940c5f7eb109d8f4a3c3bb667695333e726",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0062.jpg",
+    "kind": "image",
+    "sha256": "9082b3d7b82b5550755ac4b2472015a628295b6638c63b6ea5d6d31c01594126",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0063.jpg",
+    "kind": "image",
+    "sha256": "8632539ec80680f18d43a583f61b669bce4271bcb0aa7a364830cd19f9034e1a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0064.jpg",
+    "kind": "image",
+    "sha256": "c83408a243189abf242e22887a0b7aad24285f2991b9971c8f8815367e50ddd2",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0065.jpg",
+    "kind": "image",
+    "sha256": "069e8273ce1fabe57a162baa41b6dbd2e9710bb955e2b75aeaa74b01d9afc477",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0066.jpg",
+    "kind": "image",
+    "sha256": "7323aa563caa2740e110aa1b2bd499a6060127465ca759b142556636cd0e7a4a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0067.jpg",
+    "kind": "image",
+    "sha256": "2c60d50ab5a7b9e692b6dfef0e71bbd4da0686a106d0af6aa4ca46e4e9896311",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0068.jpg",
+    "kind": "image",
+    "sha256": "701dfa4d6de39d835843a5f298e3aa00dc59d35211885554417a948cf2b25ad9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0069.jpg",
+    "kind": "image",
+    "sha256": "90dd6160930a00bfea6dd83fb162e43e5113eb9986cd16bc28e9c7f46c1054f4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0070.jpg",
+    "kind": "image",
+    "sha256": "b72752f2f5b327e4f1189d963299c4b73cd7a3facba3e0280c6ddb4b641ce300",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0071.jpg",
+    "kind": "image",
+    "sha256": "f6f1ea9211180a27649ffa409927cd7ea1a05ccc1bb5bf04f098509b751a2580",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0072.jpg",
+    "kind": "image",
+    "sha256": "34d67288e8cf742d6b6a7b39f6cc1419e977423f036dbbf49241f5443f82b584",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0073.jpg",
+    "kind": "image",
+    "sha256": "fe700383ea00ca4e3fd1790ee7c880a4defce41c863b960416de32865e04ea53",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0074.jpg",
+    "kind": "image",
+    "sha256": "6ede7fb1ac29b72021a3765af237330905dd671213fb6f460bfac7c126deb4c1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0075.jpg",
+    "kind": "image",
+    "sha256": "df3ee26b9357ba05e19c265825275b74e54bd739406b993f0ca194374344cd95",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0076.jpg",
+    "kind": "image",
+    "sha256": "e8b64f5977934131f8c2ba446357095f2262c456e22938adba365afcff199cd2",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0077.jpg",
+    "kind": "image",
+    "sha256": "a1135505f99314d4decd969200faa8d00ad8223fa7a45e3596b4ac2d03a544cb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0078.jpg",
+    "kind": "image",
+    "sha256": "f1917cef5428bbe5d849b8a5955e3884b8a685758be98d533a73e7b48dc38a57",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0079.jpg",
+    "kind": "image",
+    "sha256": "94da9372308629a4688046724d42d2df975b6e09745136f73acff1999f4e1b21",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0080.jpg",
+    "kind": "image",
+    "sha256": "e8c6346dc359c00988ec5d9787f6a801e65fa5c6da4a4b7d28f68829a093d5ba",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0081.jpg",
+    "kind": "image",
+    "sha256": "8da24709d4b823792e81647d002a00f8a17ffefa2cac426f8d786ab5413a1f01",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0082.jpg",
+    "kind": "image",
+    "sha256": "c258004a0987545a5f76020c285727f2505c96354ccfd2bc691ff7eefdd30c9b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0083.jpg",
+    "kind": "image",
+    "sha256": "94e3fc3142b887a6e89c837782a0c6f98af9e3665a093e5a631b9f04e6d2357b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0085.jpg",
+    "kind": "image",
+    "sha256": "2f8cda20a3975e28c8642019ec258f4a9db8b26c72eed4c936ac2df7a3347757",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0086.jpg",
+    "kind": "image",
+    "sha256": "2e41d399d5d50094adc4fdffb7a0d7067ddb4d694772234cac77187453ae90c3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0087.jpg",
+    "kind": "image",
+    "sha256": "f5e7a605bc3e1509ebf41da6ad83cab0a0ec4bfc2fbcbd69b1d4f0251d063dbb",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0088.jpg",
+    "kind": "image",
+    "sha256": "861781dc0fbb03f9a0ffcb98f57b482a3ef660096f5ec3df87262f80ee874f17",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0089.jpg",
+    "kind": "image",
+    "sha256": "76abda8932127e6e432c079d9b4180016142ad01bee9c6fa0203e61801f927dd",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0090.jpg",
+    "kind": "image",
+    "sha256": "47b1c2f8a35ad09309bf3322c8ee56b7ad41fc14c9d2ec0e64b53748c9b45074",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0091.jpg",
+    "kind": "image",
+    "sha256": "e0cecc4357974babcba88a169d28c85ec9f6196e6b6d4d1e253ebd73dace3068",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0092.jpg",
+    "kind": "image",
+    "sha256": "8ccb8d01714d9ff0d9ce9410e8a3b5c80688e9597459d3b8e1445eb6008da44b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0093.jpg",
+    "kind": "image",
+    "sha256": "cf8e0abb243163e0d180e4e5ecef7ed73f27acb347bcf1fff700429374b7b49d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0094.jpg",
+    "kind": "image",
+    "sha256": "b4a09e59f32854eb961c8e079d1b37c8b7fe8aa66b0e7bbb12418f40a79292d5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0095.jpg",
+    "kind": "image",
+    "sha256": "2ffb9550b9dcdb7b843785ee6f55a7db7817fc6081fc9ee3e3391b71e2f836e3",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0096.jpg",
+    "kind": "image",
+    "sha256": "624157387f7c7edb4b9fc1f2a0464684877a20a7caf73024d358d52bf6d250a5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0097.jpg",
+    "kind": "image",
+    "sha256": "fe96ac849ca1a6d0dd3d07833461717028d70eb922d2185553fd0c78713e7064",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0098.jpg",
+    "kind": "image",
+    "sha256": "85ab8da7373a3735305f195cb2b8d591526670f35f9974392c5e7677e8e1e3a5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0099.jpg",
+    "kind": "image",
+    "sha256": "df856cba112cd171a6d432a1c927ff5ae32596e630014e787789f96eb6c72734",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0100.jpg",
+    "kind": "image",
+    "sha256": "b43d3e8147180326f41165b89fab4964cee2014dd9004a9b9fe7778811a9cd4f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0101.jpg",
+    "kind": "image",
+    "sha256": "09b20fca328dc97928807e470d14e3a85f476e0c8ba84c29d849e202e6426f2e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0102.jpg",
+    "kind": "image",
+    "sha256": "bb1b0a0545d75d76f292abe343798bb670eb496472481786f5e7ad7986d9d747",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0103.jpg",
+    "kind": "image",
+    "sha256": "d042243bf07a0e93a643b31c23edf367d3f9ccdce134642d9027cbcc41051f69",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0104.jpg",
+    "kind": "image",
+    "sha256": "3ad27f6e5940fe063af4a37eaaeb6a407a9c1d8f69938ec4691d4ad820b5849d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0105.jpg",
+    "kind": "image",
+    "sha256": "d6c92aef3a753d078ed69dd2bc582c176b55feb596818ed20725b34b1bcf1962",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0106.jpg",
+    "kind": "image",
+    "sha256": "9ecba813ed7ce5b2a1dd6c3c9ad3130a915f3e9bb7c13ce359e562cfa9637268",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0107.jpg",
+    "kind": "image",
+    "sha256": "cbfaa44b98767151747ed0acf023daa32bdda44edec98f29aa067056022e7087",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0108.jpg",
+    "kind": "image",
+    "sha256": "2fd0b52205256fff778ab80d13b8ff555daa093dcb1a74c8193d08ea8639ab50",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0109.jpg",
+    "kind": "image",
+    "sha256": "d704f17ea279d5ca01bffcf09891632a38bd24f5d60c283771b065e0c2b91996",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0110.jpg",
+    "kind": "image",
+    "sha256": "09e6a5eb99337d5d338c3581063f97f493a9a1fb70d3e813d73d7a574983dce9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0111.jpg",
+    "kind": "image",
+    "sha256": "5fc225194bad1a0c73742c7f74291d4b5979c71874436540cf2247fd7d19c2e9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0112.jpg",
+    "kind": "image",
+    "sha256": "a909a1d482b9e3d84616d855968787847137aaa86bc3618e6c240bb64845e6de",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0113.jpg",
+    "kind": "image",
+    "sha256": "96cc691cb0a020256543b64e609bbb964e4957e57c0f1fa9f26613085529f408",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0114.jpg",
+    "kind": "image",
+    "sha256": "b2278210c8fbfd9b0f8cc1abdcb8caa9cd34ffc456a5988e55ff4717b744bf28",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0115.jpg",
+    "kind": "image",
+    "sha256": "08f7e48fed69a2c71492651db7c105cacd86f78dedc51df09d2ab9c494ed3ceb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0116.jpg",
+    "kind": "image",
+    "sha256": "696753bbc05d10859050885c31a14baef9163568d1dbc5189f08b2668761e1e1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0117.jpg",
+    "kind": "image",
+    "sha256": "6c5f134e810f14376a26fb49827a772bade8a432b9713aecd9f6e2f57f13397d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0118.jpg",
+    "kind": "image",
+    "sha256": "1096c3482f91d453d1c9c47a4cd86f67066117b874c18877f91a8833ed1e2c70",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0119.jpg",
+    "kind": "image",
+    "sha256": "e510d918c876e9d9fedd1f6fa46c6f7176042fbc39930748c4d12656e3971831",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0120.jpg",
+    "kind": "image",
+    "sha256": "a2aee6db83e5a6cfbcd64e13109a1720ee03813a5d3f4ee943622434e069957c",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0121.jpg",
+    "kind": "image",
+    "sha256": "2603e48a56dfd5435cc3485de0433da3af249f8612a5319111d04a06d7df994a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/overripe/overripe_0122.jpg",
+    "kind": "image",
+    "sha256": "3e4a74e679575fef9255528844deafdf5f0426bf95ed223dfecfba1019a08c08",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/IMG_4131.jpg",
+    "kind": "image",
+    "sha256": "a13568a85d43dff5b682d5c7af4575cde5f99bd279a43e6c42bfeb4de034d065",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/IMG_4132.jpg",
+    "kind": "image",
+    "sha256": "d9bc8b1a2393a87be2013a272f8b48903f2b312bbc68f2c88cee750b4ebb5884",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/IMG_4133.jpg",
+    "kind": "image",
+    "sha256": "da43f55c01b7157470462c93b9eae95baec9c23d4a1a9e449b2eb952efb9b711",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/IMG_4134.jpg",
+    "kind": "image",
+    "sha256": "69f8c658a547b65c85f9443da8b1a74194a4198bb2f9d7d04682e2cf7171f03d",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_043.jpg",
+    "kind": "image",
+    "sha256": "2819bc19134d62d87f3f771aea00dc744eda161cc529474b993bdef9ea14b7b2",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_044.jpg",
+    "kind": "image",
+    "sha256": "a34af627afa420de4af50ca39d57cdc055a50b3e9f40d5c751bd50c60f49ca17",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_045.jpg",
+    "kind": "image",
+    "sha256": "277492c9b8d6b2fb103e49abce91712489e69a4caacc21ad892875b5ad779823",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_046.jpg",
+    "kind": "image",
+    "sha256": "277492c9b8d6b2fb103e49abce91712489e69a4caacc21ad892875b5ad779823",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_047.jpg",
+    "kind": "image",
+    "sha256": "a34af627afa420de4af50ca39d57cdc055a50b3e9f40d5c751bd50c60f49ca17",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/duplicate_review/test_048.jpg",
+    "kind": "image",
+    "sha256": "2819bc19134d62d87f3f771aea00dc744eda161cc529474b993bdef9ea14b7b2",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_04.jpg",
+    "kind": "image",
+    "sha256": "5111947d69977750ee933f5d76b0c62ff5e2c1be1957c5307b0987407119916a",
+    "status": "possible_related_video_capture",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_06.jpg",
+    "kind": "image",
+    "sha256": "cf77602eacd10b3d4e46aaf8a5989d059bb9093b18f3d9271565ffca6564b05c",
+    "status": "possible_related_video_capture",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_07.jpg",
+    "kind": "image",
+    "sha256": "6a089c687fc9b4c1b8a7ce3de8f5aaeadd0e739c545085623dc9087be573ef5d",
+    "status": "possible_related_video_capture",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_08.jpg",
+    "kind": "image",
+    "sha256": "2a60772e7db3be74564902bfe8f4871a58512a76b5205893188fa84f8cb4ef21",
+    "status": "possible_related_video_capture",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_09.jpg",
+    "kind": "image",
+    "sha256": "8156940a4d574146c2a92e1536403137992cb1a5129b0c0f3c6a4ca808d615e6",
+    "status": "possible_related_video_capture",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_14.jpg",
+    "kind": "image",
+    "sha256": "2dfad501873489ba01fa16d99cab95626a2d6c946083f710ecade7df920d7a34",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_16.jpg",
+    "kind": "image",
+    "sha256": "72ef3ddfdb889bcd91bfed9c726647fcf31d80b49eb23b734a7e2912df64d775",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test-01_17.jpg",
+    "kind": "image",
+    "sha256": "7d2287de5f61089ba34cc000521ea49c441d113af613e0946055c01705a31f1c",
+    "status": "previous_run_hash",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test_pending/test_014.jpg",
+    "kind": "image",
+    "sha256": "a2793cf2b24f5df5ed8ca5704ae3ae201da4b654c5307a4844b49aa114ab1343",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test_pending/test_020.jpg",
+    "kind": "image",
+    "sha256": "84a2238a54a4ee594fd0acfb593d92bef2acf00cf805350cf8525b4165dc17ba",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/temp/test_pending/test_021.jpg",
+    "kind": "image",
+    "sha256": "ffe5ce202a7414430b199336e0011b385b5c666ccf67df9404a65f2bb49d73d1",
+    "status": "previous_run_filename",
+    "standard_split": null,
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0001.jpg",
+    "kind": "image",
+    "sha256": "d83c0c4a2f27fe0591e3f7ff456c604a1aee763c9aef630bfd44a9811b72d296",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0002.jpg",
+    "kind": "image",
+    "sha256": "b0dfceee87c7967ea22efaa81696f8f061a287e1179ffac9cf520f389e799221",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0003.jpg",
+    "kind": "image",
+    "sha256": "6b7e62df373524c2149f30331b459d9158229e9ea87f7e4c88bfe6775e8abbdb",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0004.jpg",
+    "kind": "image",
+    "sha256": "0c65ed3e2d74f7bb44e6584e651ccd89c8751be324f831b0422b23abe042490d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0005.jpg",
+    "kind": "image",
+    "sha256": "b2d7e032ce579fa41aa1d7bd35951cf8c8be6b58e2c6338847477aafa00ab562",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0006.jpg",
+    "kind": "image",
+    "sha256": "3b5836e8c86c94b4623b3b4cff94f7de087affab4153a6d0b7f8b7b057ba97a8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0007.jpg",
+    "kind": "image",
+    "sha256": "777f025f7d226af4762c503624d8bb13a79b1f329a17aeddd0e0d3f1a2c47492",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0008.jpg",
+    "kind": "image",
+    "sha256": "eaa423702ca3f1f8b60277f789ef8407a3ccb8e45276f8f99a684bf7f883484f",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0009.jpg",
+    "kind": "image",
+    "sha256": "f0afad0250771338ef5713914d577f676b7fb80a74b33cbfe73ed2dfb651de22",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0010.jpg",
+    "kind": "image",
+    "sha256": "05f8b5009b41a4803e74536d7dacb405dcad7402f49f375c7e1c7696b6d3bdb9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0011.jpg",
+    "kind": "image",
+    "sha256": "4298bd8fa7a4b0b019636775673a43081df50065dc60716c999d82ede4edcc78",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0012.jpg",
+    "kind": "image",
+    "sha256": "f2c9f54f1077213f6bfafee9f7b3af2c7fcb6a608040cfb5dc9f72238d958f4b",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0013.jpg",
+    "kind": "image",
+    "sha256": "9c5369fe86c242b012fa69a9bbd06c9158ef8d04bf10785dac53aa50bd505602",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0014.jpg",
+    "kind": "image",
+    "sha256": "59d1f3bd1c8871178909a2a395fde6c0d256665e610e8b8b8094996d86ffb802",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0015.jpg",
+    "kind": "image",
+    "sha256": "d541f6becf01733b576a65013962d58981062dadfb1c91f4876d1625c68a3093",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0016.jpg",
+    "kind": "image",
+    "sha256": "a6545e69d4bdffbb2064d67a2941a9edfccfd9868c3c7b5289e291123cfb5f22",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0017.jpg",
+    "kind": "image",
+    "sha256": "a899868f181310f9ac9ddf6d8e88c4e4d930a818f7199e1dc5837b12f45dd005",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0018.jpg",
+    "kind": "image",
+    "sha256": "2c0d186296e2ee70d6cdff54ae9828bcb99405e4390159d7c5b21f3a24628895",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0019.jpg",
+    "kind": "image",
+    "sha256": "8c9f575b3c5cacee8f9da59cb451b1e41230462ba393d6b36a2cd6ea459ea477",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0020.jpg",
+    "kind": "image",
+    "sha256": "c2cc8096682b4403bf3b1d416866dca60a4792f06daa26cac5a4a90867e1f040",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0021.jpg",
+    "kind": "image",
+    "sha256": "06e4faf13e02109f4b4bbe6668427d9341cbf69a2b54b517e9f9a8e39941af2a",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0022.jpg",
+    "kind": "image",
+    "sha256": "55da150ef264d5280496caa23f14336274068ddec3692fc468bcfb3589b1dba1",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0023.jpg",
+    "kind": "image",
+    "sha256": "e34e2655fca82b7f0de39ece57dc70216db974015f9f26f895b81de4da472d8b",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0024.jpg",
+    "kind": "image",
+    "sha256": "87c190654ca0ab44c7f5ad539bc94c9b16a12c792ba3e2826f00dc897b46bd03",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0025.jpg",
+    "kind": "image",
+    "sha256": "ef8fd8c206aa0b6a84dd8699de671066b7ba3446735b5d3a63a737daeb6ec86c",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0026.jpg",
+    "kind": "image",
+    "sha256": "af8ae1bf1afdc329b6e11374b4858eac89aa5dcc4c92e19cc74d13e2f6b3b05d",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0027.jpg",
+    "kind": "image",
+    "sha256": "9ce661e9f9004a65b6d3330acf1b57853a51e5a39d615cc5cde55652a7701449",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0028.jpg",
+    "kind": "image",
+    "sha256": "0bc941eaff80650a7519bd04e6b10d02ce44043fd023720fdd471fe1740640df",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0029.jpg",
+    "kind": "image",
+    "sha256": "85753e55d6ad2f5102545c5ac3b1ebe36846b715dd22f2d16653718c2b798b2e",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0030.jpg",
+    "kind": "image",
+    "sha256": "f0b32c3bf2e8c5c0f8a7c850f8ff100fc2dc68ea39c004bac297ec419e3d1b07",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0031.jpg",
+    "kind": "image",
+    "sha256": "07e71c80c67ee85f83ed6997d2a7de95d97935cc309104ca9e71df272d3512a8",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0032.jpg",
+    "kind": "image",
+    "sha256": "50895978c5dd8885c556626c06096daf65e2c2c6c40687489d7d0b22f04cf601",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0033.jpg",
+    "kind": "image",
+    "sha256": "75416889c426c944126b2408e522ac61f57243cd2dda1a4321beb575c6518d47",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0034.jpg",
+    "kind": "image",
+    "sha256": "c34a109194e19c1cd0532e2e96872adf612829820677c0c26ac43806e02c711e",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0035.jpg",
+    "kind": "image",
+    "sha256": "ae010559fc850c247fa3133619e66de15274a8c704766ffc0af616603809be34",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0036.jpg",
+    "kind": "image",
+    "sha256": "8750f35b2ec629ffaa66380741c135760e728ab25b53f8bd9a9f1b02464ff5c1",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0037.jpg",
+    "kind": "image",
+    "sha256": "321347913d145c7a65a61edcdc30f8d6f08f4a7c80631520ef9fefb7beab7e35",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0038.jpg",
+    "kind": "image",
+    "sha256": "f53edd9422c23f05450ebd56379806bc52c0bcbb8173b2c15e3b545cc0a1e626",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0039.jpg",
+    "kind": "image",
+    "sha256": "face4cd0d031aa2b3e10276872956fb9f192fb64344435ca06f9a6e1e490e1b6",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/immature_0040.jpg",
+    "kind": "image",
+    "sha256": "9f0c2b5c1e33c04ff95d5aa3257c0647a4fec97ca8829c14ab49960bc2171666",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0001.jpg",
+    "kind": "image",
+    "sha256": "11f3629b044ae494d376f2bf4e7a1a74545e99419e478beb0cced7cdc63757fc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0002.jpg",
+    "kind": "image",
+    "sha256": "43cb6ef08d652a6ec712ec714f8358e39f26d9db9b3ebe934002ccb07adfce2d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0010.jpg",
+    "kind": "image",
+    "sha256": "e38960a3ba236f8bd6ac645f54a15f1589b085a0ead7738fdd3edee88accd370",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0013.jpg",
+    "kind": "image",
+    "sha256": "a02879101419609dde9b48d992e7755cfc99956e29c28ea71d3ea1632aeb1b43",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0250.jpg",
+    "kind": "image",
+    "sha256": "e6ae5e7f32ebca655a5822c487a071a0867963df51a3888db6d70da7d07b4af3",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0333.jpg",
+    "kind": "image",
+    "sha256": "83a3e94c7e11f7073129503e9103fa81c991b910fbaf787bd338f74c98340407",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/mature_0335.jpg",
+    "kind": "image",
+    "sha256": "c7586d39c54f7c650fe6f5c560e1d010415fdfcf29bb230515813ff1741b35ba",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/overripe_0001.jpg",
+    "kind": "image",
+    "sha256": "423c8d2c4eac7d7926b674dc2af09406f1a8e8378834ecb5f88cf6841ebb105a",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/overripe_0004.jpg",
+    "kind": "image",
+    "sha256": "b6c0cf83f7d693754e1738ffc480ae101c53a75323713bf40b8c3714e5112cb5",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/overripe_0084.jpg",
+    "kind": "image",
+    "sha256": "15e770c1eb85cb32e0bb131f1bca188a996d5a50e6ba5fb245f701fd6fb95964",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01.png",
+    "kind": "image",
+    "sha256": "b3f86a1c762ce8335817adf94bcc43d553bd32801e880e2a17a957909e2c8ca4",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_01.jpg",
+    "kind": "image",
+    "sha256": "d905f7419905a4f2918bc4af9142c8fa067106b83f09b8baf8b88bf7066f1ff3",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_02.jpg",
+    "kind": "image",
+    "sha256": "bc2778496418a4a0883e9a9e2113734673ff63f203c3b86a527dd854df4b9884",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_03.jpg",
+    "kind": "image",
+    "sha256": "3222949e6134f64913e56ea3605a98bb33ff907f63e8015755e53979cfa7c058",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_05.jpg",
+    "kind": "image",
+    "sha256": "592753d5257f55ac6d246d9993fe49837e13b45319e56b63964a3c5d8e5325f7",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_10.jpg",
+    "kind": "image",
+    "sha256": "a5736b0d63a6c7da4ec6ab2aedd34c82f42a16eec6010f60420acb498f7f4b33",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_11.jpg",
+    "kind": "image",
+    "sha256": "365722b0a688413100c0df48a7b99e5988a234d9c0b0902d48539c408ec4017a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_12.jpg",
+    "kind": "image",
+    "sha256": "5ca26db87400c8f974ed12a4d69e65a38bef056ee66f54c42b16f7c693fe4418",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_13.jpg",
+    "kind": "image",
+    "sha256": "cfd901d77103c1b9c9a7f3371edec4856fa2efd168d52330271718bb0987117e",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_15.jpg",
+    "kind": "image",
+    "sha256": "a0b14f71f8ce32631e5e1e0f1901c465bb439c73309d7827a4a4bd8beb20e2ef",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test-01_18.jpg",
+    "kind": "image",
+    "sha256": "5e2f2ec32e18950f1fcfada8822a87d7a280444857eb1a44e3a5ee4715338ad8",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_001.jpg",
+    "kind": "image",
+    "sha256": "a7a4d6ce111fb781d640a37bf8af7a2aad19ca385c9f0e71709075d65e5d105d",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_002.jpg",
+    "kind": "image",
+    "sha256": "72507178f39b7e23695240bc1391e44e45c17518f3679ef20c1706aa82bd0845",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_003.jpg",
+    "kind": "image",
+    "sha256": "1fda6e7a22266a843b3fa2ce1c8bc91fccc5400d5a7f551b1d553d3047710e82",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_004.jpg",
+    "kind": "image",
+    "sha256": "54c6b533183f6b2141542a3b97dbdd03080b5ba4ab8fe595f80b94459c16d73b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_005.jpg",
+    "kind": "image",
+    "sha256": "f247c7636cf430ea02b5bf0f5c98bb4d67ffcabb9d4b9bf6b774511fae0f7e66",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_006.jpg",
+    "kind": "image",
+    "sha256": "24fee4ec9f0bf36ec4df7cde397f085f7ac4023bf922bf8573102ee06bfdeb39",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_007.jpg",
+    "kind": "image",
+    "sha256": "fcab969c497ec6a6cd440bf78fd8520c00b89368e5bd66cae4f87f22a3e30252",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_008.jpg",
+    "kind": "image",
+    "sha256": "0c50f05f0fda3ca41205a259e7ce7f003669528c3b19acc75a90243054b745ad",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_009.jpg",
+    "kind": "image",
+    "sha256": "41386700e4ed553d4df2fbf808df7c1764b03d4b1dd0929f4375d0e6af2550dc",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_010.jpg",
+    "kind": "image",
+    "sha256": "d1685b4848a5d4387af0966ece6dff499eaf78e66400d1fd7fc61051760181b5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_011.jpg",
+    "kind": "image",
+    "sha256": "9146a7812588e78229e5bd2f68be8389c24cfc47ba84784019bacc94d830a0dc",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_012.jpg",
+    "kind": "image",
+    "sha256": "ad99f15149b9f784cf56d1e70ed1019fb4f3bd9a55dc9da152a62da7b35d6957",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_013.jpg",
+    "kind": "image",
+    "sha256": "0f0328cef5643cbc18fc83c4ad01d983ce6f51cf2cefa68a8054e4313ca2c464",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_015.jpg",
+    "kind": "image",
+    "sha256": "f4282af1f52c105cf028685f54ec3138f33a2618892d9f3c7bdeeabd9d2e9082",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_016.jpg",
+    "kind": "image",
+    "sha256": "bdf2fcf6395065f07447e7a82ac0da152bf34580a9bc7d1449ae262a8d4a843b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_017.jpg",
+    "kind": "image",
+    "sha256": "3978d9f04d49a300d6efde6014f8941f90c08092b575520307e3ba3d8b4c30f4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_018.jpg",
+    "kind": "image",
+    "sha256": "e335b0e426f1cc3ac379911de273d92496f6c105938e5189cfbf6e81589aa5ec",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_019.jpg",
+    "kind": "image",
+    "sha256": "ce6387cc655cd8ffd32298e3994e65f951118282e0578a515661b0441916e4e1",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_022.jpg",
+    "kind": "image",
+    "sha256": "f47441e8997f6f4a596c6ab291f949e37c34c5a78aa4b8a3f6af0372f242a7a6",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_023.jpg",
+    "kind": "image",
+    "sha256": "2e069a20101d85889451c8a5159bf443eca007ae380e74e1367f2efa7955cd37",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_024.jpg",
+    "kind": "image",
+    "sha256": "9adb5a241d7dc76bfd071017e359860795e0e5d1fbb8ae6764d4a52834ff2331",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_025.jpg",
+    "kind": "image",
+    "sha256": "1bba97797f72bdd6760ffae20e80e3297e3b81c9333479c7fb4d33539c8ae572",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_026.jpg",
+    "kind": "image",
+    "sha256": "6ef49254acdc9d3571ef1359bd558dde94b21584ef59a1f58fa2aff154db1997",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_027.jpg",
+    "kind": "image",
+    "sha256": "444ae27d27b5d97fbc19aa3ed5871c824416abb07357762be78fc49995a46206",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_028.jpg",
+    "kind": "image",
+    "sha256": "aa276665298ceabc4cb274ab11bf59c66c14d6a3e08d0ee3920c92124c7805a5",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_029.jpg",
+    "kind": "image",
+    "sha256": "258035631cfdd51062eaa5455e5359b13c638d22dc47d53726dde8f3f85d0767",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_030.jpg",
+    "kind": "image",
+    "sha256": "ee88f26ee3592214e7b6ab871c28107bab4981925f3baf49c363598522a048e3",
+    "status": "known_dataset_source",
+    "standard_split": "test",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_031.jpg",
+    "kind": "image",
+    "sha256": "6108918ce23f636cae510c646dd4b81415b5233f1e3b174dae64d4d5b8a6e377",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_032.jpg",
+    "kind": "image",
+    "sha256": "3dcdcda38e0f3aabd34ed2de76b045d29017797cf302e144df52825ff16d4d6c",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_033.jpg",
+    "kind": "image",
+    "sha256": "62cb35380432788e7b8b0f5b9b5d97af63b0e6dfb488d060cf923d658477e95b",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_034.jpg",
+    "kind": "image",
+    "sha256": "2053bd55ac1a207dc1b8160045b32f8750d482a9a5dfc0786acf09b29588f343",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_035.jpg",
+    "kind": "image",
+    "sha256": "cbfd241e4479272f7b5ff085750e0e923b15fc8b9bfe67cc8e19cf3ff1e991d4",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_036.jpg",
+    "kind": "image",
+    "sha256": "b9cf310998032c0c35b5d2d39c605e4b2435398864f1b9cbd7113f478c81699a",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_037.jpg",
+    "kind": "image",
+    "sha256": "78a2ac62cd4f28ba915436b8daea0aa0f9bc462040d580b756cfe2d1d173e43d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_038.jpg",
+    "kind": "image",
+    "sha256": "ce7c204421b62d3833747bc0de487f5f38588f6dff94e98eef8d4d7e18ba0226",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_039.jpg",
+    "kind": "image",
+    "sha256": "83920c8b356d6b7e9e5111d63d0f9344f593522906576d34d0e20bdb1096d2f9",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_040.jpg",
+    "kind": "image",
+    "sha256": "9986bc88830157468eb6bfdc225943c8f22ed395b7a258e4041e4b3b6e922074",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_041.jpg",
+    "kind": "image",
+    "sha256": "51ae700a806bc8c00f45281d503cdebf8eaa0cbb882ffbc79d1f815d6525e0c9",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_042.jpg",
+    "kind": "image",
+    "sha256": "43dd9bf85056858b4e84647602e6cbe901aeb21720a165b11f6578def4b3b05d",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_049.jpg",
+    "kind": "image",
+    "sha256": "94978db043817c616a04d5d8188a133d122312551e05eb502751e0206222a829",
+    "status": "known_dataset_source",
+    "standard_split": "val",
+    "novelty_claim": "Already exposed or historical use recorded"
+  },
+  {
+    "path": "dataset/test/test_050.jpg",
+    "kind": "image",
+    "sha256": "8c0bb5b6cf52260ef6fff9db1a42233a8ce11d2e86358381ec738856bb9026ed",
+    "status": "known_dataset_source",
+    "standard_split": "train",
+    "novelty_claim": "Already exposed or historical use recorded"
+  }
+]

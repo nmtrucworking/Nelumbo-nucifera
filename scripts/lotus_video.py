@@ -8,6 +8,7 @@ and exports structured artifacts plus side-by-side resolution/model comparison t
 from __future__ import annotations
 
 import hashlib
+import math
 import json
 import time
 from collections import Counter, defaultdict, deque
@@ -54,10 +55,16 @@ class VideoRunConfig:
     trail_len: int = 20
     max_frames: int | None = None
     frame_stride: int = 1
+    sample_fps: float | None = None         # Approximate target; actual FPS/stride logged
+    vote_window: int | None = None          # Number of sampled observations, not source frames
+    min_vote_share: float = 0.0             # Vote support; not calibrated probability
+    min_track_seconds: float = 0.0
+    max_duration_seconds: float | None = None
     save_video: bool = True
     save_labels: bool = False
     draw_trails: bool = True
     draw_hud: bool = True
+    compact_labels: bool = False
     model_label: str = ''
 
     def validate(self) -> None:
@@ -79,8 +86,16 @@ class VideoRunConfig:
             raise ValueError('min_track_frames must be >= 1')
         if self.frame_stride < 1:
             raise ValueError('frame_stride must be >= 1')
+        if self.sample_fps is not None and (not math.isfinite(self.sample_fps) or self.sample_fps<=0 or self.frame_stride!=1):
+            raise ValueError('sample_fps must be positive; use sample_fps OR frame_stride')
+        if self.vote_window is not None and self.vote_window<self.min_track_frames:
+            raise ValueError('vote_window must be >= min_track_frames')
+        if not 0<=self.min_vote_share<=1 or not math.isfinite(self.min_track_seconds) or self.min_track_seconds<0:
+            raise ValueError('Invalid vote share or track duration')
         if self.max_frames is not None and self.max_frames < 1:
             raise ValueError('max_frames must be >= 1 or None')
+        if self.max_duration_seconds is not None and (not math.isfinite(self.max_duration_seconds) or self.max_duration_seconds<=0):
+            raise ValueError('max_duration_seconds must be positive')
 
 
 def resolve_device(device: str = 'auto') -> str:
@@ -245,6 +260,10 @@ class TrackAggregator:
         vote_strategy: str = 'confidence_sum',
         counting_line: tuple[tuple[int, int], tuple[int, int]] | None = None,
         trail_len: int = 20,
+        vote_window: int | None = None,
+        min_vote_share: float = 0.0,
+        min_track_seconds: float = 0.0,
+        source_fps: float = 30.0,
     ) -> None:
         self.class_names = dict(class_names)
         self.count_mode = count_mode
@@ -252,9 +271,14 @@ class TrackAggregator:
         self.vote_strategy = vote_strategy
         self.counting_line = counting_line
         self.trail_len = trail_len
+        self.vote_window=vote_window
+        self.min_vote_share=min_vote_share
+        self.min_track_seconds=min_track_seconds
+        self.source_fps=source_fps
 
         self.tracks: dict[int, dict[str, Any]] = {}
         self.class_switches: int = 0
+        self.stable_class_switches: int = 0
 
     def update(self, frame_idx: int, detections: list[dict[str, Any]]) -> None:
         """Update track histories with detections mapped to original frame coordinates."""
@@ -279,6 +303,7 @@ class TrackAggregator:
                     'switches': 0,
                     'trail': deque(maxlen=self.trail_len),
                     'crossed': False,
+                    'observations': deque(),
                 }
                 self.tracks[tid] = state
             elif state['last_raw_cls_id'] != cid:
@@ -290,6 +315,15 @@ class TrackAggregator:
             state['frames_seen'] += 1
             state['class_frame_counts'][cid] += 1
             state['class_conf_sums'][cid] += conf
+            state['observations'].append((cid,conf))
+            if self.vote_window is not None and len(state['observations'])>self.vote_window:
+                old_c,old_conf=state['observations'].popleft()
+                state['class_frame_counts'][old_c]-=1
+                state['class_conf_sums'][old_c]-=old_conf
+            stable=self.resolved_class_id(tid)
+            if 'last_stable_cls_id' in state and stable!=state['last_stable_cls_id']:
+                self.stable_class_switches+=1
+            state['last_stable_cls_id']=stable
             if state['trail'] and self.counting_line is not None and not state['crossed']:
                 if has_crossed_line(state['trail'][-1], (cx, cy), self.counting_line):
                     state['crossed'] = True
@@ -297,7 +331,7 @@ class TrackAggregator:
 
     def resolved_class_id(self, track_id: int) -> int:
         state = self.tracks[track_id]
-        candidates = list(state['class_frame_counts'].keys())
+        candidates = [cid for cid,n in state['class_frame_counts'].items() if n>0]
         if self.vote_strategy == 'confidence_sum':
             return max(
                 candidates,
@@ -310,9 +344,19 @@ class TrackAggregator:
 
     def is_confirmed(self, track_id: int) -> bool:
         state = self.tracks[track_id]
+        if (state['last_frame']-state['first_frame'])/self.source_fps<self.min_track_seconds:
+            return False
+        if self.vote_share(track_id)<self.min_vote_share:
+            return False
         if self.count_mode == 'counting_line':
             return bool(state['crossed']) and state['frames_seen'] >= self.min_track_frames
         return state['frames_seen'] >= self.min_track_frames
+
+    def vote_share(self, track_id: int) -> float:
+        state=self.tracks[track_id];cid=self.resolved_class_id(track_id)
+        scores=state['class_conf_sums'] if self.vote_strategy=='confidence_sum' else state['class_frame_counts']
+        total=sum(scores.values())
+        return float(scores[cid]/total) if total>0 else 0.0
 
     def confirmed_counts(self) -> dict[str, int]:
         counts = {name: 0 for name in self.class_names.values()}
@@ -330,6 +374,9 @@ class TrackAggregator:
             rows.append({
                 'track_id': int(tid),
                 'confirmed': self.is_confirmed(tid),
+                'decision': self.class_names[cid] if self.is_confirmed(tid) else 'unconfirmed',
+                'vote_share': self.vote_share(tid),
+                'observations_in_vote': len(state['observations']),
                 'resolved_cls_id': int(cid),
                 'resolved_class': self.class_names[cid],
                 'frames_seen': int(state['frames_seen']),
@@ -452,8 +499,13 @@ def draw_frame_annotations(
         label_parts = []
         if tid is not None:
             label_parts.append(f'#{tid}')
-        label_parts.append(class_names[cid])
-        label_parts.append(f"{det['conf']:.2f}")
+        label_parts.append(class_names[cid][:3] if config.compact_labels else class_names[cid])
+        if aggregator is not None and tid is not None and tid in aggregator.tracks:
+            label_parts.append(f"v{aggregator.vote_share(tid):.2f}" if config.compact_labels else f"vote={aggregator.vote_share(tid):.2f}")
+            if not config.compact_labels:label_parts.append(f"raw={det['raw_class']}:{det['conf']:.2f}")
+            if not confirmed:label_parts.append('?' if config.compact_labels else 'pending')
+        else:
+            label_parts.append(f"{det['conf']:.2f}")
         label = ' '.join(label_parts)
 
         (tw, th), baseline = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 2)
@@ -609,7 +661,8 @@ def run_video_pipeline(
     info = get_video_info(video_path)
     orig_w, orig_h = info['width'], info['height']
     fps_in = info['fps'] if info['fps'] > 0 else 25.0
-    fps_out = fps_in / config.frame_stride
+    stride=max(1,round(fps_in/config.sample_fps)) if config.sample_fps is not None else config.frame_stride
+    fps_out = fps_in / stride
 
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
@@ -635,6 +688,8 @@ def run_video_pipeline(
         vote_strategy=config.vote_strategy,
         counting_line=config.counting_line,
         trail_len=config.trail_len,
+        vote_window=config.vote_window,min_vote_share=config.min_vote_share,
+        min_track_seconds=config.min_track_seconds,source_fps=fps_in,
     ) if config.mode == 'track' else None
 
     frame_counts_path = output_dir / 'frame_counts.jsonl'
@@ -651,7 +706,9 @@ def run_video_pipeline(
                 ok, frame_bgr = cap.read()
                 if not ok or frame_bgr is None:
                     break
-                if raw_frame_idx % config.frame_stride != 0:
+                if config.max_duration_seconds is not None and raw_frame_idx/fps_in>=config.max_duration_seconds:
+                    break
+                if raw_frame_idx % stride != 0:
                     raw_frame_idx += 1
                     continue
 
@@ -690,9 +747,14 @@ def run_video_pipeline(
                 stream.write(json.dumps({
                     'video': video_path.name,
                     'frame': raw_frame_idx,
+                    'timestamp_sec': raw_frame_idx/fps_in,
                     'infer_ms': round(infer_ms, 2),
                     'frame_counts': frame_counts,
                     'confirmed_counts': confirmed_counts,
+                    'detections': [dict(d,stable_class=(LOTUS_CLASS_NAMES[aggregator.resolved_class_id(d['track_id'])]
+                        if aggregator is not None and d['track_id'] in aggregator.tracks else d['raw_class']),
+                        vote_share=(aggregator.vote_share(d['track_id']) if aggregator is not None and d['track_id'] in aggregator.tracks else None),
+                        accepted=(aggregator.is_confirmed(d['track_id']) if aggregator is not None and d['track_id'] in aggregator.tracks else config.mode=='predict')) for d in dets],
                 }) + '\n')
 
                 if config.save_labels:
@@ -712,6 +774,8 @@ def run_video_pipeline(
                     writer.write(annotated)
 
                 processed_frames += 1
+                if processed_frames==1 or processed_frames%25==0:
+                    print(f'{video_path.name}: processed={processed_frames}, source_frame={raw_frame_idx}, sample_rate={fps_out:.2f} fps',flush=True)
                 raw_frame_idx += 1
                 if config.max_frames is not None and processed_frames >= config.max_frames:
                     break
@@ -738,6 +802,11 @@ def run_video_pipeline(
         'config': asdict(config),
         'device_resolved': resolved_device,
         'frames_processed': processed_frames,
+        'source_frame_stride': stride,
+        'source_sampling_fps': fps_out,
+        'timestamp_basis': 'source frame index / declared FPS; CFR approximation, no VFR presentation timestamps',
+        'weights_sha256': hashlib.sha256(weights_path.read_bytes()).hexdigest() if weights_path else None,
+        'counting_limit': 'Track IDs may fragment; unique-track count is not guaranteed unique physical objects.',
         'elapsed_sec': round(elapsed_sec, 3),
         'effective_fps': round(processed_frames / elapsed_sec, 2) if elapsed_sec > 0 else 0.0,
         'mean_infer_ms': round(total_infer_ms / processed_frames, 2) if processed_frames > 0 else 0.0,
@@ -746,6 +815,8 @@ def run_video_pipeline(
         'confirmed_counts': final_counts,
         'confirmed_total': sum(final_counts.values()),
         'class_switches': aggregator.class_switches if aggregator is not None else 0,
+        'stable_class_switches': aggregator.stable_class_switches if aggregator is not None else 0,
+        'raw_detection_scope': 'tracker-associated detections before temporal vote; not a separate detector-only run',
         'output_video': str(out_video_path) if config.save_video else None,
         'wb_final_gains_bgr': [round(float(x), 4) for x in wb_ema_gains.tolist()] if wb_ema_gains is not None else None,
     }
@@ -777,6 +848,7 @@ def build_comparison_tables(run_results: list[dict[str, Any]]):
             'TOTAL': meta['confirmed_total'],
             'raw_tracks': meta['unique_tracks_total'],
             'class_switches': meta['class_switches'],
+            'stable_class_switches': meta.get('stable_class_switches'),
             'mean_boxes_per_frame': meta['mean_boxes_per_frame'],
         }
         count_rows.append(row)

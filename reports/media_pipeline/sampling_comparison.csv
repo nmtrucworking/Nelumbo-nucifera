@@ -1,0 +1,4 @@
+target_fps,source_sampling_fps,processed_frames,vote_window,processing_fps,raw_track_label_switches,stable_label_switches,transition_opportunities,raw_switch_rate,stable_switch_rate,confirmed_tracks,total_tracks
+2,1.9962192816635163,12,6,2.61,109,56,521,0.2092130518234165,0.10748560460652591,75,101
+5,4.990548204158791,30,15,3.26,89,44,1636,0.054400977995110025,0.02689486552567237,86,98
+10,9.981096408317581,60,30,2.95,154,42,3458,0.044534412955465584,0.012145748987854251,80,98

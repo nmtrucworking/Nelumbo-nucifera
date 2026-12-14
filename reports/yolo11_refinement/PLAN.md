@@ -134,7 +134,7 @@ Giả thuyết: 600 cảnh đa hạt đã có offline, nên giai đoạn fine-tu
 
 ## Cách chạy
 
-Mở `lotus_yolo_training.ipynb`. Chạy 0A–0C để chuẩn bị môi trường/dataset. Phần 1 chọn REFINEMENT_PROFILE. Parent lấy từ checkpoint local hoặc ZIP benchmark trên `/content/drive/MyDrive/lotus_exports`; đối chiếu SHA256. Nếu thiếu, đặt PARENT_WEIGHTS_OVERRIDE đến file đã tải lên. Không tự dùng yolov11 pretrained COCO thay thế.
+Mở `notebooks/03_training/full/lotus_yolo_training.ipynb`. Chạy 0A–0C để chuẩn bị môi trường/dataset. Phần 1 chọn REFINEMENT_PROFILE. Parent lấy từ checkpoint local hoặc ZIP benchmark trên `/content/drive/MyDrive/lotus_exports`; đối chiếu SHA256. Nếu thiếu, đặt PARENT_WEIGHTS_OVERRIDE đến file đã tải lên. Không tự dùng yolov11 pretrained COCO thay thế.
 
 Phần 4 warm-start parent, resume=False và optimizer mới. Lưu run riêng ở `runs/detect/yolo11_refinement`, không sửa checkpoint parent. Phần 5/5B đánh giá lại cả parent và candidate trên cùng GPU, cùng 115 ảnh validation thật. Chạy profile đối chứng riêng nếu cần phân biệt lợi ích của việc chỉ tiếp tục train với giảm augmentation.
 
@@ -151,3 +151,7 @@ Lượt multi_scene600 đã train ở Colab với **20 epochs/patience8**, best 
 ## Kết quả đã nhận từ runs15
 
 Đã nhận checkpoint Colab profile multi_cls_only, ngân sách50/patience12, kết thúc18, best6. Đã nhập136 tệp và xác minh checksum/kiến trúc/view train. mAP đa hạt thật0.855216 nhỉnh hơn parent0.854628 nhưng macro-F1 giảm0.907625 →0.894572 và immature → mature1/39 →2/39; không đạt guard, tiếp tục giữ parent. Xem [RUNS15_REVIEW.md](RUNS15_REVIEW.md). Các mô tả “chưa có kết quả” phía trên là trạng thái trước khi nhận runs15; không phải trạng thái hiện tại.
+
+## Đã nhận kết quả pair_margin_cls
+
+Đã nhận best.pt Colab và hồ sơ export nhanh. Cả sửa warmup và auxiliary loss được áp dụng, nhưng chưa cải thiện guard; giữ parent. mAP multi thật0.854821 gần parent0.854628; F1 multi0.894572 thấp hơn parent0.907625; nhầm immature → mature2/39 so với1/39. Xem [PAIR_MARGIN_RESULT.md](PAIR_MARGIN_RESULT.md). Các ghi chú chưa có kết quả trước đó phản ánh trạng thái lịch sử, hiện đã nhận checkpoint này.

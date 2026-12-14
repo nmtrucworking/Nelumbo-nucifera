@@ -1,5 +1,9 @@
 # Phát hiện và phân loại hạt sen — Nelumbo nucifera
 
+## Cấu trúc notebook
+
+[Danh mục và thứ tự sử dụng](notebooks/README.md) · [Phân tích và ánh xạ đường dẫn](reports/NOTEBOOK_ORGANIZATION.md). Notebook được nhóm thành dữ liệu → phân tích → huấn luyện → suy luận; hồ sơ cũ nằm trong `notebooks/archive/`.
+
 ## Dataset chuẩn duy nhất
 
 **`yolo_dataset_rebalanced2048_colorpreserve/`** là dataset chuẩn để huấn luyện và đánh giá. Bộ được chốt bằng fingerprint trong `STANDARD.json`. Các notebook chỉ đọc và xác minh; không tiền xử lý, chia lại split hay tạo lại copy-paste khi mở/chạy train.
@@ -36,10 +40,10 @@ Hai lệnh chỉ đọc/kiểm tra bộ chuẩn, không tạo dataset khác. CLI
 
 | Model | Notebook đầy đủ | Notebook core |
 |---|---|---|
-| YOLO11n | [lotus_yolo_training.ipynb](lotus_yolo_training.ipynb) | [core_yolo11n_training.ipynb](core_training/core_yolo11n_training.ipynb) |
-| YOLOv8n | [lotus_yolov8_training.ipynb](lotus_yolov8_training.ipynb) | [core_yolov8n_training.ipynb](core_training/core_yolov8n_training.ipynb) |
-| YOLO26x | [lotus_yolo26_training.ipynb](lotus_yolo26_training.ipynb) | [core_yolo26x_training.ipynb](core_training/core_yolo26x_training.ipynb) |
-| RT-DETR-X | [lotus_rtdetr_training.ipynb](lotus_rtdetr_training.ipynb) | [core_rtdetr_x_training.ipynb](core_training/core_rtdetr_x_training.ipynb) |
+| YOLO11n | [lotus_yolo_training.ipynb](notebooks/03_training/full/lotus_yolo_training.ipynb) | [core_yolo11n_training.ipynb](notebooks/03_training/core/core_yolo11n_training.ipynb) |
+| YOLOv8n | [lotus_yolov8_training.ipynb](notebooks/03_training/full/lotus_yolov8_training.ipynb) | [core_yolov8n_training.ipynb](notebooks/03_training/core/core_yolov8n_training.ipynb) |
+| YOLO26x | [lotus_yolo26_training.ipynb](notebooks/03_training/full/lotus_yolo26_training.ipynb) | [core_yolo26x_training.ipynb](notebooks/03_training/core/core_yolo26x_training.ipynb) |
+| RT-DETR-X | [lotus_rtdetr_training.ipynb](notebooks/03_training/full/lotus_rtdetr_training.ipynb) | [core_rtdetr_x_training.ipynb](notebooks/03_training/core/core_rtdetr_x_training.ipynb) |
 
 Run mới lưu tại `runs/detect/rebalanced2048`. Chưa train model trên bộ chuẩn này. Colab đọc bộ chuẩn của commit đang checkout; nếu chưa có trên remote, cần cung cấp thư mục chuẩn trước, pipeline không tự tạo bộ thay thế.
 

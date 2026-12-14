@@ -1,0 +1,5 @@
+input,kind,frames,sampling_fps,processing_fps,immature,mature,overripe
+/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_14.jpg,image,1,,,4,4,3
+/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_16.jpg,image,1,,,4,4,1
+/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_17.jpg,image,1,,,4,5,1
+/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/mp4/test-01_01.mp4,video,30,4.990548204158791,3.18,11,47,28

@@ -1,0 +1,4257 @@
+{
+  "policy": "manual_review_validation_draft_v1",
+  "source_dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "status": "draft_two_model_proposed_boxes_unverified",
+  "assumptions": [
+    "delete applies to region/bbox, never entire image",
+    "two overripe boxes use model proposals provisionally"
+  ],
+  "ignore_policy": "diagnostic only; predictions matched to retained GT have precedence; unmatched predictions overlapping removed region IoU>=.5 ignored",
+  "changes": [
+    {
+      "image_id": "2a76a2c626ad13c19b5f",
+      "gt_index": 4,
+      "value": "remove"
+    },
+    {
+      "image_id": "37ed254fa6ab25cb7edb",
+      "gt_index": 1,
+      "value": 0
+    },
+    {
+      "image_id": "418bd1a18e75dfeeb6e6",
+      "gt_index": 6,
+      "value": 0
+    },
+    {
+      "image_id": "46f5cfb3854e799e08c7",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "4d895ee490b69bb3d793",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "823b3c5d1d69572befe2",
+      "gt_index": 3,
+      "value": 0
+    },
+    {
+      "image_id": "823b3c5d1d69572befe2",
+      "gt_index": 8,
+      "value": 0
+    },
+    {
+      "image_id": "94b8de89dde75b72cfd7",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "a396b0060d0554c79a7d",
+      "gt_index": 0,
+      "value": 2
+    },
+    {
+      "image_id": "b2d0d15bb2ff6faa4ffd",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "ba09365ff606d2cf8368",
+      "gt_index": 12,
+      "value": "remove"
+    },
+    {
+      "image_id": "ba64cc562c7e191eedfc",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "cd799b9fdeceaf2d2c6a",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "cf20872b6b9b9e008fb8",
+      "gt_index": 0,
+      "value": 0
+    },
+    {
+      "image_id": "cf20872b6b9b9e008fb8",
+      "gt_index": 1,
+      "value": "remove"
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "gt_index": 4,
+      "value": 0
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "gt_index": 10,
+      "value": 0
+    }
+  ],
+  "additions": [
+    {
+      "image_id": "ba09365ff606d2cf8368",
+      "label": 2,
+      "bbox": [
+        628.4951171875,
+        810.5909423828125,
+        805.544921875,
+        1015.4093017578125
+      ],
+      "geometry_source": "model_proposal_unverified",
+      "source_id": "ba09365ff606d2cf8368:fp:parent:16:round2"
+    },
+    {
+      "image_id": "00c3585a99f31a45d057",
+      "label": 2,
+      "bbox": [
+        1129.9959716796875,
+        934.1722412109375,
+        1293.0360107421875,
+        1060.3082275390625
+      ],
+      "geometry_source": "model_proposal_unverified",
+      "source_id": "00c3585a99f31a45d057:fp:parent:26:round2"
+    }
+  ],
+  "ignore_regions": [
+    {
+      "image_id": "cf20872b6b9b9e008fb8",
+      "bbox": [
+        570.4126984126983,
+        874.6666666666666,
+        828.4444444444445,
+        1070.2222222222222
+      ],
+      "source_id": "cf20872b6b9b9e008fb8:gt:1:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    },
+    {
+      "image_id": "823b3c5d1d69572befe2",
+      "bbox": [
+        976.5157470703125,
+        820.4791259765625,
+        1235.5225830078125,
+        1100.58154296875
+      ],
+      "source_id": "823b3c5d1d69572befe2:fp:parent:16:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "bbox": [
+        1022.69091796875,
+        1181.7545166015625,
+        1197.99951171875,
+        1374.2259521484375
+      ],
+      "source_id": "e4874e75603667a4c541:fp:candidate:24:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    },
+    {
+      "image_id": "e4874e75603667a4c541",
+      "bbox": [
+        1075.18701171875,
+        1495.02880859375,
+        1276.75537109375,
+        1679.68212890625
+      ],
+      "source_id": "e4874e75603667a4c541:fp:candidate:23:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    },
+    {
+      "image_id": "2a76a2c626ad13c19b5f",
+      "bbox": [
+        528.5216064453125,
+        570.2437744140625,
+        763.8155517578125,
+        837.1270751953125
+      ],
+      "source_id": "2a76a2c626ad13c19b5f:fp:parent:9:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    },
+    {
+      "image_id": "2a76a2c626ad13c19b5f",
+      "bbox": [
+        535.3650793650793,
+        569.9047619047619,
+        765.4603174603174,
+        840.1269841269841
+      ],
+      "source_id": "2a76a2c626ad13c19b5f:gt:4:round2",
+      "reason": "reviewer requested removal; ignore for diagnostic, not proof of background"
+    }
+  ],
+  "stats": {
+    "relabeled_boxes": 14,
+    "removed_existing_boxes": 3,
+    "added_boxes": 2
+  },
+  "splits": {
+    "val": [
+      {
+        "id": "bf9f0ee539d987bba7e6",
+        "source": "immature/immature_0041.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/bf9f0ee539d987bba7e6.jpg",
+        "label": "labels/val/real_single/bf9f0ee539d987bba7e6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            829.968253968254,
+            911.7460317460317,
+            1199.2380952380952,
+            1232.2539682539682
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "bf9f0ee539d987bba7e6"
+        ],
+        "image_sha256": "41c3ce37d022e18ef0aa2b1de0b60dfacb1371d226cc2011a0dd8dc453f2daa2",
+        "label_sha256": "3fcbf22c1c01989f893523bd3892ccadfa0c58b268c2c77ae9f3f55b1a189936"
+      },
+      {
+        "id": "cb3e796f68a9c9244678",
+        "source": "immature/immature_0043.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/cb3e796f68a9c9244678.jpg",
+        "label": "labels/val/real_single/cb3e796f68a9c9244678.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            786.2857142857142,
+            958.4761904761904,
+            1188.063492063492,
+            1273.904761904762
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "cb3e796f68a9c9244678"
+        ],
+        "image_sha256": "b4e2de38d67ab161447ae661945dc97896c7d9aa0a5f9b3b18c5b813c7bd9ed1",
+        "label_sha256": "c6d48ec21970aae4a2b15f9d42c847a21c009e616efdb6f412eb2f1f4c47e7c2"
+      },
+      {
+        "id": "6c8e9c1651f3caa9ea97",
+        "source": "immature/immature_0054.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/6c8e9c1651f3caa9ea97.jpg",
+        "label": "labels/val/real_single/6c8e9c1651f3caa9ea97.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            903.1111111111111,
+            992.0,
+            1298.2857142857142,
+            1296.2539682539682
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "6c8e9c1651f3caa9ea97"
+        ],
+        "image_sha256": "9cdd712633add691f58ca2b6dfef69d45a3e8d07581fd490f75248e5797874de",
+        "label_sha256": "aeed5be850ea2d272f8d1207947306d6b68ad440e059812348363d68607bccb9"
+      },
+      {
+        "id": "17756b9941e5a311399b",
+        "source": "immature/immature_0058.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/17756b9941e5a311399b.jpg",
+        "label": "labels/val/real_single/17756b9941e5a311399b.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            858.4126984126984,
+            1040.2539682539682,
+            1263.2380952380952,
+            1315.047619047619
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "17756b9941e5a311399b"
+        ],
+        "image_sha256": "daf238db3ad270960cc2e3def0106bcaff180eb2c0b51b8ea3de86c85821a175",
+        "label_sha256": "cf0cba7a2da34d8f0f5eb9d797b62908fcc070df6e358caf26d16c6afef25844"
+      },
+      {
+        "id": "b92e3d3de94da328833a",
+        "source": "immature/immature_0059.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/b92e3d3de94da328833a.jpg",
+        "label": "labels/val/real_single/b92e3d3de94da328833a.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            847.7460317460317,
+            938.6666666666666,
+            1179.4285714285713,
+            1304.888888888889
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "b92e3d3de94da328833a"
+        ],
+        "image_sha256": "be64338b4492ccee76cd5637eb6e2507feb89e824f3ca44da5d75f37aa21f565",
+        "label_sha256": "cd71d77cb972200bf25906f0a173dae5d1fe4056a1b4783a98578fd3470c79d6"
+      },
+      {
+        "id": "cb081d23066ccbd3d9c6",
+        "source": "immature/immature_0060.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/cb081d23066ccbd3d9c6.jpg",
+        "label": "labels/val/real_single/cb081d23066ccbd3d9c6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            823.8730158730158,
+            962.5396825396825,
+            1114.9206349206347,
+            1330.2857142857142
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "cb081d23066ccbd3d9c6"
+        ],
+        "image_sha256": "11499427dc5e568cfac7490c4304bb74d273e7ad1d6a1c9ccde07fac63a18e83",
+        "label_sha256": "f5c6817c75031bbd1f18f9cb2f335b3e55214f784c893d6f2b254a0e1599fae4"
+      },
+      {
+        "id": "295527b102ca8c39bfd0",
+        "source": "immature/immature_0071.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/295527b102ca8c39bfd0.jpg",
+        "label": "labels/val/real_single/295527b102ca8c39bfd0.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            895.4920634920635,
+            870.0952380952381,
+            1251.5555555555557,
+            1214.984126984127
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "295527b102ca8c39bfd0"
+        ],
+        "image_sha256": "876d41dd828600eac109a808a8f46530097d01da0f9a47c77e87bc4df478a2c6",
+        "label_sha256": "1ab251f454cc667b45b9282553dc14f95f2aec69ed12d5cf4f0c1368f55aeb87"
+      },
+      {
+        "id": "a9a102c2cf4b3e2ebdc0",
+        "source": "immature/immature_0074.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/a9a102c2cf4b3e2ebdc0.jpg",
+        "label": "labels/val/real_single/a9a102c2cf4b3e2ebdc0.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            818.2857142857142,
+            899.5555555555555,
+            1226.6666666666665,
+            1170.7936507936508
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "a9a102c2cf4b3e2ebdc0"
+        ],
+        "image_sha256": "1d4c18fdc76479a1e3d4bbd598da12a117b21f80cf0e956cf5da0fadbaf9e8b2",
+        "label_sha256": "d067c7706a8ae5259ad2e93bfaa6c2eb90ec742f05145f6da4ad1f0e32e1167b"
+      },
+      {
+        "id": "83c4db8d2779c3992714",
+        "source": "immature/immature_0079.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/83c4db8d2779c3992714.jpg",
+        "label": "labels/val/real_single/83c4db8d2779c3992714.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            1036.6984126984125,
+            950.3492063492063,
+            1331.3015873015872,
+            1251.047619047619
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "83c4db8d2779c3992714"
+        ],
+        "image_sha256": "913af23f510ae5084118dbb451f59e1a47fe1189584adff511adeb188de1141b",
+        "label_sha256": "07516731dfbb378c3556d84548b46e0df0a44f626b8994aa11c18725f1c0bf10"
+      },
+      {
+        "id": "d28fab4b0c4fe3a023b4",
+        "source": "immature/immature_0083.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/d28fab4b0c4fe3a023b4.jpg",
+        "label": "labels/val/real_single/d28fab4b0c4fe3a023b4.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            803.047619047619,
+            990.9841269841269,
+            1125.079365079365,
+            1371.936507936508
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "d28fab4b0c4fe3a023b4"
+        ],
+        "image_sha256": "0576e1f39e9e08897ebd3b6ee15f087f1c971c4abb63ac5b373f2ac06c2ceecf",
+        "label_sha256": "177b2f0dcad5a2c5eaca0d39bd1e24cf1ab3108235a1aedf7b40a427f40e879f"
+      },
+      {
+        "id": "a221a90ed3ea7daef5f7",
+        "source": "immature/immature_0084.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/a221a90ed3ea7daef5f7.jpg",
+        "label": "labels/val/real_single/a221a90ed3ea7daef5f7.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            829.4603174603175,
+            1008.2539682539682,
+            1242.9206349206347,
+            1302.3492063492063
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "a221a90ed3ea7daef5f7"
+        ],
+        "image_sha256": "b06466230a17fd6f6e56935feff4dc9d2e798a145cc13fb78295bc140f661f35",
+        "label_sha256": "95add9e37a84f87d8fd6d1c5842ab2eeefcc9346d086bae640131f2de10d6d20"
+      },
+      {
+        "id": "53cf0298eaa7a2d031d1",
+        "source": "immature/immature_0085.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/53cf0298eaa7a2d031d1.jpg",
+        "label": "labels/val/real_single/53cf0298eaa7a2d031d1.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            858.9206349206349,
+            935.6190476190476,
+            1206.8571428571427,
+            1285.079365079365
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "53cf0298eaa7a2d031d1"
+        ],
+        "image_sha256": "c7bd6162fc2ba6a07138dc5632165abc981ae884f9ac6e88d779ba768f9a6085",
+        "label_sha256": "d63f5d25426545cec14dfae3de4ba6a0870f5818de6c7ff62ea5485f7433d169"
+      },
+      {
+        "id": "58a4c32e5b4327b91a5a",
+        "source": "immature/immature_0090.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/58a4c32e5b4327b91a5a.jpg",
+        "label": "labels/val/real_single/58a4c32e5b4327b91a5a.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            817.7777777777777,
+            977.2698412698412,
+            1252.5714285714284,
+            1286.6031746031745
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "58a4c32e5b4327b91a5a"
+        ],
+        "image_sha256": "77d565b3b1a8a3f258cfa6a9ad32be78a9416f77974acf9788a02fe50edafc48",
+        "label_sha256": "3101b91bbb6374c135e586195763ea955b8a4faacb46c4119e997a04fb025074"
+      },
+      {
+        "id": "d50888d1819e283806ee",
+        "source": "immature/immature_0095.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/d50888d1819e283806ee.jpg",
+        "label": "labels/val/real_single/d50888d1819e283806ee.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            825.3968253968254,
+            904.6349206349206,
+            1148.9523809523807,
+            1313.015873015873
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "d50888d1819e283806ee"
+        ],
+        "image_sha256": "88ea4c050f32f633a925f8a4477b9c8de3e289d7439c9d5c12ccdda25723f741",
+        "label_sha256": "273b70261ee780b2737a576eed857491cf773151b088fe7265be3e4f882902b2"
+      },
+      {
+        "id": "ba9f510bc26bfb34228d",
+        "source": "immature/immature_0105.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ba9f510bc26bfb34228d.jpg",
+        "label": "labels/val/real_single/ba9f510bc26bfb34228d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            896.0,
+            883.8095238095237,
+            1212.9523809523807,
+            1264.7619047619046
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "ba9f510bc26bfb34228d"
+        ],
+        "image_sha256": "9cd4e4cc4005a7051aa3642738dbb5836e7289d75391e01f900b0fc0d2769023",
+        "label_sha256": "148201db545406ffb0ca8a13fd1ea8fd2ed68f3a7f83c387f77e72129cada107"
+      },
+      {
+        "id": "ed6b3fc10a9bfe617769",
+        "source": "immature/immature_0117.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ed6b3fc10a9bfe617769.jpg",
+        "label": "labels/val/real_single/ed6b3fc10a9bfe617769.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            902.6031746031746,
+            968.6349206349206,
+            1193.6507936507937,
+            1378.5396825396824
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "ed6b3fc10a9bfe617769"
+        ],
+        "image_sha256": "25b2c8e441e60f80026aef56c31a2ce58fa3ffce10ea3d8d5dd594276cf49b8d",
+        "label_sha256": "4a4b915e9acb46e5a9d2922276dba1628750ae59d49d5f9814a851b46416df70"
+      },
+      {
+        "id": "6313f353daf1b8adeb3a",
+        "source": "immature/immature_0119.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/6313f353daf1b8adeb3a.jpg",
+        "label": "labels/val/real_single/6313f353daf1b8adeb3a.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            877.7142857142857,
+            893.968253968254,
+            1237.3333333333333,
+            1253.5873015873015
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "6313f353daf1b8adeb3a"
+        ],
+        "image_sha256": "ea8c9a754e49b2e477ec5b9b52be333acad79cccf3f66d1e4edaa1f271552046",
+        "label_sha256": "80cd0b5531902f712431403f0e92e954f03a78eb24f2010c4e474a4ae496baa3"
+      },
+      {
+        "id": "ed7e39f13ecbf00f9f1e",
+        "source": "immature/immature_0134.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ed7e39f13ecbf00f9f1e.jpg",
+        "label": "labels/val/real_single/ed7e39f13ecbf00f9f1e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            827.9365079365078,
+            822.3492063492063,
+            1202.2857142857142,
+            1281.5238095238094
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "ed7e39f13ecbf00f9f1e"
+        ],
+        "image_sha256": "61debeb851d0030bc4d2b0a453f509b02546ba1e104982946360e79901c5bd49",
+        "label_sha256": "2921457a7ebd5dfa40802f90aaf3a0d1032834a29bd9abd3b8b64b65afc6704c"
+      },
+      {
+        "id": "e814202d0dca29441ba2",
+        "source": "immature/immature_0135.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/e814202d0dca29441ba2.jpg",
+        "label": "labels/val/real_single/e814202d0dca29441ba2.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            579.047619047619,
+            797.4603174603175,
+            1046.3492063492063,
+            1171.8095238095239
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "e814202d0dca29441ba2"
+        ],
+        "image_sha256": "f7163e7d839fe02f4155e9a63aee21d0aa41e5644016c4b6f6a2e62fac2dd9cd",
+        "label_sha256": "98e84a1dc25c71dd1eef342319158e69f6a1cb1a6efe99ed8ce41725e917823c"
+      },
+      {
+        "id": "07215e36a46f2b62c2a1",
+        "source": "immature/immature_0136.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/07215e36a46f2b62c2a1.jpg",
+        "label": "labels/val/real_single/07215e36a46f2b62c2a1.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            902.0952380952381,
+            839.1111111111111,
+            1246.984126984127,
+            1226.6666666666665
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "07215e36a46f2b62c2a1"
+        ],
+        "image_sha256": "a7171e5e9bf7a3734d126dc8ece10f208e54dbd0ac6595801f2df90fc472269a",
+        "label_sha256": "8a5572cba47c17a753366b526d139b525bc5a4ff69d7fc7801e3f32c512f9f87"
+      },
+      {
+        "id": "ac427386013430ded4e5",
+        "source": "immature/immature_0144.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ac427386013430ded4e5.jpg",
+        "label": "labels/val/real_single/ac427386013430ded4e5.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            839.1111111111111,
+            977.7777777777777,
+            1234.2857142857142,
+            1281.5238095238094
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "ac427386013430ded4e5"
+        ],
+        "image_sha256": "0d1c7d0c9266ae4c1ab6ddbdfac5e1412d2aa1d284ae78215b5058d2d7013028",
+        "label_sha256": "d26e66de09f75331b248a60972a5a620d0984a3fb7696b185a9d0be7038feed3"
+      },
+      {
+        "id": "dc38a6bf9dc2920a0f3c",
+        "source": "immature/immature_0153.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/dc38a6bf9dc2920a0f3c.jpg",
+        "label": "labels/val/real_single/dc38a6bf9dc2920a0f3c.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            813.7142857142857,
+            844.6984126984127,
+            1197.7142857142858,
+            1134.2222222222222
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "dc38a6bf9dc2920a0f3c"
+        ],
+        "image_sha256": "97106b0c5f70d8484a0ecfac742c5cd06145530de3f1f58e5bc3f0d95cdfc5e3",
+        "label_sha256": "6fb167e83a9b01896a178944ff60dc72dfb56675e2c5cf26077574c8457eca03"
+      },
+      {
+        "id": "21133ad299177cc78b65",
+        "source": "immature/immature_0160.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/21133ad299177cc78b65.jpg",
+        "label": "labels/val/real_single/21133ad299177cc78b65.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            862.4761904761905,
+            846.2222222222222,
+            1155.047619047619,
+            1189.079365079365
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "21133ad299177cc78b65"
+        ],
+        "image_sha256": "70502128c20c36f30abb15d8dc9d7e6be776f58c199be6a2c73f7b0400bfe12c",
+        "label_sha256": "5d1dd2d4af34fce97225cc55df5e3b26d548885c10fe59555ebd21db5a917ebc"
+      },
+      {
+        "id": "dbc711d2a1531a62b4cb",
+        "source": "immature/immature_0173.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/dbc711d2a1531a62b4cb.jpg",
+        "label": "labels/val/real_single/dbc711d2a1531a62b4cb.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            827.936507936508,
+            1025.015873015873,
+            1217.015873015873,
+            1379.5555555555554
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "dbc711d2a1531a62b4cb"
+        ],
+        "image_sha256": "aac9a707656e6cd231d6f35a1eb7927bdecff6332f9d93148e7eaf70e397d9fc",
+        "label_sha256": "1564004e925beff468802bd7e808de3236b4d944a8a506aed02485f5458f4dd5"
+      },
+      {
+        "id": "6c370fcbe620b6caddcd",
+        "source": "immature/immature_0178.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/6c370fcbe620b6caddcd.jpg",
+        "label": "labels/val/real_single/6c370fcbe620b6caddcd.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            808.6349206349206,
+            978.7936507936507,
+            1186.5396825396824,
+            1312.5079365079364
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "6c370fcbe620b6caddcd"
+        ],
+        "image_sha256": "f28fd8dc9c9b3278906bd7b22b8d3ee7c32cccc731b57e157ab8c63fb815a2c0",
+        "label_sha256": "e53c6a07654f89d77f70f8562916a588d4436b64a4c775f6b8fbe4aa1281e699"
+      },
+      {
+        "id": "c5cfe400b18cd3af5370",
+        "source": "immature/immature_0179.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/c5cfe400b18cd3af5370.jpg",
+        "label": "labels/val/real_single/c5cfe400b18cd3af5370.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            806.0952380952381,
+            826.4126984126983,
+            1131.6825396825398,
+            1187.5555555555554
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "c5cfe400b18cd3af5370"
+        ],
+        "image_sha256": "5e3405bc9ab2faf0f73f980e19727a36558e6809d3e3f83f27edeb8c71ca9761",
+        "label_sha256": "33e33d6f8eec01ffe57685c50e6130ecfcd9d811388c70e41691a0ca859191df"
+      },
+      {
+        "id": "75558fb3c1bd76ccd74d",
+        "source": "immature/immature_0185.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/75558fb3c1bd76ccd74d.jpg",
+        "label": "labels/val/real_single/75558fb3c1bd76ccd74d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            836.5714285714286,
+            1059.047619047619,
+            1176.3809523809523,
+            1359.7460317460316
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "75558fb3c1bd76ccd74d"
+        ],
+        "image_sha256": "a3cde32bea2af04e712bcb72f8b4c1151345f3ebbfa9a7c72356401d4e743bc4",
+        "label_sha256": "f6ac2b4fc149f7a3461385cc3cdfc04b14968d16be32520d8ef12066ce5b1c02"
+      },
+      {
+        "id": "89e11a961cff23e50ddf",
+        "source": "immature/immature_0188.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/89e11a961cff23e50ddf.jpg",
+        "label": "labels/val/real_single/89e11a961cff23e50ddf.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            756.8253968253969,
+            983.3650793650793,
+            1075.3015873015872,
+            1342.984126984127
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "89e11a961cff23e50ddf"
+        ],
+        "image_sha256": "e4fd936bce1d7a30deab74e1bcf569086cc2ffc23cf4e8551927c4514aa15367",
+        "label_sha256": "2955caf9c0afd2d2f73cfaa0bfb4ae9ce0ccb667666e96b768a7ddd96b2e43b9"
+      },
+      {
+        "id": "26f5cbf507684d2ff944",
+        "source": "immature/immature_0189.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/26f5cbf507684d2ff944.jpg",
+        "label": "labels/val/real_single/26f5cbf507684d2ff944.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            834.031746031746,
+            898.5396825396825,
+            1249.015873015873,
+            1259.6825396825395
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "26f5cbf507684d2ff944"
+        ],
+        "image_sha256": "4a9d14be5cf41bc3939edb0fc4d4f6f5e606b37dd979078145c71603a364e071",
+        "label_sha256": "2fbee50c761c458ddcf890b53014c330448b07a63b11577fc80b6560e76deaf8"
+      },
+      {
+        "id": "6ad9561bce1021da40f9",
+        "source": "immature/immature_0190.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/6ad9561bce1021da40f9.jpg",
+        "label": "labels/val/real_single/6ad9561bce1021da40f9.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            686.2222222222222,
+            827.4285714285713,
+            1068.1904761904761,
+            1241.904761904762
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "6ad9561bce1021da40f9"
+        ],
+        "image_sha256": "2ebe8080132001ca60b71746dc5d8a58790d575b35c8df74951ca37dc129cf61",
+        "label_sha256": "6b57a30be1e3fce08bbef7943a6890b8e71561e61f485cc0801a40840b5a05dc"
+      },
+      {
+        "id": "f5fd87888ed655cdbfa5",
+        "source": "immature/immature_0193.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/f5fd87888ed655cdbfa5.jpg",
+        "label": "labels/val/real_single/f5fd87888ed655cdbfa5.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            817.2698412698412,
+            929.5238095238095,
+            1129.6507936507937,
+            1257.6507936507935
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "f5fd87888ed655cdbfa5"
+        ],
+        "image_sha256": "897c087b1dd5eb394b9d526ec57a6049a407b8301119d0995d797f925348e51c",
+        "label_sha256": "ada41a08d05bfd724e44b1b56ba9708e714759ba429486551eb869ab3879ea6e"
+      },
+      {
+        "id": "972811b8563747e13a03",
+        "source": "immature/immature_0194.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/972811b8563747e13a03.jpg",
+        "label": "labels/val/real_single/972811b8563747e13a03.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            835.5555555555555,
+            810.1587301587301,
+            1121.5238095238096,
+            1194.6666666666665
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "972811b8563747e13a03"
+        ],
+        "image_sha256": "8a50af60f845d86baa57cef83375eb534a0d32ae681a122cebf05a9337445a44",
+        "label_sha256": "f16f73bab9ff26031ce7d8499769d3be94e20fb9ef34761cd40dba0fcf2e83f3"
+      },
+      {
+        "id": "2b069a6263d237ec706b",
+        "source": "immature/immature_0202.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/2b069a6263d237ec706b.jpg",
+        "label": "labels/val/real_single/2b069a6263d237ec706b.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            774.0952380952381,
+            977.2698412698412,
+            1115.4285714285713,
+            1304.3809523809523
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "2b069a6263d237ec706b"
+        ],
+        "image_sha256": "9457a6fe6d801af6715dec585bbbdf0c1347eafdb0f25c78a3b5274011fa922b",
+        "label_sha256": "9626ec138067ef16797491e743187788abe01ddbc223a1eb56001fc8882e2ceb"
+      },
+      {
+        "id": "cbb8b30e2333429f8c26",
+        "source": "immature/immature_0206.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/cbb8b30e2333429f8c26.jpg",
+        "label": "labels/val/real_single/cbb8b30e2333429f8c26.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            914.7936507936507,
+            795.4285714285713,
+            1248.5079365079364,
+            1220.5714285714284
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "cbb8b30e2333429f8c26"
+        ],
+        "image_sha256": "87909174c43b396c2cad0b43785675c57376594ea443b545b9131d63169758a3",
+        "label_sha256": "1a589e5afa034ee23f816345fe700005ca55fcad1545328b6d4c63b979bd3325"
+      },
+      {
+        "id": "a811e18bc09a1393a2cd",
+        "source": "mature/mature_0006.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/a811e18bc09a1393a2cd.jpg",
+        "label": "labels/val/real_single/a811e18bc09a1393a2cd.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            873.6507936507936,
+            882.7936507936507,
+            1156.5714285714284,
+            1204.8253968253966
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "a811e18bc09a1393a2cd"
+        ],
+        "image_sha256": "79c57e9645d907e79f2025a72626540886aaec8fef54379191b6cca9fcba60b6",
+        "label_sha256": "f679d048bf590b3b79406c79dc0c9960e6c99c0f4048438a6575cee99322af96"
+      },
+      {
+        "id": "4324b615a099cf63bd83",
+        "source": "mature/mature_0027.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/4324b615a099cf63bd83.jpg",
+        "label": "labels/val/real_single/4324b615a099cf63bd83.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            860.952380952381,
+            913.2698412698412,
+            1158.6031746031745,
+            1253.079365079365
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "4324b615a099cf63bd83"
+        ],
+        "image_sha256": "9198d8f100c70be80668d9af08d1c4df4b4af2b14923f6efcff1149247e65d10",
+        "label_sha256": "e82f0e461c8370dcefad89a4d97538d56782e330499d69eccfefd15734f8abc3"
+      },
+      {
+        "id": "ab1afcf9600f40c38bed",
+        "source": "mature/mature_0034.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ab1afcf9600f40c38bed.jpg",
+        "label": "labels/val/real_single/ab1afcf9600f40c38bed.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            886.8571428571428,
+            855.3650793650793,
+            1161.142857142857,
+            1229.7142857142856
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "ab1afcf9600f40c38bed"
+        ],
+        "image_sha256": "d0655b55eeea2b6c237d293ccb49e6a421bd32d466bb9598bb46b44b61955ad0",
+        "label_sha256": "c0a59010fc9885652465d945a19495ec3937acbff2d300b44c20a3df00e5f5ba"
+      },
+      {
+        "id": "67eb30de7a42716031c8",
+        "source": "mature/mature_0039.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/67eb30de7a42716031c8.jpg",
+        "label": "labels/val/real_single/67eb30de7a42716031c8.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            783.7460317460317,
+            894.4761904761905,
+            1134.7301587301586,
+            1193.6507936507935
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "67eb30de7a42716031c8"
+        ],
+        "image_sha256": "42136a05882ecb670d1dafc06ae65afb31fd29c3f6809943bbb7d1c308974130",
+        "label_sha256": "43c89dc006b7453275889b83f57e6e42edf1d9b113b116ba63dd561da0fe11df"
+      },
+      {
+        "id": "cd799b9fdeceaf2d2c6a",
+        "source": "mature/mature_0046.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/cd799b9fdeceaf2d2c6a.jpg",
+        "label": "labels/val/real_single/cd799b9fdeceaf2d2c6a.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            890.9206349206349,
+            1019.4285714285713,
+            1238.8571428571427,
+            1310.4761904761904
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "cd799b9fdeceaf2d2c6a"
+        ],
+        "image_sha256": "9bb899da35c31399f23e8261b04f9d1812731a2d58d95377a2b03647192d392a",
+        "label_sha256": "bf97872806d3f5df9e03689ac89453588cf42cffa57f180b2937fcaf7445355a"
+      },
+      {
+        "id": "82a8a18f408f83acd432",
+        "source": "mature/mature_0048.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/82a8a18f408f83acd432.jpg",
+        "label": "labels/val/real_single/82a8a18f408f83acd432.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            764.4444444444443,
+            823.3650793650793,
+            1117.4603174603174,
+            1163.6825396825395
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "82a8a18f408f83acd432"
+        ],
+        "image_sha256": "55f79ce0cedd4971ef7acc59a7c93092386f5e0976ad8283b08e3eead16d63d6",
+        "label_sha256": "170b5cc45b1b9633347f933f6712e7f521bc262a1f22802708f2cb051258bc9c"
+      },
+      {
+        "id": "ba64cc562c7e191eedfc",
+        "source": "mature/mature_0049.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ba64cc562c7e191eedfc.jpg",
+        "label": "labels/val/real_single/ba64cc562c7e191eedfc.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            811.1746031746031,
+            988.9523809523808,
+            1125.079365079365,
+            1265.2698412698412
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "ba64cc562c7e191eedfc"
+        ],
+        "image_sha256": "82b4d445ea97cd094f0b65509d349b3abb4aa1bfb2861016a47385058cb9281b",
+        "label_sha256": "9ed2b8d23107c1ca2a712cd6bbf6964f4c2020e6332e236d9d48f8a36bd16962"
+      },
+      {
+        "id": "d222c23763f45ac3d508",
+        "source": "mature/mature_0052.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/d222c23763f45ac3d508.jpg",
+        "label": "labels/val/real_single/d222c23763f45ac3d508.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            743.1111111111111,
+            923.4285714285713,
+            1138.2857142857142,
+            1210.920634920635
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "d222c23763f45ac3d508"
+        ],
+        "image_sha256": "c4e6c470e88d2919bf31c05085cddbc6b74dedd14af21736ec2847b3de111193",
+        "label_sha256": "37046139bfc597bb56fafc2753f863d5bb80e9e037c0f03ea7f6ba2feebf8d5e"
+      },
+      {
+        "id": "9c7bb45429346c25aaa9",
+        "source": "mature/mature_0055.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/9c7bb45429346c25aaa9.jpg",
+        "label": "labels/val/real_single/9c7bb45429346c25aaa9.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            753.2698412698412,
+            871.1111111111111,
+            1110.8571428571427,
+            1282.5396825396824
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "9c7bb45429346c25aaa9"
+        ],
+        "image_sha256": "7a4bc2a6fa85606d54b71aef0e51042fdaf93f7144217a00ddeca0f95ce399fb",
+        "label_sha256": "d51af2ce57b95aff62f9b1c5736ce65a25d8239175598efbb349f9084e7572e2"
+      },
+      {
+        "id": "144c9f0cd242f5794fa5",
+        "source": "mature/mature_0058.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/144c9f0cd242f5794fa5.jpg",
+        "label": "labels/val/real_single/144c9f0cd242f5794fa5.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            859.936507936508,
+            781.7142857142857,
+            1250.5396825396824,
+            1157.5873015873015
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "144c9f0cd242f5794fa5"
+        ],
+        "image_sha256": "20fa30d83d05b33bdc8c336250756c36e2aedb43d12d033fe9d0abae46d1764b",
+        "label_sha256": "521d3543c8904ac92a6ae1d957f1f506274b7ffe938246a7193ca0ab6c7e0b8b"
+      },
+      {
+        "id": "453758a5c559af23f7e6",
+        "source": "mature/mature_0060.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/453758a5c559af23f7e6.jpg",
+        "label": "labels/val/real_single/453758a5c559af23f7e6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            768.5079365079365,
+            821.8412698412698,
+            1204.3174603174602,
+            1165.2063492063492
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "453758a5c559af23f7e6"
+        ],
+        "image_sha256": "3b69649a110c29a31cc3569857491853a7e63f151eb19a8f31c09256e3b5e3fe",
+        "label_sha256": "15fa5cc4e59d92016361c7331eb8c2b84c19e9703f9465b2fa63a596f26a7a96"
+      },
+      {
+        "id": "4d895ee490b69bb3d793",
+        "source": "mature/mature_0064.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/4d895ee490b69bb3d793.jpg",
+        "label": "labels/val/real_single/4d895ee490b69bb3d793.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            904.1269841269841,
+            758.3492063492063,
+            1351.6190476190475,
+            1090.031746031746
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "4d895ee490b69bb3d793"
+        ],
+        "image_sha256": "35483235d4ce506553c4f789dffd72af3a31b7f208c1aa578313118e378dd33e",
+        "label_sha256": "34084cc8268eabfe46c004995eae817e96d5eb2f100dcda5b70f5424fa8d7b36"
+      },
+      {
+        "id": "b2d0d15bb2ff6faa4ffd",
+        "source": "mature/mature_0071.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/b2d0d15bb2ff6faa4ffd.jpg",
+        "label": "labels/val/real_single/b2d0d15bb2ff6faa4ffd.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            985.3968253968253,
+            855.3650793650793,
+            1302.3492063492063,
+            1218.031746031746
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "b2d0d15bb2ff6faa4ffd"
+        ],
+        "image_sha256": "b38dbc053f5a7c287950e7417f89e2d3678ab0979cd7c8d05191ee5593d0c260",
+        "label_sha256": "d723a732fb9610ef98bfec0a0fa2f1b7d95f2e61e3485055a6479444be7a8cb4"
+      },
+      {
+        "id": "dbbea058f206f8e484dc",
+        "source": "mature/mature_0077.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/dbbea058f206f8e484dc.jpg",
+        "label": "labels/val/real_single/dbbea058f206f8e484dc.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            904.1269841269841,
+            806.0952380952381,
+            1217.5238095238096,
+            1145.904761904762
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "dbbea058f206f8e484dc"
+        ],
+        "image_sha256": "06355074e8a12e897858d350491a20f4bff70266ab4af18e3c4a4af4838ee36c",
+        "label_sha256": "8534913ce81d73c4abac0042aaa1692ab1ccc2206b67102a415f6701788488e8"
+      },
+      {
+        "id": "56a25e91e6def50077b9",
+        "source": "mature/mature_0082.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/56a25e91e6def50077b9.jpg",
+        "label": "labels/val/real_single/56a25e91e6def50077b9.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            896.5079365079365,
+            980.3174603174602,
+            1149.968253968254,
+            1333.3333333333333
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "56a25e91e6def50077b9"
+        ],
+        "image_sha256": "e4259653100372f8a24caa08d73b940764706ad2b0b166ac26344b9fee834c68",
+        "label_sha256": "55da8f94f24da9aca9784ecb7c73fe1dde2a81a260eafe9f3c7ece989cc41353"
+      },
+      {
+        "id": "3ba6fcd23ce5ba9d5e59",
+        "source": "mature/mature_0083.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/3ba6fcd23ce5ba9d5e59.jpg",
+        "label": "labels/val/real_single/3ba6fcd23ce5ba9d5e59.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            794.9206349206349,
+            974.2222222222222,
+            1144.3809523809523,
+            1293.2063492063492
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "3ba6fcd23ce5ba9d5e59"
+        ],
+        "image_sha256": "28319be17a4e0863e318fb910cad6349fc719496755d17cd3a9f97f5bbff2213",
+        "label_sha256": "b2d853ab9e3588bc039c20ff8b83a9137ae7dc33b0dd8017e9cf17e1b7babc48"
+      },
+      {
+        "id": "94b8de89dde75b72cfd7",
+        "source": "mature/mature_0086.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/94b8de89dde75b72cfd7.jpg",
+        "label": "labels/val/real_single/94b8de89dde75b72cfd7.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            900.5714285714286,
+            939.1746031746031,
+            1211.4285714285713,
+            1249.5238095238094
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "94b8de89dde75b72cfd7"
+        ],
+        "image_sha256": "2bf43eaf087cc9b34f4e8bf370e295dfbdc676e6a32b2c4c16973ec459355e78",
+        "label_sha256": "78ec95ff0c2fe46447f26d6c429d274be9cdd4057f113f9cfe45e813de1c9786"
+      },
+      {
+        "id": "0449bd5eb55545fcd9f0",
+        "source": "mature/mature_0088.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/0449bd5eb55545fcd9f0.jpg",
+        "label": "labels/val/real_single/0449bd5eb55545fcd9f0.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            823.8730158730158,
+            936.1269841269841,
+            1128.126984126984,
+            1216.0
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "0449bd5eb55545fcd9f0"
+        ],
+        "image_sha256": "bcab4487ead43382e11334a52b0faac54f4da56de94f941d969d8f61e8b769dd",
+        "label_sha256": "1cabc6bf89af966b73c800e21a315f431e858b0a3ce0dda1f4aa31d136c183cd"
+      },
+      {
+        "id": "d900a9ca5ac697c176a6",
+        "source": "mature/mature_0091.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/d900a9ca5ac697c176a6.jpg",
+        "label": "labels/val/real_single/d900a9ca5ac697c176a6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            839.6190476190476,
+            883.8095238095237,
+            1184.5079365079364,
+            1267.8095238095239
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "d900a9ca5ac697c176a6"
+        ],
+        "image_sha256": "81a8a24fb6c6b01c0a1c9b1565482e79b83bd4fe74123ff2ada8f40df2b3999f",
+        "label_sha256": "1725f6a41142e96efa251d36d39cc054e3a4f0784453ab3414782ee7deaa72d5"
+      },
+      {
+        "id": "837ac359a098f354b552",
+        "source": "mature/mature_0094.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/837ac359a098f354b552.jpg",
+        "label": "labels/val/real_single/837ac359a098f354b552.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            752.7619047619048,
+            931.047619047619,
+            1151.4920634920636,
+            1254.6031746031745
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "837ac359a098f354b552"
+        ],
+        "image_sha256": "5eb4b5438ec5da4a42655bf4a933b960163673fa832b0e80ef006ba2a2b0b81b",
+        "label_sha256": "f88c6860689e82e43485b1dbc02f7ed6a902ef189f629d46aa4f44a0c010ce34"
+      },
+      {
+        "id": "afef8dff851c4f77e825",
+        "source": "mature/mature_0095.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/afef8dff851c4f77e825.jpg",
+        "label": "labels/val/real_single/afef8dff851c4f77e825.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            876.6984126984127,
+            947.3015873015872,
+            1208.3809523809523,
+            1212.4444444444443
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "afef8dff851c4f77e825"
+        ],
+        "image_sha256": "1a8f6aec9eb7961ceb4e6dcae1c3a460d0c49fa13fa81b185a6d34480b1954b7",
+        "label_sha256": "7f6450707721ee496a56d2ec664a844097a0ecca9325e8e3c914dff8d1512dc7"
+      },
+      {
+        "id": "4379f6c4e8cc8090737e",
+        "source": "mature/mature_0098.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/4379f6c4e8cc8090737e.jpg",
+        "label": "labels/val/real_single/4379f6c4e8cc8090737e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            779.1746031746031,
+            894.984126984127,
+            1086.4761904761904,
+            1314.5396825396824
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "4379f6c4e8cc8090737e"
+        ],
+        "image_sha256": "a8221e80c715397d66f094b8ecfb12be40b774563405de3f85d95fb50e140c12",
+        "label_sha256": "6b3ee3e0f05988faf549d01da91543441bfa4923d0a2f4a8e8b03f7be452a92b"
+      },
+      {
+        "id": "46f5cfb3854e799e08c7",
+        "source": "mature/mature_0100.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/46f5cfb3854e799e08c7.jpg",
+        "label": "labels/val/real_single/46f5cfb3854e799e08c7.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            835.047619047619,
+            845.7142857142857,
+            1135.7460317460318,
+            1237.8412698412699
+          ]
+        ],
+        "classes": [
+          0
+        ],
+        "source_ids": [
+          "46f5cfb3854e799e08c7"
+        ],
+        "image_sha256": "dc3eeb464d0c12317c84479920b73a9b560d298cc193d4eb324379dcb45e89fb",
+        "label_sha256": "ba53b19ad069d51b0cc57fa0675c709bc91c7e74f498e0fedd07bccf64f03559"
+      },
+      {
+        "id": "634f5f450e8ca270884e",
+        "source": "mature/mature_0104.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/634f5f450e8ca270884e.jpg",
+        "label": "labels/val/real_single/634f5f450e8ca270884e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            934.6031746031746,
+            926.984126984127,
+            1227.1746031746031,
+            1322.6666666666665
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "634f5f450e8ca270884e"
+        ],
+        "image_sha256": "01d13c93fcf145db11f1cd55afdc1b1f500f47ad07f1f6b9ef6afaaa54e00de1",
+        "label_sha256": "462bd68225a58115df2dc797a638a23a5ac1a1410b2f6663bc71a35078b2ca52"
+      },
+      {
+        "id": "42636f22aa1e0f791659",
+        "source": "mature/mature_0105.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/42636f22aa1e0f791659.jpg",
+        "label": "labels/val/real_single/42636f22aa1e0f791659.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            790.3492063492063,
+            1005.7142857142857,
+            1236.8253968253966,
+            1366.857142857143
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "42636f22aa1e0f791659"
+        ],
+        "image_sha256": "bda4992518ba72925b150d8b736a4de683fe7dce2be3402617919e3260a9813a",
+        "label_sha256": "6e552176888e90de1b6bc025fb3a8a56aff09cb1754443c7d140921a594af84e"
+      },
+      {
+        "id": "fc6d66d158af25c80056",
+        "source": "mature/mature_0106.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/fc6d66d158af25c80056.jpg",
+        "label": "labels/val/real_single/fc6d66d158af25c80056.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            728.3809523809523,
+            996.063492063492,
+            1170.7936507936506,
+            1377.015873015873
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "fc6d66d158af25c80056"
+        ],
+        "image_sha256": "29b8128d27c252d325ec12817e3fc807607240339a2560a9759d21f2a5d9b29d",
+        "label_sha256": "b9c62cce31c992cc87ee86e694b4aace690476a1528dee4fb9beef795124a26e"
+      },
+      {
+        "id": "29e7980fa26eff749e43",
+        "source": "mature/mature_0107.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/29e7980fa26eff749e43.jpg",
+        "label": "labels/val/real_single/29e7980fa26eff749e43.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            652.6984126984127,
+            1012.3174603174602,
+            1102.2222222222222,
+            1340.952380952381
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "29e7980fa26eff749e43"
+        ],
+        "image_sha256": "66dca1a9da9a4565511d9506b12ba0f97f12bb2831163e6cd1e1b3176157fd03",
+        "label_sha256": "0775ef5f0e8d4af41288541f7865c207774d24b5198db21cd3a913300220f7de"
+      },
+      {
+        "id": "1caf23669e0663a78a8e",
+        "source": "mature/mature_0124.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/1caf23669e0663a78a8e.jpg",
+        "label": "labels/val/real_single/1caf23669e0663a78a8e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            934.6031746031746,
+            671.4920634920635,
+            1213.968253968254,
+            1029.5873015873015
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "1caf23669e0663a78a8e"
+        ],
+        "image_sha256": "e32b6db4a739a7a4352c9a2333d0e7d4e411bd7387adf935e9d965f6f9bcee62",
+        "label_sha256": "a8a8366e0a0d4943970760369c65b2a4f54006a6ce356d859f6a1ebef6ad0365"
+      },
+      {
+        "id": "2c390c18bbcfd8759096",
+        "source": "mature/mature_0130.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/2c390c18bbcfd8759096.jpg",
+        "label": "labels/val/real_single/2c390c18bbcfd8759096.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            984.3809523809523,
+            780.6984126984127,
+            1233.2698412698412,
+            1108.8253968253969
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "2c390c18bbcfd8759096"
+        ],
+        "image_sha256": "374ea82cdfd0fff31f6d2b2bcd35436bc0e16eaa3d46cab0c37617cffccb227e",
+        "label_sha256": "970219e42485e2e52c0bfe7162da933a2ef2d11d1379f43b2f26b2bfca4e9221"
+      },
+      {
+        "id": "8d47bfcf9598f6d656bb",
+        "source": "mature/mature_0137.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/8d47bfcf9598f6d656bb.jpg",
+        "label": "labels/val/real_single/8d47bfcf9598f6d656bb.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            881.7777777777777,
+            891.4285714285713,
+            1156.5714285714284,
+            1169.2698412698412
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "8d47bfcf9598f6d656bb"
+        ],
+        "image_sha256": "fb7565bb2c18d3db403c7bcb211132ce78ac09f208f483dabc466614c8711301",
+        "label_sha256": "70af862a03b217af029509fa47e6a4ee9a2ca1724da490acdb8f52f9d99c1048"
+      },
+      {
+        "id": "a396b0060d0554c79a7d",
+        "source": "mature/mature_0194.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/a396b0060d0554c79a7d.jpg",
+        "label": "labels/val/real_single/a396b0060d0554c79a7d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            889.3968253968253,
+            948.3174603174602,
+            1206.3492063492063,
+            1298.2857142857142
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "a396b0060d0554c79a7d"
+        ],
+        "image_sha256": "3dd43cf680128904b2784efba8a68510ccc4b9614c98086538a6716ebf65d7c5",
+        "label_sha256": "bdbb617a547fc353596306bfaff4d2bd3895065f3d9ad6185edf387af94002dd"
+      },
+      {
+        "id": "2fbb864100a803d1ee7d",
+        "source": "mature/mature_0200.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/2fbb864100a803d1ee7d.jpg",
+        "label": "labels/val/real_single/2fbb864100a803d1ee7d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            809.1428571428571,
+            945.2698412698412,
+            1131.1746031746031,
+            1260.6984126984125
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "2fbb864100a803d1ee7d"
+        ],
+        "image_sha256": "df2edfb895c2d605b90fe35e20b20c81f6d0817d3569dba29552a7968cb04a37",
+        "label_sha256": "b4eca9dec3bad6b83c8276a239d6e8abc2b3f76f6a500990ee9efe523a168eff"
+      },
+      {
+        "id": "b1d2bca1651da3527ff2",
+        "source": "mature/mature_0202.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/b1d2bca1651da3527ff2.jpg",
+        "label": "labels/val/real_single/b1d2bca1651da3527ff2.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            906.6666666666666,
+            912.2539682539682,
+            1284.063492063492,
+            1180.4444444444443
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "b1d2bca1651da3527ff2"
+        ],
+        "image_sha256": "5fe98bcbd006277e46cf422c46da534e7e8ab90f50b246cfa7cd3712d942812d",
+        "label_sha256": "51a9d33b462093ce33fb5b93ab92f2a9515f0a231042f07ca9838bbed51b1aa0"
+      },
+      {
+        "id": "8edc6fd33f605af63c60",
+        "source": "mature/mature_0214.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/8edc6fd33f605af63c60.jpg",
+        "label": "labels/val/real_single/8edc6fd33f605af63c60.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            814.2222222222222,
+            891.9365079365078,
+            1118.4761904761904,
+            1271.3650793650793
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "8edc6fd33f605af63c60"
+        ],
+        "image_sha256": "06fa2eb1f66157fc83d2fc34cae17f477d4d3693ef1d1409317a3edbfe0b533b",
+        "label_sha256": "131288629d6dfc44b9d5fe1e06be504b3aa4fbe093f9bef28d81b4198c7b7112"
+      },
+      {
+        "id": "bb8c7dffea53992d8419",
+        "source": "mature/mature_0236.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/bb8c7dffea53992d8419.jpg",
+        "label": "labels/val/real_single/bb8c7dffea53992d8419.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            782.2222222222222,
+            845.7142857142857,
+            1126.6031746031745,
+            1240.888888888889
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "bb8c7dffea53992d8419"
+        ],
+        "image_sha256": "b39003e12e49eac3d86e92f5995b3b42e2e76fab6d0b14240982f8815eb7435e",
+        "label_sha256": "4915e82ef05637ed82770f72d9677969297c12e4a9f80010a8ea6b9a30fdd7c9"
+      },
+      {
+        "id": "83c7d5aaee7b56ed7230",
+        "source": "mature/mature_0246.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/83c7d5aaee7b56ed7230.jpg",
+        "label": "labels/val/real_single/83c7d5aaee7b56ed7230.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            810.6666666666666,
+            892.9523809523808,
+            1179.936507936508,
+            1180.4444444444443
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "83c7d5aaee7b56ed7230"
+        ],
+        "image_sha256": "ae8b50b2f9f34ade89cf682810c68cbae7a5f51fdf29c51057a47eb4c0c1103e",
+        "label_sha256": "8b5b2ca8bf924bf8003b2746d449b0666e1e74270ad692b313008c718152dce7"
+      },
+      {
+        "id": "6a6100c568dafda8fc54",
+        "source": "mature/mature_0277.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/6a6100c568dafda8fc54.jpg",
+        "label": "labels/val/real_single/6a6100c568dafda8fc54.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            850.2857142857142,
+            884.8253968253968,
+            1100.1904761904761,
+            1198.7301587301586
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "6a6100c568dafda8fc54"
+        ],
+        "image_sha256": "9ea961a9f3e45a84c6511c5ed5f1b60f59bf42505543925b01b261f0f76b0288",
+        "label_sha256": "6cabc2f3bcd04dfdb75fedbf9004c9be1f945ba65397734662d82cda19a9fc9c"
+      },
+      {
+        "id": "5eb10e1760339db0cf14",
+        "source": "mature/mature_0283.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/5eb10e1760339db0cf14.jpg",
+        "label": "labels/val/real_single/5eb10e1760339db0cf14.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            880.7619047619047,
+            951.8730158730158,
+            1279.4920634920634,
+            1249.5238095238094
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "5eb10e1760339db0cf14"
+        ],
+        "image_sha256": "c4ca55a96b97d93fb7a922c06bc3d5db8ca6508ee24480ed109d0cf03d9fe217",
+        "label_sha256": "cce68be373760d05fa7fb0ab474666654599f705ed6f0dd8c69b46f3336a7722"
+      },
+      {
+        "id": "63c0f2aac6f29b717df4",
+        "source": "mature/mature_0297.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/63c0f2aac6f29b717df4.jpg",
+        "label": "labels/val/real_single/63c0f2aac6f29b717df4.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            918.8571428571428,
+            955.9365079365078,
+            1191.6190476190477,
+            1320.6349206349205
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "63c0f2aac6f29b717df4"
+        ],
+        "image_sha256": "882f55fabf91c1e8c3663a95ddef0c187b049f0518a7803d96d0e99b8d4a4324",
+        "label_sha256": "8123f360f5eba76c57586f7afaff9a9986e102929d3b5549e96839cc7452aca7"
+      },
+      {
+        "id": "e9311044ece165724c4e",
+        "source": "mature/mature_0305.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/e9311044ece165724c4e.jpg",
+        "label": "labels/val/real_single/e9311044ece165724c4e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            870.6031746031746,
+            913.2698412698412,
+            1153.5238095238096,
+            1262.7301587301586
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "e9311044ece165724c4e"
+        ],
+        "image_sha256": "b1ae04f28de62ee0f2c275e0be0da04f9691bb0f4ce3d0b270bf4aca41e81e84",
+        "label_sha256": "bcd4e60f87f58b5c8f3873d87fea3561482dfce304b85c9d7dc97145b6157265"
+      },
+      {
+        "id": "17325d33b43426dbbaee",
+        "source": "mature/mature_0315.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/17325d33b43426dbbaee.jpg",
+        "label": "labels/val/real_single/17325d33b43426dbbaee.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            847.2380952380952,
+            950.3492063492063,
+            1229.7142857142858,
+            1239.873015873016
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "17325d33b43426dbbaee"
+        ],
+        "image_sha256": "12e54747bd1f73953d857f45a65993a05ddad0a771a31a21486debcc10b154f3",
+        "label_sha256": "fae1b638559510548b85f157136c0c4244bafe3d2f52aeed6c433ef7e4ab8be3"
+      },
+      {
+        "id": "045cde749056ae0fb67c",
+        "source": "mature/mature_0319.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/045cde749056ae0fb67c.jpg",
+        "label": "labels/val/real_single/045cde749056ae0fb67c.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            801.015873015873,
+            815.7460317460317,
+            1175.3650793650793,
+            1120.0
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "045cde749056ae0fb67c"
+        ],
+        "image_sha256": "8a1da4dc7ddb89cf428f8c5ace4ca52aeed72115c6db60af5eddbbcd72591d9c",
+        "label_sha256": "cc1913dac444ff1d49913d6aa14d9174994bf650c3696d345f11804ddc3ae8cb"
+      },
+      {
+        "id": "242c8ff351c0067fbde4",
+        "source": "mature/mature_0321.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/242c8ff351c0067fbde4.jpg",
+        "label": "labels/val/real_single/242c8ff351c0067fbde4.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            815.7460317460317,
+            914.7936507936507,
+            1148.9523809523807,
+            1251.5555555555554
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "242c8ff351c0067fbde4"
+        ],
+        "image_sha256": "819d07cb995c53d33326ac9bcef18a76527d35f08a0bfea4b815e2e24f268344",
+        "label_sha256": "2a307ea0e4c0730cd8ab363a8be99a86d149adf80006beb9461e7a829f023202"
+      },
+      {
+        "id": "7e4471e811d1a387daed",
+        "source": "mature/mature_0329.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/7e4471e811d1a387daed.jpg",
+        "label": "labels/val/real_single/7e4471e811d1a387daed.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            841.6507936507936,
+            882.2857142857142,
+            1137.7777777777778,
+            1135.7460317460316
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "7e4471e811d1a387daed"
+        ],
+        "image_sha256": "30b95099a418db303466bfd39ac28a22d17b015421fd7213be0c736cf01d85a5",
+        "label_sha256": "bc7198add242e2a1c5f32d5ef89696b70213de5d7f8d656a5b12c1e9038b4c32"
+      },
+      {
+        "id": "b40bfbeb80ac690a30ab",
+        "source": "mature/mature_0331.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/b40bfbeb80ac690a30ab.jpg",
+        "label": "labels/val/real_single/b40bfbeb80ac690a30ab.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            859.4285714285714,
+            889.3968253968253,
+            1129.142857142857,
+            1209.904761904762
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "b40bfbeb80ac690a30ab"
+        ],
+        "image_sha256": "fa60e87c1997ae8432546e8a13cc4054ab4e3aa9c27f7a9adc020deec90b7458",
+        "label_sha256": "feb29bdb63d90bb71341958f372bbd478cfcf61c32fd41f1300f6b2c1922dfcd"
+      },
+      {
+        "id": "05bb83f999f1659e9901",
+        "source": "mature/mature_0337.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/05bb83f999f1659e9901.jpg",
+        "label": "labels/val/real_single/05bb83f999f1659e9901.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            793.3968253968254,
+            786.2857142857142,
+            1137.7777777777778,
+            1175.3650793650793
+          ]
+        ],
+        "classes": [
+          1
+        ],
+        "source_ids": [
+          "05bb83f999f1659e9901"
+        ],
+        "image_sha256": "7acd48a0d77ece7a132206b3286f84d56f1e07f0e8b92f23b60c2a62c246c26e",
+        "label_sha256": "56593fedcb88a0f4e94eb643fa5243812d5d40ffa65527032b1c466c0db48288"
+      },
+      {
+        "id": "174cfd6f7075cc8ff022",
+        "source": "overripe/overripe_0011.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/174cfd6f7075cc8ff022.jpg",
+        "label": "labels/val/real_single/174cfd6f7075cc8ff022.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            917.3333333333333,
+            968.1269841269841,
+            1138.2857142857142,
+            1236.3174603174602
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "174cfd6f7075cc8ff022"
+        ],
+        "image_sha256": "b2ba598ff8fde6bdb1c9683ed7522473acdc8e1ab9b48c65725aaf51bc726ecb",
+        "label_sha256": "cfc671d1c9bec47c0de679fca46b4c2ad11fb23a17f5bac90f3f10003c03591a"
+      },
+      {
+        "id": "49ae5d1fa2295e3ee362",
+        "source": "overripe/overripe_0026.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/49ae5d1fa2295e3ee362.jpg",
+        "label": "labels/val/real_single/49ae5d1fa2295e3ee362.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            840.1269841269841,
+            889.9047619047618,
+            1124.5714285714284,
+            1172.8253968253969
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "49ae5d1fa2295e3ee362"
+        ],
+        "image_sha256": "5e90c3d5239db63d2bad578adfe28a3f796fdbc2bfb9a27a4cd97af3a9789acc",
+        "label_sha256": "89c11a6b693ffc13c2349dfe41dab8e390e77d6972f2332f76a86e2c901cdf38"
+      },
+      {
+        "id": "590942a286d1fec9859e",
+        "source": "overripe/overripe_0030.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/590942a286d1fec9859e.jpg",
+        "label": "labels/val/real_single/590942a286d1fec9859e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            854.8571428571428,
+            865.5238095238095,
+            1105.2698412698412,
+            1177.904761904762
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "590942a286d1fec9859e"
+        ],
+        "image_sha256": "bbec0f33b8ac57e8e209d1016919e9162519149747482461004ce05942ba1582",
+        "label_sha256": "12f4c17a6b17793d8d2bcdb87b015f25d30fa9e79d7b1655385728cb6ab8c091"
+      },
+      {
+        "id": "354973d65d605ca4e367",
+        "source": "overripe/overripe_0031.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/354973d65d605ca4e367.jpg",
+        "label": "labels/val/real_single/354973d65d605ca4e367.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            839.1111111111111,
+            920.8888888888888,
+            1085.968253968254,
+            1138.2857142857142
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "354973d65d605ca4e367"
+        ],
+        "image_sha256": "680a180e14ae63cee486ceefaa4770d840d2e9d33d7e382e7380c32b92e6fe2d",
+        "label_sha256": "ffe28deed2d8eeaee83182c6f44ee68dcf03a5a27031cff785c98dbe1af2c465"
+      },
+      {
+        "id": "d829f3fcb8fbe90730c9",
+        "source": "overripe/overripe_0040.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/d829f3fcb8fbe90730c9.jpg",
+        "label": "labels/val/real_single/d829f3fcb8fbe90730c9.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            854.3492063492063,
+            894.4761904761905,
+            1146.9206349206347,
+            1162.6666666666665
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "d829f3fcb8fbe90730c9"
+        ],
+        "image_sha256": "2551eaac7ebf6bf1595e3b32ccfd8368300e50b64fc491c6b25e6d95e5dcdf51",
+        "label_sha256": "3e73f5e6ef90205f25ae2f0ee152b70e933d56edd7f7ba3737de522a225d0b8b"
+      },
+      {
+        "id": "ca3e69ca27b1b2962a07",
+        "source": "overripe/overripe_0041.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/ca3e69ca27b1b2962a07.jpg",
+        "label": "labels/val/real_single/ca3e69ca27b1b2962a07.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            875.6825396825396,
+            918.8571428571428,
+            1152.0,
+            1187.047619047619
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "ca3e69ca27b1b2962a07"
+        ],
+        "image_sha256": "a1dc5ef56de2b0334b0dba57efaaddd4f06826f65e52fd4b17579459fa251475",
+        "label_sha256": "1305f4a3b28a132c7f24d0c72d05db489789d3348ea10c8ecca5a226cf608a41"
+      },
+      {
+        "id": "795ee200efd11ad27541",
+        "source": "overripe/overripe_0043.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/795ee200efd11ad27541.jpg",
+        "label": "labels/val/real_single/795ee200efd11ad27541.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            896.5079365079365,
+            869.0793650793651,
+            1169.2698412698412,
+            1135.7460317460316
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "795ee200efd11ad27541"
+        ],
+        "image_sha256": "763a7675b616e07bf545524400e5c0c35bef1b0cc5d87cb4aea29842e02a6479",
+        "label_sha256": "d562ca1211e2dbd839527bdbbd8b8d4c3fdc4ed48f63006d3f63673106408301"
+      },
+      {
+        "id": "727ccc6e7ca15f6ae29d",
+        "source": "overripe/overripe_0044.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/727ccc6e7ca15f6ae29d.jpg",
+        "label": "labels/val/real_single/727ccc6e7ca15f6ae29d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            856.3809523809523,
+            803.5555555555555,
+            1142.3492063492063,
+            1092.5714285714284
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "727ccc6e7ca15f6ae29d"
+        ],
+        "image_sha256": "c0dea5a80f7e15870b8496ca63ba0d24af1773337e3587271a373793ca552763",
+        "label_sha256": "be8423777957c4dfc8a8c19157ef0e8c65434d1f3c3af27e36bd97bb7a5dc79f"
+      },
+      {
+        "id": "538a15179213cc2a4549",
+        "source": "overripe/overripe_0051.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/538a15179213cc2a4549.jpg",
+        "label": "labels/val/real_single/538a15179213cc2a4549.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            967.1111111111111,
+            872.1269841269841,
+            1196.1904761904761,
+            1159.6190476190475
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "538a15179213cc2a4549"
+        ],
+        "image_sha256": "cd5e39581607426b0db64eb37002b0c56a0730af794a31700f022959637c88bc",
+        "label_sha256": "1ef38f7811299830b4d5667d3d43a1a462c666551adc487240e66156fa72a6f8"
+      },
+      {
+        "id": "4192589f64bb00254066",
+        "source": "overripe/overripe_0061.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/4192589f64bb00254066.jpg",
+        "label": "labels/val/real_single/4192589f64bb00254066.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            952.3809523809523,
+            825.9047619047618,
+            1201.2698412698412,
+            1097.142857142857
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "4192589f64bb00254066"
+        ],
+        "image_sha256": "e551314c90b1d233fd71524d087cecd9bde7b2f2edb6a44f9c3b03f969cb27cf",
+        "label_sha256": "a350f83885848c9dfbc885acfb5c5e0dd7956df4d4b61c7aca880197b3f93f60"
+      },
+      {
+        "id": "f932af7874bbf61a51b7",
+        "source": "overripe/overripe_0068.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/f932af7874bbf61a51b7.jpg",
+        "label": "labels/val/real_single/f932af7874bbf61a51b7.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            883.8095238095237,
+            856.3809523809523,
+            1145.3968253968253,
+            1142.3492063492063
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "f932af7874bbf61a51b7"
+        ],
+        "image_sha256": "6ab27f4ac67874be6df0df83920cbf238a7554156ea229ec85da5fef2629ab4b",
+        "label_sha256": "198d46fd9085972f2e8fd82f64c300840500612d309217f85718650fafd6439c"
+      },
+      {
+        "id": "1683d17cf70e274cb062",
+        "source": "overripe/overripe_0075.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/1683d17cf70e274cb062.jpg",
+        "label": "labels/val/real_single/1683d17cf70e274cb062.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            918.8571428571428,
+            963.047619047619,
+            1173.8412698412699,
+            1273.904761904762
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "1683d17cf70e274cb062"
+        ],
+        "image_sha256": "961474e1baa8c419ba8f7ab49fcdf0fb97a691fddaa12858cdf1c4a31e845ad9",
+        "label_sha256": "465a63fd1b80969871265c70ef4bb8dec8cda5eec7fef2258f9d4bd722ed4088"
+      },
+      {
+        "id": "5f4370c432fe60b52038",
+        "source": "overripe/overripe_0076.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/5f4370c432fe60b52038.jpg",
+        "label": "labels/val/real_single/5f4370c432fe60b52038.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            855.8730158730158,
+            911.7460317460317,
+            1180.9523809523807,
+            1261.2063492063492
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "5f4370c432fe60b52038"
+        ],
+        "image_sha256": "db0b40b14c550956ae42e5504a95aabc2cb4106fb292f20c738d1c19028b1b35",
+        "label_sha256": "f862edd14579b9b23437f7febc876ca9282271f47839d05488eed0c79a2642b0"
+      },
+      {
+        "id": "79e7b6eada55078180e1",
+        "source": "overripe/overripe_0080.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/79e7b6eada55078180e1.jpg",
+        "label": "labels/val/real_single/79e7b6eada55078180e1.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            872.6349206349206,
+            926.984126984127,
+            1124.5714285714284,
+            1151.4920634920634
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "79e7b6eada55078180e1"
+        ],
+        "image_sha256": "f84283c9a796c5e9ece6254932a2514b195ad9d706a64e85bdc68ab2004b7f72",
+        "label_sha256": "4531e5418e7278c8b7b89dd1b3b05b96cdeac6004affa77ea41c8e4b691ca5d1"
+      },
+      {
+        "id": "30a1ad5b8aa0dc074bf1",
+        "source": "overripe/overripe_0081.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/30a1ad5b8aa0dc074bf1.jpg",
+        "label": "labels/val/real_single/30a1ad5b8aa0dc074bf1.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            881.2698412698412,
+            935.1111111111111,
+            1219.5555555555557,
+            1183.4920634920634
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "30a1ad5b8aa0dc074bf1"
+        ],
+        "image_sha256": "2c4bce4d6dd8e063036a6ee79c78b49eb8a7948c0e4d86de3164e1a050440a88",
+        "label_sha256": "b29a88bdec74cf3f5c6386d3eb8f11a6f17009b7918c7ead0184ceb663428c06"
+      },
+      {
+        "id": "aedc9472f7ffed3c4530",
+        "source": "overripe/overripe_0087.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/aedc9472f7ffed3c4530.jpg",
+        "label": "labels/val/real_single/aedc9472f7ffed3c4530.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            894.984126984127,
+            962.031746031746,
+            1124.063492063492,
+            1215.4920634920634
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "aedc9472f7ffed3c4530"
+        ],
+        "image_sha256": "68e3a6648e7a75b4c6c0dec5b20766f93e8a8edec67d16dca70f6858b765041f",
+        "label_sha256": "6518a02e97726fedf742a1897e5543ec9553225dd4d34a9512ad1428faee1343"
+      },
+      {
+        "id": "dceb6245dad13ef33df6",
+        "source": "overripe/overripe_0095.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/dceb6245dad13ef33df6.jpg",
+        "label": "labels/val/real_single/dceb6245dad13ef33df6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            845.2063492063492,
+            917.3333333333333,
+            1121.5238095238096,
+            1146.4126984126983
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "dceb6245dad13ef33df6"
+        ],
+        "image_sha256": "c962a0c8e632872673224e11b97ec6096602b6a05f75edbd8da64f143a254e61",
+        "label_sha256": "173ba178cba41b18315f2f091b671034b404bf65b879e27d0f149bfb5db713a8"
+      },
+      {
+        "id": "61bd13b592675f94bf97",
+        "source": "overripe/overripe_0099.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/61bd13b592675f94bf97.jpg",
+        "label": "labels/val/real_single/61bd13b592675f94bf97.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            881.7777777777777,
+            1003.6825396825396,
+            1146.9206349206347,
+            1274.920634920635
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "61bd13b592675f94bf97"
+        ],
+        "image_sha256": "baae28453522dadd4d4f4b04096458c546e1d3c51c81dd969a54d166e03f6a2c",
+        "label_sha256": "3e63c936e2aa6e179f55e327c9ec2781d6b1908ec3cdf6800f0e95077f2d6796"
+      },
+      {
+        "id": "c103723e1eac156fd53c",
+        "source": "overripe/overripe_0108.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/c103723e1eac156fd53c.jpg",
+        "label": "labels/val/real_single/c103723e1eac156fd53c.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            873.6507936507936,
+            1022.9841269841269,
+            1155.047619047619,
+            1263.2380952380952
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "c103723e1eac156fd53c"
+        ],
+        "image_sha256": "329090d0ec859515445ef145fc3884e7e4991d29848123a7f44b22480784159f",
+        "label_sha256": "abde86af777e40ffa955fac9c799f3ed21cc61603dcdf1181e22e46a801d2ad4"
+      },
+      {
+        "id": "eab0da416dd65c0de322",
+        "source": "overripe/overripe_0113.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/eab0da416dd65c0de322.jpg",
+        "label": "labels/val/real_single/eab0da416dd65c0de322.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            903.1111111111111,
+            992.5079365079365,
+            1133.7142857142858,
+            1262.2222222222222
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "eab0da416dd65c0de322"
+        ],
+        "image_sha256": "d6e0802a8c507744dfc8406e1efaeee87ac24dd3dac2acdd22da8458d1eaa09e",
+        "label_sha256": "1f8c670d8e6c736972bd1b096d9b19d8dda80641c626eb5dcfe413dc9048e2e0"
+      },
+      {
+        "id": "88991ea80eba6b28ef0d",
+        "source": "overripe/overripe_0118.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/88991ea80eba6b28ef0d.jpg",
+        "label": "labels/val/real_single/88991ea80eba6b28ef0d.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            867.047619047619,
+            977.7777777777777,
+            1182.4761904761904,
+            1241.3968253968253
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "88991ea80eba6b28ef0d"
+        ],
+        "image_sha256": "bf41d00d4efe11f1053da01644ba732facc4cff0b55ae61771567ca964b00d1f",
+        "label_sha256": "d1ce05fbdbd3e62b6dd2da76f3d155b836f9a7ece7fbbf86ed5ff7a7e2aed391"
+      },
+      {
+        "id": "237b5ab80ea533ab0006",
+        "source": "overripe/overripe_0120.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/237b5ab80ea533ab0006.jpg",
+        "label": "labels/val/real_single/237b5ab80ea533ab0006.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            832.0,
+            947.8095238095237,
+            1150.4761904761904,
+            1171.8095238095239
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "237b5ab80ea533ab0006"
+        ],
+        "image_sha256": "d135720b0f47f895050005662d93f7fb2f2cca5a96e4b6854930205dfbd853e2",
+        "label_sha256": "dc5c53c8fb3036d5802c68f5364fdc7c1728b437f8251e4b92a6db732c4fdb17"
+      },
+      {
+        "id": "00adba0cc6f6de8d15ad",
+        "source": "overripe/overripe_0122.jpg",
+        "kind": "real_single",
+        "image": "images/val/real_single/00adba0cc6f6de8d15ad.jpg",
+        "label": "labels/val/real_single/00adba0cc6f6de8d15ad.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            837.0793650793651,
+            1008.2539682539682,
+            1105.2698412698412,
+            1261.7142857142856
+          ]
+        ],
+        "classes": [
+          2
+        ],
+        "source_ids": [
+          "00adba0cc6f6de8d15ad"
+        ],
+        "image_sha256": "212c2994fc869ef259032fc332eb0783b043f50d83e45459e19e19bb2c3d8eb6",
+        "label_sha256": "95c3eb92c1c5c4dee4e378e24c8cc5253409d1e5c91d7ece7ec529f97abc1fa1"
+      },
+      {
+        "id": "cf20872b6b9b9e008fb8",
+        "source": "test/immature_0007.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/cf20872b6b9b9e008fb8.jpg",
+        "label": "labels/val/real_multi/cf20872b6b9b9e008fb8.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            761.9047619047619,
+            123.93650793650792,
+            1005.2063492063492,
+            356.06349206349205
+          ],
+          [
+            0,
+            1252.063492063492,
+            652.6984126984127,
+            1443.5555555555554,
+            916.3174603174602
+          ],
+          [
+            0,
+            618.6666666666666,
+            323.04761904761904,
+            856.3809523809523,
+            581.0793650793651
+          ],
+          [
+            0,
+            944.7619047619047,
+            993.015873015873,
+            1166.7301587301586,
+            1255.111111111111
+          ],
+          [
+            0,
+            1117.968253968254,
+            1120.0,
+            1328.2539682539682,
+            1383.6190476190475
+          ],
+          [
+            0,
+            406.8571428571429,
+            1358.7301587301586,
+            657.2698412698412,
+            1581.7142857142856
+          ],
+          [
+            0,
+            759.8730158730159,
+            1586.7936507936506,
+            1014.8571428571428,
+            1822.984126984127
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ids": [
+          "cf20872b6b9b9e008fb8"
+        ],
+        "image_sha256": "90f7a4da6e3a6ff8d4309abb807b30925e35cb2c42ce2c52c93741c1a34ea015",
+        "label_sha256": "f2320c4292bdc9b592ce0c8c56b5329ed013bf623e34bdd38a41e9c427746896"
+      },
+      {
+        "id": "37ed254fa6ab25cb7edb",
+        "source": "test/immature_0012.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/37ed254fa6ab25cb7edb.jpg",
+        "label": "labels/val/real_multi/37ed254fa6ab25cb7edb.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            1109.3333333333333,
+            173.7142857142857,
+            1353.6507936507935,
+            498.7936507936508
+          ],
+          [
+            0,
+            425.1428571428571,
+            1179.4285714285713,
+            673.5238095238095,
+            1477.5873015873015
+          ],
+          [
+            0,
+            481.015873015873,
+            632.8888888888888,
+            751.7460317460317,
+            933.5873015873016
+          ],
+          [
+            0,
+            776.1269841269841,
+            683.6825396825396,
+            1006.2222222222222,
+            982.8571428571428
+          ],
+          [
+            0,
+            1166.7301587301586,
+            905.1428571428571,
+            1472.0,
+            1152.5079365079364
+          ],
+          [
+            0,
+            828.952380952381,
+            1041.2698412698412,
+            1101.7142857142858,
+            1317.079365079365
+          ]
+        ],
+        "classes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ids": [
+          "37ed254fa6ab25cb7edb"
+        ],
+        "image_sha256": "e3bb6b8d81be3588527426af557c49ee88ec005b0cbea5a23f226a1b1dac0115",
+        "label_sha256": "d506201ce4bd5c789a8a39975796d60c1b74f4eb223f0443977a48a641eb4985"
+      },
+      {
+        "id": "2a76a2c626ad13c19b5f",
+        "source": "test/immature_0015.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/2a76a2c626ad13c19b5f.jpg",
+        "label": "labels/val/real_multi/2a76a2c626ad13c19b5f.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            994.031746031746,
+            167.61904761904762,
+            1231.2380952380952,
+            468.8253968253968
+          ],
+          [
+            0,
+            1261.7142857142858,
+            303.23809523809524,
+            1515.1746031746031,
+            547.047619047619
+          ],
+          [
+            0,
+            1316.5714285714284,
+            680.1269841269841,
+            1602.031746031746,
+            954.4126984126983
+          ],
+          [
+            0,
+            883.8095238095237,
+            401.26984126984127,
+            1100.1904761904761,
+            700.952380952381
+          ],
+          [
+            0,
+            960.5079365079365,
+            884.3174603174602,
+            1233.2698412698412,
+            1123.5555555555554
+          ],
+          [
+            0,
+            973.7142857142857,
+            1256.126984126984,
+            1260.1904761904761,
+            1531.936507936508
+          ],
+          [
+            0,
+            796.952380952381,
+            1462.8571428571427,
+            1065.142857142857,
+            1725.968253968254
+          ],
+          [
+            0,
+            491.17460317460313,
+            1278.4761904761904,
+            795.936507936508,
+            1497.3968253968253
+          ],
+          [
+            0,
+            497.26984126984127,
+            922.9206349206348,
+            744.6349206349206,
+            1213.968253968254
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ids": [
+          "2a76a2c626ad13c19b5f"
+        ],
+        "image_sha256": "4f3b92b3ded0a9bd5977edb97c1980022cc30e42ff2898fb909f7f7cda66967a",
+        "label_sha256": "6a7d41f48d2ef8137d1fdda1a2f3606929c731f25fb10c26299c3439d8f44c9c"
+      },
+      {
+        "id": "1278d2c5c09fc5803e5e",
+        "source": "test/overripe_0004.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/1278d2c5c09fc5803e5e.jpg",
+        "label": "labels/val/real_multi/1278d2c5c09fc5803e5e.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            256.0,
+            0.0,
+            458.1587301587301,
+            234.66666666666666
+          ],
+          [
+            2,
+            909.2063492063492,
+            928.0,
+            1136.7619047619046,
+            1248.5079365079364
+          ]
+        ],
+        "classes": [
+          2,
+          2
+        ],
+        "source_ids": [
+          "1278d2c5c09fc5803e5e"
+        ],
+        "image_sha256": "8a9a712ce714956569ad83d29f3c01eb29dde0c06dc42f94d9673bc5d8d81104",
+        "label_sha256": "53160aadf0dd668733de1b02ae46ad45dd6d5d3ea1af237ae52bb7cc33f35e61"
+      },
+      {
+        "id": "94aed1038bc6aa42a8a0",
+        "source": "test/test-01_12.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/94aed1038bc6aa42a8a0.jpg",
+        "label": "labels/val/real_multi/94aed1038bc6aa42a8a0.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            953.6,
+            720.0,
+            1188.8000000000002,
+            934.4000000000001
+          ],
+          [
+            0,
+            876.8000000000001,
+            929.6,
+            1145.6,
+            1127.2
+          ],
+          [
+            0,
+            909.6,
+            1152.0,
+            1136.0,
+            1422.4
+          ],
+          [
+            0,
+            652.8,
+            1045.6000000000001,
+            873.6,
+            1318.4
+          ],
+          [
+            2,
+            594.4000000000001,
+            871.2,
+            796.8000000000001,
+            1026.4
+          ],
+          [
+            2,
+            416.0,
+            1096.8,
+            581.6,
+            1290.4
+          ],
+          [
+            2,
+            1338.4,
+            832.8000000000001,
+            1536.8000000000002,
+            1053.6000000000001
+          ],
+          [
+            2,
+            1088.8000000000002,
+            571.2,
+            1292.0,
+            774.4000000000001
+          ],
+          [
+            1,
+            1291.2,
+            648.8000000000001,
+            1555.2,
+            836.0
+          ],
+          [
+            1,
+            775.2,
+            528.0,
+            1034.4,
+            750.4000000000001
+          ],
+          [
+            1,
+            1120.8000000000002,
+            1264.8000000000002,
+            1372.8,
+            1430.4
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "source_ids": [
+          "94aed1038bc6aa42a8a0"
+        ],
+        "image_sha256": "6d85c936e1b67fc2709ca656d571a1683ff1335ad91fef440dfc7ed0bbde24f2",
+        "label_sha256": "df714994bd722e64d50865143adf3cd06d98de659c6e402cc8d7f70b8b052538"
+      },
+      {
+        "id": "e4874e75603667a4c541",
+        "source": "test/test_001.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/e4874e75603667a4c541.jpg",
+        "label": "labels/val/real_multi/e4874e75603667a4c541.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            640.8,
+            1082.4,
+            989.6,
+            1337.6000000000001
+          ],
+          [
+            1,
+            907.2,
+            1356.8000000000002,
+            1224.0,
+            1671.2
+          ],
+          [
+            1,
+            890.4000000000001,
+            917.6,
+            1136.8000000000002,
+            1229.6000000000001
+          ],
+          [
+            1,
+            610.4000000000001,
+            1444.0,
+            908.0,
+            1708.0
+          ],
+          [
+            0,
+            465.6,
+            895.2,
+            745.6,
+            1224.0
+          ],
+          [
+            1,
+            794.4,
+            443.20000000000005,
+            1121.6,
+            736.0
+          ],
+          [
+            1,
+            1552.8000000000002,
+            977.6,
+            1792.0,
+            1221.6000000000001
+          ],
+          [
+            1,
+            1605.6000000000001,
+            1220.8,
+            1788.8000000000002,
+            1476.8000000000002
+          ],
+          [
+            1,
+            1375.2,
+            1081.6000000000001,
+            1589.6000000000001,
+            1380.8000000000002
+          ],
+          [
+            1,
+            1161.6,
+            1259.2,
+            1454.4,
+            1560.0
+          ],
+          [
+            0,
+            1253.6,
+            742.4000000000001,
+            1583.2,
+            1040.8
+          ],
+          [
+            2,
+            760.8,
+            740.8000000000001,
+            1030.4,
+            942.4000000000001
+          ],
+          [
+            2,
+            1435.2,
+            1590.4,
+            1665.6000000000001,
+            1854.4
+          ],
+          [
+            2,
+            1011.2,
+            1675.2,
+            1258.4,
+            1900.0
+          ],
+          [
+            2,
+            844.0,
+            1617.6000000000001,
+            1013.6,
+            1770.4
+          ],
+          [
+            2,
+            896.0,
+            1208.8,
+            1082.4,
+            1432.8000000000002
+          ],
+          [
+            2,
+            1093.6,
+            651.2,
+            1292.8,
+            940.8000000000001
+          ],
+          [
+            2,
+            1444.0,
+            1377.6000000000001,
+            1597.6000000000001,
+            1574.4
+          ],
+          [
+            2,
+            1272.8000000000002,
+            1567.2,
+            1516.8000000000002,
+            1756.8000000000002
+          ],
+          [
+            2,
+            1112.8000000000002,
+            1054.4,
+            1262.4,
+            1279.2
+          ],
+          [
+            2,
+            1254.4,
+            1019.2,
+            1477.6000000000001,
+            1248.8000000000002
+          ]
+        ],
+        "classes": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "source_ids": [
+          "e4874e75603667a4c541"
+        ],
+        "image_sha256": "981549865a7d578bcc1b83f9f427b15b52c714e7126b6bf50f69bf1e02a8ab32",
+        "label_sha256": "03d81d8c7ccfcad0656c4389e7d8285f3b55303512b6c14741ef3214255db6a2"
+      },
+      {
+        "id": "823b3c5d1d69572befe2",
+        "source": "test/test_011.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/823b3c5d1d69572befe2.jpg",
+        "label": "labels/val/real_multi/823b3c5d1d69572befe2.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            1019.2,
+            612.0,
+            1302.4,
+            960.8000000000001
+          ],
+          [
+            0,
+            1496.8000000000002,
+            690.4000000000001,
+            1745.6000000000001,
+            964.0
+          ],
+          [
+            0,
+            1568.0,
+            960.8000000000001,
+            1778.4,
+            1209.6000000000001
+          ],
+          [
+            0,
+            1264.8000000000002,
+            708.0,
+            1492.8000000000002,
+            999.2
+          ],
+          [
+            1,
+            952.8000000000001,
+            200.0,
+            1280.8,
+            468.8
+          ],
+          [
+            1,
+            504.8,
+            612.0,
+            776.0,
+            916.8000000000001
+          ],
+          [
+            1,
+            684.0,
+            820.0,
+            1040.8000000000002,
+            1106.4
+          ],
+          [
+            1,
+            831.2,
+            1051.2,
+            1120.8000000000002,
+            1364.8000000000002
+          ],
+          [
+            0,
+            904.0,
+            400.0,
+            1053.6,
+            700.8000000000001
+          ],
+          [
+            1,
+            567.2,
+            1293.6000000000001,
+            820.8000000000001,
+            1576.8000000000002
+          ],
+          [
+            2,
+            484.0,
+            323.20000000000005,
+            719.2,
+            600.8000000000001
+          ],
+          [
+            2,
+            1061.6,
+            1604.0,
+            1256.0,
+            1839.2
+          ],
+          [
+            2,
+            1234.4,
+            1581.6000000000001,
+            1481.6000000000001,
+            1778.4
+          ],
+          [
+            2,
+            999.2,
+            1360.8000000000002,
+            1180.0,
+            1640.8000000000002
+          ],
+          [
+            2,
+            1172.0,
+            1395.2,
+            1459.2,
+            1558.4
+          ],
+          [
+            2,
+            1388.8,
+            916.8000000000001,
+            1664.0,
+            1179.2
+          ],
+          [
+            2,
+            1397.6000000000001,
+            552.0,
+            1592.0,
+            760.8000000000001
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "source_ids": [
+          "823b3c5d1d69572befe2"
+        ],
+        "image_sha256": "e1f885b05550e3c574a06a9d6866f289f7313b76f1b485697a3075b05ec7b20b",
+        "label_sha256": "76cb895787b7f8979b33cc7cefd010934d892d6fc8ddf2da0f01564baba71166"
+      },
+      {
+        "id": "a5eb49411280362fd0cd",
+        "source": "test/test_027.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/a5eb49411280362fd0cd.jpg",
+        "label": "labels/val/real_multi/a5eb49411280362fd0cd.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            467.20000000000005,
+            802.4000000000001,
+            738.4000000000001,
+            1148.8
+          ],
+          [
+            1,
+            887.2,
+            1088.8,
+            1200.0,
+            1442.4
+          ],
+          [
+            2,
+            701.6,
+            387.20000000000005,
+            967.2,
+            603.2
+          ],
+          [
+            2,
+            321.6,
+            505.6,
+            642.4000000000001,
+            754.4000000000001
+          ],
+          [
+            2,
+            692.0,
+            978.4000000000001,
+            916.8000000000001,
+            1215.2
+          ],
+          [
+            0,
+            792.0,
+            556.8000000000001,
+            1048.0,
+            914.4000000000001
+          ],
+          [
+            0,
+            1016.8000000000001,
+            896.0,
+            1347.2,
+            1193.6000000000001
+          ]
+        ],
+        "classes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "source_ids": [
+          "a5eb49411280362fd0cd"
+        ],
+        "image_sha256": "98f5db77bc5e37cd9fb0b4ac38e82c352c89ffb82e7ce0abd9ac0725bccb11ef",
+        "label_sha256": "1b85424cb2f66b706f324a298335ae87bc7742fd291123e4dfc939aacdd9ed54"
+      },
+      {
+        "id": "00c3585a99f31a45d057",
+        "source": "test/test_032.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/00c3585a99f31a45d057.jpg",
+        "label": "labels/val/real_multi/00c3585a99f31a45d057.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            1,
+            824.8000000000001,
+            668.8000000000001,
+            1033.6,
+            806.4000000000001
+          ],
+          [
+            1,
+            821.6,
+            808.0,
+            994.4000000000001,
+            984.0
+          ],
+          [
+            1,
+            998.4000000000001,
+            784.0,
+            1176.0,
+            927.2
+          ],
+          [
+            1,
+            865.6,
+            1004.8000000000001,
+            1047.2,
+            1200.8
+          ],
+          [
+            1,
+            1042.4,
+            1041.6000000000001,
+            1245.6,
+            1217.6000000000001
+          ],
+          [
+            1,
+            1157.6,
+            632.0,
+            1348.0,
+            765.6
+          ],
+          [
+            1,
+            1188.0,
+            764.0,
+            1357.6000000000001,
+            943.2
+          ],
+          [
+            1,
+            449.6,
+            1304.8000000000002,
+            612.0,
+            1500.0
+          ],
+          [
+            2,
+            599.2,
+            948.0,
+            756.8,
+            1127.2
+          ],
+          [
+            2,
+            892.8000000000001,
+            332.8,
+            1024.8000000000002,
+            454.40000000000003
+          ],
+          [
+            2,
+            1336.8,
+            680.8000000000001,
+            1448.0,
+            826.4000000000001
+          ],
+          [
+            2,
+            1037.6,
+            681.6,
+            1169.6,
+            793.6
+          ],
+          [
+            2,
+            804.0,
+            1418.4,
+            946.4000000000001,
+            1580.8000000000002
+          ],
+          [
+            2,
+            888.8000000000001,
+            1593.6000000000001,
+            1012.0,
+            1756.0
+          ],
+          [
+            2,
+            1172.0,
+            1320.8000000000002,
+            1304.8,
+            1472.8000000000002
+          ],
+          [
+            2,
+            1045.6,
+            1225.6000000000001,
+            1180.0,
+            1394.4
+          ],
+          [
+            2,
+            1259.2,
+            1010.4000000000001,
+            1458.4,
+            1156.0
+          ],
+          [
+            2,
+            1290.4,
+            912.0,
+            1440.8,
+            1010.4000000000001
+          ],
+          [
+            2,
+            1020.0,
+            904.0,
+            1162.4,
+            1060.8
+          ],
+          [
+            2,
+            770.4,
+            1004.8000000000001,
+            916.8000000000001,
+            1120.8
+          ],
+          [
+            2,
+            721.6,
+            1120.8,
+            888.0,
+            1241.6000000000001
+          ],
+          [
+            2,
+            735.2,
+            1260.0,
+            897.6,
+            1411.2
+          ],
+          [
+            2,
+            924.8000000000001,
+            1184.0,
+            1080.0,
+            1299.2
+          ],
+          [
+            2,
+            904.0,
+            1289.6000000000001,
+            1041.6,
+            1504.0
+          ],
+          [
+            2,
+            1027.2,
+            1539.2,
+            1192.0,
+            1720.8000000000002
+          ],
+          [
+            0,
+            1179.2,
+            1137.6000000000001,
+            1371.2,
+            1345.6000000000001
+          ],
+          [
+            2,
+            1129.9959716796875,
+            934.1722412109375,
+            1293.0360107421875,
+            1060.3082275390625
+          ]
+        ],
+        "classes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        "source_ids": [
+          "00c3585a99f31a45d057"
+        ],
+        "image_sha256": "dae58583092f84b53f3a0650ca8105de6b313679b3d6984f5bc88474753b706e",
+        "label_sha256": "2c8721dc1ca6cefdc26a9858bb52f75f4a24adae3f9a0ad859b5580c36239da5"
+      },
+      {
+        "id": "ba09365ff606d2cf8368",
+        "source": "test/test_034.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/ba09365ff606d2cf8368.jpg",
+        "label": "labels/val/real_multi/ba09365ff606d2cf8368.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            2,
+            1224.8000000000002,
+            820.8000000000001,
+            1365.6000000000001,
+            1012.8000000000001
+          ],
+          [
+            2,
+            909.6,
+            563.2,
+            1036.0,
+            732.8000000000001
+          ],
+          [
+            2,
+            520.0,
+            1029.6000000000001,
+            702.4000000000001,
+            1160.8
+          ],
+          [
+            2,
+            841.6,
+            1155.2,
+            1025.6,
+            1297.6000000000001
+          ],
+          [
+            2,
+            1016.8000000000001,
+            1207.2,
+            1152.0,
+            1372.0
+          ],
+          [
+            2,
+            659.2,
+            1327.2,
+            798.4,
+            1512.0
+          ],
+          [
+            2,
+            769.6,
+            1264.8000000000002,
+            937.6,
+            1406.4
+          ],
+          [
+            1,
+            1076.0,
+            1576.8000000000002,
+            1304.0,
+            1851.2
+          ],
+          [
+            1,
+            542.4000000000001,
+            469.6,
+            758.4000000000001,
+            652.8000000000001
+          ],
+          [
+            1,
+            704.0,
+            606.4,
+            884.0,
+            818.4000000000001
+          ],
+          [
+            1,
+            1144.0,
+            545.6,
+            1345.6000000000001,
+            742.4000000000001
+          ],
+          [
+            1,
+            965.6,
+            1037.6000000000001,
+            1183.2,
+            1214.4
+          ],
+          [
+            1,
+            1060.8000000000002,
+            866.4000000000001,
+            1219.2,
+            1051.2
+          ],
+          [
+            1,
+            1018.4000000000001,
+            656.8000000000001,
+            1231.2,
+            853.6
+          ],
+          [
+            1,
+            844.0,
+            786.4000000000001,
+            1060.8000000000002,
+            985.6
+          ],
+          [
+            1,
+            630.4000000000001,
+            1127.2,
+            834.4,
+            1324.8000000000002
+          ],
+          [
+            0,
+            720.0,
+            945.6,
+            962.4000000000001,
+            1149.6000000000001
+          ],
+          [
+            2,
+            628.4951171875,
+            810.5909423828125,
+            805.544921875,
+            1015.4093017578125
+          ]
+        ],
+        "classes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ],
+        "source_ids": [
+          "ba09365ff606d2cf8368"
+        ],
+        "image_sha256": "7d316873b609bfb658ff9a52d0cedc893bbf0b25e11cfed14149b118ebde2264",
+        "label_sha256": "da4b152169a351012a31754004cfa552c6e91be6efbed4cdfb88a5ea4a29fcd4"
+      },
+      {
+        "id": "ee34a67796c5fc4d1e00",
+        "source": "test/test_039.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/ee34a67796c5fc4d1e00.jpg",
+        "label": "labels/val/real_multi/ee34a67796c5fc4d1e00.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            693.6,
+            1280.0,
+            976.0,
+            1484.8000000000002
+          ],
+          [
+            0,
+            598.4000000000001,
+            1052.0,
+            836.0,
+            1275.2
+          ],
+          [
+            1,
+            449.6,
+            1164.0,
+            700.0,
+            1410.4
+          ],
+          [
+            1,
+            906.4000000000001,
+            722.4000000000001,
+            1155.2,
+            940.8000000000001
+          ],
+          [
+            1,
+            783.2,
+            852.0,
+            1004.0,
+            1080.8
+          ],
+          [
+            1,
+            757.6,
+            1647.2,
+            1048.8000000000002,
+            1880.8000000000002
+          ],
+          [
+            1,
+            1164.8000000000002,
+            1305.6000000000001,
+            1459.2,
+            1529.6000000000001
+          ],
+          [
+            1,
+            1277.6,
+            1005.6,
+            1478.4,
+            1295.2
+          ],
+          [
+            1,
+            1125.6,
+            642.4000000000001,
+            1308.8,
+            884.0
+          ],
+          [
+            2,
+            1000.8000000000001,
+            936.8000000000001,
+            1232.0,
+            1134.4
+          ],
+          [
+            2,
+            1233.6,
+            818.4000000000001,
+            1472.8,
+            1022.4000000000001
+          ],
+          [
+            2,
+            827.2,
+            1083.2,
+            1040.8000000000002,
+            1296.0
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "source_ids": [
+          "ee34a67796c5fc4d1e00"
+        ],
+        "image_sha256": "b5fee629717f1a8db27c7518981d1169bb502c74bb5e005acc8791ea640576c3",
+        "label_sha256": "8e6e8d12f03d287a7e9c82c00ce1fa4a54733fafeef938af2eb931469f8328a7"
+      },
+      {
+        "id": "418bd1a18e75dfeeb6e6",
+        "source": "test/test_049.jpg",
+        "kind": "real_multi",
+        "image": "images/val/real_multi/418bd1a18e75dfeeb6e6.jpg",
+        "label": "labels/val/real_multi/418bd1a18e75dfeeb6e6.txt",
+        "width": 2048,
+        "height": 2048,
+        "boxes": [
+          [
+            0,
+            964.0,
+            584.0,
+            1189.6,
+            820.0
+          ],
+          [
+            0,
+            1005.6,
+            1046.4,
+            1217.6,
+            1304.8000000000002
+          ],
+          [
+            0,
+            610.4000000000001,
+            1193.6000000000001,
+            822.4,
+            1472.0
+          ],
+          [
+            0,
+            540.0,
+            811.2,
+            778.4,
+            1062.4
+          ],
+          [
+            1,
+            738.4000000000001,
+            704.8000000000001,
+            940.0,
+            955.2
+          ],
+          [
+            1,
+            1175.2,
+            850.4000000000001,
+            1416.8,
+            1115.2
+          ],
+          [
+            0,
+            944.0,
+            807.2,
+            1172.0,
+            1041.6000000000001
+          ],
+          [
+            1,
+            747.2,
+            1048.0,
+            998.4000000000001,
+            1272.8000000000002
+          ]
+        ],
+        "classes": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "source_ids": [
+          "418bd1a18e75dfeeb6e6"
+        ],
+        "image_sha256": "b5a3d8183c9fc84f3f5fdefcfdbcc861bf8e5204096847bd72f821ded1aec3f3",
+        "label_sha256": "fddcf3448d2512b4cb054663a57c8a0d795cc08a78116c5a53d8460b55ea06ff"
+      }
+    ]
+  },
+  "test_used": false,
+  "train_modified": false,
+  "revision_fingerprint": "56683022f64ca2c1f65d3927d9d9393b4a9da5ab5388f0d9ed6ac27e59a8af4f"
+}

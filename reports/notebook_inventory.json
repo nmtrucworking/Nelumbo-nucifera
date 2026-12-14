@@ -1,0 +1,266 @@
+{
+  "notebooks": [
+    {
+      "old_path": "lotus_bbox_annotation.ipynb",
+      "path": "notebooks/01_data/lotus_bbox_annotation.ipynb",
+      "cells": 19,
+      "code_cells": 12,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "bc628b92f5cb6421cc0f14eb6a1d1d4faa9301ab5ab741204a519456ec0fae3a",
+      "sha256_after": "bdacfcb7bcd64fd20a07355fddfad7f896cf464d94df8643492a4de8f0e84c7f"
+    },
+    {
+      "old_path": "lotus_dataset_stats.ipynb",
+      "path": "notebooks/01_data/lotus_dataset_stats.ipynb",
+      "cells": 13,
+      "code_cells": 6,
+      "outputs": 8,
+      "status": "current_workflow",
+      "sha256_before": "f50a376b38c81445e0f3b32d1246071a70e7ee25cdf15d3fd6b07574a637a5ca",
+      "sha256_after": "58c86d28bc1e30b90b6a04851d854d066ca60f26f79ac4d36addb04ccb419ad9"
+    },
+    {
+      "old_path": "lotus_appearance_training.ipynb",
+      "path": "notebooks/02_analysis/lotus_appearance_training.ipynb",
+      "cells": 25,
+      "code_cells": 11,
+      "outputs": 24,
+      "status": "current_workflow",
+      "sha256_before": "cd90cf54a2656f78fb4d78f20a46a1f27f8000789e20bd792d062f8a5ac42079",
+      "sha256_after": "bf3ac0c0b4c13c16f64217488841c17f4adc64328ec58981ffc0ee5eea895ad0"
+    },
+    {
+      "old_path": "lotus_shape_geometry_analysis.ipynb",
+      "path": "notebooks/02_analysis/lotus_shape_geometry_analysis.ipynb",
+      "cells": 22,
+      "code_cells": 10,
+      "outputs": 19,
+      "status": "current_workflow",
+      "sha256_before": "2335b1d2236bd6bbccf08e2708a8aacff3cd9817dca71d55ca77169f798e46db",
+      "sha256_after": "7ef177bcc4f249f99d9f423d28a261055d0996fc0431c7e14382af0f6907cc85"
+    },
+    {
+      "old_path": "lotus_surface_texture_analysis.ipynb",
+      "path": "notebooks/02_analysis/lotus_surface_texture_analysis.ipynb",
+      "cells": 23,
+      "code_cells": 11,
+      "outputs": 21,
+      "status": "current_workflow",
+      "sha256_before": "56565d4fa3037635a638c8a14965485feb26e48529c014bec4aeb7b3517c17cf",
+      "sha256_after": "262ffadd78ead8c36d4f3037bb8769facf04995f177d0697a7b90b81721d1456"
+    },
+    {
+      "old_path": "lotus_local_morphology_analysis.ipynb",
+      "path": "notebooks/02_analysis/lotus_local_morphology_analysis.ipynb",
+      "cells": 22,
+      "code_cells": 10,
+      "outputs": 22,
+      "status": "current_workflow",
+      "sha256_before": "217056f05de283bee863ff71402ae9ebe56901d60f9e86d7be0c9c2a31d40c86",
+      "sha256_after": "372b9b008b95c2a69a8164228bfdd5de0dde017174c41e6bbeb049de6cf89f3f"
+    },
+    {
+      "old_path": "lotus_model_explainability.ipynb",
+      "path": "notebooks/02_analysis/lotus_model_explainability.ipynb",
+      "cells": 22,
+      "code_cells": 10,
+      "outputs": 11,
+      "status": "current_workflow",
+      "sha256_before": "5e20e902b5175bc012fa386071aee4356b7ca5f45cb2183edb8f1bff26f296e4",
+      "sha256_after": "c7c6e9505e4a8cb8cc9e22039b4aa375e6e888b48bc69e4d148c52baa0ad535d"
+    },
+    {
+      "old_path": "lotus_yolo_training.ipynb",
+      "path": "notebooks/03_training/full/lotus_yolo_training.ipynb",
+      "cells": 30,
+      "code_cells": 15,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "bd5d637fda210702df87c7bb8ec9234baa2bfe9bf2cd2201eeb08c65ad198cda",
+      "sha256_after": "2ff3a15a9c18a4927049ee2254f675cb9f1ff4b95ef29187b96743530ba84785"
+    },
+    {
+      "old_path": "lotus_yolov8_training.ipynb",
+      "path": "notebooks/03_training/full/lotus_yolov8_training.ipynb",
+      "cells": 26,
+      "code_cells": 12,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "8e449d2b340d60fca1f84e06c0a71481d79abfc5c96b7fee9ae94ea1839c835d",
+      "sha256_after": "abb9b020bc16411c758e10cd3104e4eb4a58588fdf72a66f0fb87926d44434b8"
+    },
+    {
+      "old_path": "lotus_yolo26_training.ipynb",
+      "path": "notebooks/03_training/full/lotus_yolo26_training.ipynb",
+      "cells": 26,
+      "code_cells": 12,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "68d96af8763797991cc6bc1f8b722cc69fa317b4133bd2a61f699e6c2c34817a",
+      "sha256_after": "a646202ef511faf88dedc0a60d58c69812f61536cecb5c0d57ec368a63c568d5"
+    },
+    {
+      "old_path": "lotus_rtdetr_training.ipynb",
+      "path": "notebooks/03_training/full/lotus_rtdetr_training.ipynb",
+      "cells": 24,
+      "code_cells": 11,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "ee2e7c386ed7be9abf82c84c7c18c3c916b56fbf4cea73f94dd6da35e93269cf",
+      "sha256_after": "e05a1b9ba4b825c88b7cffaf95d3a037f8772938c3c4cebbf92857c4970379bc"
+    },
+    {
+      "old_path": "core_training/core_yolo11n_training.ipynb",
+      "path": "notebooks/03_training/core/core_yolo11n_training.ipynb",
+      "cells": 25,
+      "code_cells": 12,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "16b5a466ed2dac6d9349af78baa4665df92c8f150af8ddc50891a5dbe87fc6a5",
+      "sha256_after": "18238a8e88bb301d408fd5f53ac260a1475c757c6aa241788d6d4457639dc1a2"
+    },
+    {
+      "old_path": "core_training/core_yolov8n_training.ipynb",
+      "path": "notebooks/03_training/core/core_yolov8n_training.ipynb",
+      "cells": 18,
+      "code_cells": 8,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "367e8f338b772c8ce772dcb73908f76e6a3e80093cd93bc115d3ae0bbdb6eeaf",
+      "sha256_after": "3cc8621508b013a71e99632e1d518e342eae908ae8f17eb76cc35d7760cfc46d"
+    },
+    {
+      "old_path": "core_training/core_yolo26x_training.ipynb",
+      "path": "notebooks/03_training/core/core_yolo26x_training.ipynb",
+      "cells": 18,
+      "code_cells": 8,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "1525fe598842e52ed7028912c398fee9930a9198e00d02c9b8e342b33e6d24b2",
+      "sha256_after": "e4682097a54a0260f5da1651807b298c46bb4bcae66de8dce23ffdefb7d7016e"
+    },
+    {
+      "old_path": "core_training/core_rtdetr_x_training.ipynb",
+      "path": "notebooks/03_training/core/core_rtdetr_x_training.ipynb",
+      "cells": 18,
+      "code_cells": 8,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "e4aa56bdb0de183ee4ade38920c43f308bdc99f32d9b6c56dee249a14acb454f",
+      "sha256_after": "59311cced6555d7bf7a1a867f17f1fc224615da01e74463793cb46a0ca16e96f"
+    },
+    {
+      "old_path": "yolo11_recovery.ipynb",
+      "path": "notebooks/03_training/recovery/yolo11_recovery.ipynb",
+      "cells": 13,
+      "code_cells": 12,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "f4aaf126ab52cf5e61e226a40a6da4ea19107ec9f3bd06d6770d8cfeb53d36ea",
+      "sha256_after": "ed6f1d996c6b1dd93cab5369a2b769c56d485a2471f08ea419c56c5a32e1634c"
+    },
+    {
+      "old_path": "lotus_media_pipeline.ipynb",
+      "path": "notebooks/04_inference/lotus_media_pipeline.ipynb",
+      "cells": 10,
+      "code_cells": 6,
+      "outputs": 6,
+      "status": "current_workflow",
+      "sha256_before": "fb0ac10599d71881e48f1c85d07a3a55a5393414675abeacd22f9dd8fca5deaf",
+      "sha256_after": "b587d25168f930cf006c532554d4006e101ee758f173719753d4d9d173a178aa"
+    },
+    {
+      "old_path": "lotus_yolo_test_single.ipynb",
+      "path": "notebooks/04_inference/lotus_yolo_test_single.ipynb",
+      "cells": 13,
+      "code_cells": 6,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "111d0857a48bb6b45f500942c8547a00fc00637ac3dc0af07411dd2df0e45841",
+      "sha256_after": "27c91c721a6533f955ebe2d39eed4447a08fa58f93809a6b0d3612bbf25215a6"
+    },
+    {
+      "old_path": "lotus_yolo_predict_test.ipynb",
+      "path": "notebooks/04_inference/lotus_yolo_predict_test.ipynb",
+      "cells": 12,
+      "code_cells": 6,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "ce800b0057e86431176f4f9e6150e328fe228f43208d33b51dc43132e75c1278",
+      "sha256_after": "e2497d49d1c6b34aa5e184f2938234811851315b81952160ec6f257bffeee380"
+    },
+    {
+      "old_path": "lotus_yolo_video_test.ipynb",
+      "path": "notebooks/04_inference/lotus_yolo_video_test.ipynb",
+      "cells": 8,
+      "code_cells": 4,
+      "outputs": 0,
+      "status": "current_workflow",
+      "sha256_before": "fb3d24493daf8f38a88614396a83ee77200d0e5924814e22028ed138a8238c97",
+      "sha256_after": "22d48e2fe0626b517f3426d45ba78872dc9118705d6de57d95a0e11a8c8dffb8"
+    },
+    {
+      "old_path": "lotus_dataset_construction.ipynb",
+      "path": "notebooks/archive/lotus_dataset_construction.ipynb",
+      "cells": 48,
+      "code_cells": 27,
+      "outputs": 26,
+      "status": "historical_blocked",
+      "sha256_before": "a456c96659d6afe4851bb82bfa2e01570c37e4740448a5305b207ee73b69dcfc",
+      "sha256_after": "8da3c4d0c97832b3a12317ccd310feb8ce1c714c67805322c6f8ff8d3e05c072"
+    },
+    {
+      "old_path": "lotus_yolo_compare.ipynb",
+      "path": "notebooks/archive/lotus_yolo_compare.ipynb",
+      "cells": 26,
+      "code_cells": 15,
+      "outputs": 5,
+      "status": "historical_blocked",
+      "sha256_before": "4371924a6261514790a764edd8dd9604d68386516314084e08e8af7ea3e0ad89",
+      "sha256_after": "4371924a6261514790a764edd8dd9604d68386516314084e08e8af7ea3e0ad89"
+    },
+    {
+      "old_path": "lotus_paper_figures.ipynb",
+      "path": "notebooks/archive/lotus_paper_figures.ipynb",
+      "cells": 33,
+      "code_cells": 16,
+      "outputs": 1,
+      "status": "historical_blocked",
+      "sha256_before": "241c1e9791ae6b2abf565964ef42d3f085195bf0a0c4073925441a6f90dbfa0e",
+      "sha256_after": "241c1e9791ae6b2abf565964ef42d3f085195bf0a0c4073925441a6f90dbfa0e"
+    },
+    {
+      "old_path": "core_training/core_status_report.ipynb",
+      "path": "notebooks/archive/core_status_report.ipynb",
+      "cells": 12,
+      "code_cells": 5,
+      "outputs": 4,
+      "status": "historical_blocked",
+      "sha256_before": "ddd76f218a1e4488522d9e2c3bb610d3c3956abc55bf293f5c1d3be58203344b",
+      "sha256_after": "ddd76f218a1e4488522d9e2c3bb610d3c3956abc55bf293f5c1d3be58203344b"
+    }
+  ],
+  "execution_snapshots": [
+    {
+      "path": "runs/detect/last/Bản_sao_của_lotus_yolo_training.ipynb",
+      "sha256": "df79bef04fb0068ffee98c0eebcc6bfa70df04153db6c33945076e3852b7c019"
+    },
+    {
+      "path": "runs/detect/v8_/lotus_yolo_training.ipynb",
+      "sha256": "31591e7c461c61c5064cb77b9297d4f49aac166351fe1d09f1e8cff2f89b7e62"
+    },
+    {
+      "path": "runs/executions/v6_20261208_234625/lotus_yolo_compare.ipynb",
+      "sha256": "0362ce4e6b05387d6b28dd15c95afcf3bf5304f7c6f6e572cb167bca7687cb1f"
+    },
+    {
+      "path": "runs/executions/v6_20261208_234625/lotus_yolo_video_test.ipynb",
+      "sha256": "b892a4afc22742b078c2ee20d43a204164ce061e43585323697e53aba665b9c3"
+    },
+    {
+      "path": "runs/yolo11 (1).ipynb",
+      "sha256": "a563f1bb386f508813e4b9b9c4128163f3f5b5c572ccf186bcb6d1968b41db85"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+model,protocol,split,images,gt_objects,op_macro_f1,immature_to_mature,immature_gt,mature_to_immature,mature_gt,unmatched_predictions,ignored_predictions
+parent,strict_no_ignore,val,115,248,0.9459352495397866,4,84,3,85,12,0
+parent,strict_no_ignore,val_real_multi,12,145,0.9442433854804989,2,44,1,46,8,0
+parent,review_ignore_regions,val,115,248,0.9531111085745883,4,84,3,85,8,4
+parent,review_ignore_regions,val_real_multi,12,145,0.9576689425299715,2,44,1,46,4,4
+candidate,strict_no_ignore,val,115,248,0.9434845531336759,4,84,3,85,13,0
+candidate,strict_no_ignore,val_real_multi,12,145,0.9389735324230353,2,44,1,46,10,0
+candidate,review_ignore_regions,val,115,248,0.9529017354068063,4,84,3,85,8,5
+candidate,review_ignore_regions,val_real_multi,12,145,0.9547205395815684,2,44,1,46,5,5

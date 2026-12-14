@@ -27,3 +27,7 @@ Chi tiết nguồn → tệp đích, SHA256, các xung đột và vị trí bả
 ## Runs15 — YOLO11n multi_cls_only
 
 Đã nhập136 tệp/59.289.467 bytes, kiểm chứng SHA256 và giữ nguồn Downloads. Mô hình thực tế YOLO11n; cấu hình50/12, hoàn tất18 epochs, best6. View804 ảnh khớp local;64.297 tham số classification trainable. Candidate không đạt guard vì F1 giảm và nhầm immature → mature tăng; giữ parent. [Báo cáo](yolo11_refinement/RUNS15_REVIEW.md), [manifest](runs15_import.json).
+
+## Pair-margin checkpoint
+
+Đã nhập11 tệp/6.359.749 bytes từ `yolo11n_ft_pair_margin_cls_ep48_e50_checkpoint` vào run YOLO11n tương ứng; SHA256 đã đối chiếu, giữ nguồn. Best epoch6, train18/50, keep_parent. [Báo cáo](yolo11_refinement/PAIR_MARGIN_RESULT.md), [manifest](yolo11_refinement/pair_margin_import.json).

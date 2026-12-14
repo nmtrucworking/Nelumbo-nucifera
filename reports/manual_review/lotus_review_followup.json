@@ -1,0 +1,60 @@
+{
+  "schema": "lotus_manual_review_followup_v1",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "checkpoint_sha256": {
+    "parent": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+    "candidate": "6eaedd1a4330cf520c1043d81688955311fd90bd7ff7dad2a9aadf0b8e9a86ae"
+  },
+  "reviewed_at": "2026-12-14T16:56:00.859Z",
+  "label_policy": {},
+  "decisions": {
+    "cf20872b6b9b9e008fb8:gt:1:round2": {
+      "note": "xoá",
+      "verdict": "uncertain",
+      "proposed_label": "",
+      "bbox_status": ""
+    },
+    "ba09365ff606d2cf8368:fp:parent:16:round2": {
+      "proposed_label": "2",
+      "verdict": "change_label",
+      "bbox_status": "",
+      "note": ""
+    },
+    "00c3585a99f31a45d057:fp:parent:26:round2": {
+      "verdict": "change_label",
+      "proposed_label": "2",
+      "bbox_status": "",
+      "note": ""
+    },
+    "823b3c5d1d69572befe2:fp:parent:16:round2": {
+      "note": "xoá",
+      "verdict": "",
+      "proposed_label": "",
+      "bbox_status": ""
+    },
+    "e4874e75603667a4c541:fp:candidate:24:round2": {
+      "note": "xoá",
+      "verdict": "",
+      "proposed_label": "",
+      "bbox_status": ""
+    },
+    "e4874e75603667a4c541:fp:candidate:23:round2": {
+      "note": "xoá",
+      "verdict": "",
+      "proposed_label": "",
+      "bbox_status": ""
+    },
+    "2a76a2c626ad13c19b5f:fp:parent:9:round2": {
+      "note": "xoá",
+      "verdict": "",
+      "proposed_label": "",
+      "bbox_status": ""
+    },
+    "2a76a2c626ad13c19b5f:gt:4:round2": {
+      "note": "xoá",
+      "verdict": "",
+      "proposed_label": "",
+      "bbox_status": ""
+    }
+  }
+}

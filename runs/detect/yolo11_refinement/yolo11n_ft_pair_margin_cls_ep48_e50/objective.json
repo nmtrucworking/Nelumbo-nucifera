@@ -1,0 +1,13 @@
+{
+  "name": "assigned_positive_pair_margin_v1",
+  "weight": 0.25,
+  "margin_logits": 0.5,
+  "classes": [
+    "immature",
+    "mature",
+    "overripe"
+  ],
+  "normalization": "native YOLO target_scores_sum",
+  "targets": "TAL soft positive targets; no validation mining",
+  "inference": "native YOLO; no reranking"
+}

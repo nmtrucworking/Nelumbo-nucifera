@@ -66,6 +66,33 @@ class _FakeDetector:
 
 
 class LotusVideoTests(unittest.TestCase):
+    def test_window_vote_can_abstain_then_change_without_lifetime_lock(self):
+        agg=TrackAggregator(min_track_frames=3,vote_window=3,min_vote_share=.8,min_track_seconds=.4,source_fps=10)
+        for i,cid in enumerate([0,0,0,1,1,1]):
+            agg.update(i*2,[dict(track_id=7,raw_cls_id=cid,conf=.9,xyxy=(0,0,10,10))])
+            if i==3:self.assertFalse(agg.is_confirmed(7))
+        self.assertEqual(agg.resolved_class_id(7),1)
+        self.assertTrue(agg.is_confirmed(7))
+        self.assertEqual(agg.export_tracks()[0]['observations_in_vote'],3)
+        self.assertEqual(agg.stable_class_switches,1)
+
+    def test_source_sampling_and_raw_stable_audit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'v.mp4';w=cv2.VideoWriter(str(p),cv2.VideoWriter_fourcc(*'mp4v'),15,(64,64))
+            for _ in range(30):w.write(np.full((64,64,3),100,dtype=np.uint8))
+            w.release()
+            out=Path(tmp)/'out';cfg=VideoRunConfig(input_size=128,sample_fps=2.5,device='cpu',save_video=False,
+                vote_window=3,min_track_frames=3,min_track_seconds=.4,min_vote_share=.65)
+            result=run_video_pipeline(_FakeDetector(),p,out,cfg)
+            logs=[json.loads(s) for s in (out/'frame_counts.jsonl').read_text().splitlines()]
+            self.assertEqual([r['frame'] for r in logs],[0,6,12,18,24])
+            self.assertEqual([r['timestamp_sec'] for r in logs],[0,.4,.8,1.2,1.6])
+            self.assertEqual(result['meta']['source_sampling_fps'],2.5)
+            self.assertEqual(logs[2]['detections'][0]['raw_class'],'mature')
+            self.assertEqual(logs[2]['detections'][0]['stable_class'],'immature')
+            self.assertEqual(result['meta']['stable_class_switches'],0)
+            with self.assertRaises(ValueError):VideoRunConfig(sample_fps=5,frame_stride=2).validate()
+
     def test_preprocess_preserves_bgr_channels_and_letterbox_padding(self):
         # Pure blue in BGR = (255, 0, 0). If R/B were swapped, center pixel would turn red (0, 0, 255).
         frame = np.zeros((160, 90, 3), dtype=np.uint8)

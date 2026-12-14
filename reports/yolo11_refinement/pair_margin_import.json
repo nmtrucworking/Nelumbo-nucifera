@@ -1,0 +1,82 @@
+{
+  "source": "/Users/nguyenminhtruc-mac/Downloads/yolo11n_ft_pair_margin_cls_ep48_e50_checkpoint",
+  "actual_model": "YOLO11n",
+  "profile": "pair_margin_cls",
+  "sources_retained": true,
+  "files_verified": 11,
+  "bytes_verified": 6359749,
+  "best_pt_sha256": "6eaedd1a4330cf520c1043d81688955311fd90bd7ff7dad2a9aadf0b8e9a86ae",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "training_view_fingerprint": "3c0e3b2e906fb1989f029175d79f405657509b7a7d407b03ce52b92ff6dbb89f",
+  "epochs_completed": 18,
+  "best_epoch": 6,
+  "decision": "keep_parent",
+  "files": [
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/args.yaml",
+      "source_relative": "args.yaml",
+      "sha256": "6b0be7a321fe8e671bfaa984a9fe5250c1bc1be0351e29754c2a472d6afa7ac0",
+      "bytes": 2152
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/experiment.json",
+      "source_relative": "experiment.json",
+      "sha256": "2c68b2189ef9863d89c412a3aa556271329d937b19a286f712626baec979b7d8",
+      "bytes": 306173
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/objective.json",
+      "source_relative": "objective.json",
+      "sha256": "4d61708818f422855ae5e6192d804718e433061bd6a327130b3ed8e6784fcba4",
+      "bytes": 316
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/parent_validation_operating_point.csv",
+      "source_relative": "parent_validation_operating_point.csv",
+      "sha256": "6e3c7f37686e39b65daa5c1e0cc1ffffdf3245177588f00323aa193b0cfff176",
+      "bytes": 1226
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/parent_validation_operating_point_per_image.csv",
+      "source_relative": "parent_validation_operating_point_per_image.csv",
+      "sha256": "0f4d2bde153dc4a6e045d4c6a1ad22185353283b2713abdd6228455b586811dc",
+      "bytes": 23371
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/results.csv",
+      "source_relative": "results.csv",
+      "sha256": "7402c0979a8dad9f35c6a9bf0217f0a78e057950eced1e234d86a709ba4554f9",
+      "bytes": 2423
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/trainability.json",
+      "source_relative": "trainability.json",
+      "sha256": "259b40204c63556d1ef5a3810ce5210f739c4997f0190f2aca58a9196f9d9d0f",
+      "bytes": 2152
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/validation_operating_point.csv",
+      "source_relative": "validation_operating_point.csv",
+      "sha256": "0516978001d4b452370da9be2914fcd8e4ee1ce18151012270828ff0375f551e",
+      "bytes": 1550
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/validation_operating_point_per_image.csv",
+      "source_relative": "validation_operating_point_per_image.csv",
+      "sha256": "438d3942060d118615a6dfeac788d10a5dffc6e62517467976616937fa4b2fd7",
+      "bytes": 38245
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/validation_selection.json",
+      "source_relative": "validation_selection.json",
+      "sha256": "59d10681410c2db47283bedc1537789a2af93021ecc70b07e9554cb981838866",
+      "bytes": 1699
+    },
+    {
+      "path": "runs/detect/yolo11_refinement/yolo11n_ft_pair_margin_cls_ep48_e50/weights/best.pt",
+      "source_relative": "weights/best.pt",
+      "sha256": "6eaedd1a4330cf520c1043d81688955311fd90bd7ff7dad2a9aadf0b8e9a86ae",
+      "bytes": 5980442
+    }
+  ]
+}
