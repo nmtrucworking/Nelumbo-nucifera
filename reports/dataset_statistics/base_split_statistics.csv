@@ -1,0 +1,4 @@
+﻿split,images,negative,single,multi,multi_pct,boxes,mean_boxes,min_boxes,max_boxes,immature,mature,overripe
+train,415,0,413,2,0.48,417,1.005,1,2,138,183,96
+val,104,0,103,1,0.96,105,1.01,1,2,34,46,25
+test,102,0,28,74,72.55,959,9.402,1,30,260,359,340

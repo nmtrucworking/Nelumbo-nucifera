@@ -1,0 +1,10 @@
+﻿run,split,real,synthetic,total,synthetic_pct
+yolo11n_lotus_appearance_v7_chroma_crop2048-2,train,415,600,1015,59.11
+yolo11n_lotus_appearance_v7_chroma_crop2048-2,val_combined,104,80,184,43.48
+yolo11n_lotus_appearance_v7_chroma_crop2048-2,test,102,0,102,0.0
+yolo26x_lotus_appearance_v7_chroma_v2_crop2048,train,415,600,1015,59.11
+yolo26x_lotus_appearance_v7_chroma_v2_crop2048,val_combined,104,80,184,43.48
+yolo26x_lotus_appearance_v7_chroma_v2_crop2048,test,102,0,102,0.0
+yolo26x_lotus_appearance_v7_chroma_v3_crop2048,train,415,600,1015,59.11
+yolo26x_lotus_appearance_v7_chroma_v3_crop2048,val_combined,104,80,184,43.48
+yolo26x_lotus_appearance_v7_chroma_v3_crop2048,test,102,0,102,0.0

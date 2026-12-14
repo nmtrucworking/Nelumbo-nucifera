@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "class_names": [
+    "immature",
+    "mature",
+    "overripe"
+  ],
+  "standard": "yolo_dataset_rebalanced2048_colorpreserve",
+  "datasets": [
+    {
+      "path": "yolo_dataset_rebalanced2048_colorpreserve",
+      "role": "frozen_standard",
+      "images": 1301,
+      "description": "Dataset duy nhất cho train/validation/test; read/audit only, no automatic regeneration."
+    },
+    {
+      "path": "dataset",
+      "role": "original_source",
+      "description": "Ảnh/JSON gốc, video và ảnh tạm; giữ để truy vết và sửa nhãn. Không dùng trực tiếp làm export huấn luyện."
+    }
+  ],
+  "provenance": "yolo_dataset_rebalanced2048_colorpreserve/provenance",
+  "experiment_snapshots": "runs/**/evaluation_data*: historical evaluation evidence, not training datasets"
+}

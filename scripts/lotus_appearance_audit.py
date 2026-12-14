@@ -95,7 +95,11 @@ def run(data, output, source=None):
     cv2.setNumThreads(1)
     cv2.setRNGSeed(42)
     data, output = Path(data).resolve(), Path(output).resolve()
-    manifest, fingerprint = audit_dataset(data)
+    if (data / 'complete_manifest.json').is_file():
+        from scripts.lotus_complete_dataset import load_standard_dataset
+        _, fingerprint, manifest = load_standard_dataset(data)
+    else:
+        manifest, fingerprint = audit_dataset(data)
     output.mkdir(parents=True, exist_ok=True)
     (output/'mask_preview').mkdir(exist_ok=True)
     counts, objects, hashes, source_errors = [], [], [], []
@@ -114,7 +118,7 @@ def run(data, output, source=None):
                         source_errors.append(str(p))
             if split == 'test':
                 continue
-            path = data/'images'/split/(record['id']+'.jpg')
+            path = data / record['image'] if 'image' in record else data/'images'/split/(record['id']+'.jpg')
             image = cv2.imread(str(path))
             if image is None or image.shape[1::-1] != (record['width'], record['height']):
                 raise ValueError(f'Unreadable image/wrong dimensions: {path}')
@@ -184,7 +188,7 @@ def run(data, output, source=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--data',type=Path,default=Path('yolo_dataset_v3_crop2048'))
+    parser.add_argument('--data',type=Path,default=Path('yolo_dataset_rebalanced2048_colorpreserve'))
     parser.add_argument('--output',type=Path,default=Path('reports/appearance_v7'))
     parser.add_argument('--source',type=Path,help='Optional processed source tree to verify against manifest')
     args = parser.parse_args()

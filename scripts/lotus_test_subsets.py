@@ -95,6 +95,7 @@ def resolve_test_manifest(data_dir: Path, base_manifest_dir: Path | None = None)
         candidates.append(Path(base_manifest_dir) / 'manifest.json')
     data_dir = Path(data_dir)
     candidates.extend([
+        data_dir / 'complete_manifest.json',
         data_dir / 'manifest.json',
         data_dir.parent / 'yolo_dataset_v3_crop2048' / 'manifest.json',
         data_dir.parent / 'yolo_dataset_v3' / 'manifest.json',
@@ -107,6 +108,20 @@ def resolve_test_manifest(data_dir: Path, base_manifest_dir: Path | None = None)
     raise FileNotFoundError(
         f'Cannot locate manifest.json for {data_dir}; pass base_manifest_dir explicitly.'
     )
+
+
+def resolve_export_pair(data_dir: Path, rec: dict, split: str = 'test') -> tuple[Path, Path]:
+    """Resolve flat legacy exports and grouped complete exports without guessing labels."""
+    data_dir = Path(data_dir)
+    if 'image' in rec and 'label' in rec:
+        return data_dir / rec['image'], data_dir / rec['label']
+    stem = rec['id']
+    images = list((data_dir / 'images' / split).rglob(f'{stem}.*'))
+    images = [p for p in images if p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}]
+    labels = list((data_dir / 'labels' / split).rglob(f'{stem}.txt'))
+    if len(images) != 1 or len(labels) != 1:
+        raise FileNotFoundError(f'Missing or ambiguous image/label pair: {split}/{stem}')
+    return images[0], labels[0]
 
 
 def summarize_test_subsets(manifest: dict) -> pd.DataFrame:
@@ -328,14 +343,7 @@ def stage_yolo_test_subsets(data_dir: Path, stage_root: Path,
 
         selected = [rec for rec, info in classified if record_in_subset(info, subset)]
         for rec in selected:
-            stem = rec['id']
-            src_img = data_dir / 'images' / 'test' / f'{stem}.jpg'
-            if not src_img.is_file():
-                matches = list((data_dir / 'images' / 'test').glob(f'{stem}.*'))
-                if not matches:
-                    raise FileNotFoundError(f'Missing test image {stem} in {data_dir}')
-                src_img = matches[0]
-            src_lbl = data_dir / 'labels' / 'test' / f'{stem}.txt'
+            src_img, src_lbl = resolve_export_pair(data_dir, rec)
             _link_or_copy(src_img, img_dst / src_img.name)
             _link_or_copy(src_lbl, lbl_dst / src_lbl.name)
 
@@ -413,7 +421,7 @@ def compute_color_shift_diagnostics(export_dir: Path, base_manifest_dir: Path | 
             info = classify_test_source(rec['source'], box_count=len(rec['boxes'])) if split_name == 'test' else {'has_impurity': False}
             if not predicate(info):
                 continue
-            img_path = split_dir / f"{rec['id']}.jpg"
+            img_path, _ = resolve_export_pair(export_dir, rec, split_name)
             if not img_path.is_file():
                 continue
             bgr = cv2.imread(str(img_path))
@@ -683,14 +691,11 @@ def evaluate_model_on_test_subsets(
     per_image_rows = []
     for rec in test_rows:
         stem = rec['id']
-        img_path = data_dir / 'images' / 'test' / f'{stem}.jpg'
-        if not img_path.is_file():
-            img_path = next((data_dir / 'images' / 'test').glob(f'{stem}.*'))
+        img_path, lbl_path = resolve_export_pair(data_dir, rec)
         with Image.open(img_path) as image:
             rgb = np.asarray(ImageOps.exif_transpose(image).convert('RGB'))
             w, h = rgb.shape[1], rgb.shape[0]
         # Read exact YOLO normalized labels from export so letterboxed/preprocessed coordinates always match image pixels.
-        lbl_path = data_dir / 'labels' / 'test' / f'{stem}.txt'
         truth = []
         for line in lbl_path.read_text(encoding='utf-8').splitlines():
             if not line.strip():

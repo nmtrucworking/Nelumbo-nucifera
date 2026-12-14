@@ -1,0 +1,104 @@
+{
+  "base_fingerprint": "4781d161e406f57d8b11fbfa5f68990b5e85e241629248c023fd1bc9f23add5d",
+  "base_measured": [
+    {
+      "split": "train",
+      "images": 415,
+      "negative": 0,
+      "single": 413,
+      "multi": 2,
+      "multi_pct": 0.48,
+      "boxes": 417,
+      "mean_boxes": 1.005,
+      "min_boxes": 1,
+      "max_boxes": 2,
+      "immature": 138,
+      "mature": 183,
+      "overripe": 96
+    },
+    {
+      "split": "val",
+      "images": 104,
+      "negative": 0,
+      "single": 103,
+      "multi": 1,
+      "multi_pct": 0.96,
+      "boxes": 105,
+      "mean_boxes": 1.01,
+      "min_boxes": 1,
+      "max_boxes": 2,
+      "immature": 34,
+      "mature": 46,
+      "overripe": 25
+    },
+    {
+      "split": "test",
+      "images": 102,
+      "negative": 0,
+      "single": 28,
+      "multi": 74,
+      "multi_pct": 72.55,
+      "boxes": 959,
+      "mean_boxes": 9.402,
+      "min_boxes": 1,
+      "max_boxes": 30,
+      "immature": 260,
+      "mature": 359,
+      "overripe": 340
+    }
+  ],
+  "v7_recorded": [
+    {
+      "run": "yolo11n_lotus_appearance_v7_chroma_crop2048-2",
+      "policy": "dense_cut_paste_appearance_chroma_v1",
+      "fingerprint": "afc8bb1409fae0d7e1fcc04757e590cab3c4c1f2a27a12aeb6b26835082c3cb9",
+      "counts": {
+        "train_real": 415,
+        "train_synth": 600,
+        "train_hard_negative_only": 0,
+        "train_total": 1015,
+        "val_real": 104,
+        "val_dense": 80,
+        "val_hard_negative_only": 0,
+        "val_combined": 184,
+        "test": 102
+      },
+      "source": "runs/detect/v7_appearance_only/yolo11n_lotus_appearance_v7_chroma_crop2048-2/experiment.json"
+    },
+    {
+      "run": "yolo26x_lotus_appearance_v7_chroma_v2_crop2048",
+      "policy": "dense_cut_paste_appearance_chroma_v2",
+      "fingerprint": "7c59036f32e555032d1a4eee43442570f3adc76c59f0547cdc8b9804eb7a8c2b",
+      "counts": {
+        "train_real": 415,
+        "train_synth": 600,
+        "train_hard_negative_only": 0,
+        "train_total": 1015,
+        "val_real": 104,
+        "val_dense": 80,
+        "val_hard_negative_only": 0,
+        "val_combined": 184,
+        "test": 102
+      },
+      "source": "runs/detect/v7_appearance_only/yolo26x_lotus_appearance_v7_chroma_v2_crop2048/experiment.json"
+    },
+    {
+      "run": "yolo26x_lotus_appearance_v7_chroma_v3_crop2048",
+      "policy": "dense_cut_paste_appearance_chroma_v2",
+      "fingerprint": "7c59036f32e555032d1a4eee43442570f3adc76c59f0547cdc8b9804eb7a8c2b",
+      "counts": {
+        "train_real": 415,
+        "train_synth": 600,
+        "train_hard_negative_only": 0,
+        "train_total": 1015,
+        "val_real": 104,
+        "val_dense": 80,
+        "val_hard_negative_only": 0,
+        "val_combined": 184,
+        "test": 102
+      },
+      "source": "runs/detect/v7_appearance_only/yolo26x_lotus_appearance_v7_chroma_v3_crop2048/experiment.json"
+    }
+  ],
+  "limitation": "V7 export images/labels are absent locally. Exact synthetic single/multi counts and total V7 boxes cannot be verified from experiment.json alone."
+}

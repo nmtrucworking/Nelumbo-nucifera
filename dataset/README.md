@@ -1,3 +1,5 @@
+> Đây là nguồn ảnh/JSON gốc. Dataset train chuẩn duy nhất nằm tại `../yolo_dataset_rebalanced2048_colorpreserve/`; quy tắc split lịch sử bên dưới không thay thế split chuẩn đã phân bổ lại.
+
 # Lotus Dataset — nhãn ngoại quan v3
 
 Bộ dữ liệu phục vụ phát hiện, định vị và phân loại **từng hạt sen trong ảnh**. Một ảnh có thể có nhiều hạt thuộc cùng lớp hoặc cả ba lớp. Nguồn nhãn chính là JSON cùng tên cạnh ảnh; tên thư mục/tên file không thay thế nhãn của từng bbox.

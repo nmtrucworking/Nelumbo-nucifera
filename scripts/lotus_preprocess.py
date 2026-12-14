@@ -230,8 +230,8 @@ def prepare_preprocessed_dataset(output, source, processed, size=2048, seed=42, 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,default=Path('dataset'))
-    parser.add_argument('--processed',type=Path,default=Path('dataset_processed/2048'))
-    parser.add_argument('--output',type=Path,default=Path('yolo_dataset_v3_crop2048'))
+    parser.add_argument('--processed',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--size',type=int,default=2048)
     parser.add_argument('--seed',type=int,default=42)
     parser.add_argument('--groups',type=Path)

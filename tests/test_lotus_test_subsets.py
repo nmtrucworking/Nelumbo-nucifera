@@ -22,33 +22,16 @@ from scripts.lotus_test_subsets import (
 
 
 class TestSubsetAnalysisTests(unittest.TestCase):
-    def test_real_v3_manifest_partition_invariants(self):
-        repo_root = Path(__file__).resolve().parent.parent
-        export_dir = repo_root / 'yolo_dataset_v3_crop2048'
-        if not (export_dir / 'manifest.json').is_file():
-            self.skipTest('yolo_dataset_v3_crop2048 not present')
-
-        manifest, before_fp = audit_dataset(export_dir)
-        test_names = {Path(r['source']).name for r in manifest['splits']['test']}
-        self.assertEqual(len(test_names), 102)
-        self.assertTrue(TEST_IMPURITY_IMAGES.issubset(test_names))
-        self.assertEqual(len(TEST_IMPURITY_IMAGES), 26)
-
+    def test_standard_manifest_partition_invariants(self):
+        from scripts.lotus_complete_dataset import load_standard_dataset
+        manifest, before_fp, _ = load_standard_dataset()
         summary_df = summarize_test_subsets(manifest)
         by_sub = summary_df.set_index('subset')
-        self.assertEqual(int(by_sub.loc['all', 'images']), 102)
-        self.assertEqual(int(by_sub.loc['clean', 'images']), 76)
-        self.assertEqual(int(by_sub.loc['with_impurities', 'images']), 26)
-        self.assertEqual(int(by_sub.loc['clean_single', 'images']), 28)
-        self.assertEqual(int(by_sub.loc['clean_multi', 'images']), 48)
-        self.assertEqual(
-            int(by_sub.loc['clean', 'total_gt_boxes']) + int(by_sub.loc['with_impurities', 'total_gt_boxes']),
-            int(by_sub.loc['all', 'total_gt_boxes']),
-        )
-
-        # Ensure audit fingerprint remains completely unchanged.
-        _, after_fp = audit_dataset(export_dir)
-        self.assertEqual(before_fp, after_fp)
+        for subset, count in [('all',39),('clean',35),('with_impurities',4),('clean_single',28),('clean_multi',7)]:
+            self.assertEqual(int(by_sub.loc[subset,'images']),count)
+        self.assertEqual(int(by_sub.loc['clean','total_gt_boxes'])+int(by_sub.loc['with_impurities','total_gt_boxes']),int(by_sub.loc['all','total_gt_boxes']))
+        _, after_fp, _ = load_standard_dataset()
+        self.assertEqual(before_fp,after_fp)
 
     def test_staging_protects_export_directory_and_links_subsets(self):
         with tempfile.TemporaryDirectory() as tmp:

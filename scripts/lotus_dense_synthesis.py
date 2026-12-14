@@ -491,6 +491,16 @@ def sample_appearance_lighting_v2(seed: int) -> dict:
     return light
 
 
+def sample_color_preserving_lighting(seed: int) -> dict:
+    """Use the v2 RNG/geometry recipe but disable all added seed photometry."""
+    light = sample_appearance_lighting_v2(seed)
+    light.update(photometry_policy='source_color_identity_v1', lighting_regime='source_color',
+                 wb_bgr=(1.0, 1.0, 1.0), paper_gain=1.0, seed_v_gain=1.0,
+                 seed_gamma=1.0, dome_shade=0.0, sensor_downscale=1.0,
+                 shadow_strength=0.0)
+    return light
+
+
 def _common_spatial_shade(h: int, w: int, lighting: dict) -> np.ndarray:
     nx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
     ny = np.linspace(-1.0, 1.0, h, dtype=np.float32)[:, None]
@@ -534,6 +544,8 @@ def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> 
 def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, float, float],
                            rng: random.Random, lighting: dict) -> np.ndarray:
     """Apply scene-coherent exposure, diffuse flash de-veiling, 3D directional dome shading, and Von Kries WB."""
+    if lighting.get('photometry_policy') == 'source_color_identity_v1':
+        return bgr.copy()
     if lighting.get('photometry_policy') == 'class_independent_chroma_v1':
         return apply_appearance_photometry(bgr, lighting)
     if lighting.get('photometry_policy') == 'class_independent_chroma_v2':
@@ -1105,6 +1117,8 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
         raise ValueError('Appearance-only scenes must contain seeds, not negative regimes')
     if include_distractors:
         lighting = _sample_scene_lighting(rng)
+    elif appearance_mode == 'preserve_color':
+        lighting = sample_color_preserving_lighting(rng.getrandbits(64))
     elif appearance_mode == 'chroma_v2':
         lighting = sample_appearance_lighting_v2(rng.getrandbits(64))
     else:
@@ -1314,8 +1328,9 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
             patch_bgr = _render_placed_cutout_bgr(cutout, geom, rng, lighting=lighting)
             _composite_patch_with_shadow(canvas, patch_bgr, alpha, px, py, active_box,
                                          shadow_dx, shadow_dy, shadow_strength)
-            _apply_contact_crevice_ao(canvas, roi_owner, alpha, px, py,
-                                      strength=0.32 if regime == 'pile' else 0.22)
+            if lighting.get('photometry_policy') != 'source_color_identity_v1':
+                _apply_contact_crevice_ao(canvas, roi_owner, alpha, px, py,
+                                          strength=0.32 if regime == 'pile' else 0.22)
             roi_owner[fg_local] = n_placed
             placed_records.append({
                 'class_id': cid, 'source_id': cutout.get('source_id', 'unknown'),
@@ -1917,8 +1932,8 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--base', type=Path, default=Path('yolo_dataset_v3_crop2048'))
-    parser.add_argument('--output', type=Path, default=Path('yolo_dataset_v3_dense2048_v3'))
+    parser.add_argument('--base', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--train-synth', type=int, default=600)
     parser.add_argument('--val-synth', type=int, default=80)
     parser.add_argument('--size', type=int, default=2048)

@@ -159,7 +159,7 @@ def export_benchmark_bundle(
         print(f'Chưa có best.pt tại {best_pt} — hãy chạy huấn luyện trước khi xuất thông số.')
         return None
 
-    data_dir = Path(data_dir or (root / 'yolo_dataset_v3_dense2048_v3')).resolve()
+    data_dir = Path(data_dir or (root / 'yolo_dataset_rebalanced2048_colorpreserve')).resolve()
     run_label = active_run_dir.name
     exp_path = active_run_dir / 'experiment.json'
     exp_info = json.loads(exp_path.read_text(encoding='utf-8')) if exp_path.is_file() else {}

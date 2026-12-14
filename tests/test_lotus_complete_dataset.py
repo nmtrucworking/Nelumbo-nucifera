@@ -1,0 +1,115 @@
+"""Complete export must group real pairs and isolate augmentation provenance."""
+from pathlib import Path
+import json
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+from PIL import Image
+
+from scripts.lotus_dataset import NAMES, digest, prepare_dataset, signature
+from scripts.lotus_complete_dataset import prepare_complete_dataset, audit_complete_dataset, load_standard_dataset
+
+
+class CompleteDatasetTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        source = self.root / 'source'
+        for cid, name in enumerate(NAMES):
+            for i in range(4):
+                self.image(source/name/f'{i}.png', (cid*70+i*13, 30+i*19, 90+cid*8), [[cid,2,2,12,12]])
+        self.image(source/'test/multi.png', (250,190,25), [[0,1,1,6,6],[1,8,8,14,14]])
+        self.base = self.root / 'base'
+        self.manifest = prepare_dataset(self.base, source)
+        self.output = self.root / 'complete'
+
+    def image(self,path,color,boxes):
+        path.parent.mkdir(parents=True,exist_ok=True)
+        Image.new('RGB',(16,16),color).save(path)
+        path.with_suffix('.json').write_text(json.dumps(dict(sha256=digest(path),width=16,height=16,boxes=boxes)))
+
+    def pool(self,base,split,**kwargs):
+        self.assertIn(split, ('train','val'))
+        sid=self.manifest['splits'][split][0]['id']
+        return [dict(class_id=0,source_id=sid)], []
+
+    def scene(self,by_class,backgrounds,size,rng,regime,scale_range,**kwargs):
+        sid=by_class[0][0]['source_id']
+        return np.random.default_rng(rng.getrandbits(64)).integers(0,255,(size,size,3),dtype=np.uint8), [[0,1,1,6,6],[0,8,8,14,14]], {}, dict(
+            instances=[dict(source_id=sid),dict(source_id=sid)],background_source_id='fallback_gray',lighting_regime='source_color',photometry_policy='source_color_identity_v1',wb_bgr=[1.0,1.0,1.0],sensor_downscale=1.0)
+
+    def build(self):
+        with patch('scripts.lotus_complete_dataset.synthesis.prepare_synthesis_pool',side_effect=self.pool) as pools, patch('scripts.lotus_complete_dataset.synthesis._synthesize_scene',side_effect=self.scene):
+            result=prepare_complete_dataset(self.base,self.output,1,1,size=16,workers=1)
+            self.assertEqual([c.args[1] for c in pools.call_args_list], ['train','val'])
+            return result
+
+    def test_groups_real_pairs_and_audits_split_isolation(self):
+        data=self.build()
+        self.assertTrue((self.output/'images/test/real_multi').is_dir())
+        self.assertEqual(sum(r['kind']=='synthetic_multi' for rows in data['splits'].values() for r in rows),2)
+        self.assertEqual(data['splits']['test'][0]['boxes'],self.manifest['splits']['test'][0]['boxes'])
+        self.assertTrue((self.base/'images/test'/f"{self.manifest['splits']['test'][0]['id']}.jpg").is_file())
+        self.assertEqual(audit_complete_dataset(self.output,self.base)[1],data['synthesis_fingerprint'])
+
+    def test_changed_label_is_rejected(self):
+        data=self.build()
+        (self.output/data['splits']['train'][0]['label']).write_text('0 0.5 0.5 0.2 0.2\n')
+        with self.assertRaisesRegex(ValueError,'hash changed'):
+            audit_complete_dataset(self.output,self.base)
+
+    def test_frozen_reader_needs_no_source_or_intermediate_dataset(self):
+        import shutil
+        data=self.build()
+        shutil.rmtree(self.base)
+        shutil.rmtree(self.root/'source')
+        before={p.relative_to(self.output):p.stat().st_size for p in self.output.rglob('*') if p.is_file()}
+        loaded, fingerprint, real=load_standard_dataset(self.output)
+        self.assertEqual(fingerprint,data['synthesis_fingerprint'])
+        self.assertEqual(sum(len(rs) for rs in real['splits'].values()),13)
+        self.assertTrue(all((self.output/r['image']).is_file() for rows in real['splits'].values() for r in rows))
+        self.assertEqual(before,{p.relative_to(self.output):p.stat().st_size for p in self.output.rglob('*') if p.is_file()})
+
+    def test_frozen_stamp_mismatch_blocks_reader(self):
+        self.build()
+        (self.output/'STANDARD.json').write_text(json.dumps({'fingerprint':'wrong'}))
+        with self.assertRaisesRegex(ValueError,'Frozen standard fingerprint'):
+            load_standard_dataset(self.output)
+
+    def test_grouped_export_can_stage_test_without_base_manifest(self):
+        from scripts.lotus_test_subsets import stage_yolo_test_subsets
+        self.build()
+        configs = stage_yolo_test_subsets(self.output, self.root/'evaluation', subsets=('clean_multi',))
+        images = list((configs['clean_multi'].parent/'images/test').glob('*.jpg'))
+        self.assertEqual(len(images),1)
+        self.assertEqual(digest(images[0]),self.manifest['splits']['test'][0]['export_sha256'])
+
+    def test_cross_split_sources_are_rejected(self):
+        data=self.build()
+        row=next(r for r in data['splits']['train'] if r['kind']=='synthetic_multi')
+        row['source_ids']=[data['base_records']['test'][0]['id']]
+        data['synthesis_fingerprint']=signature({k:v for k,v in data.items() if k!='synthesis_fingerprint'})
+        (self.output/'complete_manifest.json').write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Cross-split'):
+            audit_complete_dataset(self.output,self.base)
+
+    def test_single_seed_generated_scene_is_retried(self):
+        calls=[]
+        def scene(*args,**kwargs):
+            img,boxes,distractors,details=self.scene(*args,**kwargs)
+            calls.append(1)
+            if len(calls)==1:
+                boxes=boxes[:1];details['instances']=details['instances'][:1]
+            return img,boxes,distractors,details
+        with patch('scripts.lotus_complete_dataset.synthesis.prepare_synthesis_pool',side_effect=self.pool),patch('scripts.lotus_complete_dataset.synthesis._synthesize_scene',side_effect=scene):
+            data=prepare_complete_dataset(self.base,self.output,1,0,size=16,workers=1)
+        row=next(r for r in data['splits']['train'] if r['kind']=='synthetic_multi')
+        self.assertEqual(row['attempts'],2)
+        self.assertEqual(len(row['boxes']),2)
+
+
+if __name__=='__main__':
+    unittest.main()

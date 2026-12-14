@@ -18,6 +18,7 @@ import yaml
 NAMES = ['immature', 'mature', 'overripe']
 EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.tif', '.tiff'}
 POLICY = 'lotus_v3_external_test_80_20'
+REBALANCED_POLICY = 'lotus_rebalanced_multiseed_v1'
 
 
 def digest(path):
@@ -181,7 +182,7 @@ def dataset_config(output):
 def audit_dataset(output):
     output = Path(output)
     manifest = json.loads((output / 'manifest.json').read_text())
-    if manifest['policy'] != POLICY or manifest['names'] != NAMES or set(manifest['splits']) != {'train', 'val', 'test'}:
+    if manifest['policy'] not in (POLICY, REBALANCED_POLICY) or manifest['names'] != NAMES or set(manifest['splits']) != {'train', 'val', 'test'}:
         raise ValueError('Unexpected dataset contract')
     expected, owners, identifiers = set(), {}, set()
     for split, rows in manifest['splits'].items():
@@ -310,7 +311,7 @@ def ensure_base_dataset(base_dir: Path, repo_slug: str = 'nmtrucworking/Nelumbo-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, default=Path('dataset'))
-    parser.add_argument('--output', type=Path, default=Path('yolo_dataset_v3'))
+    parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--groups', type=Path)
     parser.add_argument('--seed', type=int, default=42)
     args = parser.parse_args()

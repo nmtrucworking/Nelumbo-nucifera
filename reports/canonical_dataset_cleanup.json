@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-14T09:55:57.807472+00:00",
+  "standard": "yolo_dataset_rebalanced2048_colorpreserve",
+  "fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "original_source_preserved": "dataset",
+  "removed": [
+    {
+      "path": "yolo_dataset_complete2048",
+      "files": 2613,
+      "bytes": 949667738
+    },
+    {
+      "path": "yolo_dataset_complete2048_colorpreserve",
+      "files": 2614,
+      "bytes": 1656891430
+    },
+    {
+      "path": "yolo_dataset_rebalanced_base2048",
+      "files": 1245,
+      "bytes": 661650089
+    },
+    {
+      "path": "yolo_dataset_v3_crop2048",
+      "files": 1247,
+      "bytes": 661640579
+    },
+    {
+      "path": "yolo_dataset_v3_dense2048_v3",
+      "files": 2975,
+      "bytes": 1088371316
+    },
+    {
+      "path": "dataset_processed",
+      "files": 1271,
+      "bytes": 689018239
+    }
+  ],
+  "applied": true,
+  "removed_bytes": 5707239391,
+  "verification": {
+    "standard_images": 1301,
+    "standard_fingerprint_unchanged": true,
+    "tests_passed": 30,
+    "training_notebooks_read_only": 8
+  }
+}
