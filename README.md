@@ -1,10 +1,22 @@
 # Phát hiện và phân loại hạt sen — Nelumbo nucifera
 
-## Hướng hiện tại v7: ngoại quan ba lớp, triển khai qua notebook
+## Dataset hiện hành: complete2048
+
+Dùng **`yolo_dataset_complete2048/data.yaml`** cho huấn luyện. Bộ hoàn chỉnh gồm **1.301 ảnh**: 621 ảnh thật và 680 ảnh đa hạt copy-paste; 1.015 train / 184 validation / 102 test. Trong mỗi split, ảnh và nhãn được chia thành `real_single`, `real_multi`, `synthetic_multi`. Mọi ảnh tổng hợp có ít nhất 2 bbox; không dùng test để tổng hợp. 77 ảnh thật đa hạt được tách riêng trong export mới, nguồn gốc và split cũ giữ nguyên.
+
+Xem [thống kê và cấu trúc dataset](yolo_dataset_complete2048/README.md). Ba notebook YOLO, RT-DETR và bốn notebook `core_training` đã chuyển sang bộ này; các run mới dùng tên có hậu tố `_complete2048` để phân biệt với checkpoint cũ. Chưa chạy huấn luyện trên bộ mới.
+
+```bash
+.venv/bin/python -m scripts.lotus_complete_dataset
+```
+
+Các phần v7/v6 bên dưới được giữ để tra cứu quá trình phát triển. Export hiện hành có manifest riêng `complete_manifest.json`; không đưa vào `audit_dense_dataset` của các export cũ.
+
+## Lịch sử v7 trước khi hợp nhất dataset
 
 Bắt đầu ở [lotus_appearance_training.ipynb](lotus_appearance_training.ipynb): notebook báo cáo khoa học có bảng dữ liệu, phân bố đặc trưng, probe đối chứng, minh họa cảnh nhiều hạt và thiết kế kiểm chứng. Giữ **YOLO Detection**, model YOLO11n/YOLOv8n/YOLO26x hiện có và đầu vào 2048. **Giữ ghép nhiều hạt/che khuất/ánh sáng để kiểm thử video; bỏ riêng tạp chất tổng hợp và cảnh hard-negative.**
 
-Train tiếp bằng các notebook hiện có: [YOLO11n](lotus_yolo_training.ipynb), [YOLOv8n](lotus_yolov8_training.ipynb), [YOLO26x](lotus_yolo26_training.ipynb). Tham số được trình bày trực tiếp trong notebook, mặc định RUN_TRAIN=False. Export mới `yolo_dataset_v7_appearance_chroma2048` dùng 415 ảnh train thật + 600 synth, 104 val thật + 80 val_dense; policy `dense_cut_paste_appearance_chroma_v1`. Nguồn/split vẫn cô lập; không đổi dữ liệu hoặc checkpoint v6. Chưa tạo full export hoặc train v7 local; notebook sẽ tổng hợp trên Colab.
+Train tiếp bằng các notebook hiện có: [YOLO11n](lotus_yolo_training.ipynb), [YOLOv8n](lotus_yolov8_training.ipynb), [YOLO26x](lotus_yolo26_training.ipynb). Tham số được trình bày trực tiếp trong notebook, mặc định RUN_TRAIN=False. Export mới `yolo_dataset_v7_appearance_chroma_v2_2048` dùng 415 ảnh train thật + 600 synth, 104 val thật + 80 val_dense; policy `dense_cut_paste_appearance_chroma_v2`. Nguồn/split vẫn cô lập; không đổi dữ liệu hoặc checkpoint v6. Export dataset v7 chưa có local; đã nhập checkpoint và báo cáo train v7 từ Colab qua Downloads, xem [danh mục run đã nhập](reports/DOWNLOADED_RUNS.md). Notebook tổng hợp dataset khi chạy bước chuẩn bị.
 
 Sau khi chốt bằng validation, chạy [lotus_yolo_video_test.ipynb](lotus_yolo_video_test.ipynb) với best.pt v7. Notebook giữ letterbox/ByteTrack/vote nhãn theo track, xuất video và bảng so sánh; bổ sung `video_protocol.json` và hồ sơ train. Chưa có GT video nên không gọi số track hoặc độ ổn định nhãn là accuracy. Các hướng dẫn v3/v6 phía dưới mô tả cơ sở và lịch sử; tham số thực thi hiện hành nằm trong các notebook v7.
 
@@ -24,6 +36,8 @@ Khảo sát CPU chi tiết: [reports/appearance_v7/REPORT.md](reports/appearance
 
 ## Dữ liệu và cách chia
 
+Danh mục hiện hành nằm tại [dataset_registry.json](dataset_registry.json); xem [kết quả tinh gọn](reports/DATASETS.md) để biết vai trò từng thư mục và cách khôi phục export cũ. Nguồn gốc duy nhất là `dataset/`, bộ YOLO cơ sở dùng chung là `yolo_dataset_v3_crop2048/`. Không chọn dataset bằng cách lấy thư mục có số phiên bản lớn nhất.
+
 Xem [README dataset](dataset/README.md) để biết đầy đủ cấu trúc, thống kê, nhãn và các ảnh cần duyệt lại.
 
 - `dataset/immature`, `dataset/mature`, `dataset/overripe`: 519 ảnh nguồn có JSON; chia train/validation 80/20, seed 42.
@@ -42,7 +56,7 @@ pip install -r requirements.txt
 python scripts/lotus_preprocess.py --source dataset --processed dataset_processed/2048 --output yolo_dataset_v3_crop2048
 ```
 
-Bản export hiện tại chuẩn hóa ảnh 2048 × 2048 bằng crop an toàn/letterbox, chuẩn hóa EXIF, kiểm tra nội dung ảnh/annotation và các file ngoài manifest. Bản `yolo_dataset_v3` cũ giữ độ phân giải nguồn chỉ dùng làm lịch sử. Nếu annotation hoặc ảnh thay đổi, pipeline từ chối tái sử dụng export cũ: chọn `DATA_DIR` mới trong cả hai notebook. Dataset export v2 và checkpoint cũ được giữ nguyên để tra cứu, không dùng mặc định với nhãn mới.
+Bản export cơ sở chuẩn hóa ảnh 2048 × 2048 bằng crop an toàn/letterbox, chuẩn hóa EXIF, kiểm tra nội dung ảnh/annotation và các file ngoài manifest. Các export v1, v2, v3 độ phân giải nguồn và dense v1 đã được gỡ khỏi working tree sau khi xác minh khớp Git; lịch sử vẫn khôi phục được theo [báo cáo](reports/DATASETS.md). Nếu annotation hoặc ảnh thay đổi, pipeline từ chối tái sử dụng export cũ: chọn `DATA_DIR` mới trong các notebook. Checkpoint cũ vẫn giữ để tra cứu.
 
 Nếu có mã hạt/lô/phiên chụp, cung cấp CSV `path,group` qua `--groups` hoặc `GROUPS_CSV`; xem quy tắc trong README dataset. Khi không có thông tin nhóm, chỉ chống trùng pixel được xác nhận; chưa chứng minh độc lập giữa các hạt/phiên chụp và chưa loại trừ ảnh gần trùng.
 
@@ -82,7 +96,7 @@ Bổ sung hai ứng viên ngoài baseline YOLO11n/YOLOv8n:
 
 YOLO26x là biến thể Extra Large của YOLO26; RT-DETR-X bổ sung kiến trúc Transformer để đối chiếu. Cả hai hỗ trợ train/validation/predict trong Ultralytics đã kiểm tra (`8.4.226`). Nguồn: [YOLO26](https://docs.ultralytics.com/models/yolo26/), [RT-DETR](https://docs.ultralytics.com/models/rtdetr/). Chưa có kết quả trên hạt sen để khẳng định ứng viên nào tốt hơn.
 
-- Giữ cùng `yolo_dataset_v3` và seed 42. Không di chuyển ảnh test sang train để hỗ trợ mô hình lớn.
+- Giữ cùng bộ cơ sở `yolo_dataset_v3_crop2048` và seed 42. Không di chuyển ảnh test sang train để hỗ trợ mô hình lớn.
 - Chọn `best.pt` theo **mAP@50:95 trên validation** (fitness của phiên bản đã cố định), kiểm tra thêm Recall từng lớp, confusion matrix và lỗi đếm. Chỉ dùng test sau khi chốt model/cấu hình.
 - YOLO26x: AdamW, learning rate 0.001, mosaic 0.3; RT-DETR-X: AdamW, learning rate 0.0001, mosaic tắt, loss/matching riêng của Transformer. Không áp dụng loss `cls/box/dfl` của YOLO cho RT-DETR.
 - AMP mặc định tắt cho hai ứng viên để ưu tiên ổn định số học. Cấu hình 2048 px, batch 1 cần nhiều tài nguyên; khuyến nghị GPU CUDA/Colab. Nếu hết bộ nhớ, giảm batch trước; mọi thay đổi độ phân giải hoặc cấu hình phải được chọn trên validation và ghi vào hồ sơ run.
