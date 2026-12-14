@@ -79,6 +79,58 @@ class CompleteDatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Frozen standard fingerprint'):
             load_standard_dataset(self.output)
 
+    def test_drive_empty_downloads_once_then_cache_restores_without_network(self):
+        import shutil
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        data=self.build()
+        known=self.root/'known'
+        self.output.rename(known)
+        cache=self.root/'drive-cache'
+        def download(output,expected):
+            self.assertEqual(expected,data['synthesis_fingerprint'])
+            shutil.copytree(known,output)
+            return data
+        with patch('scripts.lotus_complete_dataset._download_standard_dataset',side_effect=download) as fetch:
+            ensure_standard_dataset(self.output,cache,data['synthesis_fingerprint'])
+            self.assertEqual(fetch.call_count,1)
+        self.assertEqual(len(list(cache.glob('*.tar'))),1)
+        shutil.rmtree(self.output)
+        with patch('scripts.lotus_complete_dataset._download_standard_dataset',side_effect=AssertionError('Network must not be called')):
+            restored=ensure_standard_dataset(self.output,cache,data['synthesis_fingerprint'])
+        self.assertEqual(restored['synthesis_fingerprint'],data['synthesis_fingerprint'])
+        self.assertEqual(audit_complete_dataset(self.output)[1],data['synthesis_fingerprint'])
+
+    def test_drive_cache_path_traversal_rejected(self):
+        import io,tarfile
+        from scripts.lotus_complete_dataset import _restore_standard_cache
+        archive=self.root/'unsafe.tar'
+        with tarfile.open(archive,'w:') as handle:
+            member=tarfile.TarInfo('../escape');member.size=3
+            handle.addfile(member,io.BytesIO(b'bad'))
+        with self.assertRaisesRegex(ValueError,'Unsafe'):
+            _restore_standard_cache(archive,self.output,'irrelevant')
+        self.assertFalse((self.root/'escape').exists())
+        self.assertFalse(self.output.exists())
+
+    def test_wrong_drive_fingerprint_rejected_without_installing_dataset(self):
+        import shutil
+        from scripts.lotus_complete_dataset import _save_standard_cache,_restore_standard_cache
+        self.build()
+        archive=self.root/'wrong.tar'
+        _save_standard_cache(self.output,archive)
+        shutil.rmtree(self.output)
+        with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):
+            _restore_standard_cache(archive,self.output,'wrong')
+        self.assertFalse(self.output.exists())
+
+    def test_drive_write_failure_keeps_verified_runtime_dataset(self):
+        from scripts.lotus_complete_dataset import ensure_standard_dataset
+        data=self.build()
+        with patch('scripts.lotus_complete_dataset._save_standard_cache',side_effect=OSError('Drive disconnected')):
+            result=ensure_standard_dataset(self.output,self.root/'drive',data['synthesis_fingerprint'])
+        self.assertEqual(result['synthesis_fingerprint'],data['synthesis_fingerprint'])
+        audit_complete_dataset(self.output)
+
     def test_grouped_export_can_stage_test_without_base_manifest(self):
         from scripts.lotus_test_subsets import stage_yolo_test_subsets
         self.build()

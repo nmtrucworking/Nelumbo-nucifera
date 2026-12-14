@@ -58,3 +58,15 @@ Notebook xây dựng, so sánh và hình bài báo v3/v6 được giữ làm tà
 ```
 
 Sửa nguồn không tự cập nhật bộ chuẩn đã chốt. Khi duyệt lại nhãn, tạo revision mới có chủ đích và ghi rõ thay đổi. Không đổi class hoặc màu hạt để ép khớp dự đoán.
+
+## Colab khi Drive chưa có dataset mới
+
+8 notebook train đều có 3 cell đầu riêng:
+
+1. **0A**: cài môi trường, mount Drive, kiểm tra GPU; chạy trước trong lúc đợi push.
+2. **0B**: clone/pull helper đúng commit; chạy khi push hoàn tất.
+3. **0C**: kiểm tra bộ chuẩn trên runtime, nếu thiếu thì tìm cache Drive theo fingerprint; không có cache hợp lệ sẽ tải đúng dataset từ repo rồi lưu cache mới.
+
+Cache nằm trong `/content/drive/MyDrive/lotus_cache/`, tên gồm tên dataset và 16 ký tự đầu fingerprint. Không yêu cầu `lotus_datasets_v3_2048.tar`, không dùng dataset v3/v6 và không tự tạo augmentation. Cache được lưu bằng file tar tạm rồi đổi tên; khôi phục kiểm tra đường dẫn, fingerprint và hash toàn bộ ảnh/nhãn. Nếu Drive không mount/ghi thất bại, dataset đã xác minh vẫn dùng được trên runtime và notebook thông báo chưa lưu cache.
+
+Train luôn đọc dữ liệu từ ổ local của runtime; không đọc hàng nghìn ảnh trực tiếp qua Drive. Có thể đặt `CACHE_DATASET_TO_DRIVE=False` để dùng repo/runtime mà không ghi cache. Dataset trong repo phải được push đầy đủ trước lần tải đầu tiên.

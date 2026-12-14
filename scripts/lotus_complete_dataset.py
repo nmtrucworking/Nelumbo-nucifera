@@ -14,6 +14,7 @@ from pathlib import Path
 import random
 import shutil
 import tempfile
+import tarfile
 
 import cv2
 import yaml
@@ -24,6 +25,7 @@ from scripts import lotus_dense_synthesis as synthesis
 CHROMA_POLICY = 'lotus_complete_strict_multiseed_chroma_v2'
 POLICY = 'lotus_complete_strict_multiseed_source_color_v1'
 STANDARD_DIR = 'yolo_dataset_rebalanced2048_colorpreserve'
+STANDARD_FINGERPRINT = '8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1'
 
 
 def load_standard_dataset(output=None):
@@ -41,16 +43,12 @@ def load_standard_dataset(output=None):
     return data, fingerprint, real
 
 
-def ensure_standard_dataset(output=None):
+def _download_standard_dataset(output, expected_fingerprint):
     """Use the local frozen export, or fetch that exact committed export on Colab.
 
     No preprocessing, redistribution or augmentation is performed here.
     """
-    output = Path(output or Path(__file__).resolve().parents[1] / STANDARD_DIR).resolve()
-    if output.exists():
-        data, _, _ = load_standard_dataset(output)
-        write_configs(output)
-        return data
+    output = Path(output).resolve()
     import subprocess
     import urllib3
     root = output.parent
@@ -64,6 +62,8 @@ def ensure_standard_dataset(output=None):
     try:
         (stage/'complete_manifest.json').write_bytes(response.data)
         data = json.loads(response.data)
+        if data['synthesis_fingerprint'] != expected_fingerprint:
+            raise ValueError('Repo dataset fingerprint differs from the selected standard; no cache or dataset will be substituted')
         tasks=[]
         for rows in data['splits'].values():
             for row in rows:
@@ -79,7 +79,9 @@ def ensure_standard_dataset(output=None):
             if result.status != 200:raise OSError(f'Standard image download failed: {relative}')
             (stage/relative).write_bytes(result.data)
         with ThreadPoolExecutor(max_workers=8) as pool:
-            for _ in pool.map(fetch,tasks):pass
+            for count, _ in enumerate(pool.map(fetch,tasks),1):
+                if count % 100 == 0 or count == len(tasks):
+                    print(f'Downloading frozen standard: {count}/{len(tasks)} images',flush=True)
         audit_complete_dataset(stage)
         write_configs(stage,output)
         (stage/'STANDARD.json').write_text(json.dumps(dict(fingerprint=data['synthesis_fingerprint'],images=sum(map(len,data['splits'].values()))),indent=2)+'\n')
@@ -88,6 +90,94 @@ def ensure_standard_dataset(output=None):
     except BaseException:
         shutil.rmtree(stage,ignore_errors=True)
         raise
+
+
+def _restore_standard_cache(archive, output, expected_fingerprint):
+    """Extract only regular files inside the named dataset, then verify all hashes."""
+    output = Path(output).resolve()
+    stage = Path(tempfile.mkdtemp(prefix='.lotus-cache-',dir=output.parent))
+    try:
+        with tarfile.open(archive,'r:') as handle:
+            seen = set()
+            for member in handle:
+                relative = Path(member.name)
+                if relative.is_absolute() or '..' in relative.parts or not relative.parts or relative.parts[0] != output.name:
+                    raise ValueError('Unsafe or unrelated dataset archive path')
+                if member.isdir():continue
+                if not member.isfile() or len(relative.parts) < 2:
+                    raise ValueError('Dataset cache may contain only regular files')
+                target = stage / Path(*relative.parts[1:])
+                if target in seen:raise ValueError('Repeated file in dataset archive')
+                seen.add(target)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                with handle.extractfile(member) as src, target.open('wb') as dst:
+                    shutil.copyfileobj(src,dst)
+        data, fingerprint, _ = load_standard_dataset(stage)
+        if fingerprint != expected_fingerprint:raise ValueError('Drive cache fingerprint mismatch')
+        write_configs(stage,output)
+        stage.rename(output)
+        return data
+    except BaseException:
+        shutil.rmtree(stage,ignore_errors=True)
+        raise
+
+
+def _save_standard_cache(output, archive, replace=False):
+    """Save a single atomic Drive cache; never create another repository export."""
+    output, archive = Path(output), Path(archive)
+    if archive.exists() and not replace:return
+    archive.parent.mkdir(parents=True,exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(prefix='.'+archive.name+'.',suffix='.partial',dir=archive.parent)
+    import os
+    os.close(descriptor)
+    temporary = Path(temporary)
+    try:
+        with tarfile.open(temporary,'w:') as handle:
+            for path in sorted(output.rglob('*')):
+                if path.is_symlink():raise ValueError('Refusing symlink in frozen dataset cache')
+                if path.is_file() and path.suffix != '.cache' and path.name != '.DS_Store':
+                    handle.add(path,arcname=(Path(output.name)/path.relative_to(output)).as_posix(),recursive=False)
+        temporary.replace(archive)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def ensure_standard_dataset(output=None, drive_cache_dir=None, expected_fingerprint=STANDARD_FINGERPRINT):
+    """Local -> matching Drive cache -> exact repo export; save new cache if absent.
+
+    No dependency on any old Drive archive, preprocessing or synthetic rebuild.
+    The returned YAML always points to local runtime storage, not mounted Drive.
+    """
+    output = Path(output or Path(__file__).resolve().parents[1] / STANDARD_DIR).resolve()
+    archive = None
+    invalid_cache = False
+    if drive_cache_dir is not None:
+        cache = Path(drive_cache_dir).resolve()
+        if cache == output or cache.is_relative_to(output):raise ValueError('Drive cache must be outside the standard export')
+        archive = cache / f'{output.name}_{expected_fingerprint[:16]}.tar'
+    if output.exists():
+        data, fingerprint, _ = load_standard_dataset(output)
+        if fingerprint != expected_fingerprint:raise ValueError('Local dataset differs from the selected frozen standard')
+        write_configs(output)
+        print('Verified frozen dataset on local runtime disk.',flush=True)
+    else:
+        data = None
+        if archive is not None and archive.is_file():
+            print(f'Restoring fingerprint-matched Drive cache: {archive.name}',flush=True)
+            try:data = _restore_standard_cache(archive,output,expected_fingerprint)
+            except (ValueError,OSError,tarfile.TarError,KeyError) as exc:
+                print(f'Drive cache rejected ({exc}); downloading the exact standard from repo.',flush=True)
+                invalid_cache = True
+        if data is None:
+            print('No valid cache for the new dataset. Downloading from the checked-out repo commit.',flush=True)
+            data = _download_standard_dataset(output,expected_fingerprint)
+    if archive is not None and (not archive.exists() or invalid_cache):
+        print(f'Saving verified dataset cache to Drive: {archive.name}',flush=True)
+        try:_save_standard_cache(output,archive,replace=invalid_cache)
+        except OSError as exc:
+            print(f'Drive cache was not saved ({exc}). Verified local dataset is available for this session.',flush=True)
+        else:print('Drive dataset cache saved.',flush=True)
+    return data
 
 
 def write_statistics(output, data):
