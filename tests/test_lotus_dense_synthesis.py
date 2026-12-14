@@ -14,8 +14,11 @@ from scripts.lotus_dataset import NAMES, digest, prepare_dataset
 from scripts.lotus_dense_synthesis import (
     allocate_scene_regimes,
     APPEARANCE_POLICY,
+    APPEARANCE_V2_POLICY,
     apply_appearance_photometry,
+    apply_appearance_photometry_v2,
     sample_appearance_lighting,
+    sample_appearance_lighting_v2,
     inspect_cutout_extraction,
     _apply_seed_photometry,
     audit_cutout_pool,
@@ -170,6 +173,38 @@ class DenseSynthesisTests(unittest.TestCase):
             self.assertLess(np.abs(before-after).max(), .01)
             self.assertLessEqual(outputs[0].max(), 254)
             self.assertTrue(np.array_equal(outputs[0], apply_appearance_photometry(bgr,light)))
+
+    def test_appearance_v2_scene_lighting_is_class_independent_and_lifts_dark_seeds(self):
+        rng = np.random.default_rng(7)
+        bgr = rng.integers(32, 240, (40, 50, 3), dtype=np.uint8)
+        dark_patch = np.full((16, 16, 3), (20, 22, 26), dtype=np.uint8)
+        regimes = set()
+        lifted_vals = []
+        for seed in range(24):
+            light = sample_appearance_lighting_v2(seed)
+            regimes.add(light['lighting_regime'])
+            outputs = [_apply_seed_photometry(bgr, cid, (33., 190., 110.), random.Random(seed), light)
+                       for cid in range(3)]
+            self.assertTrue(all(np.array_equal(outputs[0], out) for out in outputs[1:]))
+            self.assertTrue(np.array_equal(outputs[0], apply_appearance_photometry_v2(bgr, light)))
+            lifted_vals.append(float(apply_appearance_photometry_v2(dark_patch, light).max()))
+        self.assertGreaterEqual(len(regimes), 3)
+        self.assertGreater(max(lifted_vals), 38.0)
+
+        base, dense = self.root / 'base_v2', self.root / 'appearance_v2'
+        prepare_dataset(base, self.source)
+        with patch('scripts.lotus_dense_synthesis._sample_distractor', side_effect=AssertionError('foreign object generated')):
+            manifest = prepare_dense_dataset(
+                base, dense, train_synth_count=4, val_synth_count=2,
+                size=256, include_distractors=False, appearance_mode='chroma_v2',
+            )
+        self.assertEqual(manifest['policy'], APPEARANCE_V2_POLICY)
+        self.assertEqual(manifest['photometry_policy'], 'class_independent_chroma_v2')
+        self.assertFalse(manifest['distractors_train_synth'])
+        self.assertFalse(manifest['distractors_val_dense'])
+        samples = [json.loads(s) for s in (dense / 'synthetic_samples.jsonl').read_text().splitlines()]
+        self.assertTrue(all(s['photometry_policy'] == 'class_independent_chroma_v2' for s in samples))
+        audit_dense_dataset(dense, base_dir=base, expected_policy=APPEARANCE_V2_POLICY)
 
     def test_appearance_cutout_mask_does_not_depend_on_label(self):
         image = cv2.imread(str(self.source/NAMES[0]/f'{NAMES[0]}_0.png'))

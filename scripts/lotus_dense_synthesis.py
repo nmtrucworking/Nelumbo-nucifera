@@ -33,12 +33,14 @@ except ImportError:
 
 SYNTHESIS_POLICY = 'dense_cut_paste_hardneg_wb_3d_v3_1'
 APPEARANCE_POLICY = 'dense_cut_paste_appearance_chroma_v1'
+APPEARANCE_V2_POLICY = 'dense_cut_paste_appearance_chroma_v2'
 KNOWN_SYNTHESIS_POLICIES: frozenset[str] = frozenset({
     'dense_cut_paste_split_isolated_v1',
     'dense_cut_paste_hardneg_daylight_v2',
     'dense_cut_paste_hardneg_wb_3d_v3',
     SYNTHESIS_POLICY,
     APPEARANCE_POLICY,
+    APPEARANCE_V2_POLICY,
     'dense_cut_paste_appearance_only_v4',  # Historical appearance-only export before chroma fix.
 })
 
@@ -469,6 +471,34 @@ def sample_appearance_lighting(seed: int) -> dict:
     return light
 
 
+def sample_appearance_lighting_v2(seed: int) -> dict:
+    """Class-independent scene-level lighting across studio, daylight, warm LED, and vivid ISP regimes.
+
+    Restores real-world exposure, monotonic tone-curve gamma, white balance, directional shading,
+    and video sensor softness shared identically across the paper background and ALL seed classes.
+    """
+    rng = random.Random(seed)
+    light = _sample_scene_lighting(rng)
+    light.update(
+        photometry_policy='class_independent_chroma_v2',
+        immature_s_gain=1.0,
+        mature_s_gain=1.0,
+        seed_gamma=rng.uniform(0.84, 1.02) if light['lighting_regime'] != 'studio_neutral' else rng.uniform(0.95, 1.03),
+        seed_v_gain=min(1.42, float(light['seed_v_gain'])),
+        dome_shade=rng.uniform(0.06, 0.30),
+        shadow_strength=rng.uniform(0.15, 0.30),
+    )
+    return light
+
+
+def _common_spatial_shade(h: int, w: int, lighting: dict) -> np.ndarray:
+    nx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
+    ny = np.linspace(-1.0, 1.0, h, dtype=np.float32)[:, None]
+    directional = nx * float(lighting['light_x']) + ny * float(lighting['light_y'])
+    curvature = 1.0 - 0.75 * np.clip(nx * nx + ny * ny, 0.0, 1.3)
+    return 1.0 + float(lighting['dome_shade']) * (0.72 * directional + 0.28 * curvature)
+
+
 def apply_appearance_photometry(bgr: np.ndarray, lighting: dict) -> np.ndarray:
     """Multiply B/G/R by the SAME per-pixel factor, independent of class.
 
@@ -476,15 +506,23 @@ def apply_appearance_photometry(bgr: np.ndarray, lighting: dict) -> np.ndarray:
     Chromaticity is preserved before rounding; compositing/JPEG may still shift it.
     """
     h, w = bgr.shape[:2]
-    nx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
-    ny = np.linspace(-1.0, 1.0, h, dtype=np.float32)[:, None]
-    directional = nx * float(lighting['light_x']) + ny * float(lighting['light_y'])
-    curvature = 1.0 - 0.75 * np.clip(nx * nx + ny * ny, 0.0, 1.3)
-    factor = float(lighting['seed_v_gain']) * (
-        1.0 + float(lighting['dome_shade']) * (0.72 * directional + 0.28 * curvature))
+    factor = float(lighting['seed_v_gain']) * _common_spatial_shade(h, w, lighting)
     values = bgr.astype(np.float32)
     factor = np.minimum(factor, 254.0 / np.maximum(1.0, values.max(axis=2)))
     return np.rint(values * np.maximum(0.0, factor[..., None])).astype(np.uint8)
+
+
+def apply_appearance_photometry_v2(bgr: np.ndarray, lighting: dict) -> np.ndarray:
+    """Class-independent monotonic tone-curve exposure + spatial shading + shared scene Von Kries WB."""
+    h, w = bgr.shape[:2]
+    values = bgr.astype(np.float32)
+    v_max = np.maximum(1.0, values.max(axis=2)) / 255.0
+    gamma = float(lighting.get('seed_gamma', 1.0))
+    tone_gain = ((v_max ** gamma) * float(lighting['seed_v_gain'])) / v_max
+    factor = tone_gain * _common_spatial_shade(h, w, lighting)
+    factor = np.minimum(factor, 254.0 / np.maximum(1.0, values.max(axis=2)))
+    exposed = np.rint(values * np.maximum(0.0, factor[..., None])).astype(np.uint8)
+    return _apply_von_kries_wb(exposed, lighting['wb_bgr'])
 
 
 def _apply_von_kries_wb(bgr: np.ndarray, wb_bgr: tuple[float, float, float]) -> np.ndarray:
@@ -498,6 +536,8 @@ def _apply_seed_photometry(bgr: np.ndarray, cid: int, med_hsv: tuple[float, floa
     """Apply scene-coherent exposure, diffuse flash de-veiling, 3D directional dome shading, and Von Kries WB."""
     if lighting.get('photometry_policy') == 'class_independent_chroma_v1':
         return apply_appearance_photometry(bgr, lighting)
+    if lighting.get('photometry_policy') == 'class_independent_chroma_v2':
+        return apply_appearance_photometry_v2(bgr, lighting)
     hsv_u8 = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     h, w = hsv_u8.shape[:2]
 
@@ -1058,12 +1098,17 @@ def _synthesize_scene(cutouts_by_class: dict[int, list[dict]], backgrounds: list
                       return_lighting: bool = False,
                       return_details: bool = False,
                       capture_stages: bool = False,
-                      include_distractors: bool = True):
+                      include_distractors: bool = True,
+                      appearance_mode: str = 'chroma_v1'):
     """Compose one synthetic scene (lotus seeds + unlabeled Hard-Negative distractors) under coherent 3D lighting."""
     if not include_distractors and regime in ('hard_negative', 'negative'):
         raise ValueError('Appearance-only scenes must contain seeds, not negative regimes')
-    lighting = (_sample_scene_lighting(rng) if include_distractors else
-                sample_appearance_lighting(rng.getrandbits(64)))
+    if include_distractors:
+        lighting = _sample_scene_lighting(rng)
+    elif appearance_mode == 'chroma_v2':
+        lighting = sample_appearance_lighting_v2(rng.getrandbits(64))
+    else:
+        lighting = sample_appearance_lighting(rng.getrandbits(64))
     canvas, active_box, bg_source_id = _make_canvas(backgrounds, size, rng, lighting=lighting, return_source=True)
     stages: dict[str, np.ndarray] = {}
     if capture_stages:
@@ -1440,7 +1485,8 @@ def _copy_split(base_dir: Path, stage: Path, src_split: str, dst_split: str, man
 def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgrounds: list,
                        count: int, size: int, seed: int,
                        scale_range: tuple[float, float],
-                       include_distractors: bool = True) -> tuple[list[dict], Counter, Counter, Counter]:
+                       include_distractors: bool = True,
+                       appearance_mode: str = 'chroma_v1') -> tuple[list[dict], Counter, Counter, Counter]:
     """Generate and write synthetic multi-seed + Hard-Negative images/labels in parallel with deterministic per-scene seeds."""
     (stage / 'images' / split_name).mkdir(parents=True, exist_ok=True)
     (stage / 'labels' / split_name).mkdir(parents=True, exist_ok=True)
@@ -1457,7 +1503,7 @@ def _write_synth_split(stage: Path, split_name: str, cutouts: list[dict], backgr
         scene_rng = random.Random(scene_seeds[idx])
         img_bgr, boxes, dist_cnt, details = _synthesize_scene(
             by_class, backgrounds, size, scene_rng, regime, scale_range, return_details=True,
-            include_distractors=include_distractors,
+            include_distractors=include_distractors, appearance_mode=appearance_mode,
         )
         stem = f'synth_{split_name}_{idx:04d}'
         img_path = stage / 'images' / split_name / (stem + '.jpg')
@@ -1593,7 +1639,7 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
         raise ValueError(f'Tampered synthesis_manifest.json fingerprint in {output}')
 
     counts = manifest['counts']
-    if policy == APPEARANCE_POLICY:
+    if policy in (APPEARANCE_POLICY, APPEARANCE_V2_POLICY):
         for key in ('distractors_train_synth', 'distractors_val_dense'):
             if any(manifest.get(key, {}).values()):
                 raise ValueError('Appearance-only export contains foreign distractors')
@@ -1688,12 +1734,15 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
             raise ValueError('synthetic_samples.jsonl row count mismatch')
         for ln in lines:
             rec = json.loads(ln)
-            if policy == APPEARANCE_POLICY and (rec.get('distractors') or rec.get('regime') in ('hard_negative', 'negative')):
+            if policy in (APPEARANCE_POLICY, APPEARANCE_V2_POLICY) and (
+                    rec.get('distractors') or rec.get('regime') in ('hard_negative', 'negative')):
                 raise ValueError('Appearance-only provenance contains distractors/negative scenes')
             if policy == APPEARANCE_POLICY and (
                     rec.get('photometry_policy') != 'class_independent_chroma_v1' or
                     rec.get('wb_bgr') != [1.0, 1.0, 1.0]):
                 raise ValueError('Appearance chroma policy requires class-independent neutral photometry')
+            if policy == APPEARANCE_V2_POLICY and rec.get('photometry_policy') != 'class_independent_chroma_v2':
+                raise ValueError('Appearance chroma v2 policy requires class_independent_chroma_v2 photometry')
             sp = rec['split']
             stem = rec['image_id']
             im_p = output / 'images' / sp / f'{stem}.jpg'
@@ -1717,11 +1766,22 @@ def audit_dense_dataset(output: Path, base_dir: Path | None = None,
 def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int = 600,
                           val_synth_count: int = 80, size: int = 2048, seed: int = 42,
                           rebuild_on_mismatch: bool = False,
-                          include_distractors: bool = True) -> dict:
+                          include_distractors: bool = True,
+                          appearance_mode: str = 'chroma_v1') -> dict:
     """Build or verify a split-isolated dense multi-seed + Hard-Negative YOLO export without using test as synthesis source."""
     base_dir, output = Path(base_dir).resolve(), Path(output).resolve()
     base_manifest, base_fingerprint = audit_dataset(base_dir)
-    policy = SYNTHESIS_POLICY if include_distractors else APPEARANCE_POLICY
+    if include_distractors:
+        policy = SYNTHESIS_POLICY
+        photometry_policy = 'legacy_class_conditioned_v3'
+    elif appearance_mode == 'chroma_v2':
+        policy = APPEARANCE_V2_POLICY
+        photometry_policy = 'class_independent_chroma_v2'
+    elif appearance_mode == 'chroma_v1':
+        policy = APPEARANCE_POLICY
+        photometry_policy = 'class_independent_chroma_v1'
+    else:
+        raise ValueError(f'Unsupported appearance_mode: {appearance_mode!r}')
     settings = {
         'policy': policy,
         'source_fingerprint': base_fingerprint,
@@ -1765,12 +1825,12 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         synth_train, dist_train, light_train, regimes_train = _write_synth_split(
             stage, 'train', train_cutouts, train_bgs,
             train_synth_count, size, seed, scale_range=(0.26, 0.85),
-            include_distractors=include_distractors,
+            include_distractors=include_distractors, appearance_mode=appearance_mode,
         )
         synth_val, dist_val, light_val, regimes_val = _write_synth_split(
             stage, 'val_dense', val_cutouts, val_bgs,
             val_synth_count, size, seed + 1000, scale_range=(0.36, 1.08),
-            include_distractors=include_distractors,
+            include_distractors=include_distractors, appearance_mode=appearance_mode,
         )
 
         (stage / 'images' / 'val_combined').mkdir(parents=True, exist_ok=True)
@@ -1812,6 +1872,7 @@ def prepare_dense_dataset(base_dir: Path, output: Path, train_synth_count: int =
         _write_yaml_configs(stage)
         result = {
             **settings,
+            'photometry_policy': photometry_policy,
             'names': NAMES,
             'counts': {
                 'train_real': len(real_train),
