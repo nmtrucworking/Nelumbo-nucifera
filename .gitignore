@@ -71,3 +71,7 @@ reports/yolo11_refinement/training_views/*/train.txt
 reports/yolo11_refinement/training_views/*/val.txt
 reports/yolo11_refinement/training_views/*/data_val_real_multi.yaml
 reports/yolo11_refinement/training_views/*/val_real_multi.txt
+
+# Web App temporary upload staging & browser H.264 playback cache
+runs/pipeline/_staging/
+*_web_h264.mp4

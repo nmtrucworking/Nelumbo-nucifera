@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phân loại & Thống kê Lô Hạt Sen — Nelumbo nucifera</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elev: #111827;
+    --panel: #172033;
+    --panel-2: #1f2b42;
+    --panel-hover: #273652;
+    --border: #2c3c5a;
+    --border-light: #3b4f75;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-strong: #0284c7;
+    --imm: #22c55e;
+    --imm-bg: rgba(34, 197, 94, 0.14);
+    --mat: #f59e0b;
+    --mat-bg: rgba(245, 158, 11, 0.14);
+    --ove: #c084fc;
+    --ove-bg: rgba(192, 132, 252, 0.15);
+    --danger: #ef4444;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  button, select, input {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  button {
+    cursor: pointer;
+    transition: background .14s, border-color .14s, transform .06s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button:hover:not(:disabled) { background: var(--panel-hover); border-color: var(--border-light); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: var(--accent-strong); border-color: #0369a1; font-weight: 600; color: #fff; }
+  button.primary:hover:not(:disabled) { background: #0369a1; border-color: var(--accent); }
+  button.success { background: #16a34a; border-color: #15803d; font-weight: 600; color: #fff; }
+  button.success:hover:not(:disabled) { background: #15803d; }
+  button.ghost { background: transparent; border-color: var(--border); }
+  button.sm { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+  a.btn-link {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  a.btn-link:hover { background: var(--panel-hover); border-color: var(--border-light); }
+  a.btn-link.primary { background: var(--accent-strong); border-color: #0369a1; font-weight: 600; }
+
+  /* Topbar */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 17, 32, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #22c55e, #0284c7);
+    display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 11.5px; color: var(--muted); font-style: italic; }
+  .spacer { flex: 1; }
+  .pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill b { color: var(--text); font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: var(--imm); box-shadow: 0 0 8px var(--imm); }
+  .dot.warn { background: var(--mat); }
+
+  /* Layout */
+  .app-shell {
+    display: grid;
+    grid-template-columns: 390px minmax(0, 1fr);
+    min-height: calc(100vh - 55px);
+  }
+  @media (max-width: 1100px) {
+    .app-shell { grid-template-columns: 1fr; }
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    background: var(--bg-elev);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 55px);
+    position: sticky;
+    top: 55px;
+  }
+  @media (max-width: 1100px) {
+    aside.sidebar { max-height: none; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  .side-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px 12px 0;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-tab {
+    border-radius: 8px 8px 0 0;
+    border-bottom: none;
+    padding: 8px 10px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--muted);
+  }
+  .side-tab.active {
+    background: var(--panel);
+    color: var(--accent);
+    border-color: var(--border);
+  }
+  .side-body {
+    padding: 14px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .dropzone {
+    border: 1.5px dashed var(--border-light);
+    border-radius: var(--radius);
+    background: rgba(23, 32, 51, 0.6);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .dropzone-title { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .dropzone-sub { font-size: 11.5px; color: var(--muted); }
+
+  .queue-list { display: flex; flex-direction: column; gap: 7px; max-height: 230px; overflow-y: auto; }
+  .queue-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .queue-thumb {
+    width: 44px; height: 44px; border-radius: 6px;
+    object-fit: cover; background: #0b1120; border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .queue-meta { flex: 1; min-width: 0; }
+  .queue-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .queue-sub { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+  .badge {
+    font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; text-transform: uppercase;
+  }
+  .badge.img { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+  .badge.vid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+  .badge.line-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+  details.adv-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  details.adv-box summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--muted);
+    user-select: none;
+  }
+  details.adv-box[open] summary { margin-bottom: 10px; color: var(--text); }
+
+  /* Progress Box */
+  .job-box {
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    padding: 11px 12px;
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .progress-track {
+    height: 8px; background: #0b1120; border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #0284c7, #22c55e);
+    transition: width .25s ease;
+  }
+
+  /* Run History List */
+  .run-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color .14s, background .14s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .run-card:hover { background: var(--panel-2); border-color: var(--border-light); }
+  .run-card.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+  .mini-bar {
+    height: 6px; border-radius: 999px; overflow: hidden; display: flex; background: #0b1120;
+  }
+
+  /* Main Dashboard */
+  main.dashboard {
+    padding: 18px 22px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .dash-header {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dash-title { font-size: 18px; font-weight: 700; margin: 0; }
+  .dash-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag {
+    font-size: 11.5px; color: var(--muted); background: var(--bg-elev);
+    border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 1380px) {
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .kpi-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .kpi-val { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); }
+  .kpi-bar { height: 5px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .kpi-bar > div { height: 100%; border-radius: 999px; }
+
+  /* Analytics 2-col */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 1250px) {
+    .analytics-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 14px; font-weight: 700; margin: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 4px 0;
+  }
+  .donut-legend { display: flex; flex-direction: column; gap: 9px; min-width: 150px; }
+  .legend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 6px 9px; border-radius: 7px; background: var(--bg-elev); border: 1px solid var(--border);
+  }
+
+  /* Per-item table */
+  .table-wrap { overflow-x: auto; max-height: 310px; overflow-y: auto; }
+  table.data-table {
+    width: 100%; border-collapse: collapse; font-size: 12.5px;
+  }
+  table.data-table th {
+    text-align: left; padding: 7px 9px; color: var(--muted); font-weight: 600;
+    border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--panel); z-index: 2;
+  }
+  table.data-table td {
+    padding: 7px 9px; border-bottom: 1px solid rgba(44, 60, 90, 0.55);
+  }
+  table.data-table tr.clickable { cursor: pointer; }
+  table.data-table tr.clickable:hover { background: var(--panel-2); }
+  table.data-table tr.selected-row { background: rgba(56, 189, 248, 0.11); }
+
+  /* Media Inspector */
+  .item-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .item-pill {
+    padding: 6px 11px; border-radius: 8px; font-size: 12.5px;
+    background: var(--bg-elev); border: 1px solid var(--border); cursor: pointer;
+  }
+  .item-pill.active {
+    background: var(--accent-strong); border-color: var(--accent); color: #fff; font-weight: 600;
+  }
+  .inspector-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1250px) {
+    .inspector-grid { grid-template-columns: 1fr; }
+  }
+  .media-stage {
+    background: #070b14;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+  }
+  .media-stage img {
+    max-width: 100%; max-height: 540px; object-fit: contain; cursor: zoom-in; display: block;
+  }
+  .media-stage video {
+    width: 100%; max-height: 540px; background: #000; display: block;
+  }
+  .class-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11.5px;
+  }
+  .class-chip.immature { background: var(--imm-bg); color: #4ade80; }
+  .class-chip.mature { background: var(--mat-bg); color: #fbbf24; }
+  .class-chip.overripe { background: var(--ove-bg); color: #d8b4fe; }
+
+  .audit-note {
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .audit-note b { color: var(--text); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(5, 10, 20, 0.78);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--panel);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    max-width: 920px; width: 100%; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .modal-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-weight: 700;
+  }
+  .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .modal-foot {
+    padding: 11px 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
+  }
+
+  .line-canvas-wrap {
+    position: relative; display: inline-block; margin: 0 auto;
+    background: #050811; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    user-select: none;
+  }
+  .line-canvas-wrap img { display: block; max-width: 100%; max-height: 60vh; }
+  .line-canvas-wrap canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair;
+  }
+
+  #toast {
+    position: fixed; right: 18px; bottom: 18px; z-index: 120;
+    background: #0f172a; border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 14px; border-radius: 9px; box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    max-width: 420px; display: none; font-size: 13px;
+  }
+  .empty-state {
+    padding: 46px 20px; text-align: center; color: var(--muted);
+    background: var(--panel); border: 1px dashed var(--border); border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-logo">✿</div>
+    <div>
+      <div class="brand-title">Hệ thống Phân loại & Thống kê Lô Hạt Sen</div>
+      <div class="brand-sub">Nelumbo nucifera · Kiểm định ngoại quan & Theo vết đa đối tượng</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="pill" id="modelPill">
+    <span class="dot warn"></span>
+    <span>Đang kiểm tra model...</span>
+  </div>
+  <div class="pill" id="devicePill">Thiết bị: <b>--</b></div>
+  <button class="sm" onclick="refreshRuns(true)" title="Làm mới danh sách lô hạt">↻ Làm mới</button>
+</header>
+
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="side-tabs">
+      <button class="side-tab active" id="tabBtnNew" onclick="switchSideTab('new')">➕ Phân tích lô mới</button>
+      <button class="side-tab" id="tabBtnHistory" onclick="switchSideTab('history')">🗂 Lịch sử lô (<span id="runCountBadge">0</span>)</button>
+    </div>
+
+    <!-- TAB: NEW BATCH -->
+    <div class="side-body" id="sideTabNew">
+      <div class="field-group">
+        <label class="field-label">Tên lô hạt (tùy chọn)</label>
+        <input type="text" id="cfgBatchName" placeholder="VD: Lô hạt sen tươi Đồng Tháp #01">
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <span>Ảnh & Video đầu vào (<span id="queueCount">0</span>)</span>
+          <button class="sm ghost" type="button" onclick="openSampleModal()">⚡ Chọn dữ liệu mẫu</button>
+        </div>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <div class="dropzone-title">📥 Kéo thả Ảnh / Video vào đây</div>
+          <div class="dropzone-sub">Hỗ trợ nhiều tệp cùng lúc: .jpg, .png, .webp, .mp4, .mov</div>
+        </div>
+        <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.avi,.mkv" style="display:none">
+      </div>
+
+      <div class="queue-list" id="queueList"></div>
+
+      <div class="field-group">
+        <label class="field-label">Chế độ đếm trên Video</label>
+        <select id="cfgCountMode" onchange="onCountModeChange()">
+          <option value="unique_track">Đếm theo Track toàn khung (unique_track)</option>
+          <option value="counting_line">Vạch đếm băng chuyền (vẽ counting_line)</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">Lấy mẫu Video (FPS)</label>
+          <input type="number" id="cfgSampleFps" value="5.0" min="0.5" max="60" step="0.5">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Giới hạn giây Video</label>
+          <input type="number" id="cfgMaxDuration" placeholder="Toàn bộ" min="1" step="1">
+        </div>
+      </div>
+
+      <details class="adv-box">
+        <summary>⚙ Tham số nâng cao (YOLO & Temporal Voting)</summary>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Kích thước (imgsz)</label>
+              <select id="cfgImgsz">
+                <option value="2048" selected>2048 px (Chuẩn)</option>
+                <option value="1280">1280 px (Nhanh)</option>
+                <option value="1024">1024 px</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Cân bằng trắng</label>
+              <select id="cfgColorBalance">
+                <option value="none" selected>Giữ màu gốc</option>
+                <option value="auto_paper_wb">Auto Paper WB</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Ngưỡng Conf</label>
+              <input type="number" id="cfgConf" value="0.25" min="0.05" max="0.95" step="0.05">
+            </div>
+            <div class="field-group">
+              <label class="field-label">NMS IoU</label>
+              <input type="number" id="cfgIou" value="0.70" min="0.10" max="0.95" step="0.05">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Cửa sổ Vote (giây)</label>
+              <input type="number" id="cfgVoteWindow" value="3.0" min="0.5" max="30" step="0.5">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Vote Share tối thiểu</label>
+              <input type="number" id="cfgMinVoteShare" value="0.65" min="0.0" max="1.0" step="0.05">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Số frame tối thiểu</label>
+              <input type="number" id="cfgMinFrames" value="3" min="1" max="50" step="1">
+            </div>
+            <div class="field-group">
+              <label class="field-label">Thời gian track (giây)</label>
+              <input type="number" id="cfgMinSeconds" value="0.4" min="0.0" max="10" step="0.1">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label">Chiến lược Vote</label>
+              <select id="cfgVoteStrategy">
+                <option value="confidence_sum" selected>Tổng Confidence</option>
+                <option value="majority">Đa số phiếu</option>
+              </select>
+            </div>
+            <div class="field-group" style="justify-content:flex-end;">
+              <label style="display:flex; align-items:center; gap:7px; cursor:pointer; font-size:12px;">
+                <input type="checkbox" id="cfgDrawTrails"> Vẽ quỹ đạo hạt
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <button class="primary" id="btnRunBatch" style="padding:10px 14px; font-size:14px;" onclick="submitBatchJob()">
+        ▶ Chạy phân tích lô hạt
+      </button>
+
+      <div class="job-box" id="jobBox">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <b id="jobStatusTitle">Đang xử lý...</b>
+          <span id="jobPctText" style="font-weight:700; color:var(--accent);">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="jobProgressFill"></div></div>
+        <div id="jobDetailText" style="font-size:12px; color:var(--muted);">Khởi tạo pipeline...</div>
+        <div id="jobLiveCounts" style="font-size:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <!-- TAB: RUN HISTORY -->
+    <div class="side-body" id="sideTabHistory" style="display:none;">
+      <input type="text" id="historySearch" placeholder="🔍 Tìm tên lô hoặc mã run..." oninput="renderHistoryList()">
+      <div id="historyList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN DASHBOARD -->
+  <main class="dashboard" id="dashboardMain">
+    <div class="empty-state" id="emptyDashboard">
+      <h3 style="margin:0 0 8px; color:var(--text);">Chưa chọn lô hạt để hiển thị</h3>
+      <p style="margin:0 0 14px;">Tải ảnh/video mới ở cột bên trái hoặc chọn một lô đã chạy trong tab Lịch sử.</p>
+      <button class="primary" onclick="openSampleModal()">⚡ Nạp nhanh bộ dữ liệu mẫu để thử ngay</button>
+    </div>
+
+    <div id="activeDashboard" style="display:none; flex-direction:column; gap:16px;">
+      <!-- Header & Exports -->
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-title" id="runTitle">--</h1>
+          <div class="dash-tags" id="runTags"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="exportBar"></div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Donut + Per-file breakdown -->
+      <div class="analytics-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <span>📊 Cơ cấu độ chín toàn lô</span>
+            <span id="dominantBadge" class="tag"></span>
+          </h2>
+          <div class="donut-wrap">
+            <div id="donutChartHost"></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>📁 Thống kê theo từng tệp trong lô</span>
+            <span style="font-size:12px; font-weight:400; color:var(--muted);">Bấm vào dòng để xem chi tiết bên dưới</span>
+          </h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tệp nguồn</th>
+                  <th>Loại</th>
+                  <th>Hạt tươi</th>
+                  <th>Hạt già</th>
+                  <th>Hạt đen</th>
+                  <th>Tổng</th>
+                  <th style="min-width:120px;">Tỷ lệ lớp</th>
+                </tr>
+              </thead>
+              <tbody id="perItemTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media Inspector -->
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <h2 class="card-title">🔍 Kiểm tra trực quan & Truy vết đối tượng</h2>
+          <div class="item-pills" id="itemSelectorPills"></div>
+        </div>
+
+        <div class="inspector-grid">
+          <!-- Left: Image/Video player -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="media-stage" id="mediaStage"></div>
+            <div id="mediaMetaBar" style="display:flex; flex-wrap:wrap; gap:7px;"></div>
+          </div>
+
+          <!-- Right: Timeline & Track/BBox Audit -->
+          <div style="display:flex; flex-direction:column; gap:12px; min-width:0;" id="inspectorRight"></div>
+        </div>
+      </div>
+
+      <!-- Scientific Audit Footer -->
+      <div class="audit-note" id="auditNote"></div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL: SAMPLE MEDIA PICKER -->
+<div class="modal-backdrop" id="sampleModal">
+  <div class="modal-card" style="max-width:640px;">
+    <div class="modal-head">
+      <span>⚡ Chọn dữ liệu mẫu từ Workspace (dataset/)</span>
+      <button class="sm ghost" onclick="closeModal('sampleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:12.5px; color:var(--muted);">Chọn nhanh ảnh/video có sẵn để chạy kiểm thử lô hạt:</span>
+        <div style="display:flex; gap:6px;">
+          <button class="sm primary" onclick="selectRecommendedSamples()">Chọn bộ Pilot chuẩn (3 ảnh + 1 video)</button>
+          <button class="sm" onclick="toggleAllSamples(false)">Bỏ chọn hết</button>
+        </div>
+      </div>
+      <div id="sampleListHost" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; max-height:48vh; overflow-y:auto;"></div>
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('sampleModal')">Hủy</button>
+      <button class="primary" onclick="addSelectedSamplesToQueue()">Thêm vào lô phân tích</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COUNTING LINE DRAWER -->
+<div class="modal-backdrop" id="lineModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="lineModalTitle">📏 Vẽ vạch đếm băng chuyền (Counting Line)</span>
+      <button class="sm ghost" onclick="closeModal('lineModal')">✕</button>
+    </div>
+    <div class="modal-body" style="align-items:center;">
+      <div style="font-size:12.5px; color:var(--muted); text-align:center;">
+        Nhấn giữ và kéo chuột (hoặc bấm 2 điểm đầu - cuối) trên khung hình để đặt vạch đếm hạt đi qua.
+      </div>
+      <div class="line-canvas-wrap" id="lineCanvasWrap">
+        <img id="linePreviewImg" alt="Video frame preview" onload="syncLineCanvas()">
+        <canvas id="lineCanvas"></canvas>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
+        <button class="sm" onclick="setPresetLine(0.05, 0.5, 0.95, 0.5)">━ Ngang giữa khung</button>
+        <button class="sm" onclick="setPresetLine(0.5, 0.05, 0.5, 0.95)">┃ Dọc giữa khung</button>
+        <button class="sm" onclick="setPresetLine(0.1, 0.85, 0.9, 0.15)">╱ Chéo khung</button>
+        <span class="tag" id="lineCoordReadout">--</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button onclick="saveCountingLine(true)">Áp dụng cho mọi video trong lô</button>
+      <button class="primary" onclick="saveCountingLine(false)">Lưu vạch đếm</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IMAGE ZOOM -->
+<div class="modal-backdrop" id="zoomModal" onclick="closeModal('zoomModal')">
+  <img id="zoomImg" style="max-width:96vw; max-height:94vh; border-radius:8px; box-shadow:0 12px 40px #000;" alt="Zoom">
+</div>
+
+<div id="toast"></div>
+
+<script>
+const CLASS_META = {
+  immature: { label: 'Hạt tươi', color: '#22c55e', short: 'Tươi' },
+  mature:   { label: 'Hạt già',  color: '#f59e0b', short: 'Già' },
+  overripe: { label: 'Hạt đen',  color: '#c084fc', short: 'Đen' },
+};
+
+let appInfo = null;
+let queueItems = []; // { id, kind, name, sizeBytes, uploadId?, samplePath?, previewUrl, width?, height?, durationSec?, countingLine? }
+let runsHistory = [];
+let activeRun = null;
+let activeItemIdx = 0;
+let timelineMode = 'confirmed'; // 'confirmed' | 'frame'
+let trackFilter = 'confirmed';  // 'all' | 'confirmed' | 'unconfirmed' | 'immature' | 'mature' | 'overripe'
+let activeJobTimer = null;
+
+// Counting line modal state
+let editingQueueIdx = -1;
+let draftLine = { p1: [0.05, 0.5], p2: [0.95, 0.5], normalized: true };
+let isDraggingLine = false;
+
+function showToast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.borderColor = isError ? '#ef4444' : '#38bdf8';
+  el.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.style.display = 'none'; }, 4200);
+}
+
+function fmtBytes(bytes) {
+  if (!bytes && bytes !== 0) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function switchSideTab(tab) {
+  document.getElementById('tabBtnNew').classList.toggle('active', tab === 'new');
+  document.getElementById('tabBtnHistory').classList.toggle('active', tab === 'history');
+  document.getElementById('sideTabNew').style.display = tab === 'new' ? 'flex' : 'none';
+  document.getElementById('sideTabHistory').style.display = tab === 'history' ? 'flex' : 'none';
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+async function initApp() {
+  setupDropzone();
+  setupLineCanvasEvents();
+  try {
+    const res = await fetch('/api/info');
+    appInfo = await res.json();
+    const m = appInfo.model;
+    const shaShort = m.weights_sha256 ? m.weights_sha256.slice(0, 10) : 'N/A';
+    document.getElementById('modelPill').innerHTML = `
+      <span class="dot ${m.sha256_verified ? 'ok' : 'warn'}"></span>
+      <b>${esc(m.name)}</b>
+      <span>· SHA ${esc(shaShort)} ${m.sha256_verified ? '✓' : ''}</span>
+    `;
+    document.getElementById('devicePill').innerHTML = `Thiết bị: <b>${esc((m.device || 'cpu').toUpperCase())}</b>`;
+  } catch (e) {
+    showToast('Không thể kết nối máy chủ API: ' + e.message, true);
+  }
+  await refreshRuns(false);
+  if (runsHistory.length > 0) {
+    await loadRunDetail(runsHistory[0].run_id);
+  }
+}
+
+/* ==================== UPLOAD & QUEUE ==================== */
+function setupDropzone() {
+  const dz = document.getElementById('dropzone');
+  const inp = document.getElementById('fileInput');
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+    e.preventDefault(); dz.classList.add('dragover');
+  }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+    e.preventDefault(); dz.classList.remove('dragover');
+  }));
+  dz.addEventListener('drop', e => {
+    if (e.dataTransfer?.files?.length) handleLocalFiles(e.dataTransfer.files);
+  });
+  inp.addEventListener('change', () => {
+    if (inp.files?.length) handleLocalFiles(inp.files);
+    inp.value = '';
+  });
+}
+
+async function handleLocalFiles(fileList) {
+  const files = Array.from(fileList);
+  for (const file of files) {
+    try {
+      showToast(`Đang tải lên ${file.name}...`);
+      const res = await fetch('/api/upload?filename=' + encodeURIComponent(file.name), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: file,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Lỗi tải tệp');
+      queueItems.push({
+        id: data.upload_id,
+        kind: data.kind,
+        name: file.name,
+        sizeBytes: data.size_bytes,
+        uploadId: data.upload_id,
+        previewUrl: `/api/staged/${data.upload_id}/preview.jpg`,
+        width: data.width,
+        height: data.height,
+        durationSec: data.duration_sec,
+        countingLine: null,
+      });
+      renderQueue();
+    } catch (err) {
+      showToast(`${file.name}: ${err.message}`, true);
+    }
+  }
+  showToast(`Đã thêm ${files.length} tệp vào danh sách lô.`);
+}
+
+function openSampleModal() {
+  const host = document.getElementById('sampleListHost');
+  const samples = appInfo?.samples || [];
+  if (!samples.length) {
+    host.innerHTML = '<div style="grid-column:1/-1; color:var(--muted);">Không tìm thấy tệp mẫu trong dataset/</div>';
+  } else {
+    host.innerHTML = samples.map((s, idx) => `
+      <label style="display:flex; align-items:center; gap:8px; padding:7px 9px; background:var(--bg-elev); border:1px solid var(--border); border-radius:7px; cursor:pointer;">
+        <input type="checkbox" class="sample-chk" data-idx="${idx}">
+        <span class="badge ${s.kind === 'video' ? 'vid' : 'img'}">${s.kind === 'video' ? 'VIDEO' : 'ẢNH'}</span>
+        <div style="min-width:0; flex:1;">
+          <div style="font-weight:600; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(s.name)}</div>
+          <div style="font-size:11px; color:var(--muted);">${esc(s.rel_path)} · ${fmtBytes(s.size_bytes)}${s.duration_sec ? ` · ${s.duration_sec}s` : ''}</div>
+        </div>
+      </label>
+    `).join('');
+  }
+  openModal('sampleModal');
+}
+
+function toggleAllSamples(checked) {
+  document.querySelectorAll('.sample-chk').forEach(el => { el.checked = checked; });
+}
+
+function selectRecommendedSamples() {
+  const samples = appInfo?.samples || [];
+  const preferred = new Set(['dataset/temp/test-01_14.jpg', 'dataset/temp/test-01_16.jpg', 'dataset/temp/test-01_17.jpg', 'dataset/mp4/test-01_01.mp4']);
+  let matched = 0;
+  document.querySelectorAll('.sample-chk').forEach(el => {
+    const s = samples[Number(el.dataset.idx)];
+    const hit = preferred.has(s.rel_path);
+    el.checked = hit;
+    if (hit) matched++;
+  });
+  if (matched === 0) {
+    document.querySelectorAll('.sample-chk').forEach((el, i) => { el.checked = i < 4; });
+  }
+  if (!document.getElementById('cfgMaxDuration').value) {
+    document.getElementById('cfgMaxDuration').value = '6';
+  }
+}
+
+function addSelectedSamplesToQueue() {
+  const samples = appInfo?.samples || [];
+  let added = 0;
+  document.querySelectorAll('.sample-chk:checked').forEach(el => {
+    const s = samples[Number(el.dataset.idx)];
+    if (queueItems.some(q => q.samplePath === s.rel_path)) return;
+    queueItems.push({
+      id: 'sample_' + s.rel_path,
+      kind: s.kind,
+      name: s.name,
+      sizeBytes: s.size_bytes,
+      samplePath: s.rel_path,
+      previewUrl: `/api/samples/preview.jpg?path=${encodeURIComponent(s.rel_path)}`,
+      width: s.width,
+      height: s.height,
+      durationSec: s.duration_sec,
+      countingLine: null,
+    });
+    added++;
+  });
+  closeModal('sampleModal');
+  renderQueue();
+  if (added > 0) showToast(`Đã nạp ${added} tệp mẫu vào lô.`);
+}
+
+function removeQueueItem(idx) {
+  queueItems.splice(idx, 1);
+  renderQueue();
+}
+
+function onCountModeChange() {
+  renderQueue();
+}
+
+function renderQueue() {
+  document.getElementById('queueCount').textContent = String(queueItems.length);
+  const host = document.getElementById('queueList');
+  const isLineMode = document.getElementById('cfgCountMode').value === 'counting_line';
+  if (!queueItems.length) {
+    host.innerHTML = '';
+    return;
+  }
+  host.innerHTML = queueItems.map((it, idx) => {
+    const dim = it.width && it.height ? `${it.width}×${it.height}` : '';
+    const dur = it.durationSec ? `${it.durationSec}s` : '';
+    const lineBtn = (isLineMode && it.kind === 'video')
+      ? `<button class="sm ${it.countingLine ? 'success' : ''}" type="button" onclick="openLineModal(${idx})">
+           📏 ${it.countingLine ? 'Đã đặt vạch' : 'Vẽ vạch đếm'}
+         </button>`
+      : '';
+    return `
+      <div class="queue-item">
+        <img class="queue-thumb" src="${esc(it.previewUrl)}" alt="">
+        <div class="queue-meta">
+          <div class="queue-name" title="${esc(it.name)}">${esc(it.name)}</div>
+          <div class="queue-sub">
+            <span class="badge ${it.kind === 'video' ? 'vid' : 'img'}">${it.kind === 'video' ? 'VIDEO' : 'ẢNH'}</span>
+            <span>${fmtBytes(it.sizeBytes)}</span>
+            ${dim ? `<span>· ${dim}</span>` : ''}
+            ${dur ? `<span>· ${dur}</span>` : ''}
+          </div>
+        </div>
+        ${lineBtn}
+        <button class="sm ghost" type="button" onclick="removeQueueItem(${idx})" title="Xóa khỏi lô">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ==================== COUNTING LINE CANVAS ==================== */
+function openLineModal(qIdx) {
+  editingQueueIdx = qIdx;
+  const item = queueItems[qIdx];
+  if (!item) return;
+  document.getElementById('lineModalTitle').textContent = `📏 Vẽ vạch đếm băng chuyền — ${item.name}`;
+  draftLine = item.countingLine
+    ? JSON.parse(JSON.stringify(item.countingLine))
+    : { p1: [0.05, 0.5], p2: [0.95, 0.5], normalized: true };
+  const img = document.getElementById('linePreviewImg');
+  img.src = item.previewUrl;
+  openModal('lineModal');
+  setTimeout(syncLineCanvas, 60);
+}
+
+function syncLineCanvas() {
+  const img = document.getElementById('linePreviewImg');
+  const canvas = document.getElementById('lineCanvas');
+  const rect = img.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  canvas.width = Math.round(rect.width);
+  canvas.height = Math.round(rect.height);
+  drawLineOverlay();
+}
+
+function setPresetLine(x1, y1, x2, y2) {
+  draftLine = { p1: [x1, y1], p2: [x2, y2], normalized: true };
+  drawLineOverlay();
+}
+
+function setupLineCanvasEvents() {
+  const canvas = document.getElementById('lineCanvas');
+  const relPos = e => {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+    const y = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+    return [Number(x.toFixed(4)), Number(y.toFixed(4))];
+  };
+  canvas.addEventListener('mousedown', e => {
+    const pt = relPos(e);
+    draftLine.p1 = pt;
+    draftLine.p2 = pt;
+    isDraggingLine = true;
+    drawLineOverlay();
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (!isDraggingLine) return;
+    draftLine.p2 = relPos(e);
+    drawLineOverlay();
+  });
+  window.addEventListener('mouseup', () => {
+    if (isDraggingLine) {
+      isDraggingLine = false;
+      if (Math.hypot(draftLine.p2[0] - draftLine.p1[0], draftLine.p2[1] - draftLine.p1[1]) < 0.03) {
+        draftLine.p2 = [Math.min(0.98, draftLine.p1[0] + 0.4), draftLine.p1[1]];
+      }
+      drawLineOverlay();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (document.getElementById('lineModal').classList.contains('open')) syncLineCanvas();
+  });
+}
+
+function drawLineOverlay() {
+  const canvas = document.getElementById('lineCanvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  if (!w || !h) return;
+
+  const x1 = draftLine.p1[0] * w, y1 = draftLine.p1[1] * h;
+  const x2 = draftLine.p2[0] * w, y2 = draftLine.p2[1] * h;
+
+  ctx.save();
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 3.5;
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 6;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+
+  [[x1, y1, 'A'], [x2, y2, 'B']].forEach(([px, py, lbl]) => {
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.arc(px, py, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(lbl, px, py);
+  });
+  ctx.restore();
+
+  const item = queueItems[editingQueueIdx];
+  const ow = item?.width || 100, oh = item?.height || 100;
+  document.getElementById('lineCoordReadout').textContent =
+    `A(${Math.round(draftLine.p1[0] * ow)}, ${Math.round(draftLine.p1[1] * oh)}) → B(${Math.round(draftLine.p2[0] * ow)}, ${Math.round(draftLine.p2[1] * oh)}) px`;
+}
+
+function saveCountingLine(applyAll) {
+  const copy = JSON.parse(JSON.stringify(draftLine));
+  if (applyAll) {
+    queueItems.forEach(it => { if (it.kind === 'video') it.countingLine = JSON.parse(JSON.stringify(copy)); });
+    showToast('Đã áp dụng vạch đếm cho tất cả video trong lô.');
+  } else if (queueItems[editingQueueIdx]) {
+    queueItems[editingQueueIdx].countingLine = copy;
+    showToast(`Đã lưu vạch đếm cho ${queueItems[editingQueueIdx].name}.`);
+  }
+  closeModal('lineModal');
+  renderQueue();
+}
+
+/* ==================== SUBMIT & POLL BATCH JOB ==================== */
+async function submitBatchJob() {
+  if (!queueItems.length) {
+    showToast('Vui lòng thêm ít nhất 1 ảnh hoặc video vào lô trước khi chạy.', true);
+    return;
+  }
+  const maxDurVal = document.getElementById('cfgMaxDuration').value.trim();
+  const payload = {
+    config: {
+      batch_name: document.getElementById('cfgBatchName').value.trim(),
+      count_mode: document.getElementById('cfgCountMode').value,
+      sample_fps: Number(document.getElementById('cfgSampleFps').value || 5),
+      max_duration_seconds: maxDurVal ? Number(maxDurVal) : null,
+      imgsz: Number(document.getElementById('cfgImgsz').value || 2048),
+      color_balance: document.getElementById('cfgColorBalance').value,
+      conf: Number(document.getElementById('cfgConf').value || 0.25),
+      nms_iou: Number(document.getElementById('cfgIou').value || 0.70),
+      vote_window_seconds: Number(document.getElementById('cfgVoteWindow').value || 3.0),
+      min_vote_share: Number(document.getElementById('cfgMinVoteShare').value || 0.65),
+      min_track_frames: Number(document.getElementById('cfgMinFrames').value || 3),
+      min_track_seconds: Number(document.getElementById('cfgMinSeconds').value || 0.4),
+      vote_strategy: document.getElementById('cfgVoteStrategy').value,
+      draw_trails: document.getElementById('cfgDrawTrails').checked,
+    },
+    items: queueItems.map(it => ({
+      upload_id: it.uploadId || null,
+      sample_path: it.samplePath || null,
+      display_name: it.name,
+      counting_line: it.countingLine || null,
+    })),
+  };
+
+  const btn = document.getElementById('btnRunBatch');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/jobs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const job = await res.json();
+    if (!res.ok) throw new Error(job.error || 'Không thể tạo tiến trình');
+    // Staged upload files were moved into the run dir; keep only sample items or clear queue
+    queueItems = [];
+    renderQueue();
+    startJobPolling(job.job_id);
+  } catch (err) {
+    btn.disabled = false;
+    showToast(err.message, true);
+  }
+}
+
+function startJobPolling(jobId) {
+  const box = document.getElementById('jobBox');
+  box.style.display = 'flex';
+  clearInterval(activeJobTimer);
+
+  const poll = async () => {
+    try {
+      const res = await fetch(`/api/jobs/${jobId}`);
+      const job = await res.json();
+      if (!res.ok) throw new Error(job.error || 'Lỗi đọc tiến trình');
+
+      document.getElementById('jobPctText').textContent = `${job.progress_pct}%`;
+      document.getElementById('jobProgressFill').style.width = `${job.progress_pct}%`;
+      const frameStr = job.current_item_kind === 'video'
+        ? ` · Frame mẫu ${job.current_frame}${job.estimated_total_frames ? '/' + job.estimated_total_frames : ''}`
+        : '';
+      document.getElementById('jobStatusTitle').textContent =
+        job.status === 'completed' ? '✓ Hoàn tất phân tích!' :
+        job.status === 'failed' ? '✕ Lỗi xử lý' :
+        `Đang xử lý (${job.completed_items + 1}/${job.total_items})`;
+      document.getElementById('jobDetailText').textContent =
+        job.status === 'failed'
+          ? (job.error || 'Lỗi không xác định')
+          : `${job.current_item_name}${frameStr} · ${job.elapsed_sec}s`;
+
+      const lc = job.live_counts || {};
+      document.getElementById('jobLiveCounts').innerHTML = Object.entries(CLASS_META).map(([k, m]) =>
+        `<span class="class-chip ${k}">${m.short}: ${lc[k] || 0}</span>`
+      ).join('');
+
+      if (job.status === 'completed') {
+        clearInterval(activeJobTimer);
+        document.getElementById('btnRunBatch').disabled = false;
+        showToast(`Hoàn tất lô "${job.batch_name}"!`);
+        await refreshRuns(false);
+        await loadRunDetail(job.run_id);
+        setTimeout(() => { box.style.display = 'none'; }, 2400);
+      } else if (job.status === 'failed') {
+        clearInterval(activeJobTimer);
+        document.getElementById('btnRunBatch').disabled = false;
+        showToast('Phân tích thất bại: ' + job.error, true);
+      }
+    } catch (err) {
+      clearInterval(activeJobTimer);
+      document.getElementById('btnRunBatch').disabled = false;
+      showToast(err.message, true);
+    }
+  };
+  poll();
+  activeJobTimer = setInterval(poll, 650);
+}
+
+/* ==================== RUN HISTORY & DETAIL ==================== */
+async function refreshRuns(notify = false) {
+  const res = await fetch('/api/runs');
+  const data = await res.json();
+  runsHistory = data.runs || [];
+  document.getElementById('runCountBadge').textContent = String(runsHistory.length);
+  renderHistoryList();
+  if (notify) showToast(`Đã tải ${runsHistory.length} lô hạt trong lịch sử.`);
+}
+
+function renderHistoryList() {
+  const q = (document.getElementById('historySearch').value || '').toLowerCase().trim();
+  const host = document.getElementById('historyList');
+  const filtered = runsHistory.filter(r =>
+    !q || r.batch_name.toLowerCase().includes(q) || r.run_id.toLowerCase().includes(q)
+  );
+  if (!filtered.length) {
+    host.innerHTML = '<div style="color:var(--muted); text-align:center; padding:18px;">Không có lô hạt phù hợp.</div>';
+    return;
+  }
+  host.innerHTML = filtered.map(r => {
+    const isAct = activeRun && activeRun.run_id === r.run_id;
+    const sh = r.shares || {};
+    return `
+      <div class="run-card ${isAct ? 'active' : ''}" onclick="loadRunDetail('${esc(r.run_id)}')">
+        <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+          <b style="font-size:13px; word-break:break-word;">${esc(r.batch_name)}</b>
+          <span class="tag" style="white-space:nowrap;"><b>${r.total_seeds}</b> hạt</span>
+        </div>
+        <div style="font-size:11.5px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px;">
+          <span>${esc(r.created_at.replace('T', ' '))}</span>
+          <span>· ${r.image_count} ảnh, ${r.video_count} video</span>
+          <span>· ${r.count_mode === 'counting_line' ? '📏 Vạch đếm' : '🔍 Track'}</span>
+        </div>
+        <div class="mini-bar">
+          <div style="width:${sh.immature || 0}%; background:var(--imm);"></div>
+          <div style="width:${sh.mature || 0}%; background:var(--mat);"></div>
+          <div style="width:${sh.overripe || 0}%; background:var(--ove);"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted);">
+          <span style="color:#4ade80;">Tươi: ${r.counts.immature} (${sh.immature}%)</span>
+          <span style="color:#fbbf24;">Già: ${r.counts.mature} (${sh.mature}%)</span>
+          <span style="color:#d8b4fe;">Đen: ${r.counts.overripe} (${sh.overripe}%)</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadRunDetail(runId) {
+  try {
+    const res = await fetch(`/api/runs/${encodeURIComponent(runId)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Không thể tải dữ liệu lô hạt');
+    activeRun = data;
+    activeItemIdx = 0;
+    renderHistoryList();
+    renderDashboard();
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+/* ==================== RENDER DASHBOARD ==================== */
+function renderDashboard() {
+  if (!activeRun) return;
+  document.getElementById('emptyDashboard').style.display = 'none';
+  const wrap = document.getElementById('activeDashboard');
+  wrap.style.display = 'flex';
+
+  const s = activeRun.lot_summary;
+  const p = activeRun.protocol || {};
+  const temp = p.temporal || {};
+
+  document.getElementById('runTitle').textContent = activeRun.batch_name;
+  document.getElementById('runTags').innerHTML = [
+    `Mã lô: <b>${esc(activeRun.run_id)}</b>`,
+    `Thời gian: <b>${esc((activeRun.created_at || '').replace('T', ' '))}</b>`,
+    `Model: <b>${esc(p.model || 'YOLO11n parent')}</b>`,
+    `Kích thước: <b>${p.imgsz || 2048}px</b>`,
+    `Conf/NMS: <b>${p.conf ?? 0.25} / ${p.nms_iou ?? 0.7}</b>`,
+    s.video_count > 0 ? `Chế độ Video: <b>${(p.count_mode === 'counting_line') ? 'Vạch đếm (counting_line)' : 'Track toàn khung (unique_track)'} @ ${p.target_sample_fps || 5} FPS</b>` : '',
+    s.video_count > 0 && temp.vote_window_seconds ? `Voting: <b>${temp.vote_window_seconds}s · share ≥ ${temp.min_vote_share}</b>` : '',
+  ].filter(Boolean).map(t => `<span class="tag">${t}</span>`).join('');
+
+  const ex = activeRun.exports;
+  document.getElementById('exportBar').innerHTML = `
+    <a class="btn-link" href="${ex.summary_csv}?download=1">⬇ CSV Tổng hợp</a>
+    <a class="btn-link" href="${ex.report_json}">⬇ JSON Báo cáo</a>
+    <a class="btn-link primary" href="${ex.bundle_zip}">📦 Tải trọn bộ ZIP</a>
+  `;
+
+  // KPIs
+  const swText = s.raw_switches_total > 0
+    ? `Đổi nhãn: ${s.raw_switches_total} → ${s.stable_switches_total} (-${s.switch_reduction_pct}%)`
+    : 'Ảnh tĩnh (không cần temporal vote)';
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">∑ Tổng hạt xác nhận</div>
+      <div class="kpi-val">${s.total_seeds}</div>
+      <div class="kpi-sub">${s.image_count} ảnh (${s.image_counts.immature + s.image_counts.mature + s.image_counts.overripe}) · ${s.video_count} video (${s.video_counts.immature + s.video_counts.mature + s.video_counts.overripe})</div>
+    </div>
+    ${['immature', 'mature', 'overripe'].map(k => `
+      <div class="kpi-card">
+        <div class="kpi-label"><span class="dot" style="background:${CLASS_META[k].color}"></span> ${CLASS_META[k].label} (${k})</div>
+        <div class="kpi-val" style="color:${CLASS_META[k].color}">${s.counts[k]} <span style="font-size:14px; font-weight:600; color:var(--muted);">(${s.shares[k]}%)</span></div>
+        <div class="kpi-bar"><div style="width:${s.shares[k]}%; background:${CLASS_META[k].color};"></div></div>
+        <div class="kpi-sub">Ảnh: ${s.image_counts[k]} · Video: ${s.video_counts[k]}</div>
+      </div>
+    `).join('')}
+    <div class="kpi-card">
+      <div class="kpi-label">⚡ Hiệu năng & Ổn định</div>
+      <div class="kpi-val" style="font-size:20px;">${s.mean_processing_fps ? s.mean_processing_fps + ' FPS' : s.total_frames_processed + ' ảnh'}</div>
+      <div class="kpi-sub">${s.video_count > 0 ? `Track xác nhận: ${s.confirmed_tracks_total} (chờ: ${s.unconfirmed_tracks_total})` : 'Suy luận trực tiếp 2048px'}</div>
+      <div class="kpi-sub">${esc(swText)}</div>
+    </div>
+  `;
+
+  // Dominant badge & Donut
+  document.getElementById('dominantBadge').innerHTML = s.dominant_label_vi
+    ? `Chiếm ưu thế: <b>${esc(s.dominant_label_vi)} (${s.shares[s.dominant_class]}%)</b>`
+    : 'Chưa có hạt';
+  renderDonutChart(s.counts, s.shares, s.total_seeds);
+
+  // Per-item table
+  const tbody = document.getElementById('perItemTableBody');
+  tbody.innerHTML = activeRun.items.map((it, idx) => `
+    <tr class="clickable ${idx === activeItemIdx ? 'selected-row' : ''}" onclick="selectInspectorItem(${idx})">
+      <td>${idx + 1}</td>
+      <td style="font-weight:600;">${esc(it.name)}</td>
+      <td><span class="badge ${it.kind === 'video' ? 'vid' : 'img'}">${it.kind === 'video' ? 'VIDEO' : 'ẢNH'}</span></td>
+      <td style="color:#4ade80; font-weight:600;">${it.counts.immature}</td>
+      <td style="color:#fbbf24; font-weight:600;">${it.counts.mature}</td>
+      <td style="color:#d8b4fe; font-weight:600;">${it.counts.overripe}</td>
+      <td><b>${it.total}</b></td>
+      <td>
+        <div class="mini-bar" title="Tươi ${it.shares.immature}% | Già ${it.shares.mature}% | Đen ${it.shares.overripe}%">
+          <div style="width:${it.shares.immature}%; background:var(--imm);"></div>
+          <div style="width:${it.shares.mature}%; background:var(--mat);"></div>
+          <div style="width:${it.shares.overripe}%; background:var(--ove);"></div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  renderInspector();
+
+  const wSha = p.weights_sha256 ? p.weights_sha256.slice(0, 16) + '…' : 'N/A';
+  document.getElementById('auditNote').innerHTML = `
+    <b>Ghi chú kiểm toán & Giới hạn đánh giá:</b>
+    Checkpoint SHA256 <code>${esc(wSha)}</code> ·
+    Phân lớp 3 nhóm ngoại quan (<code>immature</code> hạt tươi, <code>mature</code> hạt già, <code>overripe</code> hạt đen).
+    Trên video, chỉ các quỹ đạo thỏa điều kiện bằng chứng tối thiểu mới được đưa vào tổng đếm xác nhận; khi chưa có nhãn Ground Truth độc lập trên video, số đếm phản ánh kết quả theo vết của hệ thống (có thể tách ID nếu hạt bị che khuất lâu).
+  `;
+}
+
+function renderDonutChart(counts, shares, total) {
+  const host = document.getElementById('donutChartHost');
+  const leg = document.getElementById('donutLegend');
+  const r = 60, c = 2 * Math.PI * r;
+  let offset = 0;
+  const keys = ['immature', 'mature', 'overripe'];
+  const arcs = total > 0 ? keys.map(k => {
+    const frac = (counts[k] || 0) / total;
+    const len = frac * c;
+    const seg = `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${CLASS_META[k].color}" stroke-width="20"
+      stroke-dasharray="${len} ${c - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)">
+      <title>${CLASS_META[k].label}: ${counts[k]} (${shares[k]}%)</title>
+    </circle>`;
+    offset += len;
+    return seg;
+  }).join('') : `<circle cx="80" cy="80" r="${r}" fill="none" stroke="#2c3c5a" stroke-width="20"/>`;
+
+  host.innerHTML = `
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      ${arcs}
+      <text x="80" y="75" text-anchor="middle" fill="#f1f5f9" font-size="22" font-weight="800">${total}</text>
+      <text x="80" y="95" text-anchor="middle" fill="#94a3b8" font-size="11">hạt xác nhận</text>
+    </svg>
+  `;
+
+  leg.innerHTML = keys.map(k => `
+    <div class="legend-row">
+      <div style="display:flex; align-items:center; gap:7px;">
+        <span class="dot" style="background:${CLASS_META[k].color}"></span>
+        <span style="font-weight:600;">${CLASS_META[k].label}</span>
+      </div>
+      <div><b>${counts[k]}</b> <span style="color:var(--muted); font-size:11.5px;">(${shares[k]}%)</span></div>
+    </div>
+  `).join('');
+}
+
+/* ==================== MEDIA INSPECTOR ==================== */
+function selectInspectorItem(idx) {
+  activeItemIdx = idx;
+  document.querySelectorAll('#perItemTableBody tr').forEach((tr, i) => {
+    tr.classList.toggle('selected-row', i === idx);
+  });
+  renderInspector();
+}
+
+function renderInspector() {
+  if (!activeRun || !activeRun.items.length) return;
+  const items = activeRun.items;
+  if (activeItemIdx >= items.length) activeItemIdx = 0;
+  const item = items[activeItemIdx];
+
+  document.getElementById('itemSelectorPills').innerHTML = items.map((it, idx) => `
+    <button class="item-pill ${idx === activeItemIdx ? 'active' : ''}" onclick="selectInspectorItem(${idx})">
+      ${it.kind === 'video' ? '🎬' : '📷'} ${esc(it.name)} (${it.total})
+    </button>
+  `).join('');
+
+  const stage = document.getElementById('mediaStage');
+  const metaBar = document.getElementById('mediaMetaBar');
+  const right = document.getElementById('inspectorRight');
+
+  if (item.kind === 'image') {
+    stage.innerHTML = item.media_url
+      ? `<img src="${esc(item.media_url)}" alt="${esc(item.name)}" onclick="openZoom('${esc(item.media_url)}')" title="Bấm để phóng to">`
+      : `<div style="padding:30px; color:var(--muted);">Không có ảnh kết quả</div>`;
+    metaBar.innerHTML = [
+      item.width && item.height ? `Kích thước gốc: <b>${item.width}×${item.height}</b>` : '',
+      item.infer_ms ? `Suy luận: <b>${item.infer_ms} ms</b>` : '',
+      item.mean_conf ? `Conf trung bình: <b>${(item.mean_conf * 100).toFixed(1)}%</b>` : '',
+      item.media_url ? `<a class="btn-link" style="padding:2px 8px; font-size:11.5px;" href="${esc(item.media_url)}?download=1">⬇ Tải ảnh</a>` : '',
+    ].filter(Boolean).map(s => `<span class="tag">${s}</span>`).join('');
+
+    renderImageDetectionsPanel(right, item);
+  } else {
+    stage.innerHTML = item.media_url
+      ? `<video id="activeVideoPlayer" controls playsinline preload="metadata" src="${esc(item.media_url)}"></video>`
+      : `<div style="padding:30px; color:var(--muted);">Không có tệp video kết quả</div>`;
+    metaBar.innerHTML = [
+      `Frames mẫu: <b>${item.frames_processed}</b> (${item.sampling_fps} FPS)`,
+      item.processing_fps ? `Tốc độ xử lý: <b>${item.processing_fps} FPS</b>` : '',
+      `Chế độ: <b>${item.count_mode === 'counting_line' ? '📏 Vạch đếm' : '🔍 Unique Track'}</b>`,
+      `Track xác nhận: <b>${item.confirmed_tracks}/${item.unique_tracks_total}</b>`,
+      item.media_url ? `<a class="btn-link" style="padding:2px 8px; font-size:11.5px;" href="${esc(item.media_url)}?download=1">⬇ Tải video MP4</a>` : '',
+    ].filter(Boolean).map(s => `<span class="tag">${s}</span>`).join('');
+
+    renderVideoAnalyticsPanel(right, item);
+  }
+}
+
+function openZoom(url) {
+  document.getElementById('zoomImg').src = url;
+  openModal('zoomModal');
+}
+
+function renderImageDetectionsPanel(host, item) {
+  const dets = item.detections || [];
+  host.innerHTML = `
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      ${['immature', 'mature', 'overripe'].map(k =>
+        `<span class="class-chip ${k}">${CLASS_META[k].label}: ${item.counts[k]} (${item.shares[k]}%)</span>`
+      ).join('')}
+    </div>
+    <div style="font-weight:700; font-size:13px;">Danh sách đối tượng phát hiện (${dets.length} bbox)</div>
+    <div class="table-wrap" style="max-height:420px;">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Phân lớp</th><th>Độ tự tin (Conf)</th><th>Tọa độ BBox [x1, y1, x2, y2]</th></tr>
+        </thead>
+        <tbody>
+          ${dets.length ? dets.map(d => `
+            <tr>
+              <td>${d.idx}</td>
+              <td><span class="class-chip ${esc(d.class)}">${esc(d.label_vi)}</span></td>
+              <td><b>${(d.conf * 100).toFixed(1)}%</b></td>
+              <td style="font-family:monospace; font-size:11.5px; color:var(--muted);">[${d.xyxy.join(', ')}]</td>
+            </tr>
+          `).join('') : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Không phát hiện hạt nào.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderVideoAnalyticsPanel(host, item) {
+  host.innerHTML = `
+    <div style="background:var(--bg-elev); border:1px solid var(--border); border-radius:9px; padding:10px 12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <b style="font-size:12.5px;">📈 Diễn biến số hạt theo thời gian (Bấm biểu đồ để tua video)</b>
+        <div style="display:flex; gap:5px;">
+          <button class="sm ${timelineMode === 'confirmed' ? 'primary' : ''}" onclick="setTimelineMode('confirmed')">Tích lũy xác nhận</button>
+          <button class="sm ${timelineMode === 'frame' ? 'primary' : ''}" onclick="setTimelineMode('frame')">Tức thời trên frame</button>
+        </div>
+      </div>
+      <div id="timelineChartHost"></div>
+    </div>
+
+    <div style="background:var(--bg-elev); border:1px solid var(--border); border-radius:9px; padding:10px 12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+        <b style="font-size:12.5px;">🎯 Bảng kiểm toán Quỹ đạo Hạt (Bấm dòng để tua tới hạt)</b>
+        <select style="padding:3px 8px; font-size:12px;" onchange="setTrackFilter(this.value)">
+          <option value="confirmed" ${trackFilter === 'confirmed' ? 'selected' : ''}>Đã xác nhận (${item.confirmed_tracks})</option>
+          <option value="all" ${trackFilter === 'all' ? 'selected' : ''}>Tất cả track (${item.unique_tracks_total})</option>
+          <option value="unconfirmed" ${trackFilter === 'unconfirmed' ? 'selected' : ''}>Chưa đủ bằng chứng (${item.unconfirmed_tracks})</option>
+          <option value="immature" ${trackFilter === 'immature' ? 'selected' : ''}>Chỉ Hạt tươi</option>
+          <option value="mature" ${trackFilter === 'mature' ? 'selected' : ''}>Chỉ Hạt già</option>
+          <option value="overripe" ${trackFilter === 'overripe' ? 'selected' : ''}>Chỉ Hạt đen</option>
+        </select>
+      </div>
+      <div class="table-wrap" style="max-height:245px;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Track</th><th>Kết luận</th><th>Vote Share</th><th>Quan sát</th><th>Thời điểm (s)</th><th>Đổi nhãn</th></tr>
+          </thead>
+          <tbody id="trackTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+  drawTimelineChart(item);
+  renderTrackRows(item);
+}
+
+function setTimelineMode(mode) {
+  timelineMode = mode;
+  renderInspector();
+}
+
+function setTrackFilter(val) {
+  trackFilter = val;
+  if (activeRun && activeRun.items[activeItemIdx]) {
+    renderTrackRows(activeRun.items[activeItemIdx]);
+  }
+}
+
+function seekVideoTo(sec) {
+  const vid = document.getElementById('activeVideoPlayer');
+  if (!vid) return;
+  const samplingFps = activeRun?.items?.[activeItemIdx]?.sampling_fps;
+  const srcFps = activeRun?.items?.[activeItemIdx]?.video_info?.fps;
+  // Output video plays at fps_out = src_fps / stride = sampling_fps, so output duration matches source timestamps!
+  vid.currentTime = Math.max(0, Number(sec) || 0);
+  vid.play().catch(() => {});
+}
+
+function drawTimelineChart(item) {
+  const host = document.getElementById('timelineChartHost');
+  const tl = item.timeline || [];
+  if (!tl.length) {
+    host.innerHTML = '<div style="color:var(--muted); font-size:12px; padding:12px;">Không có dữ liệu frame_counts.jsonl</div>';
+    return;
+  }
+  const W = 500, H = 165, padL = 34, padR = 12, padT = 12, padB = 24;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const keyField = timelineMode === 'confirmed' ? 'confirmed_counts' : 'frame_counts';
+
+  const maxT = Math.max(0.1, tl[tl.length - 1].timestamp_sec || 1);
+  let maxY = 1;
+  tl.forEach(pt => {
+    const c = pt[keyField] || {};
+    maxY = Math.max(maxY, c.immature || 0, c.mature || 0, c.overripe || 0);
+  });
+
+  const xOf = t => padL + (t / maxT) * plotW;
+  const yOf = v => padT + plotH - (v / maxY) * plotH;
+
+  const linesSvg = ['immature', 'mature', 'overripe'].map(k => {
+    const d = tl.map((pt, i) => {
+      const x = xOf(pt.timestamp_sec).toFixed(1);
+      const y = yOf((pt[keyField] || {})[k] || 0).toFixed(1);
+      return (i === 0 ? 'M' : 'L') + x + ',' + y;
+    }).join(' ');
+    return `<path d="${d}" fill="none" stroke="${CLASS_META[k].color}" stroke-width="2.2"/>`;
+  }).join('');
+
+  const yTicks = [0, Math.round(maxY / 2), maxY];
+  const gridSvg = yTicks.map(v => {
+    const y = yOf(v).toFixed(1);
+    return `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#2c3c5a" stroke-dasharray="3 3"/>
+      <text x="${padL - 5}" y="${Number(y) + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${v}</text>
+    `;
+  }).join('');
+
+  host.innerHTML = `
+    <svg id="timelineSvg" viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; cursor:pointer;">
+      ${gridSvg}
+      ${linesSvg}
+      <text x="${padL}" y="${H - 5}" fill="#94a3b8" font-size="10">0.0s</text>
+      <text x="${(padL + W - padR) / 2}" y="${H - 5}" text-anchor="middle" fill="#94a3b8" font-size="10">${(maxT / 2).toFixed(1)}s</text>
+      <text x="${W - padR}" y="${H - 5}" text-anchor="end" fill="#94a3b8" font-size="10">${maxT.toFixed(1)}s</text>
+    </svg>
+  `;
+
+  const svg = document.getElementById('timelineSvg');
+  svg.addEventListener('click', e => {
+    const r = svg.getBoundingClientRect();
+    const relX = ((e.clientX - r.left) / r.width) * W;
+    const clamped = Math.max(0, Math.min(1, (relX - padL) / plotW));
+    seekVideoTo(clamped * maxT);
+  });
+}
+
+function renderTrackRows(item) {
+  const tbody = document.getElementById('trackTableBody');
+  const tracks = (item.tracks || []).filter(t => {
+    if (trackFilter === 'confirmed') return t.confirmed;
+    if (trackFilter === 'unconfirmed') return !t.confirmed;
+    if (trackFilter === 'immature' || trackFilter === 'mature' || trackFilter === 'overripe') {
+      return t.confirmed && t.resolved_class === trackFilter;
+    }
+    return true;
+  });
+
+  if (!tracks.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">Không có track nào khớp bộ lọc.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = tracks.map(t => `
+    <tr class="clickable" onclick="seekVideoTo(${t.first_sec})" title="Bấm để tua video tới giây ${t.first_sec}s">
+      <td><b>#${t.track_id}</b></td>
+      <td>
+        ${t.confirmed
+          ? `<span class="class-chip ${esc(t.resolved_class)}">${esc(t.label_vi)}</span>`
+          : `<span class="tag">Chờ xác nhận (${esc(t.label_vi)}?)</span>`}
+      </td>
+      <td>${((t.vote_share || 0) * 100).toFixed(0)}%</td>
+      <td>${t.frames_seen}f</td>
+      <td style="color:var(--muted);">${t.first_sec}s → ${t.last_sec}s</td>
+      <td>${t.class_switches}</td>
+    </tr>
+  `).join('');
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

@@ -1,0 +1,4020 @@
+{
+  "run_id": "20261215_072044_563513",
+  "batch_name": "Lô hạt 20261215_072044_563513",
+  "source": "lotus_web_app",
+  "completed": true,
+  "created_at": "2026-12-15T07:20:44",
+  "protocol": {
+    "completed": true,
+    "source": "lotus_web_app",
+    "batch_name": "Lô hạt 20261215_072044_563513",
+    "created_at": "2026-12-15T07:20:44",
+    "phase": "pipeline_development_not_blind_evaluation",
+    "model": "YOLO11n parent epoch48",
+    "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+    "weights_sha256": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+    "target_sample_fps": 5.0,
+    "imgsz": 2048,
+    "conf": 0.25,
+    "nms_iou": 0.7,
+    "color_balance": "none",
+    "count_mode": "unique_track",
+    "vote_strategy": "confidence_sum",
+    "max_source_duration_seconds": null,
+    "max_sampled_frames": null,
+    "temporal": {
+      "min_observations": 3,
+      "min_duration_seconds": 0.4,
+      "vote_window_seconds": 3.0,
+      "min_vote_share": 0.65,
+      "track_buffer_seconds": 1.0
+    },
+    "metric_limit": "No GT metrics: counts/stability/speed are not accuracy; temporal votes cannot repair persistent wrong labels.",
+    "inputs": [
+      {
+        "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/pipeline/20261215_072044_563513/_inputs/000_test-01_04.mp4",
+        "display_name": "test-01_04.mp4",
+        "kind": "video",
+        "sha256": "d13ea12e267dcf76b1281c5b9c4f2fa2b8300693ecb56519fd1f5932ee9c8ecd",
+        "counting_line_spec": null
+      }
+    ],
+    "elapsed_sec": 14.155
+  },
+  "lot_summary": {
+    "total_seeds": 83,
+    "counts": {
+      "immature": 8,
+      "mature": 51,
+      "overripe": 24
+    },
+    "shares": {
+      "immature": 9.64,
+      "mature": 61.45,
+      "overripe": 28.92
+    },
+    "labels_vi": {
+      "immature": "Hạt tươi",
+      "mature": "Hạt già",
+      "overripe": "Hạt đen"
+    },
+    "dominant_class": "mature",
+    "dominant_label_vi": "Hạt già",
+    "item_count": 1,
+    "image_count": 0,
+    "video_count": 1,
+    "image_counts": {
+      "immature": 0,
+      "mature": 0,
+      "overripe": 0
+    },
+    "video_counts": {
+      "immature": 8,
+      "mature": 51,
+      "overripe": 24
+    },
+    "total_frames_processed": 82,
+    "mean_processing_fps": 5.97,
+    "confirmed_tracks_total": 83,
+    "unconfirmed_tracks_total": 29,
+    "raw_switches_total": 181,
+    "stable_switches_total": 41,
+    "switch_reduction_pct": 77.3
+  },
+  "items": [
+    {
+      "index": 0,
+      "subdir": "000_test-01_04",
+      "name": "test-01_04.mp4",
+      "kind": "video",
+      "sha256": "d13ea12e267dcf76b1281c5b9c4f2fa2b8300693ecb56519fd1f5932ee9c8ecd",
+      "counts": {
+        "immature": 8,
+        "mature": 51,
+        "overripe": 24
+      },
+      "total": 83,
+      "shares": {
+        "immature": 9.64,
+        "mature": 61.45,
+        "overripe": 28.92
+      },
+      "frames_processed": 82,
+      "sampling_fps": 4.99,
+      "processing_fps": 5.97,
+      "mean_infer_ms": 103.43,
+      "elapsed_sec": 13.733,
+      "count_mode": "unique_track",
+      "counting_line": null,
+      "video_info": {
+        "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/pipeline/20261215_072044_563513/_inputs/000_test-01_04.mp4",
+        "name": "000_test-01_04.mp4",
+        "fps": 29.9390243902439,
+        "frame_count": 491,
+        "width": 720,
+        "height": 1280,
+        "duration_sec": 16.4
+      },
+      "unique_tracks_total": 112,
+      "confirmed_tracks": 83,
+      "unconfirmed_tracks": 29,
+      "class_switches": 181,
+      "stable_class_switches": 41,
+      "media_url": "/api/runs/20261215_072044_563513/media/000_test-01_04/000_test-01_04_2048.mp4",
+      "tracks": [
+        {
+          "track_id": 1,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.9837
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 2,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1581
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 3,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1438
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 4,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 80,
+          "first_frame": 0,
+          "last_frame": 474,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 14.135
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 15.83,
+          "duration_sec": 15.83
+        },
+        {
+          "track_id": 5,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 58,
+          "first_frame": 0,
+          "last_frame": 342,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 12.206
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 11.42,
+          "duration_sec": 11.42
+        },
+        {
+          "track_id": 6,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 63,
+          "first_frame": 0,
+          "last_frame": 372,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 12.8666
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 12.43,
+          "duration_sec": 12.43
+        },
+        {
+          "track_id": 7,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 65,
+          "first_frame": 0,
+          "last_frame": 384,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.3275
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 12.83,
+          "duration_sec": 12.83
+        },
+        {
+          "track_id": 8,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 35,
+          "first_frame": 0,
+          "last_frame": 204,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.5594
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 6.81,
+          "duration_sec": 6.81
+        },
+        {
+          "track_id": 9,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 13.9716
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 10,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 62,
+          "first_frame": 0,
+          "last_frame": 366,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 13.2923
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 12.22,
+          "duration_sec": 12.22
+        },
+        {
+          "track_id": 11,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 43,
+          "first_frame": 0,
+          "last_frame": 252,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.8449
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 8.42,
+          "duration_sec": 8.42
+        },
+        {
+          "track_id": 12,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0816
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 13,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 76,
+          "first_frame": 0,
+          "last_frame": 450,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 13.657
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 15.03,
+          "duration_sec": 15.03
+        },
+        {
+          "track_id": 14,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.9189
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 15,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 43,
+          "first_frame": 0,
+          "last_frame": 252,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.509
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 8.42,
+          "duration_sec": 8.42
+        },
+        {
+          "track_id": 16,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.6545
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 17,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0838
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 18,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 81,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 12.8047
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 19,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 11.9868
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 20,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 58,
+          "first_frame": 0,
+          "last_frame": 342,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.778
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 11.42,
+          "duration_sec": 11.42
+        },
+        {
+          "track_id": 21,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 66,
+          "first_frame": 0,
+          "last_frame": 390,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.7811
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 13.03,
+          "duration_sec": 13.03
+        },
+        {
+          "track_id": 22,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 37,
+          "first_frame": 0,
+          "last_frame": 246,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 12.6195
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 8.22,
+          "duration_sec": 8.22
+        },
+        {
+          "track_id": 23,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 72,
+          "first_frame": 0,
+          "last_frame": 426,
+          "class_switches": 12,
+          "class_frame_counts": {
+            "immature": 0,
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "immature": 0.0,
+            "mature": 13.3173
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 14.23,
+          "duration_sec": 14.23
+        },
+        {
+          "track_id": 24,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 34,
+          "first_frame": 0,
+          "last_frame": 198,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.6023
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 6.61,
+          "duration_sec": 6.61
+        },
+        {
+          "track_id": 25,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 44,
+          "first_frame": 0,
+          "last_frame": 258,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.314
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 8.62,
+          "duration_sec": 8.62
+        },
+        {
+          "track_id": 26,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 81,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 8,
+          "class_frame_counts": {
+            "immature": 0,
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "immature": 0.0,
+            "mature": 13.3604
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 27,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 42,
+          "first_frame": 0,
+          "last_frame": 246,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.7436
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 8.22,
+          "duration_sec": 8.22
+        },
+        {
+          "track_id": 28,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0186
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 29,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 24,
+          "first_frame": 0,
+          "last_frame": 168,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 11.4978
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 5.61,
+          "duration_sec": 5.61
+        },
+        {
+          "track_id": 30,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 56,
+          "first_frame": 0,
+          "last_frame": 330,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.0233
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 11.02,
+          "duration_sec": 11.02
+        },
+        {
+          "track_id": 31,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.6118755015613423,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 52,
+          "first_frame": 0,
+          "last_frame": 354,
+          "class_switches": 12,
+          "class_frame_counts": {
+            "mature": 5,
+            "overripe": 10
+          },
+          "class_conf_sums": {
+            "mature": 2.1231,
+            "overripe": 3.347
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 11.82,
+          "duration_sec": 11.82
+        },
+        {
+          "track_id": 32,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 82,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 16,
+          "class_frame_counts": {
+            "immature": 0,
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "immature": 0.0,
+            "mature": 14.0063
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 33,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 81,
+          "first_frame": 0,
+          "last_frame": 480,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.076
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.03,
+          "duration_sec": 16.03
+        },
+        {
+          "track_id": 34,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 0.892959880144092,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 81,
+          "first_frame": 0,
+          "last_frame": 480,
+          "class_switches": 4,
+          "class_frame_counts": {
+            "immature": 13,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 8.9539,
+            "mature": 1.0733
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 0.0,
+          "last_sec": 16.03,
+          "duration_sec": 16.03
+        },
+        {
+          "track_id": 35,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.6458368565755865,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 72,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 26,
+          "class_frame_counts": {
+            "mature": 5,
+            "overripe": 10
+          },
+          "class_conf_sums": {
+            "mature": 3.7381,
+            "overripe": 6.8167
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 36,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 76,
+          "first_frame": 0,
+          "last_frame": 450,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 10.2091
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 15.03,
+          "duration_sec": 15.03
+        },
+        {
+          "track_id": 37,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 80,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 12,
+          "class_frame_counts": {
+            "immature": 0,
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "immature": 0.0,
+            "mature": 12.0678
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 38,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 67,
+          "first_frame": 0,
+          "last_frame": 396,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.2896
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 13.23,
+          "duration_sec": 13.23
+        },
+        {
+          "track_id": 39,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 0,
+          "last_frame": 0,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.6571
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 0.0,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 40,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 34,
+          "first_frame": 0,
+          "last_frame": 198,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 12.8447
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 6.61,
+          "duration_sec": 6.61
+        },
+        {
+          "track_id": 41,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 2,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 2,
+          "first_frame": 0,
+          "last_frame": 6,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "mature": 0.9336
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.0,
+          "last_sec": 0.2,
+          "duration_sec": 0.2
+        },
+        {
+          "track_id": 42,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.6437450942050452,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 75,
+          "first_frame": 0,
+          "last_frame": 456,
+          "class_switches": 3,
+          "class_frame_counts": {
+            "immature": 9,
+            "mature": 6
+          },
+          "class_conf_sums": {
+            "immature": 6.5982,
+            "mature": 3.6515
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 0.0,
+          "last_sec": 15.23,
+          "duration_sec": 15.23
+        },
+        {
+          "track_id": 43,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 65,
+          "first_frame": 0,
+          "last_frame": 384,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 15
+          },
+          "class_conf_sums": {
+            "immature": 9.9832
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 0.0,
+          "last_sec": 12.83,
+          "duration_sec": 12.83
+        },
+        {
+          "track_id": 44,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 54,
+          "first_frame": 0,
+          "last_frame": 318,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "overripe": 10.0548
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 10.62,
+          "duration_sec": 10.62
+        },
+        {
+          "track_id": 45,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 46,
+          "first_frame": 0,
+          "last_frame": 270,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 0,
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "mature": 0.0,
+            "overripe": 7.1356
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 9.02,
+          "duration_sec": 9.02
+        },
+        {
+          "track_id": 46,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 0.8335933970845015,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 43,
+          "first_frame": 0,
+          "last_frame": 252,
+          "class_switches": 5,
+          "class_frame_counts": {
+            "immature": 12,
+            "mature": 3
+          },
+          "class_conf_sums": {
+            "immature": 8.2486,
+            "mature": 1.6466
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 0.0,
+          "last_sec": 8.42,
+          "duration_sec": 8.42
+        },
+        {
+          "track_id": 47,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 78,
+          "first_frame": 0,
+          "last_frame": 486,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 0,
+            "overripe": 15
+          },
+          "class_conf_sums": {
+            "mature": 0.0,
+            "overripe": 12.4275
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.0,
+          "last_sec": 16.23,
+          "duration_sec": 16.23
+        },
+        {
+          "track_id": 48,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 1,
+          "first_frame": 12,
+          "last_frame": 12,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "overripe": 0.4517
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.4,
+          "last_sec": 0.4,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 50,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.9573720592594931,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 79,
+          "first_frame": 12,
+          "last_frame": 486,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 1,
+            "overripe": 14
+          },
+          "class_conf_sums": {
+            "mature": 0.4508,
+            "overripe": 10.1248
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 0.4,
+          "last_sec": 16.23,
+          "duration_sec": 15.83
+        },
+        {
+          "track_id": 51,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 31,
+          "first_frame": 12,
+          "last_frame": 222,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 8.4984
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 0.4,
+          "last_sec": 7.42,
+          "duration_sec": 7.01
+        },
+        {
+          "track_id": 52,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 16,
+          "first_frame": 18,
+          "last_frame": 120,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 15
+          },
+          "class_conf_sums": {
+            "immature": 10.9058
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 0.6,
+          "last_sec": 4.01,
+          "duration_sec": 3.41
+        },
+        {
+          "track_id": 55,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 42,
+          "last_frame": 42,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.3287
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 1.4,
+          "last_sec": 1.4,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 58,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 71,
+          "first_frame": 54,
+          "last_frame": 480,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 15,
+            "overripe": 0
+          },
+          "class_conf_sums": {
+            "mature": 14.0624,
+            "overripe": 0.0
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 1.8,
+          "last_sec": 16.03,
+          "duration_sec": 14.23
+        },
+        {
+          "track_id": 65,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 70,
+          "first_frame": 72,
+          "last_frame": 486,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 15,
+            "mature": 0
+          },
+          "class_conf_sums": {
+            "immature": 12.8296,
+            "mature": 0.0
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 2.4,
+          "last_sec": 16.23,
+          "duration_sec": 13.83
+        },
+        {
+          "track_id": 69,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 69,
+          "first_frame": 78,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.4193
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 2.61,
+          "last_sec": 16.23,
+          "duration_sec": 13.63
+        },
+        {
+          "track_id": 70,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 1.0,
+          "observations_in_vote": 6,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 6,
+          "first_frame": 78,
+          "last_frame": 108,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 6
+          },
+          "class_conf_sums": {
+            "immature": 4.8907
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 2.61,
+          "last_sec": 3.61,
+          "duration_sec": 1.0
+        },
+        {
+          "track_id": 74,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 64,
+          "first_frame": 96,
+          "last_frame": 486,
+          "class_switches": 4,
+          "class_frame_counts": {
+            "immature": 15,
+            "mature": 0
+          },
+          "class_conf_sums": {
+            "immature": 12.6001,
+            "mature": 0.0
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 3.21,
+          "last_sec": 16.23,
+          "duration_sec": 13.03
+        },
+        {
+          "track_id": 75,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.7159798095635534,
+          "observations_in_vote": 3,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 3,
+          "first_frame": 96,
+          "last_frame": 114,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 1,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 0.5201,
+            "mature": 1.311
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 3.21,
+          "last_sec": 3.81,
+          "duration_sec": 0.6
+        },
+        {
+          "track_id": 76,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 64,
+          "first_frame": 96,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 10.2721
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 3.21,
+          "last_sec": 16.23,
+          "duration_sec": 13.03
+        },
+        {
+          "track_id": 78,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 102,
+          "last_frame": 102,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.5441
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 3.41,
+          "last_sec": 3.41,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 81,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.6740999572572478,
+          "observations_in_vote": 8,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 8,
+          "first_frame": 108,
+          "last_frame": 174,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "mature": 3,
+            "overripe": 5
+          },
+          "class_conf_sums": {
+            "mature": 1.6452,
+            "overripe": 3.403
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 3.61,
+          "last_sec": 5.81,
+          "duration_sec": 2.2
+        },
+        {
+          "track_id": 83,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 62,
+          "first_frame": 120,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 13.9668
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.01,
+          "last_sec": 16.23,
+          "duration_sec": 12.22
+        },
+        {
+          "track_id": 85,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 126,
+          "last_frame": 126,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.5161
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.21,
+          "last_sec": 4.21,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 86,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.5061525575024708,
+          "observations_in_vote": 4,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 4,
+          "first_frame": 126,
+          "last_frame": 144,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "immature": 2,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 1.1098,
+            "mature": 1.0828
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 4.21,
+          "last_sec": 4.81,
+          "duration_sec": 0.6
+        },
+        {
+          "track_id": 89,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.5085653932791828,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 54,
+          "first_frame": 132,
+          "last_frame": 486,
+          "class_switches": 6,
+          "class_frame_counts": {
+            "mature": 8,
+            "overripe": 7
+          },
+          "class_conf_sums": {
+            "mature": 4.0367,
+            "overripe": 3.9008
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.41,
+          "last_sec": 16.23,
+          "duration_sec": 11.82
+        },
+        {
+          "track_id": 94,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 49,
+          "first_frame": 138,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 12.9145
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.61,
+          "last_sec": 16.23,
+          "duration_sec": 11.62
+        },
+        {
+          "track_id": 96,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 59,
+          "first_frame": 138,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0588
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.61,
+          "last_sec": 16.23,
+          "duration_sec": 11.62
+        },
+        {
+          "track_id": 99,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 58,
+          "first_frame": 144,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.2134
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 4.81,
+          "last_sec": 16.23,
+          "duration_sec": 11.42
+        },
+        {
+          "track_id": 101,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 2,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 2,
+          "first_frame": 144,
+          "last_frame": 150,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 2
+          },
+          "class_conf_sums": {
+            "immature": 0.7146
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 4.81,
+          "last_sec": 5.01,
+          "duration_sec": 0.2
+        },
+        {
+          "track_id": 106,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 156,
+          "last_frame": 156,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.5485
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 5.21,
+          "last_sec": 5.21,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 107,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.645021802920089,
+          "observations_in_vote": 7,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 7,
+          "first_frame": 156,
+          "last_frame": 192,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "mature": 4,
+            "overripe": 3
+          },
+          "class_conf_sums": {
+            "mature": 2.9914,
+            "overripe": 1.6463
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 5.21,
+          "last_sec": 6.41,
+          "duration_sec": 1.2
+        },
+        {
+          "track_id": 111,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 1,
+          "first_frame": 162,
+          "last_frame": 162,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "overripe": 0.3868
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 5.41,
+          "last_sec": 5.41,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 114,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 1,
+          "first_frame": 180,
+          "last_frame": 180,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 1
+          },
+          "class_conf_sums": {
+            "immature": 0.4778
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 6.01,
+          "last_sec": 6.01,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 115,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 52,
+          "first_frame": 180,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1566
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 6.01,
+          "last_sec": 16.23,
+          "duration_sec": 10.22
+        },
+        {
+          "track_id": 119,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.7966313192500288,
+          "observations_in_vote": 4,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 4,
+          "first_frame": 192,
+          "last_frame": 216,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "mature": 1,
+            "overripe": 3
+          },
+          "class_conf_sums": {
+            "mature": 0.4968,
+            "overripe": 1.9461
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 6.41,
+          "last_sec": 7.21,
+          "duration_sec": 0.8
+        },
+        {
+          "track_id": 120,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.7707729279697645,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 47,
+          "first_frame": 192,
+          "last_frame": 486,
+          "class_switches": 16,
+          "class_frame_counts": {
+            "mature": 11,
+            "overripe": 4
+          },
+          "class_conf_sums": {
+            "mature": 6.8999,
+            "overripe": 2.052
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 6.41,
+          "last_sec": 16.23,
+          "duration_sec": 9.82
+        },
+        {
+          "track_id": 126,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.7488716621700072,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 22,
+          "first_frame": 204,
+          "last_frame": 330,
+          "class_switches": 7,
+          "class_frame_counts": {
+            "mature": 4,
+            "overripe": 11
+          },
+          "class_conf_sums": {
+            "mature": 2.0951,
+            "overripe": 6.2477
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 6.81,
+          "last_sec": 11.02,
+          "duration_sec": 4.21
+        },
+        {
+          "track_id": 128,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 48,
+          "first_frame": 204,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1297
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 6.81,
+          "last_sec": 16.23,
+          "duration_sec": 9.42
+        },
+        {
+          "track_id": 131,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.8050010414717693,
+          "observations_in_vote": 3,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 3,
+          "first_frame": 210,
+          "last_frame": 222,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 1,
+            "overripe": 2
+          },
+          "class_conf_sums": {
+            "mature": 0.3022,
+            "overripe": 1.2475
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 7.01,
+          "last_sec": 7.42,
+          "duration_sec": 0.4
+        },
+        {
+          "track_id": 133,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 47,
+          "first_frame": 210,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1285
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 7.01,
+          "last_sec": 16.23,
+          "duration_sec": 9.22
+        },
+        {
+          "track_id": 135,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 216,
+          "last_frame": 216,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.7254
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 7.21,
+          "last_sec": 7.21,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 136,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 1,
+          "first_frame": 216,
+          "last_frame": 216,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 1
+          },
+          "class_conf_sums": {
+            "immature": 0.5044
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 7.21,
+          "last_sec": 7.21,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 141,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 42,
+          "first_frame": 228,
+          "last_frame": 474,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.1382
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 7.62,
+          "last_sec": 15.83,
+          "duration_sec": 8.22
+        },
+        {
+          "track_id": 147,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 1,
+          "first_frame": 246,
+          "last_frame": 246,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "immature": 1
+          },
+          "class_conf_sums": {
+            "immature": 0.4859
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 8.22,
+          "last_sec": 8.22,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 150,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.6553008884577317,
+          "observations_in_vote": 3,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 3,
+          "first_frame": 252,
+          "last_frame": 264,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 1,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 0.46,
+            "mature": 0.8745
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 8.42,
+          "last_sec": 8.82,
+          "duration_sec": 0.4
+        },
+        {
+          "track_id": 151,
+          "confirmed": true,
+          "decision": "immature",
+          "vote_share": 0.7691910938396777,
+          "observations_in_vote": 8,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 8,
+          "first_frame": 252,
+          "last_frame": 348,
+          "class_switches": 3,
+          "class_frame_counts": {
+            "immature": 6,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 3.4537,
+            "mature": 1.0363
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 8.42,
+          "last_sec": 11.62,
+          "duration_sec": 3.21
+        },
+        {
+          "track_id": 152,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 39,
+          "first_frame": 258,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0923
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 8.62,
+          "last_sec": 16.23,
+          "duration_sec": 7.62
+        },
+        {
+          "track_id": 153,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 4,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 4,
+          "first_frame": 258,
+          "last_frame": 282,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 4
+          },
+          "class_conf_sums": {
+            "mature": 2.0692
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 8.62,
+          "last_sec": 9.42,
+          "duration_sec": 0.8
+        },
+        {
+          "track_id": 158,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.5984279952945141,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 26,
+          "first_frame": 276,
+          "last_frame": 486,
+          "class_switches": 8,
+          "class_frame_counts": {
+            "immature": 9,
+            "mature": 6
+          },
+          "class_conf_sums": {
+            "immature": 5.8523,
+            "mature": 3.9272
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 9.22,
+          "last_sec": 16.23,
+          "duration_sec": 7.01
+        },
+        {
+          "track_id": 163,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 34,
+          "first_frame": 288,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 15
+          },
+          "class_conf_sums": {
+            "mature": 14.0768
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 9.62,
+          "last_sec": 16.23,
+          "duration_sec": 6.61
+        },
+        {
+          "track_id": 167,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.6573438432075438,
+          "observations_in_vote": 5,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 5,
+          "first_frame": 312,
+          "last_frame": 336,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "immature": 2,
+            "mature": 3
+          },
+          "class_conf_sums": {
+            "immature": 0.8366,
+            "mature": 1.6049
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 10.42,
+          "last_sec": 11.22,
+          "duration_sec": 0.8
+        },
+        {
+          "track_id": 168,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 318,
+          "last_frame": 318,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.7656
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 10.62,
+          "last_sec": 10.62,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 171,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 25,
+          "first_frame": 324,
+          "last_frame": 486,
+          "class_switches": 3,
+          "class_frame_counts": {
+            "mature": 15,
+            "overripe": 0
+          },
+          "class_conf_sums": {
+            "mature": 14.0814,
+            "overripe": 0.0
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 10.82,
+          "last_sec": 16.23,
+          "duration_sec": 5.41
+        },
+        {
+          "track_id": 182,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.8160727975248903,
+          "observations_in_vote": 7,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 7,
+          "first_frame": 354,
+          "last_frame": 390,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 2,
+            "mature": 5
+          },
+          "class_conf_sums": {
+            "immature": 1.0091,
+            "mature": 4.4774
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 11.82,
+          "last_sec": 13.03,
+          "duration_sec": 1.2
+        },
+        {
+          "track_id": 188,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.5079029584219275,
+          "observations_in_vote": 2,
+          "resolved_cls_id": 0,
+          "resolved_class": "immature",
+          "frames_seen": 2,
+          "first_frame": 366,
+          "last_frame": 372,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 1,
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "immature": 0.5137,
+            "mature": 0.4977
+          },
+          "label_vi": "Hạt tươi",
+          "first_sec": 12.22,
+          "last_sec": 12.43,
+          "duration_sec": 0.2
+        },
+        {
+          "track_id": 191,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.8803535612269109,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 16,
+          "first_frame": 366,
+          "last_frame": 456,
+          "class_switches": 2,
+          "class_frame_counts": {
+            "mature": 2,
+            "overripe": 13
+          },
+          "class_conf_sums": {
+            "mature": 1.0494,
+            "overripe": 7.7215
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 12.22,
+          "last_sec": 15.23,
+          "duration_sec": 3.01
+        },
+        {
+          "track_id": 192,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 0.7692874542195992,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 19,
+          "first_frame": 366,
+          "last_frame": 486,
+          "class_switches": 4,
+          "class_frame_counts": {
+            "mature": 3,
+            "overripe": 12
+          },
+          "class_conf_sums": {
+            "mature": 2.5695,
+            "overripe": 8.5678
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 12.22,
+          "last_sec": 16.23,
+          "duration_sec": 4.01
+        },
+        {
+          "track_id": 194,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.6061997908647299,
+          "observations_in_vote": 15,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 15,
+          "first_frame": 378,
+          "last_frame": 462,
+          "class_switches": 3,
+          "class_frame_counts": {
+            "immature": 6,
+            "mature": 9
+          },
+          "class_conf_sums": {
+            "immature": 4.053,
+            "mature": 6.239
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 12.63,
+          "last_sec": 15.43,
+          "duration_sec": 2.81
+        },
+        {
+          "track_id": 207,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 14,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 14,
+          "first_frame": 396,
+          "last_frame": 474,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 14
+          },
+          "class_conf_sums": {
+            "mature": 8.9031
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 13.23,
+          "last_sec": 15.83,
+          "duration_sec": 2.61
+        },
+        {
+          "track_id": 211,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.6778506625517787,
+          "observations_in_vote": 3,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 3,
+          "first_frame": 408,
+          "last_frame": 420,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 2,
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.7144,
+            "overripe": 0.3395
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 13.63,
+          "last_sec": 14.03,
+          "duration_sec": 0.4
+        },
+        {
+          "track_id": 212,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 2,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 2,
+          "first_frame": 408,
+          "last_frame": 414,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 2
+          },
+          "class_conf_sums": {
+            "overripe": 0.7546
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 13.63,
+          "last_sec": 13.83,
+          "duration_sec": 0.2
+        },
+        {
+          "track_id": 215,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.765472983536152,
+          "observations_in_vote": 12,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 12,
+          "first_frame": 420,
+          "last_frame": 486,
+          "class_switches": 3,
+          "class_frame_counts": {
+            "mature": 9,
+            "overripe": 3
+          },
+          "class_conf_sums": {
+            "mature": 5.9043,
+            "overripe": 1.809
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 14.03,
+          "last_sec": 16.23,
+          "duration_sec": 2.2
+        },
+        {
+          "track_id": 222,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.6677012800674043,
+          "observations_in_vote": 3,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 3,
+          "first_frame": 432,
+          "last_frame": 444,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "immature": 1,
+            "mature": 2
+          },
+          "class_conf_sums": {
+            "immature": 0.5199,
+            "mature": 1.0447
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 14.43,
+          "last_sec": 14.83,
+          "duration_sec": 0.4
+        },
+        {
+          "track_id": 225,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 0.6058007433141012,
+          "observations_in_vote": 6,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 6,
+          "first_frame": 450,
+          "last_frame": 486,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 2,
+            "overripe": 4
+          },
+          "class_conf_sums": {
+            "mature": 1.3204,
+            "overripe": 2.0292
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 15.03,
+          "last_sec": 16.23,
+          "duration_sec": 1.2
+        },
+        {
+          "track_id": 227,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 4,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 4,
+          "first_frame": 462,
+          "last_frame": 480,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 4
+          },
+          "class_conf_sums": {
+            "overripe": 2.8698
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 15.43,
+          "last_sec": 16.03,
+          "duration_sec": 0.6
+        },
+        {
+          "track_id": 228,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 0.8249806229315892,
+          "observations_in_vote": 5,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 5,
+          "first_frame": 462,
+          "last_frame": 486,
+          "class_switches": 1,
+          "class_frame_counts": {
+            "mature": 4,
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "mature": 2.7059,
+            "overripe": 0.5741
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 15.43,
+          "last_sec": 16.23,
+          "duration_sec": 0.8
+        },
+        {
+          "track_id": 229,
+          "confirmed": true,
+          "decision": "overripe",
+          "vote_share": 1.0,
+          "observations_in_vote": 5,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 5,
+          "first_frame": 462,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 5
+          },
+          "class_conf_sums": {
+            "overripe": 3.0213
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 15.43,
+          "last_sec": 16.23,
+          "duration_sec": 0.8
+        },
+        {
+          "track_id": 232,
+          "confirmed": true,
+          "decision": "mature",
+          "vote_share": 1.0,
+          "observations_in_vote": 4,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 4,
+          "first_frame": 468,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 4
+          },
+          "class_conf_sums": {
+            "mature": 2.4314
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 15.63,
+          "last_sec": 16.23,
+          "duration_sec": 0.6
+        },
+        {
+          "track_id": 238,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 1,
+          "first_frame": 486,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "overripe": 0.9297
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 16.23,
+          "last_sec": 16.23,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 239,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 1,
+          "first_frame": 486,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "overripe": 0.9155
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 16.23,
+          "last_sec": 16.23,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 240,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 2,
+          "resolved_class": "overripe",
+          "frames_seen": 1,
+          "first_frame": 486,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "overripe": 1
+          },
+          "class_conf_sums": {
+            "overripe": 0.7293
+          },
+          "label_vi": "Hạt đen",
+          "first_sec": 16.23,
+          "last_sec": 16.23,
+          "duration_sec": 0.0
+        },
+        {
+          "track_id": 241,
+          "confirmed": false,
+          "decision": "unconfirmed",
+          "vote_share": 1.0,
+          "observations_in_vote": 1,
+          "resolved_cls_id": 1,
+          "resolved_class": "mature",
+          "frames_seen": 1,
+          "first_frame": 486,
+          "last_frame": 486,
+          "class_switches": 0,
+          "class_frame_counts": {
+            "mature": 1
+          },
+          "class_conf_sums": {
+            "mature": 0.5283
+          },
+          "label_vi": "Hạt già",
+          "first_sec": 16.23,
+          "last_sec": 16.23,
+          "duration_sec": 0.0
+        }
+      ],
+      "timeline": [
+        {
+          "frame": 0,
+          "timestamp_sec": 0.0,
+          "infer_ms": 2103.11,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 30,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 0,
+            "mature": 0,
+            "overripe": 0
+          }
+        },
+        {
+          "frame": 6,
+          "timestamp_sec": 0.2,
+          "infer_ms": 80.5,
+          "frame_counts": {
+            "immature": 5,
+            "mature": 27,
+            "overripe": 14
+          },
+          "confirmed_counts": {
+            "immature": 0,
+            "mature": 0,
+            "overripe": 0
+          }
+        },
+        {
+          "frame": 12,
+          "timestamp_sec": 0.4,
+          "infer_ms": 65.15,
+          "frame_counts": {
+            "immature": 5,
+            "mature": 27,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 5,
+            "mature": 26,
+            "overripe": 14
+          }
+        },
+        {
+          "frame": 18,
+          "timestamp_sec": 0.6,
+          "infer_ms": 75.04,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 5,
+            "mature": 26,
+            "overripe": 14
+          }
+        },
+        {
+          "frame": 24,
+          "timestamp_sec": 0.8,
+          "infer_ms": 73.69,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 23,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 5,
+            "mature": 25,
+            "overripe": 15
+          }
+        },
+        {
+          "frame": 30,
+          "timestamp_sec": 1.0,
+          "infer_ms": 79.41,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 25,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 15
+          }
+        },
+        {
+          "frame": 36,
+          "timestamp_sec": 1.2,
+          "infer_ms": 74.07,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 23,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 15
+          }
+        },
+        {
+          "frame": 42,
+          "timestamp_sec": 1.4,
+          "infer_ms": 80.49,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 25,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 16
+          }
+        },
+        {
+          "frame": 48,
+          "timestamp_sec": 1.6,
+          "infer_ms": 72.52,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 23,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 16
+          }
+        },
+        {
+          "frame": 54,
+          "timestamp_sec": 1.8,
+          "infer_ms": 74.32,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 19
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 16
+          }
+        },
+        {
+          "frame": 60,
+          "timestamp_sec": 2.0,
+          "infer_ms": 81.95,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 25,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 17
+          }
+        },
+        {
+          "frame": 66,
+          "timestamp_sec": 2.2,
+          "infer_ms": 80.13,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 17
+          }
+        },
+        {
+          "frame": 72,
+          "timestamp_sec": 2.4,
+          "infer_ms": 77.65,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 25,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 17
+          }
+        },
+        {
+          "frame": 78,
+          "timestamp_sec": 2.61,
+          "infer_ms": 75.55,
+          "frame_counts": {
+            "immature": 9,
+            "mature": 25,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 24,
+            "overripe": 17
+          }
+        },
+        {
+          "frame": 84,
+          "timestamp_sec": 2.81,
+          "infer_ms": 75.13,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 26,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 6,
+            "mature": 25,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 90,
+          "timestamp_sec": 3.01,
+          "infer_ms": 86.92,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 28,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 26,
+            "overripe": 17
+          }
+        },
+        {
+          "frame": 96,
+          "timestamp_sec": 3.21,
+          "infer_ms": 83.85,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 28,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 26,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 102,
+          "timestamp_sec": 3.41,
+          "infer_ms": 74.48,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 29,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 26,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 108,
+          "timestamp_sec": 3.61,
+          "infer_ms": 81.01,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 29,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 27,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 114,
+          "timestamp_sec": 3.81,
+          "infer_ms": 81.36,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 28,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 120,
+          "timestamp_sec": 4.01,
+          "infer_ms": 93.83,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 30,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 126,
+          "timestamp_sec": 4.21,
+          "infer_ms": 78.23,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 132,
+          "timestamp_sec": 4.41,
+          "infer_ms": 73.64,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 28,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 138,
+          "timestamp_sec": 4.61,
+          "infer_ms": 80.24,
+          "frame_counts": {
+            "immature": 9,
+            "mature": 30,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 28,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 144,
+          "timestamp_sec": 4.81,
+          "infer_ms": 81.09,
+          "frame_counts": {
+            "immature": 10,
+            "mature": 30,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 29,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 150,
+          "timestamp_sec": 5.01,
+          "infer_ms": 84.71,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 34,
+            "overripe": 15
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 31,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 156,
+          "timestamp_sec": 5.21,
+          "infer_ms": 90.49,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 32,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 32,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 162,
+          "timestamp_sec": 5.41,
+          "infer_ms": 81.09,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 35,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 7,
+            "mature": 32,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 168,
+          "timestamp_sec": 5.61,
+          "infer_ms": 79.3,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 34,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 174,
+          "timestamp_sec": 5.81,
+          "infer_ms": 72.69,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 180,
+          "timestamp_sec": 6.01,
+          "infer_ms": 89.19,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 186,
+          "timestamp_sec": 6.21,
+          "infer_ms": 75.38,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 30,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 192,
+          "timestamp_sec": 6.41,
+          "infer_ms": 67.64,
+          "frame_counts": {
+            "immature": 9,
+            "mature": 30,
+            "overripe": 19
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 33,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 198,
+          "timestamp_sec": 6.61,
+          "infer_ms": 75.38,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 32,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 33,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 204,
+          "timestamp_sec": 6.81,
+          "infer_ms": 79.71,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 32,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 34,
+            "overripe": 18
+          }
+        },
+        {
+          "frame": 210,
+          "timestamp_sec": 7.01,
+          "infer_ms": 79.2,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 34,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 34,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 216,
+          "timestamp_sec": 7.21,
+          "infer_ms": 72.38,
+          "frame_counts": {
+            "immature": 10,
+            "mature": 34,
+            "overripe": 18
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 35,
+            "overripe": 19
+          }
+        },
+        {
+          "frame": 222,
+          "timestamp_sec": 7.42,
+          "infer_ms": 71.48,
+          "frame_counts": {
+            "immature": 9,
+            "mature": 32,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 36,
+            "overripe": 20
+          }
+        },
+        {
+          "frame": 228,
+          "timestamp_sec": 7.62,
+          "infer_ms": 78.9,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 36,
+            "overripe": 20
+          }
+        },
+        {
+          "frame": 234,
+          "timestamp_sec": 7.82,
+          "infer_ms": 79.59,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 33,
+            "overripe": 17
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 36,
+            "overripe": 20
+          }
+        },
+        {
+          "frame": 240,
+          "timestamp_sec": 8.02,
+          "infer_ms": 84.16,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 34,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 37,
+            "overripe": 20
+          }
+        },
+        {
+          "frame": 246,
+          "timestamp_sec": 8.22,
+          "infer_ms": 78.39,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 36,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 37,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 252,
+          "timestamp_sec": 8.42,
+          "infer_ms": 84.93,
+          "frame_counts": {
+            "immature": 8,
+            "mature": 34,
+            "overripe": 15
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 37,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 258,
+          "timestamp_sec": 8.62,
+          "infer_ms": 91.73,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 33,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 37,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 264,
+          "timestamp_sec": 8.82,
+          "infer_ms": 83.77,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 32,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 38,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 270,
+          "timestamp_sec": 9.02,
+          "infer_ms": 91.65,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 32,
+            "overripe": 16
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 39,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 276,
+          "timestamp_sec": 9.22,
+          "infer_ms": 82.52,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 15
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 40,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 282,
+          "timestamp_sec": 9.42,
+          "infer_ms": 79.57,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 33,
+            "overripe": 14
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 40,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 288,
+          "timestamp_sec": 9.62,
+          "infer_ms": 81.89,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 42,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 294,
+          "timestamp_sec": 9.82,
+          "infer_ms": 77.23,
+          "frame_counts": {
+            "immature": 5,
+            "mature": 35,
+            "overripe": 14
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 42,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 300,
+          "timestamp_sec": 10.02,
+          "infer_ms": 74.19,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 34,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 306,
+          "timestamp_sec": 10.22,
+          "infer_ms": 74.89,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 34,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 312,
+          "timestamp_sec": 10.42,
+          "infer_ms": 82.39,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 36,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 318,
+          "timestamp_sec": 10.62,
+          "infer_ms": 116.43,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 37,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 324,
+          "timestamp_sec": 10.82,
+          "infer_ms": 70.81,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 14
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 330,
+          "timestamp_sec": 11.02,
+          "infer_ms": 76.6,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 32,
+            "overripe": 14
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 336,
+          "timestamp_sec": 11.22,
+          "infer_ms": 63.85,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 34,
+            "overripe": 12
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 44,
+            "overripe": 22
+          }
+        },
+        {
+          "frame": 342,
+          "timestamp_sec": 11.42,
+          "infer_ms": 93.37,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 44,
+            "overripe": 22
+          }
+        },
+        {
+          "frame": 348,
+          "timestamp_sec": 11.62,
+          "infer_ms": 67.79,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 44,
+            "overripe": 22
+          }
+        },
+        {
+          "frame": 354,
+          "timestamp_sec": 11.82,
+          "infer_ms": 61.11,
+          "frame_counts": {
+            "immature": 7,
+            "mature": 35,
+            "overripe": 9
+          },
+          "confirmed_counts": {
+            "immature": 10,
+            "mature": 44,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 360,
+          "timestamp_sec": 12.02,
+          "infer_ms": 70.86,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 31,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 44,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 366,
+          "timestamp_sec": 12.22,
+          "infer_ms": 76.32,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 13
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 372,
+          "timestamp_sec": 12.43,
+          "infer_ms": 73.43,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 32,
+            "overripe": 12
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 43,
+            "overripe": 21
+          }
+        },
+        {
+          "frame": 378,
+          "timestamp_sec": 12.63,
+          "infer_ms": 75.2,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 33,
+            "overripe": 12
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 44,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 384,
+          "timestamp_sec": 12.83,
+          "infer_ms": 76.96,
+          "frame_counts": {
+            "immature": 6,
+            "mature": 32,
+            "overripe": 12
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 44,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 390,
+          "timestamp_sec": 13.03,
+          "infer_ms": 84.26,
+          "frame_counts": {
+            "immature": 5,
+            "mature": 31,
+            "overripe": 12
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 45,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 396,
+          "timestamp_sec": 13.23,
+          "infer_ms": 84.73,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 33,
+            "overripe": 10
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 45,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 402,
+          "timestamp_sec": 13.43,
+          "infer_ms": 80.85,
+          "frame_counts": {
+            "immature": 3,
+            "mature": 33,
+            "overripe": 9
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 46,
+            "overripe": 22
+          }
+        },
+        {
+          "frame": 408,
+          "timestamp_sec": 13.63,
+          "infer_ms": 84.35,
+          "frame_counts": {
+            "immature": 3,
+            "mature": 33,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 47,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 414,
+          "timestamp_sec": 13.83,
+          "infer_ms": 77.58,
+          "frame_counts": {
+            "immature": 3,
+            "mature": 34,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 47,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 420,
+          "timestamp_sec": 14.03,
+          "infer_ms": 75.08,
+          "frame_counts": {
+            "immature": 3,
+            "mature": 34,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 48,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 426,
+          "timestamp_sec": 14.23,
+          "infer_ms": 70.7,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 34,
+            "overripe": 10
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 48,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 432,
+          "timestamp_sec": 14.43,
+          "infer_ms": 75.19,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 33,
+            "overripe": 9
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 49,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 438,
+          "timestamp_sec": 14.63,
+          "infer_ms": 81.3,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 34,
+            "overripe": 8
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 50,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 444,
+          "timestamp_sec": 14.83,
+          "infer_ms": 81.39,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 32,
+            "overripe": 10
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 50,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 450,
+          "timestamp_sec": 15.03,
+          "infer_ms": 82.92,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 32,
+            "overripe": 11
+          },
+          "confirmed_counts": {
+            "immature": 9,
+            "mature": 51,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 456,
+          "timestamp_sec": 15.23,
+          "infer_ms": 76.18,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 33,
+            "overripe": 8
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 50,
+            "overripe": 23
+          }
+        },
+        {
+          "frame": 462,
+          "timestamp_sec": 15.43,
+          "infer_ms": 71.39,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 33,
+            "overripe": 9
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 49,
+            "overripe": 24
+          }
+        },
+        {
+          "frame": 468,
+          "timestamp_sec": 15.63,
+          "infer_ms": 83.74,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 32,
+            "overripe": 8
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 49,
+            "overripe": 24
+          }
+        },
+        {
+          "frame": 474,
+          "timestamp_sec": 15.83,
+          "infer_ms": 79.16,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 32,
+            "overripe": 6
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 50,
+            "overripe": 26
+          }
+        },
+        {
+          "frame": 480,
+          "timestamp_sec": 16.03,
+          "infer_ms": 69.99,
+          "frame_counts": {
+            "immature": 4,
+            "mature": 32,
+            "overripe": 4
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 51,
+            "overripe": 26
+          }
+        },
+        {
+          "frame": 486,
+          "timestamp_sec": 16.23,
+          "infer_ms": 71.56,
+          "frame_counts": {
+            "immature": 3,
+            "mature": 33,
+            "overripe": 8
+          },
+          "confirmed_counts": {
+            "immature": 8,
+            "mature": 51,
+            "overripe": 24
+          }
+        }
+      ]
+    }
+  ],
+  "exports": {
+    "summary_csv": "/api/runs/20261215_072044_563513/media/summary.csv",
+    "protocol_json": "/api/runs/20261215_072044_563513/media/protocol.json",
+    "report_json": "/api/runs/20261215_072044_563513/report.json",
+    "bundle_zip": "/api/runs/20261215_072044_563513/export.zip"
+  }
+}

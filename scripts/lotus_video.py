@@ -633,11 +633,23 @@ def _write_yolo_labels(label_path: Path, detections: list[dict[str, Any]], orig_
     label_path.write_text('\n'.join(lines) + ('\n' if lines else ''), encoding='utf-8')
 
 
+def _open_video_writer(out_video_path: Path, fps_out: float, size: tuple[int, int]) -> tuple[cv2.VideoWriter, str]:
+    """Prefer browser-playable H.264 (avc1) MP4 output, falling back to mp4v."""
+    for codec in ('avc1', 'mp4v'):
+        fourcc = cv2.VideoWriter_fourcc(*codec)
+        writer = cv2.VideoWriter(str(out_video_path), fourcc, fps_out, size)
+        if writer.isOpened():
+            return writer, codec
+        writer.release()
+    raise RuntimeError(f'Cannot initialize VideoWriter at {out_video_path}')
+
+
 def run_video_pipeline(
     weights_or_model: str | Path | Any,
     video_path: str | Path,
     output_dir: str | Path,
     config: VideoRunConfig,
+    progress_callback: Any = None,
 ) -> dict[str, Any]:
     """Run managed OpenCV video inference/tracking with Lotus-aligned preprocessing."""
     config.validate()
@@ -670,12 +682,21 @@ def run_video_pipeline(
 
     out_video_path = output_dir / f'{video_path.stem}_{config.input_size}.mp4'
     writer = None
+    video_codec = None
     if config.save_video:
-        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-        writer = cv2.VideoWriter(str(out_video_path), fourcc, fps_out, (orig_w, orig_h))
-        if not writer.isOpened():
+        try:
+            writer, video_codec = _open_video_writer(out_video_path, fps_out, (orig_w, orig_h))
+        except BaseException:
             cap.release()
-            raise RuntimeError(f'Cannot initialize VideoWriter at {out_video_path}')
+            raise
+
+    max_source_frames = info['frame_count'] if info['frame_count'] > 0 else 0
+    if config.max_duration_seconds is not None and fps_in > 0:
+        dur_frames = int(math.ceil(config.max_duration_seconds * fps_in))
+        max_source_frames = min(max_source_frames, dur_frames) if max_source_frames > 0 else dur_frames
+    estimated_total = math.ceil(max_source_frames / stride) if max_source_frames > 0 else None
+    if config.max_frames is not None:
+        estimated_total = min(estimated_total, config.max_frames) if estimated_total is not None else config.max_frames
 
     labels_dir = output_dir / 'labels'
     if config.save_labels:
@@ -774,6 +795,16 @@ def run_video_pipeline(
                     writer.write(annotated)
 
                 processed_frames += 1
+                if progress_callback is not None:
+                    progress_callback({
+                        'processed_frames': processed_frames,
+                        'estimated_total_frames': estimated_total,
+                        'source_frame': raw_frame_idx,
+                        'timestamp_sec': round(raw_frame_idx / fps_in, 3),
+                        'infer_ms': round(infer_ms, 2),
+                        'frame_counts': dict(frame_counts),
+                        'confirmed_counts': dict(confirmed_counts),
+                    })
                 if processed_frames==1 or processed_frames%25==0:
                     print(f'{video_path.name}: processed={processed_frames}, source_frame={raw_frame_idx}, sample_rate={fps_out:.2f} fps',flush=True)
                 raw_frame_idx += 1
@@ -818,6 +849,7 @@ def run_video_pipeline(
         'stable_class_switches': aggregator.stable_class_switches if aggregator is not None else 0,
         'raw_detection_scope': 'tracker-associated detections before temporal vote; not a separate detector-only run',
         'output_video': str(out_video_path) if config.save_video else None,
+        'output_video_codec': video_codec,
         'wb_final_gains_bgr': [round(float(x), 4) for x in wb_ema_gains.tolist()] if wb_ema_gains is not None else None,
     }
     try:

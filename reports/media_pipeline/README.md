@@ -67,3 +67,17 @@ Nguồn kỹ thuật: Ultralytics8.4.226 đang cài đặt; https://docs.ultraly
 Overlay gọn: imm/mat/ove là3 lớp, v là vote share (không phải xác suất lớp), ? là chưa đủ bằng chứng. Raw confidence nằm trong JSONL; không hiển thị cạnh nhãn ổn định như thể confidence của nhãn đó. Preview/video pilot được render lại từ log với nhãn gọn và tắt trails; detection/tracking/voting không chạy lại hoặc thay đổi. Timestamp nguồn dùng frame index/declaredFPS (xấp xỉ CFR); chưa đọc PTS riêng cho video VFR.
 
 Cửa sổ voting được quy đổi sang N observation theo FPS mẫu, không phải cắt tuyệt đối theo timestamp; khi track bị mất detection, các observation có thể trải trên thời gian dài hơn. Các tham số hậu xử lý này mới là cấu hình pilot, chưa tối ưu hoặc xác nhận trên video GT.
+
+## Web App & Dashboard thống kê lô hạt
+
+Giao diện web tự chủ (`scripts/lotus_web_app.py` + `scripts/lotus_web_ui.html`) chạy trực tiếp trên nền Python chuẩn trong `.venv`, không cài thêm phụ thuộc ngoài, dùng đúng checkpoint parent `YOLO11n` epoch 48 đã đối chiếu SHA256:
+
+```bash
+./lotus_app.command
+# hoặc tùy chọn cổng / không tự mở trình duyệt:
+.venv/bin/python -m scripts.lotus_web_app --host 127.0.0.1 --port 8765
+```
+
+- **Đầu vào lô hạt**: Kéo thả nhiều ảnh/video trong một lô hoặc chọn nhanh dữ liệu mẫu từ `dataset/`. Tệp tải lên được cô lập trong `runs/pipeline/<run_id>/_inputs/`, không sửa `dataset/` hay bộ dataset chuẩn.
+- **Chế độ đếm Video**: Hỗ trợ cả `unique_track` (toàn khung) và `counting_line` (vẽ trực tiếp vạch đếm băng chuyền trên khung hình đầu tiên của video), kèm tùy chỉnh `sample_fps`, `conf`, `nms_iou`, cân bằng trắng và các ngưỡng temporal voting.
+- **Dashboard & Lịch sử**: Thống kê tổng số hạt và tỷ lệ 3 lớp (`immature` hạt tươi, `mature` hạt già, `overripe` hạt đen) toàn lô và từng tệp, biểu đồ diễn biến theo thời gian có tua video trực tiếp, bảng kiểm toán từng track/bbox, duyệt lại toàn bộ lịch sử trong `runs/pipeline/` (tự chuyển mã cache H.264 `avc1` cho các video `mp4v` cũ để phát trên trình duyệt) và xuất CSV/JSON/ZIP.
