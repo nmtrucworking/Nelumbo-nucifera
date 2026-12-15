@@ -1,0 +1,40 @@
+{
+  "completed": true,
+  "phase": "pipeline_development_not_blind_evaluation",
+  "model": "YOLO11n parent epoch48",
+  "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+  "weights_sha256": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+  "target_sample_fps": 5.0,
+  "imgsz": 2048,
+  "conf": 0.25,
+  "nms_iou": 0.7,
+  "color_balance": "none",
+  "max_source_duration_seconds": 6.0,
+  "max_sampled_frames": null,
+  "temporal": {
+    "min_observations": 3,
+    "min_duration_seconds": 0.4,
+    "vote_window_seconds": 3.0,
+    "min_vote_share": 0.65,
+    "track_buffer_seconds": 1.0
+  },
+  "metric_limit": "No GT metrics: counts/stability/speed are not accuracy; temporal votes cannot repair persistent wrong labels.",
+  "inputs": [
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_14.jpg",
+      "sha256": "2dfad501873489ba01fa16d99cab95626a2d6c946083f710ecade7df920d7a34"
+    },
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_16.jpg",
+      "sha256": "72ef3ddfdb889bcd91bfed9c726647fcf31d80b49eb23b734a7e2912df64d775"
+    },
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/temp/test-01_17.jpg",
+      "sha256": "7d2287de5f61089ba34cc000521ea49c441d113af613e0946055c01705a31f1c"
+    },
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/dataset/mp4/test-01_01.mp4",
+      "sha256": "177cd1dca2e953259e2200695061e1a1a546f8744bb1369b79368630cfba20d4"
+    }
+  ]
+}

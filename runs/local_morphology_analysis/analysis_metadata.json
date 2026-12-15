@@ -1,7 +1,8 @@
 {
-  "dataset": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_v3_crop2048",
-  "source_fingerprint": "29c0d675a1e3fb54abbe373c901a4d9b8e1b11be5cc78d5fefcccbf827659aa5",
-  "grouping": "exact pixels only; capture/specimen independence unverified",
+  "dataset": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_rebalanced2048_colorpreserve",
+  "dataset_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "dataset_policy": "lotus_rebalanced_multiseed_v1",
+  "grouping": "Exact pixel groups only; independent specimen/capture metadata unavailable.",
   "splits": [
     "train",
     "val"

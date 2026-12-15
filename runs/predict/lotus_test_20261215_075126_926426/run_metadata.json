@@ -1,0 +1,24 @@
+{
+  "model_key": "YOLO11n",
+  "source_weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+  "weights_sha256": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+  "source_images": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_rebalanced2048_colorpreserve/images/test",
+  "images": 39,
+  "conf": 0.25,
+  "iou": 0.7,
+  "inference": "whole_image",
+  "agnostic_nms": false,
+  "max_det": 1000,
+  "imgsz": 2048,
+  "device": "mps",
+  "classes": {
+    "0": "immature",
+    "1": "mature",
+    "2": "overripe"
+  },
+  "created_at": "2026-12-15T07:51:27.056740",
+  "model_family": "yolo",
+  "architecture": "yolo11n",
+  "postprocess": "class-aware NMS",
+  "nms_iou_effective": true
+}

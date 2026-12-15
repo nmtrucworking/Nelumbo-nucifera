@@ -1,0 +1,15 @@
+{
+  "test_file": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/yolo_dataset_rebalanced2048_colorpreserve/images/test/real_multi/001e67ea39d71edf37c7.jpg",
+  "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+  "weights_sha256": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+  "conf": 0.25,
+  "iou": 0.7,
+  "imgsz": 2048,
+  "inference": "whole_image",
+  "agnostic_nms": false,
+  "detections": 30,
+  "model_family": "yolo",
+  "architecture": "yolo11n",
+  "postprocess": "class-aware NMS",
+  "nms_iou_effective": true
+}

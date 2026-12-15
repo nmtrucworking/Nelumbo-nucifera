@@ -1,0 +1,7 @@
+split,class_name,total,accepted,edge_boxes
+train,immature,298,298,4
+train,mature,431,429,5
+train,overripe,338,337,1
+val,immature,73,73,0
+val,mature,100,99,0
+val,overripe,76,76,1

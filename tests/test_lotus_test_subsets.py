@@ -166,11 +166,21 @@ class TestSubsetAnalysisTests(unittest.TestCase):
     def test_updated_notebooks_are_valid_json_and_python(self):
         repo_root = Path(__file__).resolve().parent.parent
         notebooks = [
+            'notebooks/01_data/lotus_bbox_annotation.ipynb',
+            'notebooks/01_data/lotus_dataset_stats.ipynb',
+            'notebooks/02_analysis/lotus_appearance_training.ipynb',
+            'notebooks/02_analysis/lotus_local_morphology_analysis.ipynb',
+            'notebooks/02_analysis/lotus_model_explainability.ipynb',
+            'notebooks/02_analysis/lotus_shape_geometry_analysis.ipynb',
+            'notebooks/02_analysis/lotus_surface_texture_analysis.ipynb',
             'notebooks/03_training/full/lotus_yolo26_training.ipynb',
             'notebooks/03_training/full/lotus_yolo_training.ipynb',
             'notebooks/03_training/full/lotus_yolov8_training.ipynb',
             'notebooks/03_training/full/lotus_rtdetr_training.ipynb',
             'notebooks/archive/lotus_yolo_compare.ipynb',
+            'notebooks/04_inference/lotus_media_pipeline.ipynb',
+            'notebooks/04_inference/lotus_yolo_predict_test.ipynb',
+            'notebooks/04_inference/lotus_yolo_test_single.ipynb',
             'notebooks/04_inference/lotus_yolo_video_test.ipynb',
             'notebooks/archive/lotus_dataset_construction.ipynb',
             'notebooks/03_training/core/core_yolo11n_training.ipynb',

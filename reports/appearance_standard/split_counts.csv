@@ -1,0 +1,4 @@
+split,images,objects,multi_images,immature,mature,overripe
+train,467,1067,54,298,431,338
+val,115,249,12,73,100,76
+test,39,165,11,61,57,47

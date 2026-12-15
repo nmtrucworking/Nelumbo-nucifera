@@ -1,0 +1,37 @@
+{
+  "completed": true,
+  "source": "lotus_web_app",
+  "batch_name": "Lô hạt 20261215_073604_428026",
+  "created_at": "2026-12-15T07:36:04",
+  "phase": "pipeline_development_not_blind_evaluation",
+  "model": "YOLO11n parent epoch48",
+  "weights": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+  "weights_sha256": "0b26503e2a420fb4db3a7c94ffe34feaae374ba29575c47fdbfa637058a8a79c",
+  "target_sample_fps": 8.0,
+  "imgsz": 2048,
+  "conf": 0.25,
+  "nms_iou": 0.7,
+  "color_balance": "none",
+  "count_mode": "unique_track",
+  "vote_strategy": "confidence_sum",
+  "max_source_duration_seconds": null,
+  "max_sampled_frames": null,
+  "temporal": {
+    "min_observations": 3,
+    "min_duration_seconds": 0.4,
+    "vote_window_seconds": 3.0,
+    "min_vote_share": 0.65,
+    "track_buffer_seconds": 1.0
+  },
+  "metric_limit": "No GT metrics: counts/stability/speed are not accuracy; temporal votes cannot repair persistent wrong labels.",
+  "inputs": [
+    {
+      "path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/pipeline/20261215_073604_428026/_inputs/000_test-01_06.mp4",
+      "display_name": "test-01_06.mp4",
+      "kind": "video",
+      "sha256": "8466a714c66591d5c7971c477201f7fb62cf8f64b735b7b65ad9f78b8d3566a0",
+      "counting_line_spec": null
+    }
+  ],
+  "elapsed_sec": 14.37
+}
