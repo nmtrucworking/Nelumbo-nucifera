@@ -1,0 +1,24 @@
+notebook,feature_group,val_rois,val_balanced_accuracy,val_macro_f1
+lotus_appearance_training,dummy,248,0.3333,0.1902
+lotus_appearance_training,color,248,0.9056,0.8987
+lotus_appearance_training,texture,248,0.7893,0.7821
+lotus_appearance_training,shape,248,0.3933,0.3968
+lotus_appearance_training,combined,248,0.8933,0.8904
+lotus_shape_geometry_analysis,Dummy,247,0.3333,0.1908
+lotus_shape_geometry_analysis,BBox aspect,247,0.3311,0.2927
+lotus_shape_geometry_analysis,Geometry (7),247,0.4513,0.4485
+lotus_shape_geometry_analysis,Hu (7),247,0.4401,0.4379
+lotus_shape_geometry_analysis,Geometry + Hu (14),247,0.463,0.4613
+lotus_surface_texture_analysis,Dummy,247,0.3333,0.1908
+lotus_surface_texture_analysis,Brightness (2),247,0.7017,0.692
+lotus_surface_texture_analysis,GLCM (12),247,0.7237,0.7171
+lotus_surface_texture_analysis,LBP (28),247,0.7729,0.7682
+lotus_surface_texture_analysis,Gradient (4),247,0.6525,0.6438
+lotus_surface_texture_analysis,Texture (44),247,0.8001,0.796
+lotus_local_morphology_analysis,Dummy,247,0.3333,0.1908
+lotus_local_morphology_analysis,Brightness (2),247,0.7008,0.6888
+lotus_local_morphology_analysis,Global geometry (7),247,0.4513,0.4485
+lotus_local_morphology_analysis,Local outline (10),247,0.481,0.475
+lotus_local_morphology_analysis,Tip contrast (4),247,0.7013,0.6917
+lotus_local_morphology_analysis,Local morphology (14),247,0.6969,0.6921
+lotus_local_morphology_analysis,Global + local (21),247,0.6936,0.6862

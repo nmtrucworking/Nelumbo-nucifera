@@ -1,0 +1,9 @@
+eval_split,variant,budget_and_view,trainable_params,mAP50_95,op_macro_f1_conf025,immature_to_mature,mature_to_immature,bg_fp_per_image,decision
+"val_real (115 ảnh, 249 hạt)",Parent YOLO11n (epoch 48),"50 ep (best 48, 1067 ảnh)","2,605,369 (100%)",0.8879,0.9059,2/73,14/100,0.1043,SELECTED BASELINE
+"val_real (115 ảnh, 249 hạt)",FT multi_scene600 (Runs 14),"20 ep (best 17, 804 ảnh)","2,605,369 (100%)",0.8912,0.9053,3/73,13/100,0.1043,keep_parent (giảm mAP đa hạt thật)
+"val_real (115 ảnh, 249 hạt)",FT multi_cls_only BCE (Runs 15),"50/p12 (best 6, 804 ảnh)","64,297 (chỉ nhánh cls)",0.8905,0.8993,3/73,14/100,0.113,keep_parent (giảm Macro-F1)
+"val_real (115 ảnh, 249 hạt)",FT pair_margin_cls,"50/p12 (best 6, 804 ảnh)","64,297 (cls + margin 0.5)",0.8878,0.8993,3/73,14/100,0.113,keep_parent (giảm Macro-F1)
+"val_real_multi (12 ảnh, 146 hạt)",Parent YOLO11n (epoch 48),"50 ep (best 48, 1067 ảnh)","2,605,369 (100%)",0.8546,0.9076,1/39,7/54,0.6667,SELECTED BASELINE
+"val_real_multi (12 ảnh, 146 hạt)",FT multi_scene600 (Runs 14),"20 ep (best 17, 804 ảnh)","2,605,369 (100%)",0.8489,0.9038,2/39,6/54,0.75,keep_parent (giảm mAP đa hạt thật)
+"val_real_multi (12 ảnh, 146 hạt)",FT multi_cls_only BCE (Runs 15),"50/p12 (best 6, 804 ảnh)","64,297 (chỉ nhánh cls)",0.8552,0.8946,2/39,7/54,0.8333,keep_parent (giảm Macro-F1)
+"val_real_multi (12 ảnh, 146 hạt)",FT pair_margin_cls,"50/p12 (best 6, 804 ảnh)","64,297 (cls + margin 0.5)",0.8548,0.8946,2/39,7/54,0.8333,keep_parent (giảm Macro-F1)
