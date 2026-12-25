@@ -45,7 +45,7 @@ Hai lệnh chỉ đọc/kiểm tra bộ chuẩn, không tạo dataset khác. CLI
 | YOLO26x | [lotus_yolo26_training.ipynb](notebooks/03_training/full/lotus_yolo26_training.ipynb) | [core_yolo26x_training.ipynb](notebooks/03_training/core/core_yolo26x_training.ipynb) |
 | RT-DETR-X | [lotus_rtdetr_training.ipynb](notebooks/03_training/full/lotus_rtdetr_training.ipynb) | [core_rtdetr_x_training.ipynb](notebooks/03_training/core/core_rtdetr_x_training.ipynb) |
 
-Run mới lưu tại `runs/detect/rebalanced2048`. Chưa train model trên bộ chuẩn này. Colab đọc bộ chuẩn của commit đang checkout; nếu chưa có trên remote, cần cung cấp thư mục chuẩn trước, pipeline không tự tạo bộ thay thế.
+Run chính thức trên bộ chuẩn lưu tại `runs/detect/rebalanced2048` (xem tổng hợp số liệu tại [reports/MASTER_BENCHMARK_COMPARISON.md](reports/MASTER_BENCHMARK_COMPARISON.md)). Colab đọc bộ chuẩn của commit đang checkout; nếu chưa có trên remote, cần cung cấp thư mục chuẩn trước, pipeline không tự tạo bộ thay thế.
 
 ## Nhãn và giới hạn đánh giá
 

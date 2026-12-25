@@ -1,0 +1,81 @@
+{
+  "app_name": "Lotus AI Studio",
+  "version": "1.0.0",
+  "default_mode": "inspection",
+  "database_path": "storage/lotus_studio.db",
+  "active_model_path": "/Users/nguyenminhtruc-mac/Developer/Projects/active/nelumbo-nucifera/runs/detect/rebalanced2048/yolo11n_lotus_appearance_v7_chroma_v2_rebalanced2048/weights/best.pt",
+  "inference": {
+    "imgsz": 1280,
+    "conf": 0.25,
+    "iou": 0.7,
+    "max_det": 1000,
+    "device": "auto",
+    "preprocess_mode": "lotus_letterbox",
+    "color_balance": "none",
+    "tracker": "bytetrack.yaml",
+    "sample_fps": 10.0
+  },
+  "temporal": {
+    "count_mode": "counting_line",
+    "vote_strategy": "confidence_sum",
+    "min_track_frames": 3,
+    "vote_window": 15,
+    "min_vote_share": 0.65,
+    "min_track_seconds": 0.2,
+    "cross_direction": "any",
+    "route_uncertain_to_recheck": true
+  },
+  "camera": {
+    "source_type": "simulation",
+    "camera_index": 2,
+    "video_path": "dataset/mp4/test-01_01.mp4",
+    "loop_video": true
+  },
+  "calibration": {
+    "name": "Default Profile",
+    "roi_norm": [
+      0.05,
+      0.08,
+      0.95,
+      0.92
+    ],
+    "counting_line_norm": [
+      [
+        0.1293,
+        0.4822
+      ],
+      [
+        0.5023,
+        0.2118
+      ]
+    ],
+    "px_per_cm": 18.0,
+    "camera_to_pusher_cm": 40.0,
+    "belt_speed_cms": 22.0,
+    "encoder_pulses_per_cm": 12.0,
+    "processing_latency_ms": 50.0,
+    "sync_mode": "encoder"
+  },
+  "mqtt": {
+    "host": "localhost",
+    "port": 1883,
+    "topic_cmd": "lotus/sorter/cmd",
+    "topic_telemetry": "lotus/sorter/telemetry",
+    "client_id": "lotus-ai-studio"
+  },
+  "serial": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 115200,
+    "timeout_sec": 0.5
+  },
+  "modbus": {
+    "host": "127.0.0.1",
+    "port": 502,
+    "unit_id": 1
+  },
+  "safety": {
+    "heartbeat_timeout_ms": 2000,
+    "max_latency_warn_ms": 180.0,
+    "auto_pause_on_device_loss": true
+  }
+}

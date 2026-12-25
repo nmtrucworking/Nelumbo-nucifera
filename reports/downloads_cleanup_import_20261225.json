@@ -1,0 +1,355 @@
+{
+  "created_at": "2026-12-25T09:43:19.908619+00:00",
+  "summary": {
+    "copied_files": 49,
+    "already_identical": 0,
+    "copied_bytes": 452968370,
+    "errors": 0
+  },
+  "files": [
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/Nhầm lẫn trong nhận diện_phân loại hạt sen khi không có dữ liệu ngoại lai_ đối chiếu trực tiếp với d.docx",
+      "dest": "reports/references/Nhầm lẫn trong nhận diện_phân loại hạt sen khi không có dữ liệu ngoại lai_ đối chiếu trực tiếp với d.docx",
+      "bytes": 23293,
+      "sha256": "903e3aa576ed7a394312dfb49664d260da280d17815f92981e179600e8a78d59",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/Phương pháp nghiên cứu phát hiện hạt sen và OOD.png",
+      "dest": "reports/references/Phương pháp nghiên cứu phát hiện hạt sen và OOD.png",
+      "bytes": 1920194,
+      "sha256": "3f8948685e58fd4ac8629936a15a415f74d3d91a851a22d872b20165345af91f",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/test-01_01_2048.mp4",
+      "dest": "runs/imports/videos/test-01_01_2048.mp4",
+      "bytes": 13689709,
+      "sha256": "e48e515fabbb06ceee1f254d931865f58eaf002e9c205695f4ab96c159f90a3f",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/yolo11.ipynb",
+      "dest": "runs/imports/colab_exports/yolo11.ipynb",
+      "bytes": 851199,
+      "sha256": "616893d572c3482e40aa1f3010a597c487e4cc0fea9bc2f5b13d643f35f03795",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/yolo11 (1).ipynb",
+      "dest": "runs/imports/colab_exports/yolo11 (1).ipynb",
+      "bytes": 855525,
+      "sha256": "5bca2f064573b1bb118f1d4d6b5af1f173782467f67e2dc80a55c26355f50f7e",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/yolo26x_v8.ipynb",
+      "dest": "runs/imports/colab_exports/yolo26x_v8.ipynb",
+      "bytes": 232568,
+      "sha256": "563df23400045b4d2b0900daef079687d4bdcb0c55b2cb8d719614ffea2a4721",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/yolo26x_v8 (1).ipynb",
+      "dest": "runs/imports/colab_exports/yolo26x_v8 (1).ipynb",
+      "bytes": 493843,
+      "sha256": "73960e67273c09c2bce062c93896ef535fd9324567f766fa56f733fdfcf2a3aa",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolo_training.ipynb",
+      "dest": "runs/imports/colab_exports/lotus_yolo_training.ipynb",
+      "bytes": 1781038,
+      "sha256": "18fb20ef4824dc51dcb972466e5c94b33238e7f41e0a887cd0d3e4a10312e24e",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolo_training.py",
+      "dest": "runs/imports/colab_exports/lotus_yolo_training.py",
+      "bytes": 53524,
+      "sha256": "e69cf874718b8f3c9b758fdbec775409f07ce809a733d2d8f80063581e868c55",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolo_training.ipynb - Colab.pdf",
+      "dest": "runs/imports/colab_exports/lotus_yolo_training.ipynb - Colab.pdf",
+      "bytes": 2461159,
+      "sha256": "d1c62ed304ca3da451f04a96b5d7eb4e11420f197ca0662267814fd534a4be8d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolov8_training.ipynb",
+      "dest": "runs/imports/colab_exports/lotus_yolov8_training.ipynb",
+      "bytes": 70572891,
+      "sha256": "ca65a1f8ecb36aa27f2b0406ea1ee3ad79ac915d5c9b5b2f77ec7881d25ee7cc",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolov8_training (1).ipynb",
+      "dest": "runs/imports/colab_exports/lotus_yolov8_training (1).ipynb",
+      "bytes": 58024358,
+      "sha256": "3310f0f537ebebcc901e586b8b00e647cf4e2c3ba6fc7c7e6a73cd3e00747076",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolov8_training (2).ipynb",
+      "dest": "runs/imports/colab_exports/lotus_yolov8_training (2).ipynb",
+      "bytes": 58024358,
+      "sha256": "aaff597ae349b9e1966783aa9344e3f5f6da597f3f3d4bb5d4228f56cb1416af",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolov8_training.ipynb - Colab.pdf",
+      "dest": "runs/imports/colab_exports/lotus_yolov8_training.ipynb - Colab.pdf",
+      "bytes": 72080406,
+      "sha256": "ad99da9b1a457a7f2f9130cf0ec867d94bf37d8dc9c49baa76f856a497d7c825",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolo26_training.ipynb",
+      "dest": "runs/imports/colab_exports/lotus_yolo26_training.ipynb",
+      "bytes": 100254809,
+      "sha256": "3b8dbbdbed6dc005c4c20d7df20edffecbbc96fd62fc0c9e5478f64f94dafcda",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_yolo26_training.ipynb - Colab.pdf",
+      "dest": "runs/imports/colab_exports/lotus_yolo26_training.ipynb - Colab.pdf",
+      "bytes": 62974001,
+      "sha256": "b3620b7f84a54eab04c7653516dc1be16e32ca6a0a6f8a39db80a7441d3ea024",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_local_morphology_analysis.ipynb",
+      "dest": "runs/imports/colab_exports/lotus_local_morphology_analysis.ipynb",
+      "bytes": 42922,
+      "sha256": "fd13c8e7b5da9bd4707d2f0ecb217a76905da4221398691cc8cb6b7282a7eeb7",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_model_explainability.ipynb",
+      "dest": "runs/imports/colab_exports/lotus_model_explainability.ipynb",
+      "bytes": 33869,
+      "sha256": "16ad3f682da321cf875e66b82273302eda6ab3fa5438dccc055faf609568fb79",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/01_thay_the/Hinh_3_2_anh_nguon.png",
+      "dest": "reports/lotus_hinh_minh_chung/01_thay_the/Hinh_3_2_anh_nguon.png",
+      "bytes": 467525,
+      "sha256": "9dd4d553be867d825544a1bf4536edb5aab5fa9d7c56fd5e3a5dd0d6bb43267b",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/01_thay_the/Hinh_3_6_mau_synthetic_da_hat.png",
+      "dest": "reports/lotus_hinh_minh_chung/01_thay_the/Hinh_3_6_mau_synthetic_da_hat.png",
+      "bytes": 784905,
+      "sha256": "df73ddce9db7f9115dc32357b731f1cb79ddcb4d930ffd399fcd335ce01ca31f",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/01_cap_nghi_ngo_gan_trung.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/01_cap_nghi_ngo_gan_trung.png",
+      "bytes": 448104,
+      "sha256": "b540dfaa4e741619aeb90e742349f0a12aba0038a67d0ffa818ab29608ef2c34",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/02_phan_bo_kich_thuoc_mat_do.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/02_phan_bo_kich_thuoc_mat_do.png",
+      "bytes": 32913,
+      "sha256": "d6fede430f6c98b94dec5543d1e26d19214b30a51d6087e3d79706752109f0a3",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/03_truoc_sau_crop_letterbox.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/03_truoc_sau_crop_letterbox.png",
+      "bytes": 924171,
+      "sha256": "b88defae1425a8013ed5f0e23de1409d1d87d7105cc282891e4ca36b35cb5a86",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/04_cutout_cluster_hard_negative_preview.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/04_cutout_cluster_hard_negative_preview.png",
+      "bytes": 747761,
+      "sha256": "dd39cb7571c62f45e0e1d3cd04dab0049d055af899259fe964c24f372fce708e",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/05_phan_bo_hinh_hoc.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/05_phan_bo_hinh_hoc.png",
+      "bytes": 66822,
+      "sha256": "034d0681fdf17073296ef1e63ca64e71b498e7d041aa02cdf7542f46e4c4d282",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/06_phan_bo_ket_cau_GLCM_gradient.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/06_phan_bo_ket_cau_GLCM_gradient.png",
+      "bytes": 68668,
+      "sha256": "d714cc16342ace37203fe729bcdedbb066b409a3e97d6618f49730dcaf98b402",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/07_phan_bo_LBP.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/07_phan_bo_LBP.png",
+      "bytes": 99817,
+      "sha256": "ed796b6e52194dad4f6105261b3562b3c797222be5de6d50417a6c0e1c5b311a",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/08_ROI_can_truc_A_B.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/08_ROI_can_truc_A_B.png",
+      "bytes": 317167,
+      "sha256": "6a1766f712d345969e3200fbc08c45391dafc190b2088431a6bd5ec25ca03bfb",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/09a_confusion_shape_probe.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/09a_confusion_shape_probe.png",
+      "bytes": 17708,
+      "sha256": "21fc09c40f2966fd6348181dff65f6d44ede98e50b0df7926b0126fbbc79e58a",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/09b_confusion_texture_probe.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/09b_confusion_texture_probe.png",
+      "bytes": 17870,
+      "sha256": "c8193d2456cc5bed6028beba43f8c4dfaf264670a01819f089482885ab7262b5",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/09c_confusion_global_local_probe.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/09c_confusion_global_local_probe.png",
+      "bytes": 17726,
+      "sha256": "b5a9bf3d92b6acb33cf473d676a338e663b99a337be40b23ac476aaedac8333c",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/10_occlusion_sensitivity.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/10_occlusion_sensitivity.png",
+      "bytes": 265714,
+      "sha256": "4a8e9c2787274962d909723a298c9e7ddb9da527618ad2c92b85254fecbdba3f",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/02_chinh_van/11_video_frame_YOLO26x_1280_2048.png",
+      "dest": "reports/lotus_hinh_minh_chung/02_chinh_van/11_video_frame_YOLO26x_1280_2048.png",
+      "bytes": 1316545,
+      "sha256": "0eb1e09b67bcf4548e56ccae193fc617df4fdf1a8f62d71bfbe8570179ae5a7b",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/dataset_stats_cell13_out04.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/dataset_stats_cell13_out04.png",
+      "bytes": 51004,
+      "sha256": "e8d7943ee5a167a236b16b950cc6e0777b0b0e8ee46be6649543842146db934d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell13_out01.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell13_out01.png",
+      "bytes": 769559,
+      "sha256": "f69883d284a9dfc07939e574c52ea8375f62804d5263174baf64b3eff295414d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell15_out01.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell15_out01.png",
+      "bytes": 134435,
+      "sha256": "dba48cd73acb4f54a5fda0292f07a6804fdeb871db48d97aa479a446124d4f6b",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell15_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell15_out03.png",
+      "bytes": 78747,
+      "sha256": "267ad7d3ab86932fef96b8e33dc37f72f92fe38e0522c2587234b10c717612cf",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell17_out02.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell17_out02.png",
+      "bytes": 33335,
+      "sha256": "05cbf5ae9bc0421c0e4b9102398fd97b5f27b83b25bc975f97d25fd1cbb761e1",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell19_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/local_morphology_analysis_cell19_out03.png",
+      "bytes": 51406,
+      "sha256": "e461c977a6e5e6cbe1f2b22019f0b03b37ff5e05268361e22e0a80d530870b79",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/model_explainability_cell17_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/model_explainability_cell17_out03.png",
+      "bytes": 34627,
+      "sha256": "1bf455b0a700c2021e7731a900788ffa7b899d8c3db198b5e377dbdc397e812d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell13_out01.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell13_out01.png",
+      "bytes": 769559,
+      "sha256": "f69883d284a9dfc07939e574c52ea8375f62804d5263174baf64b3eff295414d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell15_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell15_out03.png",
+      "bytes": 50636,
+      "sha256": "cf30532c978e48ac1906e4bb5fbe833ae044e5397e99019c65ff17330faf1eba",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell17_out02.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell17_out02.png",
+      "bytes": 27614,
+      "sha256": "16e9fb47e6ca2877fc992c317d68d055159f735820815fa6fbe0d2e84b94ac46",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell19_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/shape_geometry_analysis_cell19_out03.png",
+      "bytes": 31406,
+      "sha256": "dfeda45fca32ea4c0f0d04d281e771288b89c119b5630aff3b96be8975111340",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell14_out01.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell14_out01.png",
+      "bytes": 771729,
+      "sha256": "96d4f8d6a82aa3db401f076830c503e75c8c41eff12b1c8b4880fe62f8bc57b0",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell16_out04.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell16_out04.png",
+      "bytes": 128602,
+      "sha256": "ee8f08164b373dc2a993643f58ea2cd6ec5417b83b648bd09e94c2c930510dfc",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell18_out02.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell18_out02.png",
+      "bytes": 27745,
+      "sha256": "8ea18f0fabf63fa70d1449baef51f0e781b39f062d9beaba553a980e8788b1cb",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell20_out03.png",
+      "dest": "reports/lotus_hinh_minh_chung/03_phu_luc_du_phong/surface_texture_analysis_cell20_out03.png",
+      "bytes": 40891,
+      "sha256": "22b96b89c0e7427de5e67a2033491642b8f407153670bd12c96bd3bafdb06e5d",
+      "status": "copied_verified"
+    },
+    {
+      "source": "/Users/nguyenminhtruc-mac/Downloads/lotus_hinh_minh_chung/README.txt",
+      "dest": "reports/lotus_hinh_minh_chung/README.txt",
+      "bytes": 3993,
+      "sha256": "dfaa9ce8180eeb2c523431bd4bd3d18d6a7fecaaada7487a677a7a66b037d335",
+      "status": "copied_verified"
+    }
+  ],
+  "errors": []
+}
