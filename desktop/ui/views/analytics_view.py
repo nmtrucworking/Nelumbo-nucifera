@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QPushButton,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -36,12 +37,21 @@ class AnalyticsView(QWidget):
         root.setContentsMargins(20, 18, 20, 18)
         root.setSpacing(14)
 
+        hdr = QHBoxLayout()
+        tbox = QVBoxLayout()
+        tbox.setSpacing(2)
         title = QLabel('Thống kê & Chỉ số hệ thống')
         title.setObjectName('PageTitle')
         sub = QLabel('Theo dõi năng suất, độ trễ suy luận và 9 chỉ số đánh giá cấp máy phân loại.')
         sub.setObjectName('PageSubtitle')
-        root.addWidget(title)
-        root.addWidget(sub)
+        tbox.addWidget(title)
+        tbox.addWidget(sub)
+        hdr.addLayout(tbox, 1)
+        self.btn_clear_charts = QPushButton('Xóa biểu đồ')
+        self.btn_clear_charts.setObjectName('CompactButton')
+        self.btn_clear_charts.clicked.connect(self.reset_charts)
+        hdr.addWidget(self.btn_clear_charts)
+        root.addLayout(hdr)
 
         kpi = QHBoxLayout()
         kpi.setSpacing(12)
@@ -114,6 +124,15 @@ class AnalyticsView(QWidget):
                 self.tbl_metrics.setItem(r, c, item)
         root.addWidget(self.tbl_metrics, 2)
 
+    def reset_charts(self) -> None:
+        self._t_idx = 0
+        self._xs.clear()
+        self._infer_ys.clear()
+        self._throughput_ys.clear()
+        self.curve_latency.setData([], [])
+        self.curve_throughput.setData([], [])
+        self.bar_dist.setOpts(height=[0, 0, 0, 0])
+
     def push_sample(self, infer_ms: float, throughput_spm: float, counts: dict, switches: int, sim_snap: dict | None = None, e2e_latency_ms: float | None = None) -> None:
         self._t_idx += 1
         self._xs.append(self._t_idx)
@@ -132,11 +151,16 @@ class AnalyticsView(QWidget):
 
         self.card_throughput.set_value(f'{throughput_spm:.0f} /phút')
         self.card_latency.set_value(f'{infer_ms:.0f} ms')
-        self.card_switches.set_value(str(switches))
+        stable_sw = sim_snap.get('stable_class_switches') if sim_snap is not None else None
+        if stable_sw is not None and switches > 0:
+            self.card_switches.set_value(f'{int(stable_sw)}', f'Sau ổn định (thô: {switches})')
+            self.tbl_metrics.item(4, 1).setText(f'{int(stable_sw)} (thô: {switches})')
+        else:
+            self.card_switches.set_value(str(switches))
+            self.tbl_metrics.item(4, 1).setText(str(switches))
 
         self.tbl_metrics.item(2, 1).setText(f'{throughput_spm:.0f} hạt/phút')
         self.tbl_metrics.item(3, 1).setText(f'{(e2e_latency_ms if e2e_latency_ms is not None else infer_ms + 45.0):.0f} ms')
-        self.tbl_metrics.item(4, 1).setText(str(switches))
 
         if sim_snap is not None:
             tot = max(1, int(sim_snap.get('total_sorted', 0)))
@@ -148,5 +172,13 @@ class AnalyticsView(QWidget):
                 self.tbl_metrics.item(1, 1).setText(f'{acc:.1f}% (mô phỏng)')
             self.tbl_metrics.item(5, 1).setText(f'{(100.0 * missed / tot):.1f}%')
             self.tbl_metrics.item(6, 1).setText(f'{(100.0 * false_rej / tot):.1f}%')
-            dev_ok = sim_snap.get('device', {}).get('connected', True)
-            self.tbl_metrics.item(7, 1).setText('100.0%' if dev_ok else '0.0%')
+            dev = sim_snap.get('device', {})
+            dev_ok = dev.get('connected', True)
+            uptime_pct = dev.get('uptime_pct')
+            if uptime_pct is not None:
+                self.tbl_metrics.item(7, 1).setText(f'{float(uptime_pct):.1f}%')
+            else:
+                self.tbl_metrics.item(7, 1).setText('100.0%' if dev_ok else '0.0%')
+            rec_sec = sim_snap.get('recovery_time_sec')
+            if rec_sec is not None:
+                self.tbl_metrics.item(8, 1).setText(f'{float(rec_sec):.1f} s')

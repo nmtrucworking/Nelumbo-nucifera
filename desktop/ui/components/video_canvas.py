@@ -128,7 +128,11 @@ class VideoCanvas(QWidget):
             f2 = QFont()
             f2.setPointSize(12)
             painter.setFont(f2)
-            painter.drawText(QRectF(rect.left() + 40, cy + 24, rect.width() - 80, 44), Qt.AlignmentFlag.AlignHCenter | Qt.TextFlag.TextWordWrap, self.hint)
+            painter.drawText(
+                QRectF(rect.left() + 40, cy + 24, rect.width() - 80, 78),
+                Qt.AlignmentFlag.AlignHCenter | Qt.TextFlag.TextWordWrap,
+                self.hint,
+            )
             self._draw_rect = QRectF()
             return
 
@@ -147,6 +151,7 @@ class VideoCanvas(QWidget):
             if self.roi_norm and len(self.roi_norm) == 4:
                 p1 = self._norm_to_widget(self.roi_norm[0], self.roi_norm[1])
                 p2 = self._norm_to_widget(self.roi_norm[2], self.roi_norm[3])
+                painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.setPen(QPen(QColor('#0F5C4D'), 2, Qt.PenStyle.DashLine))
                 painter.drawRect(QRectF(p1, p2))
                 painter.setPen(QColor('#0F5C4D'))
@@ -169,5 +174,6 @@ class VideoCanvas(QWidget):
                 painter.setPen(QPen(QColor('#F59E0B'), 2, Qt.PenStyle.DashLine))
                 painter.drawLine(p1, p2)
             elif self.interaction_mode == 'roi':
+                painter.setBrush(Qt.BrushStyle.NoBrush)
                 painter.setPen(QPen(QColor('#0F5C4D'), 2, Qt.PenStyle.DashLine))
                 painter.drawRect(QRectF(p1, p2))

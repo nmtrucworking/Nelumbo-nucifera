@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QPushButton,
+    QScrollArea,
     QSpinBox,
     QTableWidget,
     QTableWidgetItem,
@@ -25,15 +26,22 @@ from vision.inference.detector import DiscoveredModel
 
 
 class ModelManagementView(QWidget):
-    load_model_requested = Signal(str, str)  # (weights_path, device)
-    params_applied = Signal(dict, dict)      # (inference_cfg, temporal_cfg)
+    load_model_requested = Signal(str, str)       # (weights_path, device)
+    params_applied = Signal(dict, dict, dict)     # (inference_cfg, temporal_cfg, stabilization_cfg)
     rescan_requested = Signal()
 
-    def __init__(self, inference_cfg: dict | None = None, temporal_cfg: dict | None = None, parent=None) -> None:
+    def __init__(
+        self,
+        inference_cfg: dict | None = None,
+        temporal_cfg: dict | None = None,
+        stabilization_cfg: dict | None = None,
+        parent=None,
+    ) -> None:
         super().__init__(parent)
         self._models: list[DiscoveredModel] = []
         icfg = inference_cfg or {}
         tcfg = temporal_cfg or {}
+        scfg = stabilization_cfg or {}
 
         root = QVBoxLayout(self)
         root.setContentsMargins(20, 16, 20, 16)
@@ -61,6 +69,15 @@ class ModelManagementView(QWidget):
         self.lbl_active.setStyleSheet('color: #0F5C4D; font-weight: 600; padding: 8px 12px; background: #E6F2EF; border: 1px solid #C6E2DB; border-radius: 7px;')
         root.addWidget(self.lbl_active)
 
+        scroll = QScrollArea()
+        scroll.setObjectName('CleanScroll')
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        body = QWidget()
+        blay_outer = QVBoxLayout(body)
+        blay_outer.setContentsMargins(0, 0, 6, 8)
+        blay_outer.setSpacing(10)
+
         # Discovered checkpoints table
         grp_m = QGroupBox('Danh sách mô hình khả dụng (runs/detect/ && models/)')
         mlay = QVBoxLayout(grp_m)
@@ -73,11 +90,11 @@ class ModelManagementView(QWidget):
         self.tbl_models.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.tbl_models.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.tbl_models.horizontalHeader().setSectionResizeMode(5, QHeaderView.ResizeMode.Stretch)
-        self.tbl_models.setColumnWidth(0, 320)
+        self.tbl_models.setColumnWidth(0, 300)
         self.tbl_models.setMinimumHeight(112)
-        self.tbl_models.setMaximumHeight(136)
+        self.tbl_models.setMaximumHeight(140)
         mlay.addWidget(self.tbl_models)
-        root.addWidget(grp_m)
+        blay_outer.addWidget(grp_m)
 
         # Benchmark table
         grp_b = QGroupBox('Benchmark chính thức trên bộ chuẩn (reports/master_rebalanced2048_models.csv)')
@@ -89,9 +106,9 @@ class ModelManagementView(QWidget):
         self.tbl_bench.setAlternatingRowColors(True)
         self.tbl_bench.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.tbl_bench.setMinimumHeight(106)
-        self.tbl_bench.setMaximumHeight(124)
+        self.tbl_bench.setMaximumHeight(128)
         blay.addWidget(self.tbl_bench)
-        root.addWidget(grp_b)
+        blay_outer.addWidget(grp_b)
 
         # Params bottom split
         params_row = QHBoxLayout()
@@ -172,13 +189,98 @@ class ModelManagementView(QWidget):
         f2.addRow('', self.chk_recheck)
         f2.addRow('', self.btn_apply_params)
         params_row.addWidget(grp_tmp, 1)
-        root.addLayout(params_row)
-        root.addStretch(1)
+        blay_outer.addLayout(params_row)
+
+        # Frame Stabilization & Anti-Flicker card
+        grp_stab = QGroupBox('Ổn định khung hình && Chống nhảy nhãn (Color-Preserving)')
+        stab_cols = QHBoxLayout(grp_stab)
+        stab_cols.setSpacing(18)
+
+        sf1 = QFormLayout()
+        sf1.setVerticalSpacing(6)
+        self.chk_stab_enabled = QCheckBox('Bật bộ ổn định khung hình && phân loại')
+        self.chk_skip_blur = QCheckBox('Bỏ qua khung hình mờ khỏi phiếu bầu AI')
+        self.spin_min_sharp = QDoubleSpinBox()
+        self.spin_min_sharp.setRange(5.0, 300.0)
+        self.spin_min_sharp.setSingleStep(5.0)
+        self.spin_min_sharp.setToolTip('Phương sai Laplacian tối thiểu (nhỏ hơn = khung bị mờ/rung)')
+        self.chk_denoise_luma = QCheckBox('Khử nhiễu kênh sáng (LAB-L, giữ màu gốc)')
+        sf1.addRow(self.chk_stab_enabled)
+        sf1.addRow(self.chk_skip_blur)
+        sf1.addRow('Ngưỡng độ nét tối thiểu:', self.spin_min_sharp)
+        sf1.addRow(self.chk_denoise_luma)
+
+        sf2 = QFormLayout()
+        sf2.setVerticalSpacing(6)
+        self.chk_filter_geom = QCheckBox('Lọc nhiễu hình học (loại khung quá lớn/nhỏ)')
+        self.spin_max_area = QDoubleSpinBox()
+        self.spin_max_area.setRange(0.05, 0.95)
+        self.spin_max_area.setSingleStep(0.05)
+        self.spin_hysteresis = QDoubleSpinBox()
+        self.spin_hysteresis.setRange(0.0, 0.45)
+        self.spin_hysteresis.setSingleStep(0.02)
+        self.spin_hysteresis.setToolTip('Chênh lệch tỷ lệ phiếu tối thiểu mới cho phép đổi nhãn đang giữ')
+        self.spin_box_ema = QDoubleSpinBox()
+        self.spin_box_ema.setRange(0.20, 1.0)
+        self.spin_box_ema.setSingleStep(0.05)
+        self.spin_box_ema.setToolTip('1.0 = tắt làm mượt khung; 0.65 = làm mượt chống rung khung')
+        sf2.addRow(self.chk_filter_geom)
+        sf2.addRow('Diện tích box tối đa:', self.spin_max_area)
+        sf2.addRow('Hysteresis chống nhảy nhãn:', self.spin_hysteresis)
+        sf2.addRow('Làm mượt khung (Box EMA):', self.spin_box_ema)
+
+        stab_cols.addLayout(sf1, 1)
+        stab_cols.addLayout(sf2, 1)
+        blay_outer.addWidget(grp_stab)
+
+        blay_outer.addStretch(1)
+        scroll.setWidget(body)
+        root.addWidget(scroll, 1)
+
+        self.set_params(icfg, tcfg, scfg)
 
         self.btn_rescan.clicked.connect(self.rescan_requested.emit)
         self.btn_load.clicked.connect(self._on_load_selected)
         self.btn_browse.clicked.connect(self._on_browse)
         self.btn_apply_params.clicked.connect(self._on_apply_params)
+
+    def set_params(self, icfg: dict, tcfg: dict, scfg: dict | None = None) -> None:
+        """Synchronize model, temporal & stabilization parameter widgets from live config."""
+        for cmb, key, src in (
+            (self.cmb_imgsz, 'imgsz', icfg),
+            (self.cmb_device, 'device', icfg),
+            (self.cmb_preprocess, 'preprocess_mode', icfg),
+            (self.cmb_cb, 'color_balance', icfg),
+            (self.cmb_count_mode, 'count_mode', tcfg),
+            (self.cmb_vote, 'vote_strategy', tcfg),
+        ):
+            if key in src:
+                idx = cmb.findData(src[key])
+                if idx >= 0:
+                    cmb.setCurrentIndex(idx)
+        if 'conf' in icfg:
+            self.spin_conf.setValue(float(icfg['conf']))
+        if 'iou' in icfg:
+            self.spin_iou.setValue(float(icfg['iou']))
+        if 'sample_fps' in icfg:
+            self.spin_fps.setValue(float(icfg['sample_fps']))
+        if 'min_track_frames' in tcfg:
+            self.spin_min_frames.setValue(int(tcfg['min_track_frames']))
+        if 'vote_window' in tcfg:
+            self.spin_window.setValue(int(tcfg['vote_window']))
+        if 'min_vote_share' in tcfg:
+            self.spin_vote_share.setValue(float(tcfg['min_vote_share']))
+        if 'route_uncertain_to_recheck' in tcfg:
+            self.chk_recheck.setChecked(bool(tcfg['route_uncertain_to_recheck']))
+        if scfg is not None:
+            self.chk_stab_enabled.setChecked(bool(scfg.get('enabled', True)))
+            self.chk_skip_blur.setChecked(bool(scfg.get('skip_blurry_frames', True)))
+            self.spin_min_sharp.setValue(float(scfg.get('min_sharpness', 35.0)))
+            self.chk_denoise_luma.setChecked(bool(scfg.get('denoise_luma', False)))
+            self.chk_filter_geom.setChecked(bool(scfg.get('filter_geometry', True)))
+            self.spin_max_area.setValue(float(scfg.get('max_box_area_ratio', 0.35)))
+            self.spin_hysteresis.setValue(float(scfg.get('switch_hysteresis', 0.12)))
+            self.spin_box_ema.setValue(float(scfg.get('box_ema_alpha', 0.65)))
 
     def _on_load_selected(self) -> None:
         rows = self.tbl_models.selectionModel().selectedRows()
@@ -215,7 +317,17 @@ class ModelManagementView(QWidget):
             'cross_direction': 'any',
             'route_uncertain_to_recheck': self.chk_recheck.isChecked(),
         }
-        self.params_applied.emit(inf, tmp)
+        stab = {
+            'enabled': self.chk_stab_enabled.isChecked(),
+            'skip_blurry_frames': self.chk_skip_blur.isChecked(),
+            'min_sharpness': self.spin_min_sharp.value(),
+            'denoise_luma': self.chk_denoise_luma.isChecked(),
+            'filter_geometry': self.chk_filter_geom.isChecked(),
+            'max_box_area_ratio': self.spin_max_area.value(),
+            'switch_hysteresis': self.spin_hysteresis.value(),
+            'box_ema_alpha': self.spin_box_ema.value(),
+        }
+        self.params_applied.emit(inf, tmp, stab)
 
     def set_models(self, models: list[DiscoveredModel]) -> None:
         self._models = models

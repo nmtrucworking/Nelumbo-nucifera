@@ -1,7 +1,8 @@
-"""Main Window for Lotus AI Studio — Clean, calm light industrial interface."""
+"""Main Window for Lotus AI Studio — Clean, calm light industrial interface optimized for macOS."""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QButtonGroup,
     QComboBox,
@@ -17,6 +18,7 @@ from PySide6.QtWidgets import (
 )
 
 from desktop.controllers.app_controller import AppController
+from desktop.ui.components.lot_dialogs import LotSummaryDialog, NewLotDialog
 from desktop.ui.theme import APP_STYLESHEET
 from desktop.ui.views.analytics_view import AnalyticsView
 from desktop.ui.views.calibration_view import CalibrationView
@@ -39,11 +41,11 @@ NAV_SECTIONS = [
         ('simulation', 'Mô phỏng băng tải'),
         ('devices', 'Thiết bị kết nối'),
     ]),
-    ('HỆ THỐNG', [
+    ('CẤU HÌNH', [
         ('models', 'Mô hình AI'),
-        ('calibration', 'Hiệu chỉnh vùng đếm'),
+        ('calibration', 'Vùng && vạch đếm'),
         ('logs', 'Nhật ký'),
-        ('settings', 'Cài đặt'),
+        ('settings', 'Cài đặt && Camera'),
     ]),
 ]
 
@@ -55,9 +57,9 @@ NAV_ITEMS = [
     ('simulation', 'Mô phỏng băng tải'),
     ('devices', 'Thiết bị kết nối'),
     ('models', 'Mô hình AI'),
-    ('calibration', 'Hiệu chỉnh vùng đếm'),
+    ('calibration', 'Vùng && vạch đếm'),
     ('logs', 'Nhật ký'),
-    ('settings', 'Cài đặt'),
+    ('settings', 'Cài đặt && Camera'),
 ]
 
 
@@ -66,8 +68,9 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.controller = controller or AppController()
         self.setWindowTitle('Lotus AI Studio — Kiểm tra & phân loại hạt sen')
-        self.resize(1360, 840)
-        self.setMinimumSize(1060, 680)
+        # Sized to fit cleanly on 13"/14" MacBook Air/Pro screens without clipping
+        self.resize(1240, 760)
+        self.setMinimumSize(980, 640)
         self.setStyleSheet(APP_STYLESHEET)
 
         central = QWidget()
@@ -79,9 +82,9 @@ class MainWindow(QMainWindow):
         # ---- Sidebar ----
         sidebar = QFrame()
         sidebar.setObjectName('Sidebar')
-        sidebar.setFixedWidth(218)
+        sidebar.setFixedWidth(206)
         slay = QVBoxLayout(sidebar)
-        slay.setContentsMargins(12, 18, 12, 14)
+        slay.setContentsMargins(12, 16, 12, 12)
         slay.setSpacing(2)
 
         brand_row = QHBoxLayout()
@@ -101,7 +104,7 @@ class MainWindow(QMainWindow):
         b_text.addWidget(sub)
         brand_row.addLayout(b_text, 1)
         slay.addLayout(brand_row)
-        slay.addSpacing(8)
+        slay.addSpacing(6)
 
         self._nav_group = QButtonGroup(self)
         self._nav_group.setExclusive(True)
@@ -122,7 +125,7 @@ class MainWindow(QMainWindow):
                 slay.addWidget(btn)
 
         slay.addStretch(1)
-        foot = QLabel('Chạy ngoại tuyến · Dữ liệu lưu trên máy')
+        foot = QLabel('Chạy ngoại tuyến · Hỗ trợ Camera MacBook & iPhone')
         foot.setWordWrap(True)
         foot.setStyleSheet('color: #8A93A2; font-size: 11px; padding: 6px 10px;')
         slay.addWidget(foot)
@@ -135,30 +138,34 @@ class MainWindow(QMainWindow):
 
         topbar = QFrame()
         topbar.setObjectName('TopBar')
-        topbar.setFixedHeight(52)
+        topbar.setFixedHeight(50)
         tlay = QHBoxLayout(topbar)
-        tlay.setContentsMargins(20, 0, 20, 0)
-        tlay.setSpacing(12)
+        tlay.setContentsMargins(18, 0, 18, 0)
+        tlay.setSpacing(10)
 
-        lbl_m = QLabel('Chế độ vận hành:')
+        lbl_m = QLabel('Chế độ:')
         lbl_m.setStyleSheet('color: #6B7280; font-size: 12px; font-weight: 500;')
         tlay.addWidget(lbl_m)
         self.cmb_mode = QComboBox()
         self.cmb_mode.addItem('Chỉ kiểm tra (không gạt)', 'inspection')
         self.cmb_mode.addItem('Mô phỏng phân loại', 'simulation')
         self.cmb_mode.addItem('Phân loại tự động (phần cứng)', 'sorting')
-        self.cmb_mode.setMinimumWidth(210)
+        self.cmb_mode.setMinimumWidth(200)
         tlay.addWidget(self.cmb_mode)
 
         tlay.addStretch(1)
 
-        self.lbl_device_pill = QLabel('Thiết bị: Bộ mô phỏng')
-        self.lbl_device_pill.setStyleSheet('color: #0F5C4D; font-size: 12px; font-weight: 500; background: #E6F2EF; padding: 4px 10px; border-radius: 12px;')
-        tlay.addWidget(self.lbl_device_pill)
+        self.btn_device_pill = QPushButton('Thiết bị: Bộ mô phỏng')
+        self.btn_device_pill.setObjectName('PillButton')
+        self.btn_device_pill.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_device_pill.setToolTip('Nhấn để mở trang Thiết bị kết nối')
+        tlay.addWidget(self.btn_device_pill)
 
-        self.lbl_session_pill = QLabel('Chưa mở phiên')
-        self.lbl_session_pill.setStyleSheet('color: #4B5563; font-size: 12px; font-weight: 500; background: #F0F2F5; padding: 4px 10px; border-radius: 12px;')
-        tlay.addWidget(self.lbl_session_pill)
+        self.btn_session_pill = QPushButton('Chưa mở phiên')
+        self.btn_session_pill.setObjectName('PillButton')
+        self.btn_session_pill.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.btn_session_pill.setToolTip('Nhấn để mở trang Lô sản xuất')
+        tlay.addWidget(self.btn_session_pill)
 
         self.btn_estop = QPushButton('Dừng khẩn cấp')
         self.btn_estop.setObjectName('EStopButton')
@@ -170,13 +177,22 @@ class MainWindow(QMainWindow):
         # Views stack matching NAV_ITEMS order
         self.stack = QStackedWidget()
         cam_cfg = self.controller.config.get('camera', {})
+        inf_cfg = self.controller.config.get('inference', {})
+        tmp_cfg = self.controller.config.get('temporal', {})
+
         self.view_live = LiveInspectionView(default_video=str(cam_cfg.get('video_path', '')))
         self.view_live.set_source_config(
-            cam_cfg.get('source_type', 'video'),
+            cam_cfg.get('source_type', 'camera'),
             int(cam_cfg.get('camera_index', 0)),
             str(cam_cfg.get('video_path', '')),
             bool(cam_cfg.get('loop_video', True)),
+            camera_cfg=cam_cfg,
         )
+        self.view_live.set_quick_params(
+            float(inf_cfg.get('conf', 0.25)),
+            str(tmp_cfg.get('count_mode', 'counting_line')),
+        )
+        self.view_live.set_roi_filter(bool(self.controller.calibration.use_roi_filter))
         self.view_sessions = ProductionSessionsView()
         self.view_analytics = AnalyticsView()
         self.view_simulation = MachineSimulationView()
@@ -190,8 +206,9 @@ class MainWindow(QMainWindow):
             serial_cfg=self.controller.config.get('serial'),
         )
         self.view_models = ModelManagementView(
-            inference_cfg=self.controller.config.get('inference'),
-            temporal_cfg=self.controller.config.get('temporal'),
+            inference_cfg=inf_cfg,
+            temporal_cfg=tmp_cfg,
+            stabilization_cfg=self.controller.config.get('stabilization'),
         )
         self.view_calibration = CalibrationView(profile=self.controller.calibration)
         self.view_logs = SystemLogsView()
@@ -214,9 +231,10 @@ class MainWindow(QMainWindow):
 
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
-        self.status_bar.showMessage('Sẵn sàng')
+        self.status_bar.showMessage('Sẵn sàng · Phím Space: Bắt đầu/Tạm dừng · Cmd+S: Chụp ảnh')
 
         self._wire_signals()
+        self._wire_shortcuts()
         self._nav_buttons['live'].setChecked(True)
         self.stack.setCurrentIndex(0)
         self.controller.refresh_all()
@@ -227,11 +245,29 @@ class MainWindow(QMainWindow):
             self._nav_buttons[key].setChecked(True)
             self.stack.setCurrentIndex(keys.index(key))
 
+    def _wire_shortcuts(self) -> None:
+        sc_snap = QShortcut(QKeySequence.StandardKey.Save, self)
+        sc_snap.activated.connect(self._on_snapshot)
+
+        sc_space = QShortcut(QKeySequence(Qt.Key.Key_Space), self.view_live)
+        sc_space.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut)
+        sc_space.activated.connect(self._on_space_shortcut)
+
+    def _on_space_shortcut(self) -> None:
+        # Avoid hijacking Space when typing inside a text input
+        focused = self.focusWidget()
+        if focused is not None and focused.inherits('QLineEdit'):
+            return
+        if self.stack.currentWidget() is self.view_live:
+            self.view_live.toggle_start_pause()
+
     def _wire_signals(self) -> None:
         c = self.controller
         self._nav_group.idClicked.connect(self.stack.setCurrentIndex)
         self.cmb_mode.currentIndexChanged.connect(lambda: c.set_mode(self.cmb_mode.currentData()))
         self.btn_estop.clicked.connect(c.toggle_estop)
+        self.btn_device_pill.clicked.connect(lambda: self.switch_to('devices'))
+        self.btn_session_pill.clicked.connect(lambda: self.switch_to('sessions'))
 
         # Live Inspection
         self.view_live.start_requested.connect(lambda: c.start_inspection(self.view_live.get_source_config()))
@@ -242,9 +278,24 @@ class MainWindow(QMainWindow):
         self.view_live.source_changed.connect(c.update_source_config)
         self.view_live.overlay_options_changed.connect(c.set_overlay_options)
         self.view_live.sim_ai_toggled.connect(c.set_sim_use_real_ai)
+        self.view_live.refresh_cameras_requested.connect(lambda: c.refresh_cameras(silent=False))
+        self.view_live.camera_transform_changed.connect(c.update_camera_transform)
+        self.view_live.quick_params_changed.connect(c.update_quick_vision_params)
+        self.view_live.open_camera_settings_requested.connect(lambda: self.switch_to('settings'))
+        self.view_live.open_calibration_requested.connect(self._open_calibration_with_frame)
+        self.view_live.open_privacy_settings_requested.connect(c.open_camera_privacy_settings)
+        self.view_live.open_simulation_requested.connect(lambda: self.switch_to('simulation'))
+        self.view_live.open_devices_requested.connect(lambda: self.switch_to('devices'))
+        self.view_live.unlock_estop_requested.connect(lambda: c.toggle_estop(False))
+        self.view_live.new_lot_requested.connect(self._on_new_lot_dialog)
+        self.view_live.complete_lot_requested.connect(c.complete_active_session)
+        self.view_live.roi_filter_toggled.connect(c.set_roi_filter)
+        self.view_live.wb_lock_toggled.connect(c.toggle_wb_lock)
 
         # Sessions
-        self.view_sessions.create_session_requested.connect(c.create_session)
+        self.view_sessions.create_session_requested.connect(self._on_create_session)
+        self.view_sessions.resume_session_requested.connect(self._on_resume_session)
+        self.view_sessions.view_summary_requested.connect(self._on_view_session_summary)
         self.view_sessions.refresh_requested.connect(c.refresh_sessions)
         self.view_sessions.session_selected.connect(c.load_session_events)
         self.view_sessions.close_session_requested.connect(c.close_session)
@@ -273,12 +324,16 @@ class MainWindow(QMainWindow):
         # Calibration
         self.view_calibration.capture_frame_requested.connect(self._on_calib_grab)
         self.view_calibration.save_profile_requested.connect(c.save_calibration)
+        self.view_calibration.load_profile_requested.connect(c.load_calibration_profile)
 
         # Logs & Settings
         self.view_logs.filter_changed.connect(c.set_log_filter)
         self.view_logs.export_csv_requested.connect(c.export_logs_csv)
         self.view_logs.clear_logs_requested.connect(c.clear_logs)
         self.view_settings.save_settings_requested.connect(c.save_settings)
+        self.view_settings.refresh_cameras_requested.connect(lambda: c.refresh_cameras(silent=False))
+        self.view_settings.request_camera_permission_requested.connect(c.request_camera_permission)
+        self.view_settings.open_privacy_settings_requested.connect(c.open_camera_privacy_settings)
 
         # Controller -> UI
         c.frame_ready.connect(self.view_live.update_frame)
@@ -286,6 +341,7 @@ class MainWindow(QMainWindow):
         c.telemetry_updated.connect(self._on_telemetry)
         c.analytics_sample.connect(self.view_analytics.push_sample)
         c.sessions_updated.connect(self._on_sessions_updated)
+        c.session_completed.connect(self._on_session_completed)
         c.seed_events_updated.connect(self.view_sessions.set_seed_events)
         c.logs_updated.connect(self.view_logs.set_logs)
         c.models_updated.connect(lambda models, bench: (self.view_models.set_models(models), self.view_models.set_benchmarks(bench)))
@@ -293,6 +349,17 @@ class MainWindow(QMainWindow):
         c.device_feedback.connect(self.view_devices.set_ping_message)
         c.estop_changed.connect(self._on_estop_changed)
         c.mode_changed.connect(self._on_mode_changed)
+        c.cameras_updated.connect(self._on_cameras_updated)
+        c.camera_permission_changed.connect(self._on_camera_permission_changed)
+        c.config_updated.connect(self._on_config_updated)
+        c.flow_notice_changed.connect(self.view_live.set_flow_notice)
+        c.counts_synced.connect(self.view_live.set_counts)
+        c.quality_alarm_changed.connect(self.view_live.set_quality_alarm)
+        c.calibration_profiles_updated.connect(self._on_calibration_profiles_updated)
+
+    def _open_calibration_with_frame(self) -> None:
+        self._on_calib_grab()
+        self.switch_to('calibration')
 
     def _on_snapshot(self) -> None:
         path = self.controller.save_snapshot()
@@ -300,10 +367,86 @@ class MainWindow(QMainWindow):
             self.status_bar.showMessage(f'Đã lưu ảnh: {path}')
 
     def _on_calib_grab(self) -> None:
-        frame = self.controller.vision_worker.last_raw_frame
-        if frame is None:
-            frame, _ = self.controller.simulator.render_camera_frame(960, 540)
-        self.view_calibration.set_frame_bgr(frame)
+        frame = self.controller.grab_calibration_frame()
+        if frame is not None:
+            self.view_calibration.set_frame_bgr(frame)
+
+    def _on_cameras_updated(self, devices: list) -> None:
+        self.view_live.set_cameras(devices)
+        self.view_settings.set_cameras(devices)
+
+    def _on_camera_permission_changed(self, status: str) -> None:
+        self.view_live.set_camera_permission(status)
+        self.view_settings.set_camera_permission(status)
+
+    def _on_new_lot_dialog(self) -> None:
+        dlg = NewLotDialog(parent=self)
+        if dlg.exec():
+            name, op, notes = dlg.get_values()
+            self._on_create_session(name, op, notes)
+
+    def _on_create_session(self, name: str, operator: str, notes: str) -> None:
+        self.controller.create_session(name, operator, notes)
+        self.view_analytics.reset_charts()
+
+    def _on_resume_session(self, session_id: int) -> None:
+        sess = self.controller.resume_session(session_id)
+        if sess is not None:
+            self.switch_to('live')
+            self.status_bar.showMessage(f"Đã kích hoạt lại phiên {sess.get('code')}")
+
+    def _on_view_session_summary(self, session_id: int) -> None:
+        sess = self.controller.db.get_session(session_id)
+        if sess is not None:
+            dlg = LotSummaryDialog(
+                sess,
+                on_export_csv=self.controller.export_session_csv,
+                on_export_json=self.controller.export_session_json,
+                parent=self,
+            )
+            dlg.exec()
+
+    def _on_session_completed(self, summary: dict) -> None:
+        self.status_bar.showMessage(f"Đã chốt lô {summary.get('code')} ({summary.get('total_count', 0)} hạt)")
+        dlg = LotSummaryDialog(
+            summary,
+            on_export_csv=self.controller.export_session_csv,
+            on_export_json=self.controller.export_session_json,
+            parent=self,
+        )
+        dlg.exec()
+
+    def _on_calibration_profiles_updated(self, profiles: list, active_profile) -> None:
+        self.view_calibration.set_profiles(profiles, active_profile)
+        self.view_simulation.set_params_silent(
+            active_profile.belt_speed_cms,
+            active_profile.camera_to_pusher_cm,
+            active_profile.processing_latency_ms,
+        )
+
+    def _on_config_updated(self, cfg: dict) -> None:
+        self.view_settings.set_config(cfg)
+        cam = cfg.get('camera', {})
+        self.view_live.set_source_config(
+            cam.get('source_type', 'camera'),
+            int(cam.get('camera_index', 0)),
+            str(cam.get('video_path', '')),
+            bool(cam.get('loop_video', True)),
+            camera_cfg=cam,
+        )
+        inf = cfg.get('inference', {})
+        tmp = cfg.get('temporal', {})
+        self.view_live.set_quick_params(
+            float(inf.get('conf', 0.25)),
+            str(tmp.get('count_mode', 'counting_line')),
+        )
+        use_roi = bool(cfg.get('calibration', {}).get('use_roi_filter', False))
+        self.view_live.set_roi_filter(use_roi)
+        self.view_calibration.set_roi_filter(use_roi)
+        stab = cfg.get('stabilization', {})
+        self.view_live.set_wb_locked(bool(stab.get('wb_locked', False)))
+        if hasattr(self.view_models, 'set_params'):
+            self.view_models.set_params(inf, tmp, stab)
 
     def _on_vision_state(self, state: str, msg: str) -> None:
         self.view_live.set_running_state(state, msg)
@@ -316,20 +459,28 @@ class MainWindow(QMainWindow):
         ok = bool(dev.get('connected', False))
         name = dev.get('name', 'Thiết bị')
         if ok:
-            self.lbl_device_pill.setText(f'Thiết bị: {name}')
-            self.lbl_device_pill.setStyleSheet('color: #0F5C4D; font-size: 12px; font-weight: 500; background: #E6F2EF; padding: 4px 10px; border-radius: 12px;')
+            self.btn_device_pill.setText(f'Thiết bị: {name}')
+            self.btn_device_pill.setStyleSheet(
+                'QPushButton#PillButton { color: #0F5C4D; background: #E6F2EF; border: 1px solid #C6E2DB; }'
+                'QPushButton#PillButton:hover { background: #D7EBE6; }'
+            )
         else:
-            self.lbl_device_pill.setText('Mất kết nối thiết bị')
-            self.lbl_device_pill.setStyleSheet('color: #B91C1C; font-size: 12px; font-weight: 500; background: #FEF2F2; padding: 4px 10px; border-radius: 12px;')
+            self.btn_device_pill.setText('Mất kết nối thiết bị')
+            self.btn_device_pill.setStyleSheet(
+                'QPushButton#PillButton { color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; }'
+                'QPushButton#PillButton:hover { background: #FEE2E2; }'
+            )
 
     def _on_sessions_updated(self, sessions: list, active_id) -> None:
         self.view_sessions.set_sessions(sessions, active_id)
         if active_id is not None:
             match = next((s for s in sessions if s.get('id') == active_id), None)
             if match:
-                self.lbl_session_pill.setText(f"Phiên: {match.get('code')} ({match.get('total_count', 0)} hạt)")
+                self.btn_session_pill.setText(f"Phiên: {match.get('code')} ({match.get('total_count', 0)} hạt)")
+                self.view_live.set_active_session_info(match)
                 return
-        self.lbl_session_pill.setText('Chưa mở phiên')
+        self.btn_session_pill.setText('Chưa mở phiên')
+        self.view_live.set_active_session_info(None)
 
     def _on_model_changed(self, text: str, ok: bool) -> None:
         self.view_models.set_active_model(text, ok)
@@ -340,6 +491,7 @@ class MainWindow(QMainWindow):
     def _on_estop_changed(self, active: bool, text: str) -> None:
         self.btn_estop.setChecked(active)
         self.btn_estop.setText('Mở khóa khẩn cấp' if active else 'Dừng khẩn cấp')
+        self.view_live.set_estop_locked(active)
         self.status_bar.showMessage(text)
 
     def _on_mode_changed(self, mode: str) -> None:

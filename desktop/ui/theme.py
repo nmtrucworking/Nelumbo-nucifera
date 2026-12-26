@@ -7,6 +7,13 @@ Inspired by modern precision instruments and native macOS tools:
 """
 from __future__ import annotations
 
+from pathlib import Path
+
+_ASSETS_DIR = Path(__file__).resolve().parent / 'assets'
+_ICON_CHECK = (_ASSETS_DIR / 'check_white.svg').as_posix()
+_ICON_CHEVRON_DOWN = (_ASSETS_DIR / 'chevron_down.svg').as_posix()
+_ICON_CHEVRON_UP = (_ASSETS_DIR / 'chevron_up.svg').as_posix()
+
 PALETTE = {
     'bg_base': '#F5F6F8',
     'bg_sidebar': '#ECEEF2',
@@ -41,6 +48,15 @@ QLabel, QCheckBox {
     background-color: transparent;
 }
 
+QScrollArea#CleanScroll {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollArea#CleanScroll > QWidget > QWidget {
+    background-color: transparent;
+}
+
 QFrame#Sidebar {
     background-color: #ECEEF2;
     border-right: 1px solid #DCDFE6;
@@ -69,6 +85,24 @@ QFrame#ControlBar {
     border-radius: 10px;
 }
 
+QFrame#ErrorBanner {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+}
+
+QFrame#InfoBanner {
+    background-color: #F0F7F5;
+    border: 1px solid #C6E2DB;
+    border-radius: 9px;
+}
+
+QFrame#WarnBanner {
+    background-color: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 9px;
+}
+
 QFrame#Divider {
     background-color: #E5E7EB;
     max-height: 1px;
@@ -80,7 +114,7 @@ QGroupBox {
     border: 1px solid #E1E5EB;
     border-radius: 10px;
     margin-top: 10px;
-    padding: 16px 14px 12px 14px;
+    padding: 18px 14px 12px 14px;
     font-weight: 600;
     font-size: 12px;
     color: #374151;
@@ -126,10 +160,17 @@ QLabel#NavSection {
     padding: 10px 10px 4px 10px;
 }
 
+QLabel#SectionLabel {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B7280;
+    letter-spacing: 0.4px;
+}
+
 QPushButton#NavButton {
     text-align: left;
-    padding: 7px 12px;
-    border: none;
+    padding: 8px 12px;
+    border: 1px solid transparent;
     border-radius: 7px;
     background-color: transparent;
     color: #374151;
@@ -165,7 +206,7 @@ QPushButton#SegButton:hover {
 
 QPushButton#SegButton:checked {
     background-color: #FFFFFF;
-    color: #111827;
+    color: #0F5C4D;
     font-weight: 600;
     border: 1px solid #D5DAE2;
 }
@@ -180,7 +221,7 @@ QPushButton {
     background-color: #FFFFFF;
     border: 1px solid #D1D5DB;
     border-radius: 7px;
-    padding: 7px 14px;
+    padding: 6px 13px;
     color: #1F2937;
     font-weight: 500;
 }
@@ -198,6 +239,34 @@ QPushButton:disabled {
     background-color: #F3F4F6;
     color: #9CA3AF;
     border-color: #E5E7EB;
+}
+
+QPushButton#CompactButton {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+QPushButton#CompactButton:checked {
+    background-color: #E6F2EF;
+    border-color: #0F5C4D;
+    color: #0F5C4D;
+    font-weight: 600;
+}
+
+QPushButton#PillButton {
+    background-color: #F0F2F5;
+    border: 1px solid #E1E5EB;
+    border-radius: 12px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #374151;
+}
+
+QPushButton#PillButton:hover {
+    background-color: #E5E7EB;
+    border-color: #CBD2DC;
 }
 
 QPushButton#PrimaryButton {
@@ -278,8 +347,8 @@ QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit {
     background-color: #FFFFFF;
     border: 1px solid #D1D5DB;
     border-radius: 6px;
-    padding: 4px 8px;
-    min-height: 22px;
+    padding: 4px 9px;
+    min-height: 24px;
     color: #111827;
     selection-background-color: #D1EAE4;
     selection-color: #111827;
@@ -289,9 +358,59 @@ QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
     border-color: #0F5C4D;
 }
 
+QComboBox {
+    padding-right: 26px;
+}
+
 QComboBox::drop-down {
-    border: none;
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
     width: 24px;
+    border-left: 1px solid #E5E7EB;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    background-color: #F9FAFB;
+}
+
+QComboBox::down-arrow {
+    image: url(__ICON_CHEVRON_DOWN__);
+    width: 12px;
+    height: 12px;
+}
+
+QSpinBox, QDoubleSpinBox {
+    padding-right: 22px;
+}
+
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    subcontrol-origin: border;
+    subcontrol-position: top right;
+    width: 20px;
+    border-left: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+    border-top-right-radius: 6px;
+    background-color: #F9FAFB;
+}
+
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    subcontrol-origin: border;
+    subcontrol-position: bottom right;
+    width: 20px;
+    border-left: 1px solid #E5E7EB;
+    border-bottom-right-radius: 6px;
+    background-color: #F9FAFB;
+}
+
+QSpinBox::up-arrow, QDoubleSpinBox::up-arrow {
+    image: url(__ICON_CHEVRON_UP__);
+    width: 10px;
+    height: 10px;
+}
+
+QSpinBox::down-arrow, QDoubleSpinBox::down-arrow {
+    image: url(__ICON_CHEVRON_DOWN__);
+    width: 10px;
+    height: 10px;
 }
 
 QComboBox QAbstractItemView {
@@ -300,6 +419,7 @@ QComboBox QAbstractItemView {
     selection-background-color: #E6F2EF;
     selection-color: #0F5C4D;
     color: #111827;
+    padding: 3px;
 }
 
 QTableWidget, QTableView {
@@ -397,6 +517,7 @@ QCheckBox::indicator {
 QCheckBox::indicator:checked {
     background-color: #0F5C4D;
     border-color: #0F5C4D;
+    image: url(__ICON_CHECK__);
 }
 
 QCheckBox::indicator:hover {
@@ -407,4 +528,4 @@ QSplitter::handle {
     background-color: #E5E7EB;
     height: 1px;
 }
-"""
+""".replace('__ICON_CHECK__', _ICON_CHECK).replace('__ICON_CHEVRON_DOWN__', _ICON_CHEVRON_DOWN).replace('__ICON_CHEVRON_UP__', _ICON_CHEVRON_UP)

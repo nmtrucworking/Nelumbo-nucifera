@@ -11,6 +11,7 @@ from typing import Any
 class CalibrationProfile:
     name: str = 'Default Profile'
     roi_norm: list[float] = field(default_factory=lambda: [0.05, 0.08, 0.95, 0.92])
+    use_roi_filter: bool = False
     counting_line_norm: list[list[float]] = field(default_factory=lambda: [[0.10, 0.55], [0.90, 0.55]])
     px_per_cm: float = 18.0
     camera_to_pusher_cm: float = 40.0
@@ -18,6 +19,10 @@ class CalibrationProfile:
     encoder_pulses_per_cm: float = 12.0
     processing_latency_ms: float = 50.0
     sync_mode: str = 'encoder'  # 'encoder' | 'time_delay'
+
+    def point_in_roi(self, cx: float, cy: float, width: int, height: int) -> bool:
+        rx1, ry1, rx2, ry2 = self.roi_pixels(width, height)
+        return (rx1 <= cx <= rx2) and (ry1 <= cy <= ry2)
 
     def travel_time_sec(self) -> float:
         return self.camera_to_pusher_cm / max(self.belt_speed_cms, 0.1)

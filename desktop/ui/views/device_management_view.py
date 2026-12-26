@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from desktop.ui.components.metric_card import MetricCard
 from desktop.ui.theme import PALETTE
+from vision.capture.sources import list_serial_ports
 
 
 class DeviceManagementView(QWidget):
@@ -64,11 +65,17 @@ class DeviceManagementView(QWidget):
         self.cmb_backend.addItem('ESP32 qua MQTT Broker (paho-mqtt)', 'mqtt')
         form.addRow('Giao thức:', self.cmb_backend)
 
-        self.txt_serial_port = QLineEdit(str(serial_cfg.get('port', '/dev/ttyUSB0')))
+        ser_row = QHBoxLayout()
+        ser_row.setSpacing(6)
+        self.txt_serial_port = QLineEdit(str(serial_cfg.get('port', '/dev/cu.usbserial-0001')))
+        self.btn_scan_serial = QPushButton('Quét cổng')
+        self.btn_scan_serial.setObjectName('CompactButton')
+        ser_row.addWidget(self.txt_serial_port, 1)
+        ser_row.addWidget(self.btn_scan_serial)
         self.spin_baud = QSpinBox()
         self.spin_baud.setRange(9600, 921600)
         self.spin_baud.setValue(int(serial_cfg.get('baudrate', 115200)))
-        form.addRow('Serial Port:', self.txt_serial_port)
+        form.addRow('Serial Port:', ser_row)
         form.addRow('Baudrate:', self.spin_baud)
 
         self.txt_mqtt_host = QLineEdit(str(mqtt_cfg.get('host', 'localhost')))
@@ -136,6 +143,15 @@ class DeviceManagementView(QWidget):
         self.btn_apply.clicked.connect(self._on_apply)
         self.btn_disconnect.clicked.connect(self.disconnect_requested.emit)
         self.btn_ping.clicked.connect(self.ping_requested.emit)
+        self.btn_scan_serial.clicked.connect(self._scan_serial)
+
+    def _scan_serial(self) -> None:
+        ports = list_serial_ports()
+        if ports:
+            self.txt_serial_port.setText(ports[0])
+            self.set_ping_message(True, f'Tìm thấy cổng Serial: {", ".join(ports)}')
+        else:
+            self.set_ping_message(False, 'Không tìm thấy cổng Serial USB (/dev/cu.usb*).')
 
     def _on_apply(self) -> None:
         backend = self.cmb_backend.currentData()

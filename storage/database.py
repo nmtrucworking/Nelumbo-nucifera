@@ -220,6 +220,24 @@ class LotusDatabase:
                 )
             self._conn.commit()
 
+    def reopen_session(self, session_id: int) -> dict[str, Any] | None:
+        with self._lock:
+            self._conn.execute(
+                "UPDATE sessions SET status = 'active', ended_at = NULL WHERE id = ?",
+                (session_id,),
+            )
+            self._conn.commit()
+            return self.get_session(session_id)
+
+    def mark_stale_active_sessions(self, status: str = 'interrupted') -> int:
+        with self._lock:
+            cur = self._conn.execute(
+                "UPDATE sessions SET status = ?, ended_at = COALESCE(ended_at, ?) WHERE status = 'active'",
+                (status, _now_iso()),
+            )
+            self._conn.commit()
+            return int(cur.rowcount or 0)
+
     def delete_session(self, session_id: int) -> None:
         with self._lock:
             self._conn.execute('DELETE FROM sessions WHERE id = ?', (session_id,))
@@ -265,6 +283,14 @@ class LotusDatabase:
             self._conn.commit()
             return int(cur.lastrowid)
 
+    def list_actuation_events(self, session_id: int, limit: int = 10_000) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                'SELECT * FROM actuation_events WHERE session_id = ? ORDER BY id DESC LIMIT ?',
+                (session_id, limit),
+            ).fetchall()
+            return [dict(r) for r in reversed(rows)]
+
     def list_seed_events(self, session_id: int, limit: int = 500) -> list[dict[str, Any]]:
         with self._lock:
             rows = self._conn.execute(
@@ -306,6 +332,14 @@ class LotusDatabase:
             )
             self._conn.commit()
             return int(cur.lastrowid)
+
+    def list_actuation_events(self, session_id: int, limit: int = 10_000) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute(
+                'SELECT * FROM actuation_events WHERE session_id = ? ORDER BY id DESC LIMIT ?',
+                (session_id, limit),
+            ).fetchall()
+            return [dict(r) for r in reversed(rows)]
 
     # ---------- Telemetry ----------
     def record_telemetry(
@@ -476,6 +510,7 @@ class LotusDatabase:
         payload = {
             'session': session,
             'seed_events': list(reversed(self.list_seed_events(session_id, limit=100_000))),
+            'actuation_events': self.list_actuation_events(session_id, limit=100_000),
             'telemetry_samples': self.list_telemetry(session_id, limit=10_000),
         }
         target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

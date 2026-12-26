@@ -16,6 +16,7 @@ class DeviceStatus:
     belt_speed_cms: float = 0.0
     optical_sensor: bool = False
     estop_active: bool = False
+    heartbeat_age_ms: float = 0.0
     message: str = 'Disconnected'
 
 

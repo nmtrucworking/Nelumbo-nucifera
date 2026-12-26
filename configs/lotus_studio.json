@@ -25,28 +25,55 @@
     "cross_direction": "any",
     "route_uncertain_to_recheck": true
   },
+  "stabilization": {
+    "enabled": true,
+    "wb_ema_alpha": 0.08,
+    "wb_locked": false,
+    "denoise_luma": false,
+    "skip_blurry_frames": true,
+    "min_sharpness": 35.0,
+    "min_brightness": 32.0,
+    "max_overexposed_pct": 0.18,
+    "filter_geometry": true,
+    "min_box_px": 14,
+    "max_box_area_ratio": 0.35,
+    "max_aspect_ratio": 3.5,
+    "downweight_border_px": 16,
+    "switch_hysteresis": 0.12,
+    "box_ema_alpha": 0.65
+  },
   "camera": {
-    "source_type": "simulation",
-    "camera_index": 2,
+    "source_type": "camera",
+    "backend": "auto",
+    "device_id": "C2BDF97B-08E8-4C53-B45D-FAD500000001",
+    "device_name": "Camera 햐진",
+    "camera_index": 1,
+    "stream_url": "",
+    "resolution": "1280x720",
+    "fps": 60,
+    "rotation": 270,
+    "mirror": false,
+    "warmup_timeout_sec": 8.0,
+    "prefer_continuity_camera": true,
     "video_path": "dataset/mp4/test-01_01.mp4",
     "loop_video": true
   },
   "calibration": {
-    "name": "Default Profile",
     "roi_norm": [
       0.05,
       0.08,
       0.95,
       0.92
     ],
+    "use_roi_filter": false,
     "counting_line_norm": [
       [
-        0.1293,
-        0.4822
+        0.1,
+        0.55
       ],
       [
-        0.5023,
-        0.2118
+        0.9,
+        0.55
       ]
     ],
     "px_per_cm": 18.0,
@@ -54,7 +81,8 @@
     "belt_speed_cms": 22.0,
     "encoder_pulses_per_cm": 12.0,
     "processing_latency_ms": 50.0,
-    "sync_mode": "encoder"
+    "sync_mode": "encoder",
+    "name": "Default Profile"
   },
   "mqtt": {
     "host": "localhost",
@@ -64,7 +92,7 @@
     "client_id": "lotus-ai-studio"
   },
   "serial": {
-    "port": "/dev/ttyUSB0",
+    "port": "/dev/cu.usbserial-0001",
     "baudrate": 115200,
     "timeout_sec": 0.5
   },
@@ -76,6 +104,9 @@
   "safety": {
     "heartbeat_timeout_ms": 2000,
     "max_latency_warn_ms": 180.0,
-    "auto_pause_on_device_loss": true
+    "auto_pause_on_device_loss": true,
+    "max_overripe_warn_pct": 15.0,
+    "max_recheck_warn_pct": 10.0,
+    "min_lot_sample_for_alarm": 10
   }
 }

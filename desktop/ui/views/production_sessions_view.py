@@ -20,12 +20,15 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from desktop.ui.components.lot_dialogs import CLASS_LABELS_VI, MODE_LABELS_VI, STATUS_LABELS_VI
 from desktop.ui.components.metric_card import MetricCard
 from desktop.ui.theme import PALETTE
 
 
 class ProductionSessionsView(QWidget):
     create_session_requested = Signal(str, str, str)  # (name, operator, notes)
+    resume_session_requested = Signal(int)
+    view_summary_requested = Signal(int)
     close_session_requested = Signal(int)
     delete_session_requested = Signal(int)
     session_selected = Signal(int)
@@ -36,6 +39,7 @@ class ProductionSessionsView(QWidget):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self._selected_id: int | None = None
+        self._sessions_by_id: dict[int, dict] = {}
         root = QVBoxLayout(self)
         root.setContentsMargins(18, 16, 18, 16)
         root.setSpacing(12)
@@ -94,12 +98,23 @@ class ProductionSessionsView(QWidget):
         lbl_s.setStyleSheet('font-size: 13px; font-weight: 600; color: #374151;')
         btn_row.addWidget(lbl_s)
         btn_row.addStretch(1)
-        self.btn_close_sess = QPushButton('Đóng phiên')
+        self.btn_resume_sess = QPushButton('Tiếp tục phiên')
+        self.btn_summary = QPushButton('Xem phiếu lô')
+        self.btn_close_sess = QPushButton('Chốt phiên')
         self.btn_export_csv = QPushButton('Xuất CSV')
         self.btn_export_json = QPushButton('Xuất JSON')
         self.btn_delete = QPushButton('Xóa')
         self.btn_delete.setObjectName('DangerButton')
-        for b in (self.btn_close_sess, self.btn_export_csv, self.btn_export_json, self.btn_delete):
+        self._row_action_buttons = (
+            self.btn_resume_sess,
+            self.btn_summary,
+            self.btn_close_sess,
+            self.btn_export_csv,
+            self.btn_export_json,
+            self.btn_delete,
+        )
+        for b in self._row_action_buttons:
+            b.setEnabled(False)
             btn_row.addWidget(b)
         top_lay.addLayout(btn_row)
 
@@ -142,6 +157,8 @@ class ProductionSessionsView(QWidget):
         self.btn_create.clicked.connect(self._on_create)
         self.btn_refresh.clicked.connect(self.refresh_requested.emit)
         self.tbl_sessions.itemSelectionChanged.connect(self._on_selection_changed)
+        self.btn_resume_sess.clicked.connect(self._on_resume)
+        self.btn_summary.clicked.connect(self._on_summary)
         self.btn_close_sess.clicked.connect(self._on_close)
         self.btn_delete.clicked.connect(self._on_delete)
         self.btn_export_csv.clicked.connect(self._on_export_csv)
@@ -159,10 +176,25 @@ class ProductionSessionsView(QWidget):
         rows = self.tbl_sessions.selectionModel().selectedRows()
         if not rows:
             self._selected_id = None
+            for b in self._row_action_buttons:
+                b.setEnabled(False)
             return
         sid = int(self.tbl_sessions.item(rows[0].row(), 0).text())
         self._selected_id = sid
+        sess = self._sessions_by_id.get(sid, {})
+        is_completed = sess.get('status') == 'completed'
+        for b in self._row_action_buttons:
+            b.setEnabled(True)
+        self.btn_close_sess.setEnabled(not is_completed)
         self.session_selected.emit(sid)
+
+    def _on_resume(self) -> None:
+        if self._selected_id is not None:
+            self.resume_session_requested.emit(self._selected_id)
+
+    def _on_summary(self) -> None:
+        if self._selected_id is not None:
+            self.view_summary_requested.emit(self._selected_id)
 
     def _on_close(self) -> None:
         if self._selected_id is not None:
@@ -194,6 +226,7 @@ class ProductionSessionsView(QWidget):
             self.export_json_requested.emit(self._selected_id, path)
 
     def set_sessions(self, sessions: list[dict], active_session_id: int | None) -> None:
+        self._sessions_by_id = {int(s['id']): s for s in sessions}
         self.tbl_sessions.setRowCount(len(sessions))
         total_seeds = 0
         active_label = 'Chưa có'
@@ -203,12 +236,14 @@ class ProductionSessionsView(QWidget):
             if s.get('id') == active_session_id:
                 active_label = s.get('code', f"#{s['id']}")
                 active_sub = f"{s.get('name', '')} ({s.get('total_count', 0)} hạt)"
+            mode_vi = MODE_LABELS_VI.get(str(s.get('mode', '')), str(s.get('mode', '')))
+            status_vi = STATUS_LABELS_VI.get(str(s.get('status', '')), str(s.get('status', '')))
             vals = [
                 str(s['id']),
                 s.get('code', ''),
                 s.get('name', ''),
-                s.get('mode', ''),
-                '● ' + s.get('status', ''),
+                mode_vi,
+                '● ' + status_vi,
                 s.get('started_at', ''),
                 f"{float(s.get('duration_sec', 0)):.1f}",
                 str(s.get('immature_count', 0)),
@@ -229,15 +264,19 @@ class ProductionSessionsView(QWidget):
         self.lbl_events.setText(f'NHẬT KÝ TỪNG HẠT TRONG PHIÊN #{session_id} ({len(events)} bản ghi gần nhất)')
         self.tbl_events.setRowCount(len(events))
         for r, ev in enumerate(events):
+            pred = str(ev.get('predicted_class', ''))
+            dec = str(ev.get('final_decision', ''))
+            gt = ev.get('ground_truth_class')
+            tray = ev.get('routed_tray')
             vals = [
                 str(ev.get('track_id', '—')),
-                ev.get('predicted_class', ''),
-                ev.get('final_decision', ''),
+                CLASS_LABELS_VI.get(pred, pred),
+                CLASS_LABELS_VI.get(dec, dec),
                 f"{float(ev.get('vote_share', 0)):.2f}",
                 f"{float(ev.get('mean_conf', 0)):.2f}",
                 str(ev.get('frames_seen', 0)),
-                ev.get('ground_truth_class') or '—',
-                ev.get('routed_tray') or '—',
+                CLASS_LABELS_VI.get(str(gt), str(gt)) if gt else '—',
+                CLASS_LABELS_VI.get(str(tray), str(tray)) if tray else '—',
                 ev.get('created_at', ''),
             ]
             for c, txt in enumerate(vals):

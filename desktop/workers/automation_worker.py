@@ -30,6 +30,8 @@ class AutomationWorker(QThread):
         self._device_getter = device_getter
         self._stop_event = threading.Event()
         self.sorting_enabled = False
+        self._total_uptime_sec = 0.0
+        self._connected_uptime_sec = 0.0
 
     def request_stop(self) -> None:
         self._stop_event.set()
@@ -45,9 +47,17 @@ class AutomationWorker(QThread):
             self.simulator.step(dt)
             device: DeviceInterface = self._device_getter()
             status = device.read_status()
+            self._total_uptime_sec += dt
+            if status.connected and status.healthy:
+                self._connected_uptime_sec += dt
+            uptime_pct = (
+                100.0 * self._connected_uptime_sec / self._total_uptime_sec
+                if self._total_uptime_sec > 0
+                else 100.0
+            )
             encoder_cm = status.encoder_cm if status.connected else self.simulator.encoder_cm
 
-            if self.sorting_enabled and not status.estop_active:
+            if self.sorting_enabled and status.connected and status.healthy and not status.estop_active:
                 due_items = self.scheduler.pop_due(encoder_cm, now=now)
                 for item in due_items:
                     ok = device.actuate(
@@ -72,6 +82,8 @@ class AutomationWorker(QThread):
                 'protocol': status.protocol,
                 'connected': status.connected,
                 'healthy': status.healthy,
+                'heartbeat_age_ms': status.heartbeat_age_ms,
+                'uptime_pct': round(uptime_pct, 1),
                 'message': status.message,
                 'estop_active': status.estop_active,
             }

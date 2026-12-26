@@ -3,11 +3,14 @@ from __future__ import annotations
 
 import copy
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = REPO_ROOT / 'configs' / 'lotus_studio.json'
+
+DEFAULT_SERIAL_PORT = '/dev/cu.usbserial-0001' if sys.platform == 'darwin' else '/dev/ttyUSB0'
 
 DEFAULT_CONFIG: dict[str, Any] = {
     'app_name': 'Lotus AI Studio',
@@ -36,14 +39,42 @@ DEFAULT_CONFIG: dict[str, Any] = {
         'cross_direction': 'any',
         'route_uncertain_to_recheck': True,
     },
+    'stabilization': {
+        'enabled': True,
+        'wb_ema_alpha': 0.08,
+        'wb_locked': False,
+        'denoise_luma': False,
+        'skip_blurry_frames': True,
+        'min_sharpness': 35.0,
+        'min_brightness': 32.0,
+        'max_overexposed_pct': 0.18,
+        'filter_geometry': True,
+        'min_box_px': 14,
+        'max_box_area_ratio': 0.35,
+        'max_aspect_ratio': 3.5,
+        'downweight_border_px': 16,
+        'switch_hysteresis': 0.12,
+        'box_ema_alpha': 0.65,
+    },
     'camera': {
-        'source_type': 'video',
+        'source_type': 'camera',
+        'backend': 'auto',
+        'device_id': '',
+        'device_name': '',
         'camera_index': 0,
+        'stream_url': '',
+        'resolution': '1280x720',
+        'fps': 30,
+        'rotation': 0,
+        'mirror': False,
+        'warmup_timeout_sec': 8.0,
+        'prefer_continuity_camera': True,
         'video_path': 'dataset/mp4/test-01_01.mp4',
         'loop_video': True,
     },
     'calibration': {
         'roi_norm': [0.05, 0.08, 0.95, 0.92],
+        'use_roi_filter': False,
         'counting_line_norm': [[0.10, 0.55], [0.90, 0.55]],
         'px_per_cm': 18.0,
         'camera_to_pusher_cm': 40.0,
@@ -60,7 +91,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         'client_id': 'lotus-ai-studio',
     },
     'serial': {
-        'port': '/dev/ttyUSB0',
+        'port': DEFAULT_SERIAL_PORT,
         'baudrate': 115200,
         'timeout_sec': 0.5,
     },
@@ -73,6 +104,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
         'heartbeat_timeout_ms': 2000,
         'max_latency_warn_ms': 180.0,
         'auto_pause_on_device_loss': True,
+        'max_overripe_warn_pct': 15.0,
+        'max_recheck_warn_pct': 10.0,
+        'min_lot_sample_for_alarm': 10,
     },
 }
 

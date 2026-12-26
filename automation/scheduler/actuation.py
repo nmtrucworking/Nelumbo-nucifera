@@ -58,16 +58,31 @@ class ActuationScheduler:
             self.total_scheduled += 1
         return item
 
-    def pop_due(self, current_encoder_cm: float, now: float | None = None) -> list[ScheduledActuation]:
+    def pop_due(
+        self,
+        current_encoder_cm: float,
+        now: float | None = None,
+        max_overdue_sec: float = 1.2,
+        max_overshoot_cm: float = 12.0,
+    ) -> list[ScheduledActuation]:
+        """Return items ready to fire; expire stale/overshot items instead of firing on the wrong seed."""
         now = time.monotonic() if now is None else now
         due: list[ScheduledActuation] = []
         keep: list[ScheduledActuation] = []
         with self._lock:
             for item in self._queue:
                 if item.sync_mode == 'encoder':
-                    ready = current_encoder_cm >= item.target_encoder_cm
+                    overshoot = current_encoder_cm - item.target_encoder_cm
+                    if overshoot > max_overshoot_cm:
+                        self.total_expired += 1
+                        continue
+                    ready = overshoot >= 0.0
                 else:
-                    ready = now >= item.trigger_time
+                    overdue = now - item.trigger_time
+                    if overdue > max_overdue_sec:
+                        self.total_expired += 1
+                        continue
+                    ready = overdue >= 0.0
                 if ready:
                     item.fired = True
                     due.append(item)
