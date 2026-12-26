@@ -131,9 +131,13 @@ class AppController(QObject):
         if self.detector.is_loaded:
             return
         configured = str(self.config.get('active_model_path', '')).strip()
-        if configured and Path(configured).is_file():
-            self.load_model(configured, str(self.config.get('inference', {}).get('device', 'auto')))
-            return
+        if configured:
+            candidate = Path(configured)
+            if not candidate.is_absolute():
+                candidate = self.root / candidate
+            if candidate.is_file():
+                self.load_model(str(candidate), str(self.config.get('inference', {}).get('device', 'auto')))
+                return
         models = discover_models(self.root)
         target = next((m for m in models if m.is_parent_selected), models[0] if models else None)
         if target is not None:
@@ -386,7 +390,12 @@ class AppController(QObject):
         try:
             meta = self.detector.load(weights_path, device=device)
             label = f"{meta.get('weights_name', Path(weights_path).name)} ({meta.get('device', device)}, {meta.get('size_mb', 0):.1f} MB)"
-            self.config['active_model_path'] = str(weights_path)
+            stored_path = str(weights_path)
+            try:
+                stored_path = Path(weights_path).resolve().relative_to(self.root.resolve()).as_posix()
+            except ValueError:
+                pass
+            self.config['active_model_path'] = stored_path
             self.config_store.save(self.config)
             self.config_updated.emit(copy.deepcopy(self.config))
             self.active_model_changed.emit(f'Đang nạp: {label}', True)

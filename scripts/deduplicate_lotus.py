@@ -9,6 +9,7 @@ from PIL import Image, ImageOps
 
 parser = argparse.ArgumentParser(description='Find exact decoded RGB pixel duplicates.')
 parser.add_argument('--dataset', type=Path, default=Path('dataset'))
+parser.add_argument('--report', type=Path, default=Path('reports/pixel_duplicates.csv'))
 parser.add_argument('--delete', action='store_true', help='Delete same-class duplicates after scan')
 args = parser.parse_args()
 root = args.dataset.resolve()
@@ -41,7 +42,8 @@ for path in paths:
     except Exception as exc:
         errors.append((path, str(exc)))
 
-report = Path('pixel_duplicates.csv').resolve()
+report = args.report.resolve()
+report.parent.mkdir(parents=True, exist_ok=True)
 rows, pending = [], []
 duplicate_groups = conflicts = 0
 for digest, members in groups.items():

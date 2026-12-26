@@ -1,9 +1,16 @@
 # ==========================================
-# Object Detection & Deep Learning
+# Object Detection, Tracking & Deep Learning
 # ==========================================
 ultralytics==8.4.226
 torch
 torchvision
+lap
+
+# ==========================================
+# Desktop UI (Lotus AI Studio)
+# ==========================================
+PySide6
+pyqtgraph
 
 # ==========================================
 # Image Processing & Dataset Quality
@@ -26,8 +33,14 @@ seaborn
 tqdm
 
 # ==========================================
-# Interactive Experimentation
+# Interactive Notebooks
 # ==========================================
 ipykernel
 ipywidgets
 anywidget
+
+# ==========================================
+# Optional: ESP32 Hardware I/O (Serial / MQTT)
+# ==========================================
+# pyserial
+# paho-mqtt

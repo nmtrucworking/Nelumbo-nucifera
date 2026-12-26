@@ -1,14 +1,20 @@
-# Các phiên bản thí nghiệm
+# Các phiên bản thí nghiệm (`runs/detect/`)
 
-- `v1_baseline`: YOLO11n baseline.
-- `v2_multiseed`: nhiều hạt, gồm kết quả test/predict notebook đầu tiên.
-- `v3_color`: thí nghiệm màu, gồm test/predict notebook lượt 2.
-- `v3_appearance`: appearance/accuracy với ảnh crop 2048 và các lượt chạy thử/dừng sớm.
-- `v4_instance_color`: màu từng đối tượng, gồm test/predict notebook lượt 3.
-- `v5_hardneg`: hard negative v5, train/validation/test và báo cáo.
-- `v6_hardneg`: bản mới nhất, nhập từ `runs 7`, gồm YOLO11n, YOLOv8n, YOLO26x.
-- `latest`: liên kết tương đối trỏ tới `v6_hardneg`.
+## Nhóm hiện hành (Dataset chuẩn `rebalanced2048`)
 
-Tên lượt chạy được giữ nguyên bên trong nhóm. `organization_manifest.json` ghi đường dẫn trước/sau, số file và SHA-256 checkpoint để đối chiếu. Ba lượt notebook cũ được ghép theo thứ tự và thời điểm xuất kết quả. Metadata cũ được giữ nguyên như hồ sơ lịch sử; đường dẫn tuyệt đối trong đó có thể thuộc máy train.
+- `rebalanced2048/`: các lượt huấn luyện và đánh giá chính thức trên dataset chuẩn `yolo_dataset_rebalanced2048_colorpreserve` (`2048 × 2048`, giữ màu nguồn, `HSV = 0`), gồm YOLOv8n, **YOLO11n (epoch 48 — mô hình chọn)** và YOLO26x.
+- `yolo11_refinement/`: 3 nhánh đối chứng tinh chỉnh từ YOLO11n epoch 48 (`multi_scene600`, `multi_cls_only`, `pair_margin_cls`). Cả 3 nhánh đều dừng ở cổng validation (`keep_parent`), giữ nguyên YOLO11n epoch 48 làm mô hình chính.
 
-Notebook compare và video tìm checkpoint qua `scripts.lotus_models.default_checkpoint`, ưu tiên v6 rồi v5 rồi v3. Compare v6 dùng ba model YOLO có checkpoint; chưa có RT-DETR-X v6. Cấu hình train giữa ba checkpoint v6 khác nhau, vì vậy đây là so sánh checkpoint, chưa phải phép đo có kiểm soát để xếp hạng kiến trúc.
+Chi tiết bảng đối chiếu và lý do lựa chọn xem tại [reports/MASTER_BENCHMARK_COMPARISON.md](../../reports/MASTER_BENCHMARK_COMPARISON.md).
+
+## Nhóm lịch sử (Dataset v1–v7, chỉ giữ để truy vết)
+
+- `v7_appearance_only/`: thí nghiệm chroma v2 trước khi phân bổ lại ảnh đa hạt.
+- `v6_hardneg/`: thí nghiệm hard-negative trên split 102 ảnh test cũ (`v7_` là symlink trỏ về nhóm này).
+- `v5_hardneg/`: bản trung gian trước `v6_hardneg`.
+- `v4_instance_color/`: thử nghiệm chuẩn hóa màu từng đối tượng.
+- `v3_appearance/`: thí nghiệm crop 2048 giai đoạn đầu và các lượt chạy thử/dừng sớm.
+- `v3_color/`, `v2_multiseed/`, `v1_baseline/`: các thử nghiệm sơ khai ở `640–960 px`.
+- `last/`, `v8_/`: bản sao/nhánh phụ của `YOLO26x` giai đoạn cũ, không phải thế hệ dataset mới.
+
+`organization_manifest.json` lưu đường dẫn trước/sau và SHA-256 checkpoint của đợt sắp xếp `v1`–`v6`. Các thư mục lịch sử không dùng để so sánh trực tiếp với split hiện hành `rebalanced2048`.

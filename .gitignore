@@ -75,3 +75,9 @@ reports/yolo11_refinement/training_views/*/val_real_multi.txt
 # Web App temporary upload staging & browser H.264 playback cache
 runs/pipeline/_staging/
 *_web_h264.mp4
+
+# Runtime SQLite databases (auto-created on startup)
+storage/*.db
+storage/*.db-wal
+storage/*.db-shm
+*.db-journal
