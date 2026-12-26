@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Nelumbo nucifera: High-Resolution Detection, Tracking, and Grading of Lotus Seeds"
+message: "If you use this dataset, benchmark protocol, or Lotus AI Studio in your work, please cite this repository."
+type: software
+authors:
+  - alias: nmtrucworking
+    email: nmtruc.study@gmail.com
+repository-code: "https://github.com/nmtrucworking/Nelumbo-nucifera"
+url: "https://github.com/nmtrucworking/Nelumbo-nucifera"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-27"
+keywords:
+  - computer-vision
+  - object-detection
+  - yolo
+  - lotus-seed
+  - nelumbo-nucifera
+  - agricultural-ai
+  - pyside6
+  - esp32
+  - explainable-ai
+abstract: >-
+  End-to-end computer vision system for detecting, tracking, and grading
+  Nelumbo nucifera seeds across three appearance classes (immature, mature,
+  overripe) at 2048x2048 resolution. Includes a SHA-256-locked color-preserving
+  dataset, reproducible Colab training and XAI notebooks, a PySide6 desktop
+  application (Lotus AI Studio), batch web grading UI, conveyor simulator, and
+  ESP32 firmware skeleton.

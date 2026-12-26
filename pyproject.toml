@@ -1,0 +1,43 @@
+[project]
+name = "nelumbo-nucifera"
+version = "1.0.0"
+description = "High-resolution detection, tracking, and appearance-based grading of Nelumbo nucifera (lotus) seeds, with Lotus AI Studio desktop app and ESP32 sorting protocol."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "nmtrucworking", email = "nmtruc.study@gmail.com" },
+]
+keywords = [
+  "computer-vision",
+  "object-detection",
+  "yolo",
+  "lotus-seed",
+  "nelumbo-nucifera",
+  "pyside6",
+  "esp32",
+]
+
+[project.urls]
+Repository = "https://github.com/nmtrucworking/Nelumbo-nucifera"
+Issues = "https://github.com/nmtrucworking/Nelumbo-nucifera/issues"
+Changelog = "https://github.com/nmtrucworking/Nelumbo-nucifera/blob/main/CHANGELOG.md"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = [
+  "runs",
+  "dataset",
+  "yolo_dataset_rebalanced2048_colorpreserve",
+  "notebooks/archive",
+  ".venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

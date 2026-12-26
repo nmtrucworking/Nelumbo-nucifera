@@ -4,6 +4,7 @@
 
 **High-resolution detection, tracking, and appearance-based grading of lotus seeds (`2048 × 2048`).**
 
+[![CI](https://github.com/nmtrucworking/Nelumbo-nucifera/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nmtrucworking/Nelumbo-nucifera/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](requirements.txt)
 [![Ultralytics](https://img.shields.io/badge/Ultralytics-8.4.226-111F68?style=flat-square&logo=yolo&logoColor=white)](requirements.txt)
@@ -11,7 +12,7 @@
 [![PySide6](https://img.shields.io/badge/UI-PySide6-41CD52?style=flat-square&logo=qt&logoColor=white)](desktop/)
 [![ESP32](https://img.shields.io/badge/Firmware-ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)](firmware/esp32/)
 [![Dataset](https://img.shields.io/badge/Dataset-1%2C301%20imgs-0F5C4D?style=flat-square)](yolo_dataset_rebalanced2048_colorpreserve/)
-[![Tests](https://img.shields.io/badge/Tests-96%20passed-2EA44F?style=flat-square)](tests/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6B7280?style=flat-square)](LICENSE)
 
 [Kết quả chính](#kết-quả-thực-nghiệm) · [Lotus AI Studio](#lotus-ai-studio) · [Dataset chuẩn](#dataset-chuẩn) · [Giải thích mô hình](#phân-tích-đặc-trưng--xai) · [Cài đặt](#cài-đặt-và-chạy-thử) · [Notebook Colab](#notebook-và-quy-trình-colab)
 
@@ -280,3 +281,11 @@ Với notebook tinh chỉnh YOLO11n, quá trình warm-start bắt buộc đi t�
 - **Tập test hiện tại (39 ảnh):** phân bổ lại từ dữ liệu đã dùng trong dự án (28 đơn hạt + 11 đa hạt), không phải holdout thu mới hoàn toàn và không so trực tiếp với benchmark 102 ảnh lịch sử.
 - **Độc lập mẫu:** kiểm định tự động xác nhận không trùng pixel theo SHA-256; chưa đủ metadata mã hạt/lô/phiên chụp để chứng minh độc lập tuyệt đối ở mức thực nghiệm. Ảnh synthetic không tạo thêm mẫu chụp độc lập.
 - **Vận hành thực tế:** số liệu video pilot hiện đo offline; lắp đặt trên băng tải thật cần thêm hiệu chuẩn cơ khí, buồng chiếu sáng ổn định và mạch ngắt nguồn E-STOP phần cứng độc lập với phần mềm.
+
+---
+
+## Trích dẫn, đóng góp và giấy phép
+
+- **Trích dẫn:** thông tin citation chuẩn nằm trong [CITATION.cff](CITATION.cff) (nút *Cite this repository* ở thanh bên GitHub).
+- **Đóng góp & lịch sử thay đổi:** xem [CONTRIBUTING.md](CONTRIBUTING.md) và [CHANGELOG.md](CHANGELOG.md).
+- **Giấy phép:** mã nguồn dự án phát hành theo giấy phép [MIT](LICENSE). Lưu ý các gói phụ thuộc bên thứ ba (như `ultralytics`) tuân theo giấy phép riêng của nhà phát triển tương ứng.

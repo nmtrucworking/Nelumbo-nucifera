@@ -1,0 +1,32 @@
+# Default line endings
+* text=auto eol=lf
+*.command text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.cff text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg binary
+*.gif binary
+*.mp4 binary
+*.docx binary
+*.pdf binary
+
+# GitHub Linguist classification: keep Languages bar focused on application code
+runs/** linguist-vendored
+dataset/** linguist-vendored
+yolo_dataset_rebalanced2048_colorpreserve/** linguist-vendored
+notebooks/archive/** linguist-vendored
+notebooks/**/*.ipynb linguist-documentation
+reports/** linguist-documentation
+reports/manual_review/*.html linguist-generated=true
+docs/** linguist-documentation
+*.ino linguist-language=C++
