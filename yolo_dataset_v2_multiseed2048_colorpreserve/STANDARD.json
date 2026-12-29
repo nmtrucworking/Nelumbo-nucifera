@@ -1,0 +1,9 @@
+{
+  "version": "v2",
+  "fingerprint": "de5d11bba588c1acca178026369681c7be2173527f785ebf166159c3a168d696",
+  "v1_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+  "images": 1565,
+  "boxes": 14040,
+  "frozen": true,
+  "policy": "Read/audit only; never overwrite frozen v1 or v2 standard exports."
+}
