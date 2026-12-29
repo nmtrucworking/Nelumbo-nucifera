@@ -40,7 +40,7 @@ from scripts.lotus_preprocess import POLICY as PREPROCESS_POLICY, plan_transform
 
 V2_POLICY = "lotus_v2_multiseed_session_disjoint_colorpreserve_v1"
 V2_STANDARD_DIR = "yolo_dataset_v2_multiseed2048_colorpreserve"
-V2_LOADER_VERSION = 1
+V2_LOADER_VERSION = 2
 V2_SPLITS = ("train", "val", "test_v1", "test_v2")
 
 # Optimal whole-session partition across the 8 EXIF-separated round-2 capture sessions
@@ -654,6 +654,7 @@ def _restore_v2_cache(archive: Path, output: Path, expected_fingerprint: str) ->
         if fp != expected_fingerprint:
             raise ValueError("Drive cache v2 fingerprint mismatch")
         write_v2_configs(stage, final_path=output)
+        write_v2_statistics(stage, data)
         if output.exists():
             shutil.rmtree(output)
         stage.rename(output)
@@ -663,11 +664,15 @@ def _restore_v2_cache(archive: Path, output: Path, expected_fingerprint: str) ->
         raise
 
 
-def _download_v2_dataset(output: Path, expected_fingerprint: str) -> dict[str, Any]:
+def _download_v2_dataset(
+    output: Path,
+    expected_fingerprint: str,
+    repo_root: Path | None = None,
+) -> dict[str, Any]:
     import urllib3
 
-    root = output.parent
-    commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    git_root = Path(repo_root or Path(__file__).resolve().parents[1]).resolve()
+    commit = subprocess.check_output(["git", "-C", str(git_root), "rev-parse", "HEAD"], text=True).strip()
     url = f"https://raw.githubusercontent.com/nmtrucworking/Nelumbo-nucifera/{commit}/{output.name}"
     http = urllib3.PoolManager(retries=urllib3.Retry(total=3, backoff_factor=0.3))
     resp = http.request("GET", f"{url}/complete_manifest.json", timeout=30.0)
@@ -675,7 +680,8 @@ def _download_v2_dataset(output: Path, expected_fingerprint: str) -> dict[str, A
         raise FileNotFoundError(
             "Dataset v2 not found locally or in checked-out commit. Push or upload tar cache to Drive first."
         )
-    stage = Path(tempfile.mkdtemp(prefix=".lotus-v2-dl-", dir=root))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=".lotus-v2-dl-", dir=output.parent))
     try:
         (stage / "complete_manifest.json").write_bytes(resp.data)
         data = json.loads(resp.data)
@@ -726,6 +732,7 @@ def _download_v2_dataset(output: Path, expected_fingerprint: str) -> dict[str, A
             encoding="utf-8",
         )
         write_v2_configs(stage, final_path=output)
+        write_v2_statistics(stage, data)
         audit_v2_dataset(stage)
         if output.exists():
             shutil.rmtree(output)
@@ -740,15 +747,17 @@ def ensure_v2_dataset(
     output: Path | None = None,
     drive_cache_dir: Path | None = None,
     expected_fingerprint: str | None = None,
+    repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Colab/local loader: verified local -> Drive tar cache -> repo commit download."""
-    output = Path(output or Path(__file__).resolve().parents[1] / V2_STANDARD_DIR).resolve()
+    git_root = Path(repo_root or Path(__file__).resolve().parents[1]).resolve()
+    output = Path(output or git_root / V2_STANDARD_DIR).resolve()
     if expected_fingerprint is None:
         stamp_file = output / "STANDARD.json"
         if stamp_file.is_file():
             expected_fingerprint = json.loads(stamp_file.read_text(encoding="utf-8"))["fingerprint"]
         else:
-            registry = Path(__file__).resolve().parents[1] / "dataset_registry.json"
+            registry = git_root / "dataset_registry.json"
             if registry.is_file():
                 reg = json.loads(registry.read_text(encoding="utf-8"))
                 for ds in reg.get("datasets", []):
@@ -773,6 +782,8 @@ def ensure_v2_dataset(
             if fp != expected_fingerprint:
                 raise ValueError("Local Dataset v2 fingerprint differs from expected standard")
             write_v2_configs(output)
+            if not (output / "statistics.csv").is_file():
+                write_v2_statistics(output, data)
             print("Verified frozen Dataset v2 on local runtime disk.", flush=True)
         except Exception as exc:
             print(f"Incomplete/invalid local Dataset v2 ({exc}); restoring exact standard.", flush=True)
@@ -787,7 +798,7 @@ def ensure_v2_dataset(
                 print(f"Drive cache rejected ({exc}); downloading from repo commit.", flush=True)
                 invalid_cache = True
         if data is None:
-            data = _download_v2_dataset(output, expected_fingerprint)
+            data = _download_v2_dataset(output, expected_fingerprint, repo_root=git_root)
 
     if archive is not None and (not archive.exists() or invalid_cache):
         print(f"Saving verified Dataset v2 cache to Drive: {archive.name}", flush=True)
