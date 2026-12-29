@@ -119,8 +119,8 @@ def scan_round2_sources(
 
 def write_v2_configs(output: Path, final_path: Path | None = None) -> None:
     output = Path(output)
-    root_path = str(Path(final_path or output).resolve())
-    base_cfg = dict(path=root_path, nc=3, names=dict(enumerate(NAMES)))
+    # Không ghi cứng `path:` tuyệt đối để data*.yaml chạy trực tiếp trên mọi máy (macOS/Linux/Colab)
+    base_cfg = dict(nc=3, names=dict(enumerate(NAMES)))
 
     val_real_imgs = sorted((output / "images/val/real_single").glob("*.jpg")) + sorted(
         (output / "images/val/real_multi").glob("*.jpg")
