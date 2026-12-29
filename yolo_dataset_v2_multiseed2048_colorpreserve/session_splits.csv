@@ -1,0 +1,9 @@
+﻿session,split,images,boxes,immature,mature,overripe
+r2_session_02_1409,train,3,32,12,8,12
+r2_session_03_1517,train,26,246,16,108,122
+r2_session_04_1535,train,57,498,32,288,178
+r2_session_06_1636,train,41,276,37,223,16
+r2_session_07_1721,train,51,473,68,403,2
+r2_session_00_other,val,33,205,52,85,68
+r2_session_01_1352,test_v2,24,180,44,65,71
+r2_session_05_1603,test_v2,29,248,2,170,76

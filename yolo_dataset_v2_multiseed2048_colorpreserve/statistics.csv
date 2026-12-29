@@ -1,0 +1,13 @@
+﻿split,kind,images,boxes,min_boxes,max_boxes,immature,mature,overripe
+train,real_single,413,413,1,1,136,183,94
+train,real_multi,232,2179,2,29,327,1278,574
+train,synthetic_multi,600,9264,2,32,4058,3023,2183
+val,real_single,103,103,1,1,34,46,23
+val,real_multi,45,351,2,26,91,139,121
+val,synthetic_multi,80,1137,2,32,491,361,285
+test_v1,real_single,28,28,1,1,23,2,3
+test_v1,real_multi,11,137,3,30,38,55,44
+test_v1,synthetic_multi,0,0,0,0,0,0,0
+test_v2,real_single,0,0,0,0,0,0,0
+test_v2,real_multi,53,428,2,15,46,235,147
+test_v2,synthetic_multi,0,0,0,0,0,0,0
