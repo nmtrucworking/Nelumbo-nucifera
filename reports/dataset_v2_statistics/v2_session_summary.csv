@@ -1,0 +1,9 @@
+﻿session,split,camera,time_range,images,boxes,immature,mature,overripe
+r2_session_00_other,val,unknown,không có EXIF,33,205,52,85,68
+r2_session_01_1352,test_v2,iPhone 11,13:52–13:58,24,180,44,65,71
+r2_session_02_1409,train,iPhone 11,14:09–14:10,3,32,12,8,12
+r2_session_03_1517,train,iPhone 11,15:17–15:29,26,246,16,108,122
+r2_session_04_1535,train,iPhone 11,15:35–15:54,57,498,32,288,178
+r2_session_05_1603,test_v2,iPhone 11,16:03–16:11,29,248,2,170,76
+r2_session_06_1636,train,iPhone 11,16:36–16:43,41,276,37,223,16
+r2_session_07_1721,train,iPhone 11,17:21–17:35,51,473,68,403,2

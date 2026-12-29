@@ -1,0 +1,11 @@
+﻿metric,v1,v2,delta
+Train — Tổng ảnh,1067,1245,+178
+Train — Ảnh thật đa hạt,54,232,+178 (+329.6%)
+Train — Bbox ảnh thật,1067,2592,+1525 (+142.9%)
+Val — Ảnh thật (val_real),115,148,+33
+Val — Ảnh thật đa hạt (val_real_multi),12,45,+33 (+275.0%)
+Val — Bbox ảnh thật,249,454,+205 (+82.3%)
+Test v1 — Benchmark đối chứng,39,39,0 (giữ nguyên từng byte)
+Test v2 — Holdout đa hạt độc lập,0,53,+53 ảnh (428 bbox)
+Toàn bộ — Ảnh thật đa hạt,77,341,+264 (+342.9%)
+Toàn bộ — Tổng ảnh / Tổng bbox,1301 / 11882,1565 / 14040,"+264 ảnh / +2,158 bbox"
