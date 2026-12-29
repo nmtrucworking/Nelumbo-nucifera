@@ -27,7 +27,7 @@
     font-size: 13px;
     line-height: 1.4;
   }
-  button, select, input {
+  button, select, input, textarea {
     font: inherit;
     color: var(--text);
     background: var(--panel-2);
@@ -35,7 +35,7 @@
     border-radius: 6px;
     padding: 5px 10px;
   }
-  button { cursor: pointer; transition: background .12s, border-color .12s; }
+  button { cursor: pointer; transition: background .12s, border-color .12s, opacity .12s; }
   button:hover:not(:disabled) { background: #334155; border-color: #475569; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   button.primary { background: #0284c7; border-color: #0369a1; font-weight: 600; }
@@ -47,21 +47,22 @@
   button.danger { background: #b91c1c; border-color: #991b1b; }
   button.danger:hover:not(:disabled) { background: #991b1b; }
   button.active-tab { background: #0284c7; border-color: #38bdf8; font-weight: 600; }
+  button.compact { padding: 3px 8px; font-size: 12px; }
 
   header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(15, 23, 42, 0.95);
+    z-index: 25;
+    background: rgba(15, 23, 42, 0.96);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
-    padding: 8px 14px;
+    padding: 7px 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand { font-weight: 700; font-size: 15px; color: #38bdf8; margin-right: 4px; }
+  .brand { font-weight: 700; font-size: 15px; color: #38bdf8; margin-right: 2px; }
   .pill {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -69,26 +70,31 @@
     padding: 3px 10px;
     font-size: 12px;
     color: var(--muted);
+    white-space: nowrap;
   }
   .pill b { color: var(--text); }
+  .pill.dirty { background: rgba(180, 83, 9, 0.25); border-color: #f59e0b; color: #fde68a; }
+  .pill.skipped { background: rgba(185, 28, 28, 0.22); border-color: #ef4444; color: #fecaca; }
+  .pill.sel-cue { background: rgba(2, 132, 199, 0.22); border-color: #38bdf8; color: #bae6fd; }
   .spacer { flex: 1; }
+
   #toast {
     position: fixed;
     right: 16px;
     bottom: 16px;
-    z-index: 99;
+    z-index: 120;
     background: #0f172a;
     border: 1px solid #38bdf8;
     color: var(--text);
     padding: 10px 14px;
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-    max-width: 440px;
+    max-width: 460px;
     display: none;
   }
 
   /* Batch View */
-  #batchView { padding: 12px 14px 28px; }
+  #batchView { padding: 10px 14px 28px; }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -97,10 +103,35 @@
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px 10px;
-    margin-bottom: 10px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+  }
+  .toolbar.proposer-bar {
+    background: #162235;
+    border-color: #2c405c;
   }
   .toolbar label { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+  .toolbar input[type="number"] { width: 64px; padding: 4px 6px; }
+  .loading-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: rgba(2, 132, 199, 0.14);
+    border: 1px solid #0284c7;
+    border-radius: 8px;
+    color: #bae6fd;
+  }
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(56, 189, 248, 0.3);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   #grid {
     display: grid;
     gap: 10px;
@@ -116,6 +147,7 @@
     transition: border-color .12s;
   }
   .card.selected { border-color: #22c55e; box-shadow: 0 0 0 1px #22c55e; }
+  .card.is-skipped { border-color: #7f1d1d; }
   .card-head {
     padding: 6px 8px;
     border-bottom: 1px solid var(--border);
@@ -126,7 +158,20 @@
     font-size: 12px;
   }
   .card-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .card-meta { color: var(--muted); font-size: 11px; padding: 3px 8px; min-height: 20px; }
+  .badge-mini {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge-mini.ai { border-color: #38bdf8; color: #7dd3fc; }
+  .badge-mini.ws { border-color: #a78bfa; color: #ddd6fe; }
+  .badge-mini.skip { border-color: #ef4444; color: #fca5a5; }
+  .card-meta { color: var(--muted); font-size: 11px; padding: 3px 8px; min-height: 21px; }
   .card-meta.warn-text { color: #fbbf24; }
   .thumb-wrap {
     position: relative;
@@ -170,7 +215,7 @@
   .cls-badges {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
     font-size: 11px;
     align-items: center;
   }
@@ -186,7 +231,17 @@
   }
   .cls-badge .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-  /* Lightbox modal for saved bbox preview */
+  .card-foot {
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .card-foot label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
+
+  /* Lightbox modal */
   #lightbox {
     position: fixed;
     inset: 0;
@@ -236,55 +291,117 @@
     height: 100%;
     pointer-events: none;
   }
-  .card-foot {
-    padding: 6px 8px;
-    display: flex;
+
+  /* Skip Modal */
+  #skipModal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    border-top: 1px solid var(--border);
+    justify-content: center;
+    padding: 16px;
   }
-  .card-foot label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
+  .modal-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 430px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+  .modal-title { font-weight: 700; font-size: 15px; color: #fca5a5; }
+  .reason-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .reason-btn {
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .reason-btn.active { border-color: #ef4444; background: rgba(185, 28, 28, 0.25); font-weight: 600; }
 
   /* Editor View */
   #editorView {
     display: none;
-    height: calc(100vh - 52px);
+    height: calc(100vh - 48px);
     overflow: hidden;
   }
   .editor-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-columns: minmax(0, 1fr) 345px;
     height: 100%;
   }
-  @media (max-width: 1020px) {
+  @media (max-width: 1060px) {
     .editor-layout { grid-template-columns: 1fr; overflow: auto; }
   }
   .canvas-pane {
     display: flex;
     flex-direction: column;
-    padding: 10px 12px;
+    padding: 8px 12px;
     overflow: hidden;
     background: #0b1120;
+    min-width: 0;
   }
   .editor-topbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 6px;
   }
+  .editor-subbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 5px 8px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+  .editor-subbar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg-group {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .seg-group button {
+    border: none;
+    border-radius: 0;
+    padding: 4px 10px;
+    background: var(--panel);
+  }
+  .seg-group button + button { border-left: 1px solid var(--border); }
+  .seg-group button.active { background: #0284c7; color: #fff; font-weight: 600; }
+
   .class-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
+    gap: 5px;
+    padding: 4px 9px;
     border-radius: 6px;
     border: 2px solid transparent;
     font-weight: 600;
   }
-  .class-btn .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .class-btn .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .class-btn.active { border-color: #fff; background: #334155; }
+
   .stage-wrap {
     flex: 1;
     min-height: 0;
@@ -298,23 +415,30 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    flex: 1 1 0;
     min-width: 0;
     max-height: 100%;
+    overflow: hidden;
   }
   .canvas-col-title {
     font-size: 11px;
     font-weight: 600;
     color: var(--muted);
     margin-bottom: 4px;
+    height: 16px;
+    line-height: 16px;
     letter-spacing: 0.01em;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .ruler-frame {
     position: relative;
     padding: 24px 0 0 44px;
     background: #1e293b;
     border: 1px solid #475569;
-    max-width: 100%;
-    max-height: 100%;
+    flex-shrink: 0;
   }
   .ruler-corner {
     position: absolute; left: 0; top: 0; width: 44px; height: 24px;
@@ -329,10 +453,14 @@
     background: #020617;
   }
   #readout {
-    margin-top: 6px;
+    margin-top: 5px;
     font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
     color: #cbd5e1;
     min-height: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .side-pane {
@@ -343,7 +471,7 @@
     overflow: hidden;
   }
   .side-section {
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-bottom: 1px solid var(--border);
   }
   .side-list {
@@ -363,19 +491,27 @@
     flex-direction: column;
     gap: 5px;
   }
-  .box-row.selected { border-color: #38bdf8; background: #132238; }
-  .box-row-top { display: flex; align-items: center; gap: 6px; }
+  .box-row.selected { border-color: #38bdf8; background: #132238; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
+  .box-row.unlabeled { border-color: #ef4444; }
+  .box-row-top { display: flex; align-items: center; gap: 5px; }
   .box-idx {
-    font-weight: 700; font-size: 12px; min-width: 22px; text-align: center;
+    font-weight: 700; font-size: 12px; min-width: 24px; text-align: center;
     padding: 2px 5px; border-radius: 4px; color: #020617;
   }
+  .box-score {
+    font-size: 11px;
+    color: #94a3b8;
+    font-family: ui-monospace, monospace;
+    white-space: nowrap;
+  }
+  .box-score.low { color: #fbbf24; font-weight: 700; }
   .box-coords {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
   }
   .coord-field { display: flex; flex-direction: column; font-size: 10px; color: var(--muted); }
-  .coord-field input { padding: 3px 5px; font-size: 12px; width: 100%; }
+  .coord-field input { padding: 2px 4px; font-size: 11px; width: 100%; }
   .shortcuts {
     font-size: 11px;
     color: var(--muted);
@@ -388,7 +524,7 @@
     border: 1px solid #475569;
     border-radius: 4px;
     padding: 0 4px;
-    font: 11px ui-monospace, monospace;
+    font: 10px ui-monospace, monospace;
     color: #e2e8f0;
   }
 </style>
@@ -398,9 +534,10 @@
 <header>
   <span class="brand">Lotus Annotator</span>
   <select id="folderSelect" title="Chọn thư mục ảnh"></select>
-  <input id="folderCustom" type="text" placeholder="Hoặc nhập đường dẫn..." style="width:170px">
+  <input id="folderCustom" type="text" placeholder="Hoặc nhập đường dẫn..." style="width:185px">
   <button id="btnLoadFolder">Mở</button>
   <span class="pill" id="progressPill">Đã duyệt: <b>0/0</b></span>
+  <span class="pill" id="skippedPill" style="display:none;">Bỏ qua: <b>0</b></span>
   <span class="pill" id="classCountsPill"></span>
   <span class="spacer"></span>
   <button id="btnExport" title="Xuất snapshot nhãn YOLO vào yolo_annotated/">Xuất YOLO</button>
@@ -412,6 +549,7 @@
     <button id="btnModePending" class="active-tab">Chưa duyệt</button>
     <button id="btnModeReviewed">Đã duyệt</button>
     <button id="btnModeGallery" title="Xem thư viện ảnh đã lưu kèm bbox và tên lớp rõ ràng">Xem bbox đã lưu</button>
+    <button id="btnModeSkipped" title="Danh sách ảnh đã đánh dấu bỏ qua / loại">Đã bỏ qua</button>
     <label>Label:
       <select id="labelFilter">
         <option value="all">Tất cả</option>
@@ -422,12 +560,13 @@
       </select>
     </label>
     <label>Tìm:
-      <input id="searchInput" type="text" placeholder="tên file..." style="width:130px">
+      <input id="searchInput" type="text" placeholder="tên file..." style="width:125px">
     </label>
     <label>Ảnh/lô:
       <select id="limitSelect">
-        <option value="16">16</option>
-        <option value="32" selected>32</option>
+        <option value="8">8</option>
+        <option value="16" selected>16</option>
+        <option value="32">32</option>
         <option value="64">64</option>
       </select>
     </label>
@@ -448,9 +587,38 @@
     <button id="btnPrevBatch">← Lô trước</button>
     <span id="pageInfo" style="color:var(--muted);font-size:12px;">0–0 / 0</span>
     <button id="btnNextBatch">Lô sau →</button>
-    <button id="btnSelectValid">Chọn ảnh hợp lệ</button>
-    <button id="btnSaveBatch" class="success">Lưu ảnh đã chọn</button>
+    <button id="btnSelectValid">Chọn hợp lệ</button>
+    <button id="btnSaveBatch" class="success">Lưu đã chọn</button>
   </div>
+
+  <div class="toolbar proposer-bar">
+    <label>Nguồn đề xuất:
+      <select id="proposerModeSelect">
+        <option value="ai_full">AI: BBox + Gợi ý lớp</option>
+        <option value="ai_bbox_only">AI: Chỉ vẽ BBox (chưa gán lớp)</option>
+        <option value="watershed">LAB + Watershed (tách hạt)</option>
+        <option value="lab">LAB cơ bản (cũ)</option>
+      </select>
+    </label>
+    <label>Model AI:
+      <select id="aiModelSelect"></select>
+    </label>
+    <label>Conf:
+      <input id="aiConfInput" type="number" min="0.05" max="0.95" step="0.05" value="0.30">
+    </label>
+    <label>IoU:
+      <input id="aiIouInput" type="number" min="0.10" max="0.95" step="0.05" value="0.50">
+    </label>
+    <button id="btnApplyProposer" class="primary compact">Áp dụng đề xuất</button>
+    <span class="spacer"></span>
+    <span id="proposerHint" style="color:var(--muted);font-size:11px;"></span>
+  </div>
+
+  <div id="batchLoading" class="loading-banner">
+    <div class="spinner"></div>
+    <span id="batchLoadingText">Đang tải lô ảnh và tính đề xuất bbox...</span>
+  </div>
+
   <div id="grid"></div>
 </div>
 
@@ -459,24 +627,57 @@
   <div class="editor-layout">
     <div class="canvas-pane">
       <div class="editor-topbar">
-        <button id="btnBack">← Lưới (Esc)</button>
-        <button id="btnPrevImg" title="Ảnh trước (← / A)">← Ảnh trước</button>
-        <button id="btnNextImg" title="Ảnh sau (→ / D)">Ảnh sau →</button>
-        <span id="editorTitle" style="font-weight:600;"></span>
+        <button id="btnBack" class="compact">← Lưới (Esc)</button>
+        <button id="btnPrevImg" class="compact" title="Ảnh trước (← / A)">← Trước</button>
+        <button id="btnNextImg" class="compact" title="Ảnh sau (→ / D)">Sau →</button>
+        <span id="editorTitle" style="font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+        <span id="dirtyPill" class="pill dirty" style="display:none;">Chưa lưu</span>
+        <span id="editorSkippedPill" class="pill skipped" style="display:none;"></span>
         <span class="spacer"></span>
+
+        <div class="seg-group" title="Chuyển nhanh giữa Vẽ mới (W) và Chọn/Sửa (E)">
+          <button id="btnToolDraw" title="Luôn kéo vẽ bbox mới, không chạm nhầm box cũ (W)">Vẽ (W)</button>
+          <button id="btnToolEdit" class="active" title="Click chọn / cycle box chồng lấn, kéo 8 điểm (E)">Sửa (E)</button>
+        </div>
+
         <button class="class-btn" data-cid="0"><span class="dot" style="background:var(--c0)"></span>1: immature</button>
         <button class="class-btn" data-cid="1"><span class="dot" style="background:var(--c1)"></span>2: mature</button>
         <button class="class-btn" data-cid="2"><span class="dot" style="background:var(--c2)"></span>3: overripe</button>
-        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
-          <input type="checkbox" id="chkSplit" checked> 2 cột (V)
+        <span id="classActionCue" class="pill">Lớp vẽ mới</span>
+      </div>
+
+      <div class="editor-subbar">
+        <span style="color:var(--muted);">Zoom:</span>
+        <button id="btnZoomOut" class="compact" title="Thu nhỏ (-)">−</button>
+        <button id="btnZoomReset" class="compact" title="Đặt lại 100% (0)" style="min-width:52px;">100%</button>
+        <button id="btnZoomIn" class="compact" title="Phóng to (+)">+</button>
+        <button id="btnZoomFocus" class="compact" title="Phóng vào bbox đang chọn (F)">◎ Hạt chọn (F)</button>
+        <span style="color:#475569;">|</span>
+        <label><input type="checkbox" id="chkSplit" checked> 2 cột (V)</label>
+        <label><input type="checkbox" id="chkGrid"> Lưới (G)</label>
+        <label><input type="checkbox" id="chkDimOthers"> Mờ hạt khác (H)</label>
+        <label title="Khi đang chọn bbox (click hoặc Tab), bấm 1/2/3 xong tự nhảy sang hạt tiếp theo">
+          <input type="checkbox" id="chkAutoAdvance" checked> Tự nhảy hạt (Q)
         </label>
-        <label style="display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer;">
-          <input type="checkbox" id="chkGrid"> Lưới (G)
+        <label>Nhãn (L):
+          <select id="labelDisplaySelect" style="padding:2px 6px;font-size:12px;">
+            <option value="full">Đầy đủ</option>
+            <option value="compact">Chỉ số (#)</option>
+            <option value="hidden">Ẩn nhãn</option>
+          </select>
+        </label>
+        <label>Ảnh trái (C):
+          <select id="cleanMarkerSelect" style="padding:2px 6px;font-size:12px;">
+            <option value="dots" selected>Chấm tâm</option>
+            <option value="thin">Viền mảnh</option>
+            <option value="none">Ảnh sạch</option>
+          </select>
         </label>
       </div>
+
       <div class="stage-wrap" id="stageWrap">
         <div class="canvas-col" id="cleanCol">
-          <div class="canvas-col-title">Ảnh gốc — kéo để vẽ bbox mới (không bị che)</div>
+          <div class="canvas-col-title">Ảnh gốc — kéo vẽ mới · cuộn Zoom · Space Pan</div>
           <div class="ruler-frame">
             <span class="ruler-corner">px</span>
             <canvas id="rulerTopClean" class="ruler-top"></canvas>
@@ -485,7 +686,7 @@
           </div>
         </div>
         <div class="canvas-col" id="labelCol">
-          <div class="canvas-col-title">Ảnh hiển thị label — vẽ / chọn / chỉnh bbox</div>
+          <div class="canvas-col-title" id="rightColTitle">Label — chế độ Sửa (8 điểm · click lặp đổi box · Shift vẽ mới)</div>
           <div class="ruler-frame" id="rulerFrame">
             <span class="ruler-corner">px</span>
             <canvas id="rulerTop" class="ruler-top"></canvas>
@@ -494,21 +695,44 @@
           </div>
         </div>
       </div>
-      <div id="readout">Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.</div>
+
+      <div id="readout">
+        <span id="readoutCoords">Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.</span>
+        <span id="readoutHint" style="color:var(--muted);">Tab: duyệt từng hạt · Space+kéo: Pan · Cuộn: Zoom</span>
+      </div>
     </div>
 
     <div class="side-pane">
-      <div class="side-section" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="side-section" style="display:flex;flex-direction:column;gap:7px;">
         <div id="editorStatus" style="font-size:12px;color:var(--muted);"></div>
+        <div id="editorClassBadges" class="cls-badges"></div>
+
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="btnSaveNext" class="success" style="flex:1;">Lưu &amp; ảnh tiếp (S)</button>
           <button id="btnSaveBack" class="primary">Lưu &amp; lưới</button>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button id="btnUndo" title="Cmd/Ctrl+Z">Hoàn tác</button>
-          <button id="btnRepropose">Đề xuất lại</button>
-          <button id="btnClearBoxes" class="warn">Xóa hết</button>
-          <button id="btnUnapprove" class="danger" style="display:none;">Bỏ duyệt</button>
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button id="btnUndo" class="compact" title="Hoàn tác (⌘/Ctrl+Z)">↶ Hoàn tác</button>
+          <button id="btnRedo" class="compact" title="Làm lại (⌘/Ctrl+Shift+Z)">↷ Làm lại</button>
+          <button id="btnSortBoxes" class="compact" title="Sắp xếp lại danh sách bbox từ trên xuống dưới">⇅ Sắp xếp</button>
+          <button id="btnClearBoxes" class="warn compact">Xóa hết</button>
+        </div>
+
+        <div style="display:flex;gap:5px;align-items:center;">
+          <select id="editorReproposeMode" style="flex:1;padding:4px 6px;font-size:12px;">
+            <option value="ai_full">AI: BBox + Lớp</option>
+            <option value="ai_bbox_only">AI: Chỉ BBox</option>
+            <option value="watershed">LAB + Watershed</option>
+            <option value="lab">LAB cũ</option>
+          </select>
+          <button id="btnRepropose" class="compact" title="Chạy lại đề xuất bbox cho ảnh hiện tại">Đề xuất lại</button>
+        </div>
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button id="btnSkipImg" class="danger compact" style="flex:1;" title="Đánh dấu loại/bỏ qua ảnh lỗi hoặc trùng (X)">Bỏ qua ảnh (X)</button>
+          <button id="btnUnskipImg" class="primary compact" style="display:none;flex:1;">Khôi phục ảnh</button>
+          <button id="btnUnapprove" class="warn compact" style="display:none;">Bỏ duyệt</button>
         </div>
       </div>
 
@@ -516,21 +740,25 @@
 
       <div class="side-section">
         <div class="shortcuts">
-          <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Chọn / đổi lớp</span>
+          <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Chọn / đổi lớp</span>
+          <span><kbd>Tab</kbd> Nhảy từng hạt</span>
+          <span><kbd>W</kbd>/<kbd>E</kbd> Vẽ / Sửa</span>
           <span><kbd>S</kbd> Lưu &amp; ảnh tiếp</span>
-          <span><kbd>←</kbd> <kbd>→</kbd> Chuyển ảnh</span>
-          <span><kbd>Del</kbd> Xóa bbox chọn</span>
-          <span><kbd>⌘Z</kbd> Hoàn tác</span>
-          <span><kbd>G</kbd> Bật/tắt lưới</span>
-          <span><kbd>V</kbd> Bật/tắt 2 cột</span>
-          <span>Ảnh trái: vẽ mới</span>
-          <span>Ảnh phải: vẽ / chỉnh</span>
+          <span><kbd>Space</kbd>+kéo Pan ảnh</span>
+          <span><kbd>+</kbd><kbd>-</kbd><kbd>0</kbd><kbd>F</kbd> Zoom</span>
+          <span><kbd>L</kbd> Nhãn · <kbd>H</kbd> Mờ khác</span>
+          <span><kbd>C</kbd> Dấu ảnh trái</span>
+          <span><kbd>Q</kbd> Tự nhảy hạt</span>
+          <span><kbd>X</kbd> Bỏ qua ảnh</span>
+          <span><kbd>Del</kbd> Xóa bbox</span>
+          <span><kbd>⌘Z</kbd>/<kbd>⌘⇧Z</kbd> Undo/Redo</span>
         </div>
       </div>
     </div>
   </div>
 </div>
 
+<!-- LIGHTBOX MODAL -->
 <div id="lightbox">
   <div class="lb-bar">
     <button id="lbClose">✕ Đóng (Esc)</button>
@@ -555,43 +783,104 @@
   </div>
 </div>
 
+<!-- SKIP / REJECT MODAL -->
+<div id="skipModal">
+  <div class="modal-card">
+    <div class="modal-title">Đánh dấu bỏ qua / loại ảnh</div>
+    <div id="skipModalFile" style="font-size:12px;color:var(--muted);word-break:break-all;"></div>
+    <div class="reason-grid" id="skipReasonGrid">
+      <button class="reason-btn active" data-reason="duplicate">Ảnh trùng / Live Photo</button>
+      <button class="reason-btn" data-reason="blurry">Ảnh mờ / rung</button>
+      <button class="reason-btn" data-reason="bad_frame">Hạt bị cắt / lỗi nền</button>
+      <button class="reason-btn" data-reason="other">Lý do khác</button>
+    </div>
+    <input id="skipNoteInput" type="text" placeholder="Ghi chú tùy chọn (không bắt buộc)...">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+      <button id="btnSkipCancel">Hủy (Esc)</button>
+      <button id="btnSkipConfirm" class="danger">Xác nhận bỏ qua</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
 const NAMES = { 0: 'immature', 1: 'mature', 2: 'overripe' };
 const COLORS = { 0: '#22c55e', 1: '#f59e0b', 2: '#60a5fa', '-1': '#ef4444' };
+const PROPOSER_LABELS = {
+  ai_full: 'AI',
+  ai_bbox_only: 'AI-Box',
+  watershed: 'WS',
+  lab: 'LAB',
+  saved: 'Đã lưu',
+  skipped: 'Bỏ qua',
+};
+const SKIP_LABELS = {
+  duplicate: 'Ảnh trùng / Live Photo',
+  blurry: 'Ảnh mờ / rung',
+  bad_frame: 'Hạt bị cắt / lỗi nền',
+  other: 'Lý do khác',
+};
+const HANDLE_CURSORS = {
+  tl: 'nwse-resize', br: 'nwse-resize',
+  tr: 'nesw-resize', bl: 'nesw-resize',
+  t: 'ns-resize', b: 'ns-resize',
+  l: 'ew-resize', r: 'ew-resize',
+};
 
 const app = {
   mode: 'pending',
   galleryMode: false,
   label: 'all',
   offset: 0,
-  limit: 32,
+  limit: 16,
   cols: 4,
   search: '',
   items: [],
   allRels: [],
   selectedBatch: new Set(),
   summary: null,
-  // Lightbox state
+  batchSeq: 0,
+  // Lightbox
   lightboxItem: null,
+  // Skip modal
+  skipTargetRel: null,
+  skipSelectedReason: 'duplicate',
+  skipFromEditor: false,
   // Editor state
   inEditor: false,
+  openSeq: 0,
+  saving: false,
   currentItem: null,
   boxes: [],
+  scores: [],
+  savedSnapshot: '[]',
   history: [],
+  redoStack: [],
   selectedBox: -1,
   activeClass: 0,
+  toolMode: 'edit', // 'draw' | 'edit'
+  labelDisplay: 'full', // 'full' | 'compact' | 'hidden'
+  cleanMarker: 'dots', // 'dots' | 'thin' | 'none'
   imgObj: new Image(),
   imgLoaded: false,
+  // Zoom & Pan (in original image pixel coordinates)
+  view: { zoom: 1, panX: 0, panY: 0 },
+  spacePressed: false,
+  panning: false,
+  panStartClient: null,
+  panStartOrigin: null,
   // Pointer interaction
-  dragMode: null, // 'draw' | 'move' | 'resize'
-  resizeCorner: null,
+  dragMode: null, // 'draw' | 'pending_move' | 'move' | 'resize'
+  resizeHandle: null,
   dragStart: null,
+  dragStartClient: null,
   origBox: null,
+  hasMutatedDrag: false,
   draftBox: null,
   hover: null,
   lastBox: null,
+  lastClickClient: null,
 };
 
 const $ = id => document.getElementById(id);
@@ -602,7 +891,7 @@ function showToast(msg, isErr = false) {
   t.style.borderColor = isErr ? '#ef4444' : '#38bdf8';
   t.style.display = 'block';
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+  showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 3400);
 }
 
 async function api(url, opts = {}) {
@@ -615,9 +904,98 @@ async function api(url, opts = {}) {
   return data;
 }
 
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function boxesSnapshot(boxes) {
+  return JSON.stringify(boxes);
+}
+
+function isDirty() {
+  return app.inEditor && app.currentItem && boxesSnapshot(app.boxes) !== app.savedSnapshot;
+}
+
+function updateDirtyUi() {
+  const dirty = isDirty();
+  $('dirtyPill').style.display = dirty ? 'inline-block' : 'none';
+}
+
+function confirmLeaveIfDirty(actionLabel = 'rời khỏi ảnh này') {
+  if (!isDirty()) return true;
+  return window.confirm(`Ảnh hiện tại có thay đổi chưa lưu. Bạn có chắc muốn ${actionLabel} và bỏ các chỉnh sửa chưa lưu?`);
+}
+
+window.addEventListener('beforeunload', (ev) => {
+  if (isDirty()) {
+    ev.preventDefault();
+    ev.returnValue = '';
+  }
+});
+
+/* ==================== HEADER & PROPOSER CONTROLS ==================== */
+function syncProposerControls(summary) {
+  const cfg = summary.config || {};
+  const effMode = summary.effective_proposer_mode || cfg.proposer_mode || 'watershed';
+  const models = summary.available_models || [];
+
+  $('proposerModeSelect').value = cfg.proposer_mode || effMode;
+  $('editorReproposeMode').value = cfg.proposer_mode || effMode;
+
+  const modelSel = $('aiModelSelect');
+  modelSel.innerHTML = '';
+  if (!models.length) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = 'Không có checkpoint AI';
+    modelSel.appendChild(opt);
+  } else {
+    for (const m of models) {
+      const opt = document.createElement('option');
+      opt.value = m.id;
+      opt.textContent = m.label;
+      if (m.id === cfg.ai_model) opt.selected = true;
+      modelSel.appendChild(opt);
+    }
+  }
+  $('aiConfInput').value = Number(cfg.ai_conf ?? 0.30).toFixed(2);
+  $('aiIouInput').value = Number(cfg.ai_iou ?? 0.50).toFixed(2);
+  updateProposerInputStates();
+}
+
+function updateProposerInputStates() {
+  const mode = $('proposerModeSelect').value;
+  const isAi = mode === 'ai_full' || mode === 'ai_bbox_only';
+  const hasModels = (app.summary?.available_models || []).length > 0;
+  $('aiModelSelect').disabled = !isAi || !hasModels;
+  $('aiConfInput').disabled = !isAi || !hasModels;
+  $('aiIouInput').disabled = !isAi || !hasModels;
+
+  if (mode === 'ai_full') {
+    $('proposerHint').textContent = hasModels
+      ? 'AI tách từng hạt & gợi ý lớp (agnostic NMS) — kiểm tra kỹ hạt độ tin cậy thấp'
+      : 'Chưa có trọng số AI, sẽ tự chuyển sang LAB + Watershed';
+  } else if (mode === 'ai_bbox_only') {
+    $('proposerHint').textContent = 'AI chỉ vẽ sẵn bbox (để trống lớp) — dùng Tab + 1/2/3 để gán lớp khách quan';
+  } else if (mode === 'watershed') {
+    $('proposerHint').textContent = 'LAB + Distance-Transform Watershed tách hạt chạm nhau (chạy CPU nhanh)';
+  } else {
+    $('proposerHint').textContent = 'Thuật toán LAB connected-components cơ bản (đợt 1)';
+  }
+}
+
 function updateHeader(summary) {
   app.summary = summary;
-  $('progressPill').innerHTML = `Đã duyệt: <b>${summary.done_count}/${summary.total_files}</b>`;
+  const pending = summary.pending_count ?? Math.max(0, summary.total_files - summary.done_count - (summary.skipped_count || 0));
+  $('progressPill').innerHTML = `Đã duyệt: <b>${summary.done_count}/${summary.total_files}</b> · Còn: <b>${pending}</b>`;
+  const skippedCount = summary.skipped_count || 0;
+  $('skippedPill').style.display = skippedCount > 0 ? 'inline-block' : 'none';
+  $('skippedPill').innerHTML = `Bỏ qua: <b>${skippedCount}</b>`;
+
+  $('btnModePending').textContent = `Chưa duyệt (${pending})`;
+  $('btnModeReviewed').textContent = `Đã duyệt (${summary.done_count})`;
+  $('btnModeSkipped').textContent = `Đã bỏ qua (${skippedCount})`;
+
   const bc = summary.box_counts || {};
   const parts = ['immature', 'mature', 'overripe']
     .filter(k => bc[k])
@@ -634,44 +1012,79 @@ function updateHeader(summary) {
     sel.appendChild(opt);
   }
   $('folderCustom').value = summary.folder || '';
+  syncProposerControls(summary);
+}
+
+/* ==================== BATCH GRID ==================== */
+function setBatchLoading(loading, text = 'Đang tải lô ảnh và tính đề xuất bbox...') {
+  $('batchLoading').style.display = loading ? 'flex' : 'none';
+  $('batchLoadingText').textContent = text;
 }
 
 async function loadBatch(msg = '') {
+  const seq = ++app.batchSeq;
   app.selectedBatch.clear();
-  const params = new URLSearchParams({
-    mode: app.mode,
-    label: app.label,
-    offset: String(app.offset),
-    limit: String(app.limit),
-    q: app.search,
-  });
-  const data = await api(`/api/items?${params}`);
-  app.items = data.items;
-  app.allRels = data.all_rels;
-  app.offset = data.offset;
+  const propMode = $('proposerModeSelect').value;
+  const modelName = $('aiModelSelect').value;
+  const loadingText = app.mode === 'pending' && (propMode === 'ai_full' || propMode === 'ai_bbox_only')
+    ? `Đang chạy đề xuất AI (${modelName || 'YOLO'}) cho lô ${app.limit} ảnh...`
+    : 'Đang tải danh sách ảnh...';
+  setBatchLoading(true, loadingText);
 
-  $('progressPill').innerHTML = `Đã duyệt: <b>${data.done_count}/${data.total_files}</b>`;
-  const start = data.items.length ? data.offset + 1 : 0;
-  const end = data.offset + data.items.length;
-  $('pageInfo').textContent = `${start}–${end} / ${data.total_filtered}`;
-  $('btnPrevBatch').disabled = data.offset <= 0;
-  $('btnNextBatch').disabled = end >= data.total_filtered;
-  $('btnSaveBatch').disabled = app.mode !== 'pending';
-  $('btnSelectValid').disabled = app.mode !== 'pending' || !data.items.some(it => it.valid);
+  try {
+    const params = new URLSearchParams({
+      mode: app.mode,
+      label: app.label,
+      offset: String(app.offset),
+      limit: String(app.limit),
+      q: app.search,
+    });
+    const data = await api(`/api/items?${params}`);
+    if (seq !== app.batchSeq) return;
 
-  renderGrid();
-  if (msg) showToast(msg);
+    app.items = data.items;
+    app.allRels = data.all_rels;
+    app.offset = data.offset;
+
+    const pending = data.pending_count ?? Math.max(0, data.total_files - data.done_count - (data.skipped_count || 0));
+    $('progressPill').innerHTML = `Đã duyệt: <b>${data.done_count}/${data.total_files}</b> · Còn: <b>${pending}</b>`;
+    const skippedCount = data.skipped_count || 0;
+    $('skippedPill').style.display = skippedCount > 0 ? 'inline-block' : 'none';
+    $('skippedPill').innerHTML = `Bỏ qua: <b>${skippedCount}</b>`;
+    $('btnModePending').textContent = `Chưa duyệt (${pending})`;
+    $('btnModeReviewed').textContent = `Đã duyệt (${data.done_count})`;
+    $('btnModeSkipped').textContent = `Đã bỏ qua (${skippedCount})`;
+
+    const start = data.items.length ? data.offset + 1 : 0;
+    const end = data.offset + data.items.length;
+    $('pageInfo').textContent = `${start}–${end} / ${data.total_filtered}`;
+    $('btnPrevBatch').disabled = data.offset <= 0;
+    $('btnNextBatch').disabled = end >= data.total_filtered;
+    $('btnSaveBatch').disabled = app.mode !== 'pending';
+    $('btnSelectValid').disabled = app.mode !== 'pending' || !data.items.some(it => it.valid);
+
+    renderGrid();
+    if (msg) showToast(msg);
+  } catch (err) {
+    if (seq === app.batchSeq) showToast(err.message, true);
+  } finally {
+    if (seq === app.batchSeq) setBatchLoading(false);
+  }
 }
 
 function classBadgesHtml(boxes) {
-  const counts = { 0: 0, 1: 0, 2: 0 };
+  const counts = { 0: 0, 1: 0, 2: 0, '-1': 0 };
   for (const b of boxes) {
     if (b[0] in counts) counts[b[0]]++;
+    else counts['-1']++;
   }
-  return [0, 1, 2]
+  const parts = [0, 1, 2]
     .filter(cid => counts[cid] > 0)
-    .map(cid => `<span class="cls-badge"><span class="dot" style="background:${COLORS[cid]}"></span>${NAMES[cid]}: <b>${counts[cid]}</b></span>`)
-    .join('');
+    .map(cid => `<span class="cls-badge"><span class="dot" style="background:${COLORS[cid]}"></span>${NAMES[cid]}: <b>${counts[cid]}</b></span>`);
+  if (counts['-1'] > 0) {
+    parts.push(`<span class="cls-badge" style="border-color:#ef4444;"><span class="dot" style="background:var(--cu)"></span>chưa gán: <b>${counts['-1']}</b></span>`);
+  }
+  return parts.join('');
 }
 
 function populateBoxSvg(svg, item, showLabels = false, showBoxes = true) {
@@ -696,6 +1109,7 @@ function populateBoxSvg(svg, item, showLabels = false, showBoxes = true) {
     rect.setAttribute('fill', 'none');
     rect.setAttribute('stroke', color);
     rect.setAttribute('stroke-width', strokeW);
+    if (cid === -1) rect.setAttribute('stroke-dasharray', `${strokeW * 3} ${strokeW * 2}`);
     svg.appendChild(rect);
 
     if (showLabels) {
@@ -730,29 +1144,39 @@ function renderGrid() {
   grid.innerHTML = '';
 
   if (!app.items.length) {
-    grid.innerHTML = '<div style="color:var(--muted);padding:20px;">Không còn ảnh nào ở chế độ và bộ lọc hiện tại.</div>';
+    grid.innerHTML = '<div style="color:var(--muted);padding:20px;">Không có ảnh nào ở chế độ và bộ lọc hiện tại.</div>';
     return;
   }
 
   const showLabels = $('chkCardLabels').checked || app.galleryMode;
-  const imgMaxSide = app.galleryMode ? 760 : 360;
+  const imgMaxSide = app.galleryMode ? 760 : 380;
   const imgQuality = app.galleryMode ? 86 : 80;
 
   for (const item of app.items) {
     const card = document.createElement('div');
-    card.className = 'card' + (app.galleryMode ? ' gallery' : '');
+    card.className = 'card' + (app.galleryMode ? ' gallery' : '') + (item.skipped ? ' is-skipped' : '');
+
+    const pTag = PROPOSER_LABELS[item.proposer] || '';
+    const pCls = item.proposer === 'ai_full' || item.proposer === 'ai_bbox_only'
+      ? 'ai' : (item.proposer === 'watershed' ? 'ws' : (item.skipped ? 'skip' : ''));
 
     const head = document.createElement('div');
     head.className = 'card-head';
     head.innerHTML = `<span class="card-title" title="${item.rel}">${item.rel}</span>
-      <span style="color:var(--muted);white-space:nowrap;">${item.boxes.length} bbox</span>`;
+      <span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">
+        ${pTag ? `<span class="badge-mini ${pCls}">${pTag}</span>` : ''}
+        <span style="color:var(--muted);">${item.boxes.length} bbox</span>
+      </span>`;
 
     const meta = document.createElement('div');
     meta.className = 'card-meta' + (item.flags.length ? ' warn-text' : '');
-    if (item.reviewed) {
+    if (item.skipped) {
+      const reasonTxt = SKIP_LABELS[item.skip_reason] || item.skip_reason || 'Đã bỏ qua';
+      meta.textContent = item.skip_note ? `${reasonTxt} — ${item.skip_note}` : reasonTxt;
+    } else if (item.reviewed) {
       meta.innerHTML = `<div class="cls-badges">${classBadgesHtml(item.boxes) || 'Đã duyệt'}</div>`;
     } else {
-      meta.textContent = item.flags.length ? item.flags.join(', ') : 'Kiểm tra hình và lớp';
+      meta.textContent = item.flags.length ? item.flags.join(' · ') : 'Sẵn sàng kiểm tra / duyệt';
     }
 
     const thumbWrap = document.createElement('div');
@@ -773,13 +1197,30 @@ function renderGrid() {
     foot.className = 'card-foot';
     if (app.galleryMode) {
       const zoomBtn = document.createElement('button');
+      zoomBtn.className = 'compact';
       zoomBtn.textContent = 'Phóng to';
       zoomBtn.onclick = () => openLightbox(item.rel);
       const editBtn = document.createElement('button');
+      editBtn.className = 'primary compact';
       editBtn.textContent = 'Sửa';
-      editBtn.className = 'primary';
       editBtn.onclick = () => openEditor(item.rel);
       foot.append(zoomBtn, editBtn);
+    } else if (item.skipped) {
+      const restoreBtn = document.createElement('button');
+      restoreBtn.className = 'primary compact';
+      restoreBtn.textContent = 'Khôi phục';
+      restoreBtn.onclick = async () => {
+        try {
+          const res = await api('/api/unskip', { method: 'POST', body: JSON.stringify({ rel: item.rel }) });
+          updateHeader(res.summary);
+          await loadBatch(`Đã khôi phục ${item.rel}`);
+        } catch (err) { showToast(err.message, true); }
+      };
+      const editBtn = document.createElement('button');
+      editBtn.className = 'compact';
+      editBtn.textContent = 'Mở ảnh';
+      editBtn.onclick = () => openEditor(item.rel);
+      foot.append(restoreBtn, editBtn);
     } else {
       const chkLabel = document.createElement('label');
       const chk = document.createElement('input');
@@ -797,11 +1238,20 @@ function renderGrid() {
       btns.style.gap = '4px';
       if (item.reviewed) {
         const zoomBtn = document.createElement('button');
+        zoomBtn.className = 'compact';
         zoomBtn.textContent = 'Xem lớn';
         zoomBtn.onclick = () => openLightbox(item.rel);
         btns.appendChild(zoomBtn);
+      } else {
+        const skipBtn = document.createElement('button');
+        skipBtn.className = 'compact';
+        skipBtn.title = 'Đánh dấu bỏ qua ảnh lỗi / trùng';
+        skipBtn.textContent = 'Bỏ qua';
+        skipBtn.onclick = () => openSkipModal(item.rel, false);
+        btns.appendChild(skipBtn);
       }
       const editBtn = document.createElement('button');
+      editBtn.className = 'primary compact';
       editBtn.textContent = 'Sửa';
       editBtn.onclick = () => openEditor(item.rel);
       btns.appendChild(editBtn);
@@ -816,6 +1266,66 @@ function renderGrid() {
   }
 }
 
+/* ==================== SKIP MODAL ==================== */
+function openSkipModal(rel, fromEditor = false) {
+  app.skipTargetRel = rel;
+  app.skipFromEditor = fromEditor;
+  $('skipModalFile').textContent = rel;
+  $('skipNoteInput').value = '';
+  $('skipModal').style.display = 'flex';
+  $('skipNoteInput').focus();
+}
+
+function closeSkipModal() {
+  app.skipTargetRel = null;
+  $('skipModal').style.display = 'none';
+}
+
+document.querySelectorAll('#skipReasonGrid .reason-btn').forEach(btn => {
+  btn.onclick = () => {
+    app.skipSelectedReason = btn.dataset.reason;
+    document.querySelectorAll('#skipReasonGrid .reason-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+    });
+  };
+});
+
+async function confirmSkip() {
+  if (!app.skipTargetRel) return;
+  const rel = app.skipTargetRel;
+  const fromEditor = app.skipFromEditor;
+  const reason = app.skipSelectedReason;
+  const note = $('skipNoteInput').value.trim();
+  try {
+    const idx = app.allRels.indexOf(rel);
+    const nextRel = idx >= 0 && idx + 1 < app.allRels.length ? app.allRels[idx + 1] : null;
+    const res = await api('/api/skip', {
+      method: 'POST',
+      body: JSON.stringify({ rel, reason, note }),
+    });
+    closeSkipModal();
+    updateHeader(res.summary);
+    showToast(`Đã bỏ qua ${rel} (${SKIP_LABELS[reason] || reason})`);
+
+    if (fromEditor) {
+      app.savedSnapshot = boxesSnapshot(app.boxes);
+      updateDirtyUi();
+      if ((app.mode === 'pending' || app.mode === 'reviewed') && idx >= 0) {
+        app.allRels.splice(idx, 1);
+        const target = app.allRels[idx] || app.allRels[idx - 1] || null;
+        if (target) { openEditor(target, true); return; }
+      } else if (nextRel) {
+        openEditor(nextRel, true); return;
+      }
+      closeEditor(true, true);
+    } else {
+      await loadBatch();
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
 /* ==================== LIGHTBOX VIEWER ==================== */
 async function openLightbox(rel) {
   try {
@@ -827,14 +1337,13 @@ async function openLightbox(rel) {
     $('lbBadges').innerHTML = classBadgesHtml(item.boxes);
     $('lbPrev').disabled = idx <= 0;
     $('lbNext').disabled = idx < 0 || idx >= app.allRels.length - 1;
-    $('lbImg').src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=1600&q=90`;
+    $('lbImg').src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=1800&q=90`;
     renderLightboxSvg();
     $('lightbox').style.display = 'flex';
 
-    // Preload ảnh kế tiếp
     if (idx >= 0 && idx + 1 < app.allRels.length) {
       const pre = new Image();
-      pre.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=1600&q=90`;
+      pre.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=1800&q=90`;
     }
   } catch (err) {
     showToast(err.message, true);
@@ -855,30 +1364,85 @@ function stepLightbox(delta) {
   if (!app.lightboxItem) return;
   const idx = app.allRels.indexOf(app.lightboxItem.rel);
   const nextIdx = idx + delta;
-  if (nextIdx >= 0 && nextIdx < app.allRels.length) {
-    openLightbox(app.allRels[nextIdx]);
+  if (nextIdx >= 0 && nextIdx < app.allRels.length) openLightbox(app.allRels[nextIdx]);
+}
+
+/* ==================== EDITOR STATE & VIEWPORT ==================== */
+function setToolMode(mode) {
+  app.toolMode = mode;
+  $('btnToolDraw').classList.toggle('active', mode === 'draw');
+  $('btnToolEdit').classList.toggle('active', mode === 'edit');
+  $('rightColTitle').textContent = mode === 'draw'
+    ? 'Label — chế độ Vẽ mới (không kéo nhầm box cũ)'
+    : 'Label — chế độ Sửa (8 điểm · click lặp đổi box · Shift vẽ mới)';
+  $('canvas').style.cursor = mode === 'draw' ? 'crosshair' : 'default';
+  if (mode === 'draw' && app.selectedBox >= 0) {
+    app.selectedBox = -1;
+    renderBoxList(false);
+    drawCanvas();
+  } else {
+    updateClassActionCue();
   }
 }
 
-/* ==================== EDITOR ==================== */
 function setActiveClass(cid) {
   app.activeClass = cid;
   document.querySelectorAll('.class-btn').forEach(btn => {
     btn.classList.toggle('active', Number(btn.dataset.cid) === cid);
   });
+  updateClassActionCue();
+}
+
+function updateClassActionCue() {
+  const cue = $('classActionCue');
+  if (app.toolMode !== 'draw' && app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+    cue.className = 'pill sel-cue';
+    cue.innerHTML = `Đang chọn <b>#${app.selectedBox + 1}</b> · 1/2/3 đổi lớp`;
+  } else {
+    cue.className = 'pill';
+    cue.innerHTML = `Vẽ mới: <b style="color:${COLORS[app.activeClass]}">${NAMES[app.activeClass]}</b>`;
+  }
+}
+
+function cloneState() {
+  return {
+    boxes: app.boxes.map(b => [...b]),
+    scores: app.scores.slice(),
+  };
 }
 
 function pushHistory() {
-  app.history.push(app.boxes.map(b => [...b]));
-  if (app.history.length > 50) app.history.shift();
+  app.history.push(cloneState());
+  if (app.history.length > 80) app.history.shift();
+  app.redoStack = [];
+  updateUndoRedoButtons();
+}
+
+function updateUndoRedoButtons() {
   $('btnUndo').disabled = !app.history.length;
+  $('btnRedo').disabled = !app.redoStack.length;
 }
 
 function undo() {
   if (!app.history.length) return;
-  app.boxes = app.history.pop();
-  if (app.selectedBox >= app.boxes.length) app.selectedBox = -1;
-  $('btnUndo').disabled = !app.history.length;
+  app.redoStack.push(cloneState());
+  const prev = app.history.pop();
+  app.boxes = prev.boxes;
+  app.scores = prev.scores;
+  if (app.toolMode === 'draw' || app.selectedBox >= app.boxes.length) app.selectedBox = -1;
+  updateUndoRedoButtons();
+  renderBoxList();
+  drawCanvas();
+}
+
+function redo() {
+  if (!app.redoStack.length) return;
+  app.history.push(cloneState());
+  const next = app.redoStack.pop();
+  app.boxes = next.boxes;
+  app.scores = next.scores;
+  if (app.toolMode === 'draw' || app.selectedBox >= app.boxes.length) app.selectedBox = -1;
+  updateUndoRedoButtons();
   renderBoxList();
   drawCanvas();
 }
@@ -889,56 +1453,209 @@ function boxesValid(boxes, w, h) {
   );
 }
 
-async function openEditor(rel) {
+function resetZoom() {
+  app.view = { zoom: 1, panX: 0, panY: 0 };
+  updateZoomUi();
+  drawCanvas();
+}
+
+function clampView() {
+  if (!app.currentItem) return;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  app.view.zoom = clamp(app.view.zoom, 1, 12);
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  app.view.panX = clamp(app.view.panX, 0, Math.max(0, W - visW));
+  app.view.panY = clamp(app.view.panY, 0, Math.max(0, H - visH));
+}
+
+function updateZoomUi() {
+  $('btnZoomReset').textContent = `${Math.round(app.view.zoom * 100)}%`;
+}
+
+function setZoomAround(newZoom, anchorImgX, anchorImgY) {
+  if (!app.currentItem) return;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  const oldVisW = W / app.view.zoom;
+  const oldVisH = H / app.view.zoom;
+  const relX = (anchorImgX - app.view.panX) / oldVisW;
+  const relY = (anchorImgY - app.view.panY) / oldVisH;
+
+  app.view.zoom = clamp(newZoom, 1, 12);
+  const newVisW = W / app.view.zoom;
+  const newVisH = H / app.view.zoom;
+  app.view.panX = anchorImgX - relX * newVisW;
+  app.view.panY = anchorImgY - relY * newVisH;
+  clampView();
+  updateZoomUi();
+  drawCanvas();
+}
+
+function focusBoxInView(idx, autoZoom = true) {
+  if (!app.currentItem || idx < 0 || idx >= app.boxes.length) return;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  const [, x1, y1, x2, y2] = app.boxes[idx];
+  const cx = (x1 + x2) / 2;
+  const cy = (y1 + y2) / 2;
+  if (autoZoom) {
+    const bw = Math.max(24, x2 - x1);
+    const bh = Math.max(24, y2 - y1);
+    const targetVisW = bw * 2.8;
+    const targetVisH = bh * 2.8;
+    app.view.zoom = clamp(Math.min(W / targetVisW, H / targetVisH), 1.5, 8);
+  }
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  app.view.panX = cx - visW / 2;
+  app.view.panY = cy - visH / 2;
+  clampView();
+  updateZoomUi();
+  drawCanvas();
+}
+
+function ensureBoxVisibleInZoom(idx) {
+  if (!app.currentItem || app.view.zoom <= 1.01 || idx < 0 || idx >= app.boxes.length) return;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  const [, x1, y1, x2, y2] = app.boxes[idx];
+  const cx = (x1 + x2) / 2;
+  const cy = (y1 + y2) / 2;
+  const marginX = visW * 0.12;
+  const marginY = visH * 0.12;
+  if (
+    cx < app.view.panX + marginX || cx > app.view.panX + visW - marginX ||
+    cy < app.view.panY + marginY || cy > app.view.panY + visH - marginY
+  ) {
+    app.view.panX = cx - visW / 2;
+    app.view.panY = cy - visH / 2;
+    clampView();
+  }
+}
+
+function selectBox(idx, scrollSidebar = true) {
+  app.selectedBox = idx;
+  if (idx >= 0) ensureBoxVisibleInZoom(idx);
+  renderBoxList(scrollSidebar);
+  drawCanvas();
+}
+
+function stepSelectedBox(delta) {
+  if (!app.boxes.length) return;
+  let nextIdx;
+  if (app.selectedBox < 0) {
+    // Ưu tiên nhảy tới hạt chưa gán lớp trước nếu có
+    const firstUnlabeled = app.boxes.findIndex(b => b[0] === -1);
+    nextIdx = firstUnlabeled >= 0 ? firstUnlabeled : (delta >= 0 ? 0 : app.boxes.length - 1);
+  } else {
+    nextIdx = (app.selectedBox + delta + app.boxes.length) % app.boxes.length;
+  }
+  selectBox(nextIdx, true);
+}
+
+function findNextBoxAfterClassify(currentIdx) {
+  const n = app.boxes.length;
+  if (n <= 1) return currentIdx;
+  // Ưu tiên hạt chưa có lớp tiếp theo
+  for (let step = 1; step < n; step++) {
+    const idx = (currentIdx + step) % n;
+    if (app.boxes[idx][0] === -1) return idx;
+  }
+  // Nếu tất cả đã có lớp, nhảy tuần tự sang hạt kế tiếp (dừng ở hạt cuối nếu muốn? quay vòng mượt)
+  return (currentIdx + 1) % n;
+}
+
+async function openEditor(rel, skipDirtyCheck = false) {
+  if (!skipDirtyCheck && !confirmLeaveIfDirty('mở ảnh khác')) return;
+  const seq = ++app.openSeq;
   try {
     const item = await api(`/api/item?rel=${encodeURIComponent(rel)}`);
+    if (seq !== app.openSeq) return;
+
     app.inEditor = true;
     app.currentItem = item;
     app.boxes = item.boxes.map(b => [...b]);
+    app.scores = Array.isArray(item.scores) && item.scores.length === app.boxes.length
+      ? item.scores.slice()
+      : app.boxes.map(() => null);
+    app.savedSnapshot = boxesSnapshot(app.boxes);
     app.history = [];
-    app.selectedBox = app.boxes.length ? 0 : -1;
+    app.redoStack = [];
     app.draftBox = null;
     app.lastBox = null;
+    app.dragMode = null;
+    app.panning = false;
     app.imgLoaded = false;
+    app.view = { zoom: 1, panX: 0, panY: 0 };
+
+    // Nếu ảnh có hộp chưa gán lớp -> chọn ngay hộp chưa gán đầu tiên để bấm 1/2/3 nhanh;
+    // nếu không -> không tự chọn hộp nào để tránh bấm 1/2/3 vô tình đè lớp khi vẽ mới!
+    const firstUnlabeled = app.boxes.findIndex(b => b[0] === -1);
+    app.selectedBox = firstUnlabeled >= 0 ? firstUnlabeled : -1;
 
     if (item.folder_class >= 0) setActiveClass(item.folder_class);
     else if (app.boxes.length && app.boxes[0][0] >= 0) setActiveClass(app.boxes[0][0]);
     else setActiveClass(app.activeClass >= 0 ? app.activeClass : 0);
 
+    setToolMode(app.boxes.length ? 'edit' : 'draw');
+
     $('batchView').style.display = 'none';
     $('editorView').style.display = 'block';
-    $('btnUndo').disabled = true;
+    updateUndoRedoButtons();
+    updateZoomUi();
+    updateDirtyUi();
+
     $('btnUnapprove').style.display = item.reviewed ? 'inline-block' : 'none';
+    $('btnSkipImg').style.display = item.skipped ? 'none' : 'inline-block';
+    $('btnUnskipImg').style.display = item.skipped ? 'inline-block' : 'none';
+    if (item.skipped) {
+      $('editorSkippedPill').style.display = 'inline-block';
+      $('editorSkippedPill').textContent = `Đã bỏ qua: ${SKIP_LABELS[item.skip_reason] || item.skip_reason}`;
+    } else {
+      $('editorSkippedPill').style.display = 'none';
+    }
 
     const idx = app.allRels.indexOf(rel);
     $('editorTitle').textContent = `${rel} (${idx >= 0 ? idx + 1 : '?'}/${app.allRels.length})`;
+    $('editorTitle').title = rel;
     $('btnPrevImg').disabled = idx <= 0;
     $('btnNextImg').disabled = idx < 0 || idx >= app.allRels.length - 1;
 
-    app.imgObj = new Image();
-    app.imgObj.onload = () => {
+    const img = new Image();
+    app.imgObj = img;
+    img.onload = () => {
+      if (seq !== app.openSeq) return;
       app.imgLoaded = true;
       fitCanvas();
       drawCanvas();
     };
-    app.imgObj.src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=1600&q=88`;
+    img.src = `/api/image?rel=${encodeURIComponent(rel)}&max_side=2048&q=90`;
 
-    // Preload ảnh kế tiếp để chuyển cực nhanh
+    // Preload ảnh kế tiếp
     if (idx >= 0 && idx + 1 < app.allRels.length) {
       const nextImg = new Image();
-      nextImg.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=1600&q=88`;
+      nextImg.src = `/api/image?rel=${encodeURIComponent(app.allRels[idx + 1])}&max_side=2048&q=90`;
     }
 
     fitCanvas();
-    renderBoxList();
+    renderBoxList(true);
     drawCanvas();
   } catch (err) {
-    showToast(err.message, true);
+    if (seq === app.openSeq) showToast(err.message, true);
   }
 }
 
-function closeEditor(reload = false) {
+function closeEditor(reload = false, force = false) {
+  if (!force && !confirmLeaveIfDirty('quay lại lưới')) return;
   app.inEditor = false;
+  app.currentItem = null;
+  app.spacePressed = false;
+  app.panning = false;
+  app.dragMode = null;
   $('editorView').style.display = 'none';
   $('batchView').style.display = 'block';
   if (reload) loadBatch();
@@ -949,8 +1666,11 @@ function fitCanvas() {
   const split = $('chkSplit').checked;
   $('cleanCol').style.display = split ? 'flex' : 'none';
   const wrap = $('stageWrap');
-  const maxW = Math.max(160, split ? (wrap.clientWidth - 12) / 2 - 48 : wrap.clientWidth - 48);
-  const maxH = Math.max(160, wrap.clientHeight - 48);
+  // Trừ chính xác padding ruler-frame (44px trái, 24px trên), viền (2px) và tiêu đề cột (20px)
+  const availW = split ? Math.floor((wrap.clientWidth - 12) / 2) - 48 : wrap.clientWidth - 48;
+  const availH = wrap.clientHeight - 48;
+  const maxW = Math.max(160, availW);
+  const maxH = Math.max(160, availH);
   const w = app.currentItem.width;
   const h = app.currentItem.height;
   const scale = Math.min(maxW / w, maxH / h);
@@ -964,28 +1684,46 @@ function fitCanvas() {
     c.width = Math.round(cssW * dpr);
     c.height = Math.round(cssH * dpr);
   }
+  for (const id of ['rulerTopClean', 'rulerTop']) {
+    $(id).style.width = `${cssW}px`;
+  }
+  for (const id of ['rulerLeftClean', 'rulerLeft']) {
+    $(id).style.height = `${cssH}px`;
+  }
 }
 
-function renderBoxList() {
+function renderBoxList(scrollToSelected = false) {
   const item = app.currentItem;
   if (!item) return;
   const valid = boxesValid(app.boxes, item.width, item.height);
+  const unlabeledCount = app.boxes.filter(b => b[0] === -1).length;
   $('editorStatus').innerHTML = `${item.width} × ${item.height} px · <b>${app.boxes.length} bbox</b> · ` +
-    (valid ? '<span style="color:#4ade80;">Hợp lệ</span>' : '<span style="color:#fbbf24;">Cần bbox hợp lệ và chọn lớp</span>');
-  $('btnSaveNext').disabled = !valid;
-  $('btnSaveBack').disabled = !valid;
+    (valid
+      ? '<span style="color:#4ade80;">Hợp lệ</span>'
+      : `<span style="color:#fbbf24;">${unlabeledCount ? `Còn ${unlabeledCount} hạt chưa gán lớp` : 'Cần ít nhất 1 bbox hợp lệ'}</span>`);
+  $('editorClassBadges').innerHTML = classBadgesHtml(app.boxes);
+  $('btnSaveNext').disabled = !valid || app.saving;
+  $('btnSaveBack').disabled = !valid || app.saving;
+  updateClassActionCue();
+  updateDirtyUi();
 
   const list = $('boxList');
+  const prevScroll = list.scrollTop;
   list.innerHTML = '';
+  let selectedEl = null;
+
   app.boxes.forEach((box, idx) => {
     const [cid, x1, y1, x2, y2] = box;
+    const score = app.scores[idx];
     const row = document.createElement('div');
-    row.className = 'box-row' + (idx === app.selectedBox ? ' selected' : '');
+    row.className = 'box-row'
+      + (idx === app.selectedBox ? ' selected' : '')
+      + (cid === -1 ? ' unlabeled' : '');
+    if (idx === app.selectedBox) selectedEl = row;
+
     row.onclick = (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') return;
-      app.selectedBox = idx;
-      renderBoxList();
-      drawCanvas();
+      selectBox(idx, false);
     };
 
     const top = document.createElement('div');
@@ -997,7 +1735,9 @@ function renderBoxList() {
 
     const sel = document.createElement('select');
     sel.style.flex = '1';
-    sel.innerHTML = `<option value="-1">Chọn lớp</option>
+    sel.style.padding = '3px 6px';
+    sel.style.fontSize = '12px';
+    sel.innerHTML = `<option value="-1">Chưa chọn lớp</option>
       <option value="0">immature (0)</option>
       <option value="1">mature (1)</option>
       <option value="2">overripe (2)</option>`;
@@ -1006,22 +1746,44 @@ function renderBoxList() {
       pushHistory();
       app.boxes[idx][0] = Number(sel.value);
       app.selectedBox = idx;
-      renderBoxList();
+      renderBoxList(false);
       drawCanvas();
     };
 
+    top.append(badge, sel);
+
+    if (typeof score === 'number') {
+      const sc = document.createElement('span');
+      sc.className = 'box-score' + (score < 0.6 ? ' low' : '');
+      sc.textContent = `${Math.round(score * 100)}%`;
+      sc.title = `Độ tin cậy đề xuất AI: ${(score * 100).toFixed(1)}%`;
+      top.appendChild(sc);
+    }
+
+    const focusBtn = document.createElement('button');
+    focusBtn.className = 'compact';
+    focusBtn.textContent = '◎';
+    focusBtn.title = 'Phóng to vào bbox này';
+    focusBtn.onclick = () => {
+      app.selectedBox = idx;
+      focusBoxInView(idx, true);
+      renderBoxList(false);
+    };
+
     const del = document.createElement('button');
-    del.textContent = 'Xóa';
-    del.style.padding = '3px 8px';
+    del.className = 'compact';
+    del.textContent = '✕';
+    del.title = 'Xóa bbox này';
     del.onclick = () => {
       pushHistory();
       app.boxes.splice(idx, 1);
+      app.scores.splice(idx, 1);
       if (app.selectedBox === idx) app.selectedBox = -1;
       else if (app.selectedBox > idx) app.selectedBox--;
-      renderBoxList();
+      renderBoxList(false);
       drawCanvas();
     };
-    top.append(badge, sel, del);
+    top.append(focusBtn, del);
 
     const coords = document.createElement('div');
     coords.className = 'box-coords';
@@ -1037,8 +1799,8 @@ function renderBoxList() {
       inp.value = String(box[fi]);
       inp.onchange = () => {
         pushHistory();
-        app.boxes[idx][fi] = Math.max(0, Math.min(maxVal, Math.round(Number(inp.value) || 0)));
-        renderBoxList();
+        app.boxes[idx][fi] = clamp(Math.round(Number(inp.value) || 0), 0, maxVal);
+        renderBoxList(false);
         drawCanvas();
       };
       wrap.appendChild(inp);
@@ -1048,16 +1810,22 @@ function renderBoxList() {
     row.append(top, coords);
     list.appendChild(row);
   });
+
+  if (scrollToSelected && selectedEl) {
+    selectedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } else {
+    list.scrollTop = prevScroll;
+  }
 }
 
-/* ==================== CANVAS RENDERING & RULERS ==================== */
-function tickStep(length, pixels) {
-  const target = length / Math.max(1, Math.floor(pixels / 70));
+/* ==================== CANVAS RENDERING & DYNAMIC RULERS ==================== */
+function tickStep(span, pixels) {
+  const target = span / Math.max(1, Math.floor(pixels / 70));
   const base = 10 ** Math.floor(Math.log10(Math.max(1, target)));
   return ([1, 2, 5, 10].find(v => v * base >= target) || 10) * base;
 }
 
-function drawRuler(el, length, horizontal, coord) {
+function drawRuler(el, viewStart, viewSpan, horizontal, coord) {
   const rect = el.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const dpr = window.devicePixelRatio || 1;
@@ -1072,26 +1840,30 @@ function drawRuler(el, length, horizontal, coord) {
   ctx.textBaseline = 'middle';
 
   const pixels = horizontal ? rect.width : rect.height;
-  const step = tickStep(length, pixels);
+  const step = tickStep(viewSpan, pixels);
+  const firstTick = Math.ceil(viewStart / step) * step;
+  const viewEnd = viewStart + viewSpan;
+
   ctx.strokeStyle = '#64748b';
   ctx.fillStyle = '#cbd5e1';
-  for (let v = 0; v <= length; v += step) {
-    const p = (v / length) * pixels;
+  for (let v = firstTick; v <= viewEnd; v += step) {
+    const p = ((v - viewStart) / viewSpan) * pixels;
     ctx.beginPath();
     if (horizontal) {
       ctx.moveTo(p, 18); ctx.lineTo(p, 24);
-      const half = ctx.measureText(String(v)).width / 2;
+      const txt = String(Math.round(v));
+      const half = ctx.measureText(txt).width / 2;
       ctx.textAlign = 'center';
-      ctx.fillText(String(v), Math.max(half + 2, Math.min(rect.width - half - 2, p)), 9);
+      ctx.fillText(txt, clamp(p, half + 2, rect.width - half - 2), 9);
     } else {
       ctx.moveTo(38, p); ctx.lineTo(44, p);
       ctx.textAlign = 'right';
-      ctx.fillText(String(v), 34, Math.max(7, Math.min(rect.height - 7, p)));
+      ctx.fillText(String(Math.round(v)), 34, clamp(p, 7, rect.height - 7));
     }
     ctx.stroke();
   }
-  if (coord !== null) {
-    const p = (coord / length) * pixels;
+  if (coord !== null && coord >= viewStart && coord <= viewEnd) {
+    const p = ((coord - viewStart) / viewSpan) * pixels;
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -1101,6 +1873,74 @@ function drawRuler(el, length, horizontal, coord) {
   }
 }
 
+function getBoxHandles(x1, y1, x2, y2) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  return [
+    ['tl', x1, y1], ['t', mx, y1], ['tr', x2, y1],
+    ['r', x2, my],
+    ['br', x2, y2], ['b', mx, y2], ['bl', x1, y2],
+    ['l', x1, my],
+  ];
+}
+
+function drawBoxOnCanvas(ctx, b, idx, isSel, scaleX, scaleY, panX, panY, score, dimOthers) {
+  const [cid, x1, y1, x2, y2] = b;
+  const color = COLORS[cid] || COLORS['-1'];
+  const rx = (x1 - panX) * scaleX;
+  const ry = (y1 - panY) * scaleY;
+  const rw = (x2 - x1) * scaleX;
+  const rh = (y2 - y1) * scaleY;
+
+  ctx.save();
+  if (dimOthers && app.selectedBox >= 0 && !isSel) {
+    ctx.globalAlpha = 0.24;
+  }
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = isSel ? 2.8 : 2;
+  if (cid === -1) ctx.setLineDash([6, 4]);
+  if (isSel) {
+    ctx.fillStyle = color + '24';
+    ctx.fillRect(rx, ry, rw, rh);
+  }
+  ctx.strokeRect(rx, ry, rw, rh);
+  ctx.setLineDash([]);
+
+  // Label pill
+  if (app.labelDisplay !== 'hidden') {
+    let text = '';
+    if (app.labelDisplay === 'compact') {
+      text = `${idx + 1}`;
+    } else {
+      const clsTxt = NAMES[cid] || '?';
+      const scTxt = typeof score === 'number' ? ` ${Math.round(score * 100)}%` : '';
+      text = `${idx + 1}: ${clsTxt}${scTxt}`;
+    }
+    ctx.font = 'bold 11px sans-serif';
+    const tw = ctx.measureText(text).width + 8;
+    const th = 16;
+    const ty = ry - th >= 0 ? ry - th : ry + 2;
+    ctx.fillStyle = color;
+    ctx.fillRect(rx, ty, tw, th);
+    ctx.fillStyle = '#020617';
+    ctx.fillText(text, rx + 4, ty + 12);
+  }
+
+  // 8 resize handles for selected box
+  if (isSel) {
+    const handles = getBoxHandles(rx, ry, rx + rw, ry + rh);
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#020617';
+    ctx.lineWidth = 1.5;
+    for (const [, hx, hy] of handles) {
+      ctx.fillRect(hx - 4, hy - 4, 8, 8);
+      ctx.strokeRect(hx - 4, hy - 4, 8, 8);
+    }
+  }
+  ctx.restore();
+}
+
 function renderSingleCanvas(canvas, rulerTop, rulerLeft, showBoxes) {
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
@@ -1108,173 +1948,255 @@ function renderSingleCanvas(canvas, rulerTop, rulerLeft, showBoxes) {
   const ch = canvas.height / dpr;
   const W = app.currentItem.width;
   const H = app.currentItem.height;
-  const sx = cw / W;
-  const sy = ch / H;
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  const panX = app.view.panX;
+  const panY = app.view.panY;
+  const sx = cw / visW;
+  const sy = ch / visH;
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, cw, ch);
 
   if (app.imgLoaded) {
-    ctx.drawImage(app.imgObj, 0, 0, cw, ch);
+    ctx.save();
+    ctx.translate(-panX * sx, -panY * sy);
+    ctx.drawImage(app.imgObj, 0, 0, W * sx, H * sy);
+    ctx.restore();
   }
 
-  // Optional grid
+  // Optional pixel grid
   if ($('chkGrid').checked) {
-    const xStep = tickStep(W, cw), yStep = tickStep(H, ch);
+    const xStep = tickStep(visW, cw);
+    const yStep = tickStep(visH, ch);
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.20)';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    for (let x = xStep; x < W; x += xStep) { ctx.moveTo(x * sx, 0); ctx.lineTo(x * sx, ch); }
-    for (let y = yStep; y < H; y += yStep) { ctx.moveTo(0, y * sy); ctx.lineTo(cw, y * sy); }
+    for (let x = Math.ceil(panX / xStep) * xStep; x < panX + visW; x += xStep) {
+      const px = (x - panX) * sx;
+      ctx.moveTo(px, 0); ctx.lineTo(px, ch);
+    }
+    for (let y = Math.ceil(panY / yStep) * yStep; y < panY + visH; y += yStep) {
+      const py = (y - panY) * sy;
+      ctx.moveTo(0, py); ctx.lineTo(cw, py);
+    }
     ctx.stroke();
     ctx.restore();
   }
 
-  // Draw boxes (trên ảnh gốc chỉ hiển thị khung nháp đang kéo vẽ)
-  const listToDraw = showBoxes
-    ? [...app.boxes, ...(app.draftBox ? [app.draftBox] : [])]
-    : (app.draftBox ? [app.draftBox] : []);
+  const dimOthers = $('chkDimOthers').checked;
 
-  listToDraw.forEach((b, i) => {
-    const [cid, x1, y1, x2, y2] = b;
-    const isSel = showBoxes && i === app.selectedBox;
-    const color = COLORS[cid] || COLORS['-1'];
-    const rx = x1 * sx, ry = y1 * sy, rw = (x2 - x1) * sx, rh = (y2 - y1) * sy;
-
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = isSel ? 3 : 2;
-    if (isSel) {
-      ctx.fillStyle = color + '22';
-      ctx.fillRect(rx, ry, rw, rh);
+  if (showBoxes) {
+    // Vẽ các box chưa chọn trước, box đang chọn lên trên cùng
+    app.boxes.forEach((b, i) => {
+      if (i === app.selectedBox) return;
+      drawBoxOnCanvas(ctx, b, i, false, sx, sy, panX, panY, app.scores[i], dimOthers);
+    });
+    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+      drawBoxOnCanvas(
+        ctx, app.boxes[app.selectedBox], app.selectedBox, true,
+        sx, sy, panX, panY, app.scores[app.selectedBox], dimOthers
+      );
     }
-    ctx.strokeRect(rx, ry, rw, rh);
-
-    // Label pill
-    const labelIdx = showBoxes ? i + 1 : app.boxes.length + 1;
-    const text = `${labelIdx}: ${NAMES[cid] || '?'}`;
-    ctx.font = 'bold 12px sans-serif';
-    const tw = ctx.measureText(text).width + 8;
-    const ty = Math.max(0, ry - 18);
-    ctx.fillStyle = color;
-    ctx.fillRect(rx, ty, tw, 17);
-    ctx.fillStyle = '#020617';
-    ctx.fillText(text, rx + 4, ty + 12);
-
-    // Resize handles for selected box
-    if (isSel) {
-      const handles = [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]];
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#020617';
-      ctx.lineWidth = 1.5;
-      for (const [hx, hy] of handles) {
-        ctx.fillRect(hx - 4.5, hy - 4.5, 9, 9);
-        ctx.strokeRect(hx - 4.5, hy - 4.5, 9, 9);
-      }
+    if (app.draftBox) {
+      drawBoxOnCanvas(ctx, app.draftBox, app.boxes.length, false, sx, sy, panX, panY, null, false);
     }
-    ctx.restore();
-  });
-
-  // Crosshair đồng bộ trên cả 2 ảnh
-  if (app.hover) {
-    const hx = app.hover[0] * sx;
-    const hy = app.hover[1] * sy;
-    ctx.save();
-    ctx.setLineDash([5, 4]);
-    ctx.beginPath();
-    ctx.moveTo(hx, 0); ctx.lineTo(hx, ch);
-    ctx.moveTo(0, hy); ctx.lineTo(cw, hy);
-    ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 2.5; ctx.stroke();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.restore();
+  } else {
+    // Ảnh gốc (trái): đánh dấu nhẹ hạt đã vẽ để tránh bỏ sót/trùng khi ảnh 15-20 hạt
+    if (app.cleanMarker === 'dots') {
+      app.boxes.forEach((b, i) => {
+        const [cid, x1, y1, x2, y2] = b;
+        const cx = ((x1 + x2) / 2 - panX) * sx;
+        const cy = ((y1 + y2) / 2 - panY) * sy;
+        const color = COLORS[cid] || COLORS['-1'];
+        const isSel = i === app.selectedBox;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, isSel ? 9 : 7, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = isSel ? 0.92 : 0.72;
+        ctx.fill();
+        ctx.lineWidth = isSel ? 2.5 : 1.2;
+        ctx.strokeStyle = isSel ? '#ffffff' : '#020617';
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillStyle = '#020617';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(i + 1), cx, cy + 0.5);
+        ctx.restore();
+      });
+    } else if (app.cleanMarker === 'thin') {
+      app.boxes.forEach((b, i) => {
+        const [cid, x1, y1, x2, y2] = b;
+        const rx = (x1 - panX) * sx, ry = (y1 - panY) * sy;
+        const rw = (x2 - x1) * sx, rh = (y2 - y1) * sy;
+        ctx.save();
+        ctx.globalAlpha = i === app.selectedBox ? 0.9 : 0.45;
+        ctx.strokeStyle = COLORS[cid] || COLORS['-1'];
+        ctx.lineWidth = i === app.selectedBox ? 2 : 1;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(rx, ry, rw, rh);
+        ctx.restore();
+      });
+    }
+    if (app.draftBox) {
+      drawBoxOnCanvas(ctx, app.draftBox, app.boxes.length, false, sx, sy, panX, panY, null, false);
+    }
   }
 
-  drawRuler(rulerTop, W, true, app.hover ? app.hover[0] : null);
-  drawRuler(rulerLeft, H, false, app.hover ? app.hover[1] : null);
+  // Synchronized crosshair
+  if (app.hover) {
+    const hx = (app.hover[0] - panX) * sx;
+    const hy = (app.hover[1] - panY) * sy;
+    if (hx >= 0 && hx <= cw && hy >= 0 && hy <= ch) {
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(hx, 0); ctx.lineTo(hx, ch);
+      ctx.moveTo(0, hy); ctx.lineTo(cw, hy);
+      ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  drawRuler(rulerTop, panX, visW, true, app.hover ? app.hover[0] : null);
+  drawRuler(rulerLeft, panY, visH, false, app.hover ? app.hover[1] : null);
 }
 
 function drawCanvas() {
   if (!app.currentItem) return;
+  clampView();
   if ($('chkSplit').checked) {
     renderSingleCanvas($('canvasClean'), $('rulerTopClean'), $('rulerLeftClean'), false);
   }
   renderSingleCanvas($('canvas'), $('rulerTop'), $('rulerLeft'), true);
 
-  // Readout
   const active = app.draftBox || (app.selectedBox >= 0 ? app.boxes[app.selectedBox] : app.lastBox);
   const parts = app.hover ? [`x=${app.hover[0]} px`, `y=${app.hover[1]} px`] : [];
+  if (app.view.zoom > 1.01) parts.push(`zoom=${Math.round(app.view.zoom * 100)}%`);
   if (active) {
     const [, x1, y1, x2, y2] = active;
-    parts.push(`bbox: (${x1}, ${y1}) → (${x2}, ${y2})`, `W=${x2 - x1} px`, `H=${y2 - y1} px`);
+    parts.push(`bbox: (${x1}, ${y1}) → (${x2}, ${y2})`, `W=${x2 - x1}`, `H=${y2 - y1}`);
   }
-  $('readout').textContent = parts.join(' | ') || 'Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.';
+  $('readoutCoords').textContent = parts.join(' | ') || 'Di chuyển chuột để xem tọa độ pixel trên ảnh gốc.';
 }
 
-/* ==================== CANVAS POINTER INTERACTION ==================== */
+/* ==================== POINTER INTERACTION (8 HANDLES, DEADZONE, ZOOM/PAN) ==================== */
 function eventPoint(ev, el) {
   const rect = el.getBoundingClientRect();
   const W = app.currentItem.width;
   const H = app.currentItem.height;
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  const nx = clamp((ev.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+  const ny = clamp((ev.clientY - rect.top) / Math.max(1, rect.height), 0, 1);
   return [
-    Math.round(Math.max(0, Math.min(W, (ev.clientX - rect.left) * W / rect.width))),
-    Math.round(Math.max(0, Math.min(H, (ev.clientY - rect.top) * H / rect.height))),
+    Math.round(clamp(app.view.panX + nx * visW, 0, W)),
+    Math.round(clamp(app.view.panY + ny * visH, 0, H)),
   ];
 }
 
 function hitTest(px, py, el) {
   const rect = el.getBoundingClientRect();
-  const tolX = 10 * app.currentItem.width / rect.width;
-  const tolY = 10 * app.currentItem.height / rect.height;
+  const W = app.currentItem.width;
+  const H = app.currentItem.height;
+  const visW = W / app.view.zoom;
+  const visH = H / app.view.zoom;
+  const tolX = 9 * visW / Math.max(1, rect.width);
+  const tolY = 9 * visH / Math.max(1, rect.height);
 
-  // Check selected box handles first
+  // 1) Kiểm tra 8 điểm kéo (4 góc + 4 cạnh) của bbox đang chọn
   if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
     const [, x1, y1, x2, y2] = app.boxes[app.selectedBox];
-    const corners = [
-      ['tl', x1, y1], ['tr', x2, y1], ['bl', x1, y2], ['br', x2, y2],
-    ];
-    for (const [name, cx, cy] of corners) {
-      if (Math.abs(px - cx) <= tolX && Math.abs(py - cy) <= tolY) {
-        return { type: 'resize', index: app.selectedBox, corner: name };
+    for (const [name, hx, hy] of getBoxHandles(x1, y1, x2, y2)) {
+      if (Math.abs(px - hx) <= tolX && Math.abs(py - hy) <= tolY) {
+        return { type: 'resize', index: app.selectedBox, handle: name };
       }
     }
   }
-  // Check box interior (top-most first)
-  for (let i = app.boxes.length - 1; i >= 0; i--) {
+
+  // 2) Thu thập mọi bbox chứa điểm click, ưu tiên diện tích nhỏ hơn (dễ chọn hạt nhỏ chồng lên hạt lớn)
+  const candidates = [];
+  for (let i = 0; i < app.boxes.length; i++) {
     const [, x1, y1, x2, y2] = app.boxes[i];
     if (px >= x1 && px <= x2 && py >= y1 && py <= y2) {
-      return { type: 'move', index: i };
+      candidates.push({ index: i, area: (x2 - x1) * (y2 - y1) });
     }
+  }
+  if (candidates.length) {
+    candidates.sort((a, b) => a.area - b.area || b.index - a.index);
+    return { type: 'box', candidates: candidates.map(c => c.index) };
   }
   return null;
 }
 
 function attachCanvasEvents(el, isClean) {
-  el.onpointerdown = (ev) => {
-    if (ev.button !== 0 || !app.currentItem) return;
+  el.addEventListener('wheel', (ev) => {
+    if (!app.currentItem) return;
     ev.preventDefault();
-    el.setPointerCapture(ev.pointerId);
     const pt = eventPoint(ev, el);
     app.hover = pt;
+    const factor = ev.deltaY < 0 ? 1.18 : (1 / 1.18);
+    setZoomAround(app.view.zoom * factor, pt[0], pt[1]);
+  }, { passive: false });
 
-    // Bên ảnh gốc: luôn vẽ mới để không bị dính bbox chồng lên nhau
-    const hit = (isClean || ev.shiftKey) ? null : hitTest(pt[0], pt[1], el);
+  el.onpointerdown = (ev) => {
+    if (!app.currentItem) return;
+    // Pan bằng Space + kéo chuột trái hoặc chuột giữa
+    if (app.spacePressed || ev.button === 1) {
+      ev.preventDefault();
+      el.setPointerCapture(ev.pointerId);
+      app.panning = true;
+      app.panStartClient = [ev.clientX, ev.clientY];
+      app.panStartOrigin = [app.view.panX, app.view.panY];
+      el.style.cursor = 'grabbing';
+      return;
+    }
+    if (ev.button !== 0) return;
+    ev.preventDefault();
+    el.setPointerCapture(ev.pointerId);
+
+    const pt = eventPoint(ev, el);
+    app.hover = pt;
+    const forceDraw = isClean || app.toolMode === 'draw' || ev.shiftKey;
+    const hit = forceDraw ? null : hitTest(pt[0], pt[1], el);
+
     if (hit && hit.type === 'resize') {
-      pushHistory();
       app.dragMode = 'resize';
-      app.resizeCorner = hit.corner;
+      app.resizeHandle = hit.handle;
       app.dragStart = pt;
+      app.dragStartClient = [ev.clientX, ev.clientY];
       app.origBox = [...app.boxes[hit.index]];
-    } else if (hit && hit.type === 'move') {
-      app.selectedBox = hit.index;
-      pushHistory();
-      app.dragMode = 'move';
+      app.hasMutatedDrag = false;
+      app.lastClickClient = null;
+    } else if (hit && hit.type === 'box') {
+      const cands = hit.candidates;
+      let targetIdx = cands[0];
+      const isRepeatClick = app.lastClickClient
+        && Math.hypot(ev.clientX - app.lastClickClient[0], ev.clientY - app.lastClickClient[1]) <= 6;
+      if (isRepeatClick && cands.length > 1 && cands.includes(app.selectedBox)) {
+        const curPos = cands.indexOf(app.selectedBox);
+        targetIdx = cands[(curPos + 1) % cands.length];
+      } else if (!isRepeatClick && cands.includes(app.selectedBox) && cands.length === 1) {
+        targetIdx = app.selectedBox;
+      }
+      app.lastClickClient = [ev.clientX, ev.clientY];
+      app.selectedBox = targetIdx;
+      app.dragMode = 'pending_move';
       app.dragStart = pt;
-      app.origBox = [...app.boxes[hit.index]];
-      renderBoxList();
+      app.dragStartClient = [ev.clientX, ev.clientY];
+      app.origBox = [...app.boxes[targetIdx]];
+      app.hasMutatedDrag = false;
+      renderBoxList(true);
     } else {
+      app.lastClickClient = null;
       app.dragMode = 'draw';
       app.dragStart = pt;
+      app.dragStartClient = [ev.clientX, ev.clientY];
       app.draftBox = [app.activeClass, pt[0], pt[1], pt[0], pt[1]];
     }
     drawCanvas();
@@ -1282,10 +2204,24 @@ function attachCanvasEvents(el, isClean) {
 
   el.onpointermove = (ev) => {
     if (!app.currentItem) return;
-    const pt = eventPoint(ev, el);
-    app.hover = pt;
+    const rect = el.getBoundingClientRect();
     const W = app.currentItem.width;
     const H = app.currentItem.height;
+
+    if (app.panning && app.panStartClient && app.panStartOrigin) {
+      const visW = W / app.view.zoom;
+      const visH = H / app.view.zoom;
+      const dxImg = (ev.clientX - app.panStartClient[0]) * visW / Math.max(1, rect.width);
+      const dyImg = (ev.clientY - app.panStartClient[1]) * visH / Math.max(1, rect.height);
+      app.view.panX = app.panStartOrigin[0] - dxImg;
+      app.view.panY = app.panStartOrigin[1] - dyImg;
+      clampView();
+      drawCanvas();
+      return;
+    }
+
+    const pt = eventPoint(ev, el);
+    app.hover = pt;
 
     if (app.dragMode === 'draw' && app.dragStart) {
       app.draftBox = [
@@ -1295,39 +2231,69 @@ function attachCanvasEvents(el, isClean) {
         Math.max(app.dragStart[0], pt[0]),
         Math.max(app.dragStart[1], pt[1]),
       ];
-    } else if (app.dragMode === 'move' && app.selectedBox >= 0 && app.origBox) {
+    } else if (app.dragMode === 'pending_move' && app.dragStartClient) {
+      // Ngưỡng chống rung 4px trước khi dịch chuyển bbox
+      const dist = Math.hypot(ev.clientX - app.dragStartClient[0], ev.clientY - app.dragStartClient[1]);
+      if (dist >= 4) {
+        pushHistory();
+        app.hasMutatedDrag = true;
+        app.dragMode = 'move';
+      }
+    }
+
+    if (app.dragMode === 'move' && app.selectedBox >= 0 && app.origBox) {
       const dx = pt[0] - app.dragStart[0];
       const dy = pt[1] - app.dragStart[1];
       const bw = app.origBox[3] - app.origBox[1];
       const bh = app.origBox[4] - app.origBox[2];
-      const nx1 = Math.max(0, Math.min(W - bw, app.origBox[1] + dx));
-      const ny1 = Math.max(0, Math.min(H - bh, app.origBox[2] + dy));
+      const nx1 = clamp(app.origBox[1] + dx, 0, W - bw);
+      const ny1 = clamp(app.origBox[2] + dy, 0, H - bh);
       app.boxes[app.selectedBox] = [app.origBox[0], nx1, ny1, nx1 + bw, ny1 + bh];
     } else if (app.dragMode === 'resize' && app.selectedBox >= 0 && app.origBox) {
-      let [cid, x1, y1, x2, y2] = app.origBox;
-      if (app.resizeCorner.includes('l')) x1 = pt[0];
-      if (app.resizeCorner.includes('r')) x2 = pt[0];
-      if (app.resizeCorner.includes('t')) y1 = pt[1];
-      if (app.resizeCorner.includes('b')) y2 = pt[1];
-      app.boxes[app.selectedBox] = [
-        cid,
-        Math.max(0, Math.min(x1, x2)),
-        Math.max(0, Math.min(y1, y2)),
-        Math.min(W, Math.max(x1, x2)),
-        Math.min(H, Math.max(y1, y2)),
-      ];
-    } else if (isClean) {
+      if (!app.hasMutatedDrag) {
+        const dist = Math.hypot(ev.clientX - app.dragStartClient[0], ev.clientY - app.dragStartClient[1]);
+        if (dist >= 2) {
+          pushHistory();
+          app.hasMutatedDrag = true;
+        }
+      }
+      if (app.hasMutatedDrag) {
+        let [cid, x1, y1, x2, y2] = app.origBox;
+        const h = app.resizeHandle;
+        if (h.includes('l')) x1 = pt[0];
+        if (h.includes('r')) x2 = pt[0];
+        if (h.includes('t')) y1 = pt[1];
+        if (h.includes('b')) y2 = pt[1];
+        app.boxes[app.selectedBox] = [
+          cid,
+          clamp(Math.min(x1, x2), 0, W),
+          clamp(Math.min(y1, y2), 0, H),
+          clamp(Math.max(x1, x2), 0, W),
+          clamp(Math.max(y1, y2), 0, H),
+        ];
+      }
+    } else if (app.spacePressed) {
+      el.style.cursor = 'grab';
+    } else if (isClean || app.toolMode === 'draw' || ev.shiftKey) {
       el.style.cursor = 'crosshair';
     } else {
       const hit = hitTest(pt[0], pt[1], el);
-      if (hit && hit.type === 'resize') el.style.cursor = 'nwse-resize';
-      else if (hit && hit.type === 'move') el.style.cursor = 'move';
+      if (hit && hit.type === 'resize') el.style.cursor = HANDLE_CURSORS[hit.handle] || 'nwse-resize';
+      else if (hit && hit.type === 'box') el.style.cursor = 'move';
       else el.style.cursor = 'crosshair';
     }
     drawCanvas();
   };
 
   el.onpointerup = (ev) => {
+    if (app.panning) {
+      if (el.hasPointerCapture(ev.pointerId)) el.releasePointerCapture(ev.pointerId);
+      app.panning = false;
+      app.panStartClient = null;
+      app.panStartOrigin = null;
+      el.style.cursor = app.spacePressed ? 'grab' : 'crosshair';
+      return;
+    }
     if (!app.dragMode) return;
     if (el.hasPointerCapture(ev.pointerId)) el.releasePointerCapture(ev.pointerId);
 
@@ -1336,40 +2302,52 @@ function attachCanvasEvents(el, isClean) {
       if (b[3] - b[1] >= 4 && b[4] - b[2] >= 4) {
         pushHistory();
         app.boxes.push(b);
-        app.selectedBox = app.boxes.length - 1;
+        app.scores.push(null);
+        // KHÔNG giữ selectedBox sau khi vẽ mới -> bấm 1/2/3 đổi lớp vẽ tiếp theo sẽ KHÔNG đè lớp hộp vừa vẽ!
+        app.selectedBox = -1;
         app.lastBox = b;
+      } else if (!isClean && app.toolMode === 'edit') {
+        // Click trống -> bỏ chọn
+        app.selectedBox = -1;
       }
       app.draftBox = null;
-    } else if (app.dragMode === 'move' || app.dragMode === 'resize') {
+    } else if ((app.dragMode === 'move' || app.dragMode === 'resize') && app.hasMutatedDrag) {
       const b = app.boxes[app.selectedBox];
       if (b && (b[3] <= b[1] || b[4] <= b[2])) {
         app.boxes.splice(app.selectedBox, 1);
+        app.scores.splice(app.selectedBox, 1);
         app.selectedBox = -1;
       }
     }
+
     app.dragMode = null;
+    app.resizeHandle = null;
     app.dragStart = null;
+    app.dragStartClient = null;
     app.origBox = null;
-    renderBoxList();
+    app.hasMutatedDrag = false;
+    renderBoxList(false);
     drawCanvas();
   };
 
   el.onpointerleave = () => {
-    if (!app.dragMode) { app.hover = null; drawCanvas(); }
+    if (!app.dragMode && !app.panning) { app.hover = null; drawCanvas(); }
   };
 }
 
 attachCanvasEvents($('canvasClean'), true);
 attachCanvasEvents($('canvas'), false);
 
-/* ==================== ACTIONS & SHORTCUTS ==================== */
+/* ==================== SAVE & NAVIGATION ==================== */
 async function saveCurrent(goNext = true) {
   const item = app.currentItem;
-  if (!item) return;
+  if (!item || app.saving) return;
   if (!boxesValid(app.boxes, item.width, item.height)) {
-    showToast('Cần bbox hợp lệ và chọn lớp cho từng bbox.', true);
+    showToast('Cần bbox hợp lệ và chọn lớp (0–2) cho mọi bbox.', true);
     return;
   }
+  app.saving = true;
+  renderBoxList(false);
   try {
     const idx = app.allRels.indexOf(item.rel);
     const nextRel = idx >= 0 && idx + 1 < app.allRels.length ? app.allRels[idx + 1] : null;
@@ -1377,20 +2355,25 @@ async function saveCurrent(goNext = true) {
       method: 'POST',
       body: JSON.stringify({ rel: item.rel, boxes: app.boxes, sig: item.sig }),
     });
+    app.savedSnapshot = boxesSnapshot(app.boxes);
+    updateDirtyUi();
     updateHeader(res.summary);
     showToast(`Đã lưu ${item.rel} (${app.boxes.length} bbox)`);
 
     if (goNext) {
-      if (app.mode === 'pending' && idx >= 0) {
+      if ((app.mode === 'pending' || app.mode === 'skipped') && idx >= 0) {
         app.allRels.splice(idx, 1);
         const targetRel = app.allRels[idx] || app.allRels[idx - 1] || null;
-        if (targetRel) { openEditor(targetRel); return; }
+        if (targetRel) { app.saving = false; openEditor(targetRel, true); return; }
       } else if (nextRel) {
-        openEditor(nextRel); return;
+        app.saving = false; openEditor(nextRel, true); return;
       }
     }
-    closeEditor(true);
+    app.saving = false;
+    closeEditor(true, true);
   } catch (err) {
+    app.saving = false;
+    renderBoxList(false);
     showToast(err.message, true);
   }
 }
@@ -1404,8 +2387,47 @@ function stepEditor(delta) {
   }
 }
 
+function applyClassKey(cid) {
+  setActiveClass(cid);
+  if (app.toolMode !== 'draw' && app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
+    if (app.boxes[app.selectedBox][0] !== cid) {
+      pushHistory();
+      app.boxes[app.selectedBox][0] = cid;
+    }
+    if ($('chkAutoAdvance').checked && app.boxes.length > 1) {
+      const nextIdx = findNextBoxAfterClassify(app.selectedBox);
+      selectBox(nextIdx, true);
+    } else {
+      renderBoxList(false);
+      drawCanvas();
+    }
+  }
+}
+
+/* ==================== KEYBOARD SHORTCUTS ==================== */
 document.addEventListener('keydown', (ev) => {
-  const tag = document.activeElement?.tagName;
+  if ($('skipModal').style.display === 'flex') {
+    if (ev.key === 'Escape') { ev.preventDefault(); closeSkipModal(); return; }
+    if (ev.key === 'Enter' && document.activeElement === $('skipNoteInput')) {
+      ev.preventDefault(); confirmSkip(); return;
+    }
+    return;
+  }
+
+  const activeEl = document.activeElement;
+  const tag = activeEl?.tagName;
+  if (ev.key === 'Escape') {
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') {
+      activeEl.blur();
+    }
+    if (app.lightboxItem) { closeLightbox(); return; }
+    if (app.inEditor) {
+      ev.preventDefault();
+      if (app.selectedBox >= 0) { app.selectedBox = -1; renderBoxList(false); drawCanvas(); }
+      else closeEditor(true);
+    }
+    return;
+  }
   if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
 
   if (app.lightboxItem) {
@@ -1420,27 +2442,90 @@ document.addEventListener('keydown', (ev) => {
 
   if (!app.inEditor) return;
 
+  if (ev.code === 'Space') {
+    ev.preventDefault();
+    if (!app.spacePressed) {
+      app.spacePressed = true;
+      $('canvas').style.cursor = 'grab';
+      $('canvasClean').style.cursor = 'grab';
+    }
+    return;
+  }
+
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'z') {
-    ev.preventDefault(); undo(); return;
+    ev.preventDefault();
+    if (ev.shiftKey) redo();
+    else undo();
+    return;
   }
   if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 's') {
     ev.preventDefault(); saveCurrent(true); return;
   }
+
+  if (ev.key === 'Tab') {
+    ev.preventDefault();
+    stepSelectedBox(ev.shiftKey ? -1 : 1);
+    return;
+  }
+
   const k = ev.key.toLowerCase();
   if (k === '1' || k === '2' || k === '3') {
-    const cid = Number(k) - 1;
-    setActiveClass(cid);
-    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
-      pushHistory();
-      app.boxes[app.selectedBox][0] = cid;
-      renderBoxList();
-      drawCanvas();
-    }
+    ev.preventDefault();
+    applyClassKey(Number(k) - 1);
+    return;
+  }
+  if (k === 'w') { ev.preventDefault(); setToolMode('draw'); return; }
+  if (k === 'e') { ev.preventDefault(); setToolMode('edit'); return; }
+  if (k === 'q') {
+    ev.preventDefault();
+    $('chkAutoAdvance').checked = !$('chkAutoAdvance').checked;
+    showToast(`Tự nhảy hạt sau 1/2/3: ${$('chkAutoAdvance').checked ? 'BẬT' : 'TẮT'}`);
     return;
   }
   if (k === 's') { ev.preventDefault(); saveCurrent(true); return; }
+  if (k === 'x') {
+    ev.preventDefault();
+    if (app.currentItem && !app.currentItem.skipped) openSkipModal(app.currentItem.rel, true);
+    return;
+  }
   if (k === 'g') { $('chkGrid').checked = !$('chkGrid').checked; drawCanvas(); return; }
   if (k === 'v') { $('chkSplit').checked = !$('chkSplit').checked; fitCanvas(); drawCanvas(); return; }
+  if (k === 'h') { $('chkDimOthers').checked = !$('chkDimOthers').checked; drawCanvas(); return; }
+  if (k === 'l') {
+    const order = ['full', 'compact', 'hidden'];
+    app.labelDisplay = order[(order.indexOf(app.labelDisplay) + 1) % order.length];
+    $('labelDisplaySelect').value = app.labelDisplay;
+    drawCanvas();
+    return;
+  }
+  if (k === 'c') {
+    const order = ['dots', 'thin', 'none'];
+    app.cleanMarker = order[(order.indexOf(app.cleanMarker) + 1) % order.length];
+    $('cleanMarkerSelect').value = app.cleanMarker;
+    drawCanvas();
+    return;
+  }
+  if (ev.key === '+' || ev.key === '=') {
+    ev.preventDefault();
+    const cx = app.view.panX + (app.currentItem.width / app.view.zoom) / 2;
+    const cy = app.view.panY + (app.currentItem.height / app.view.zoom) / 2;
+    setZoomAround(app.view.zoom * 1.25, cx, cy);
+    return;
+  }
+  if (ev.key === '-') {
+    ev.preventDefault();
+    const cx = app.view.panX + (app.currentItem.width / app.view.zoom) / 2;
+    const cy = app.view.panY + (app.currentItem.height / app.view.zoom) / 2;
+    setZoomAround(app.view.zoom / 1.25, cx, cy);
+    return;
+  }
+  if (k === '0') { ev.preventDefault(); resetZoom(); return; }
+  if (k === 'f') {
+    ev.preventDefault();
+    if (app.selectedBox >= 0) focusBoxInView(app.selectedBox, true);
+    else resetZoom();
+    return;
+  }
   if (ev.key === 'ArrowLeft' || k === 'a') { ev.preventDefault(); stepEditor(-1); return; }
   if (ev.key === 'ArrowRight' || k === 'd') { ev.preventDefault(); stepEditor(1); return; }
   if (ev.key === 'Delete' || ev.key === 'Backspace') {
@@ -1448,28 +2533,45 @@ document.addEventListener('keydown', (ev) => {
       ev.preventDefault();
       pushHistory();
       app.boxes.splice(app.selectedBox, 1);
+      app.scores.splice(app.selectedBox, 1);
       app.selectedBox = Math.min(app.selectedBox, app.boxes.length - 1);
-      renderBoxList();
+      renderBoxList(false);
       drawCanvas();
     }
     return;
   }
   if (ev.key === 'Escape') {
-    if (app.selectedBox >= 0) { app.selectedBox = -1; renderBoxList(); drawCanvas(); }
+    if (app.selectedBox >= 0) { app.selectedBox = -1; renderBoxList(false); drawCanvas(); }
     else closeEditor(true);
   }
+});
+
+document.addEventListener('keyup', (ev) => {
+  if (ev.code === 'Space') {
+    app.spacePressed = false;
+    if (!app.panning) {
+      $('canvasClean').style.cursor = 'crosshair';
+      $('canvas').style.cursor = app.toolMode === 'draw' ? 'crosshair' : 'default';
+    }
+  }
+});
+
+window.addEventListener('blur', () => {
+  app.spacePressed = false;
+  app.panning = false;
 });
 
 window.addEventListener('resize', () => { if (app.inEditor) { fitCanvas(); drawCanvas(); } });
 
 /* ==================== WIRE CONTROLS ==================== */
 $('btnLoadFolder').onclick = async () => {
+  if (!confirmLeaveIfDirty('đổi thư mục ảnh')) return;
   const folder = $('folderCustom').value.trim() || $('folderSelect').value;
   try {
     const sum = await api('/api/folder', { method: 'POST', body: JSON.stringify({ folder }) });
     updateHeader(sum);
     app.offset = 0;
-    if (app.inEditor) closeEditor(false);
+    if (app.inEditor) closeEditor(false, true);
     await loadBatch(`Đã mở ${sum.folder} (${sum.total_files} ảnh)`);
   } catch (err) {
     showToast(err.message, true);
@@ -1483,7 +2585,8 @@ $('btnExport').onclick = async () => {
   try {
     $('btnExport').disabled = true;
     const res = await api('/api/export', { method: 'POST', body: '{}' });
-    showToast(`Đã xuất ${res.exported}/${res.total_files} ảnh (${res.objects} bbox) → ${res.output_dir}`);
+    const skipTxt = res.skipped_marked ? ` · bỏ qua ${res.skipped_marked} ảnh` : '';
+    showToast(`Đã xuất ${res.exported}/${res.total_files} ảnh (${res.objects} bbox${skipTxt}) → ${res.output_dir}`);
   } catch (err) {
     showToast(err.message, true);
   } finally {
@@ -1495,26 +2598,45 @@ function setBatchTab(tab) {
   $('btnModePending').classList.toggle('active-tab', tab === 'pending');
   $('btnModeReviewed').classList.toggle('active-tab', tab === 'reviewed');
   $('btnModeGallery').classList.toggle('active-tab', tab === 'gallery');
+  $('btnModeSkipped').classList.toggle('active-tab', tab === 'skipped');
 }
 
 $('btnModePending').onclick = () => {
   app.mode = 'pending'; app.galleryMode = false; app.offset = 0;
-  setBatchTab('pending');
-  loadBatch();
+  setBatchTab('pending'); loadBatch();
 };
 $('btnModeReviewed').onclick = () => {
   app.mode = 'reviewed'; app.galleryMode = false; app.offset = 0;
-  setBatchTab('reviewed');
-  loadBatch();
+  setBatchTab('reviewed'); loadBatch();
 };
 $('btnModeGallery').onclick = () => {
   app.mode = 'reviewed'; app.galleryMode = true; app.offset = 0;
   if (app.cols > 3) { app.cols = 2; $('colsSelect').value = '2'; }
   $('chkCardLabels').checked = true;
-  setBatchTab('gallery');
-  loadBatch();
+  setBatchTab('gallery'); loadBatch();
 };
+$('btnModeSkipped').onclick = () => {
+  app.mode = 'skipped'; app.galleryMode = false; app.offset = 0;
+  setBatchTab('skipped'); loadBatch();
+};
+
 $('chkCardLabels').onchange = renderGrid;
+$('proposerModeSelect').onchange = updateProposerInputStates;
+$('btnApplyProposer').onclick = async () => {
+  try {
+    const payload = {
+      proposer_mode: $('proposerModeSelect').value,
+      ai_conf: Number($('aiConfInput').value) || 0.30,
+      ai_iou: Number($('aiIouInput').value) || 0.50,
+    };
+    if ($('aiModelSelect').value) payload.ai_model = $('aiModelSelect').value;
+    const res = await api('/api/config', { method: 'POST', body: JSON.stringify(payload) });
+    updateHeader(res.summary);
+    await loadBatch(`Đã áp dụng nguồn đề xuất: ${$('proposerModeSelect').selectedOptions[0].textContent}`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+};
 
 // Lightbox controls
 $('lbClose').onclick = closeLightbox;
@@ -1528,9 +2650,13 @@ $('lbEdit').onclick = () => {
   closeLightbox();
   openEditor(rel);
 };
-$('lbBody').onclick = (ev) => {
-  if (ev.target === $('lbBody')) closeLightbox();
-};
+$('lbBody').onclick = (ev) => { if (ev.target === $('lbBody')) closeLightbox(); };
+
+// Skip modal controls
+$('btnSkipCancel').onclick = closeSkipModal;
+$('btnSkipConfirm').onclick = confirmSkip;
+$('skipModal').onclick = (ev) => { if (ev.target === $('skipModal')) closeSkipModal(); };
+
 $('labelFilter').onchange = () => { app.label = $('labelFilter').value; app.offset = 0; loadBatch(); };
 $('limitSelect').onchange = () => { app.limit = Number($('limitSelect').value); app.offset = 0; loadBatch(); };
 $('colsSelect').onchange = () => { app.cols = Number($('colsSelect').value); renderGrid(); };
@@ -1569,44 +2695,96 @@ $('btnSaveBatch').onclick = async () => {
 };
 
 // Editor buttons
+$('btnToolDraw').onclick = () => setToolMode('draw');
+$('btnToolEdit').onclick = () => setToolMode('edit');
 document.querySelectorAll('.class-btn').forEach(btn => {
-  btn.onclick = () => {
-    const cid = Number(btn.dataset.cid);
-    setActiveClass(cid);
-    if (app.selectedBox >= 0 && app.selectedBox < app.boxes.length) {
-      pushHistory();
-      app.boxes[app.selectedBox][0] = cid;
-      renderBoxList();
-      drawCanvas();
-    }
-  };
+  btn.onclick = () => applyClassKey(Number(btn.dataset.cid));
 });
+$('btnZoomIn').onclick = () => {
+  if (!app.currentItem) return;
+  const cx = app.view.panX + (app.currentItem.width / app.view.zoom) / 2;
+  const cy = app.view.panY + (app.currentItem.height / app.view.zoom) / 2;
+  setZoomAround(app.view.zoom * 1.25, cx, cy);
+};
+$('btnZoomOut').onclick = () => {
+  if (!app.currentItem) return;
+  const cx = app.view.panX + (app.currentItem.width / app.view.zoom) / 2;
+  const cy = app.view.panY + (app.currentItem.height / app.view.zoom) / 2;
+  setZoomAround(app.view.zoom / 1.25, cx, cy);
+};
+$('btnZoomReset').onclick = resetZoom;
+$('btnZoomFocus').onclick = () => {
+  if (app.selectedBox >= 0) focusBoxInView(app.selectedBox, true);
+  else showToast('Hãy chọn 1 bbox (click hoặc bấm Tab) trước khi phóng vào hạt.', true);
+};
 $('chkGrid').onchange = drawCanvas;
+$('chkDimOthers').onchange = drawCanvas;
 $('chkSplit').onchange = () => { fitCanvas(); drawCanvas(); };
+$('editorReproposeMode').onchange = () => { $('editorReproposeMode').blur(); };
+$('labelDisplaySelect').onchange = () => { app.labelDisplay = $('labelDisplaySelect').value; $('labelDisplaySelect').blur(); drawCanvas(); };
+$('cleanMarkerSelect').onchange = () => { app.cleanMarker = $('cleanMarkerSelect').value; $('cleanMarkerSelect').blur(); drawCanvas(); };
+
 $('btnBack').onclick = () => closeEditor(true);
 $('btnPrevImg').onclick = () => stepEditor(-1);
 $('btnNextImg').onclick = () => stepEditor(1);
 $('btnSaveNext').onclick = () => saveCurrent(true);
 $('btnSaveBack').onclick = () => saveCurrent(false);
 $('btnUndo').onclick = undo;
+$('btnRedo').onclick = redo;
+$('btnSortBoxes').onclick = () => {
+  if (app.boxes.length <= 1) return;
+  pushHistory();
+  const zipped = app.boxes.map((b, i) => [b, app.scores[i]]);
+  zipped.sort((a, b) => (a[0][2] - b[0][2]) || (a[0][1] - b[0][1]));
+  app.boxes = zipped.map(z => z[0]);
+  app.scores = zipped.map(z => z[1]);
+  app.selectedBox = -1;
+  renderBoxList(false);
+  drawCanvas();
+  showToast('Đã sắp xếp bbox theo thứ tự trên → dưới, trái → phải');
+};
 $('btnClearBoxes').onclick = () => {
   if (!app.boxes.length) return;
   pushHistory();
   app.boxes = [];
+  app.scores = [];
   app.selectedBox = -1;
-  renderBoxList();
+  renderBoxList(false);
   drawCanvas();
 };
 $('btnRepropose').onclick = async () => {
   if (!app.currentItem) return;
+  const mode = $('editorReproposeMode').value;
+  $('btnRepropose').disabled = true;
   try {
-    const prop = await api(`/api/propose?rel=${encodeURIComponent(app.currentItem.rel)}`);
+    const prop = await api(`/api/propose?rel=${encodeURIComponent(app.currentItem.rel)}&mode=${encodeURIComponent(mode)}`);
     pushHistory();
     app.boxes = prop.boxes.map(b => [...b]);
-    app.selectedBox = app.boxes.length ? 0 : -1;
-    renderBoxList();
+    app.scores = Array.isArray(prop.scores) && prop.scores.length === app.boxes.length
+      ? prop.scores.slice()
+      : app.boxes.map(() => null);
+    const firstUnlabeled = app.boxes.findIndex(b => b[0] === -1);
+    app.selectedBox = firstUnlabeled >= 0 ? firstUnlabeled : -1;
+    renderBoxList(true);
     drawCanvas();
-    showToast(`Đề xuất lại: ${app.boxes.length} bbox`);
+    showToast(`Đề xuất lại (${PROPOSER_LABELS[prop.proposer] || mode}): ${app.boxes.length} bbox`);
+  } catch (err) {
+    showToast(err.message, true);
+  } finally {
+    $('btnRepropose').disabled = false;
+  }
+};
+$('btnSkipImg').onclick = () => {
+  if (!app.currentItem) return;
+  openSkipModal(app.currentItem.rel, true);
+};
+$('btnUnskipImg').onclick = async () => {
+  if (!app.currentItem) return;
+  try {
+    const res = await api('/api/unskip', { method: 'POST', body: JSON.stringify({ rel: app.currentItem.rel }) });
+    updateHeader(res.summary);
+    showToast(`Đã khôi phục ${app.currentItem.rel}`);
+    openEditor(app.currentItem.rel, true);
   } catch (err) {
     showToast(err.message, true);
   }
@@ -1618,9 +2796,10 @@ $('btnUnapprove').onclick = async () => {
       method: 'POST',
       body: JSON.stringify({ rel: app.currentItem.rel }),
     });
+    app.savedSnapshot = boxesSnapshot(app.boxes);
     updateHeader(res.summary);
     showToast(`Đã bỏ duyệt ${app.currentItem.rel}`);
-    closeEditor(true);
+    closeEditor(true, true);
   } catch (err) {
     showToast(err.message, true);
   }

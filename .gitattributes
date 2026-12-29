@@ -24,6 +24,7 @@
 runs/** linguist-vendored
 dataset/** linguist-vendored
 yolo_dataset_rebalanced2048_colorpreserve/** linguist-vendored
+yolo_dataset_v2_multiseed2048_colorpreserve/** linguist-vendored
 notebooks/archive/** linguist-vendored
 notebooks/**/*.ipynb linguist-documentation
 reports/** linguist-documentation

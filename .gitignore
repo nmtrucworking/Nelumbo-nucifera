@@ -81,3 +81,6 @@ storage/*.db
 storage/*.db-wal
 storage/*.db-shm
 *.db-journal
+
+# Local immutable release archives (contains large .pt model weights)
+archives/

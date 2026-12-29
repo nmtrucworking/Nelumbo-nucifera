@@ -1,22 +1,52 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "class_names": [
     "immature",
     "mature",
     "overripe"
   ],
   "standard": "yolo_dataset_rebalanced2048_colorpreserve",
+  "standard_v1": "yolo_dataset_rebalanced2048_colorpreserve",
+  "standard_v2": "yolo_dataset_v2_multiseed2048_colorpreserve",
+  "active_development_dataset": "yolo_dataset_v2_multiseed2048_colorpreserve",
+  "v1_freeze": {
+    "git_branch": "v1-report",
+    "git_tag": "v1.0.1-final",
+    "git_commit": "849c88ba3bd61ed60e395c6fa132ea75e51666d5",
+    "local_archive": "archives/v1",
+    "policy": "Bất biến cho báo cáo cuối kỳ học phần; không chỉnh sửa hoặc ghi đè."
+  },
   "datasets": [
     {
       "path": "yolo_dataset_rebalanced2048_colorpreserve",
-      "role": "frozen_standard",
+      "version": "v1",
+      "role": "frozen_standard_v1",
       "images": 1301,
-      "description": "Dataset duy nhất cho train/validation/test; read/audit only, no automatic regeneration."
+      "boxes": 11882,
+      "fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+      "description": "Dataset chuẩn v1 bất biến (báo cáo cuối kỳ học phần); chỉ đọc/kiểm định, tuyệt đối không tái tạo."
+    },
+    {
+      "path": "yolo_dataset_v2_multiseed2048_colorpreserve",
+      "version": "v2",
+      "role": "frozen_standard_v2",
+      "images": 1565,
+      "boxes": 14040,
+      "fingerprint": "de5d11bba588c1acca178026369681c7be2173527f785ebf166159c3a168d696",
+      "v1_base_fingerprint": "8aafcf23dfee54d1da819de69dd7e4ccf0d5e66857979d0ff0705042ffc796c1",
+      "splits": {
+        "train": 1245,
+        "val_real": 148,
+        "val_dense": 80,
+        "test_v1": 39,
+        "test_v2": 53
+      },
+      "description": "Dataset chuẩn v2: giữ nguyên nền v1 + bổ sung 264 ảnh đa hạt thật đợt 2 chia nguyên 8 phiên chụp EXIF; giữ nguyên test_v1 (39 ảnh) và bổ sung test_v2 độc lập (53 ảnh đa hạt)."
     },
     {
       "path": "dataset",
       "role": "original_source",
-      "description": "Ảnh/JSON gốc, video và ảnh tạm; giữ để truy vết và sửa nhãn. Không dùng trực tiếp làm export huấn luyện."
+      "description": "Ảnh/JSON gốc v1 (immature/mature/overripe/test), nguồn đa hạt đợt 2 (multiseed_v2 + groups_v2.csv), video và ảnh tạm; giữ để truy vết và sửa nhãn."
     }
   ],
   "provenance": "yolo_dataset_rebalanced2048_colorpreserve/provenance",
